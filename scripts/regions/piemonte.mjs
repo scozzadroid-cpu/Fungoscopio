@@ -1,0 +1,200 @@
+// Fonti del Piemonte:
+//   boschi: Carta forestale regionale ed. 2025 (Regione Piemonte / IPLA, CC BY 4.0), GeoPackage 1:10.000
+//   suolo:  classi di pH del topsoil della Carta dei suoli 1:50.000 (Regione Piemonte / IPLA) dove esiste
+//           (pianura, colline, prealpi); altrove pH 0–10 cm di OpenLandMap 250 m (Hengl et al.,
+//           CC BY-SA 4.0) ricalibrato sui boschi coperti da entrambe le fonti. I modelli globali,
+//           addestrati soprattutto su suoli agrari, sovrastimano il pH dei suoli forestali.
+
+import fs from "node:fs";
+import path from "node:path";
+import { CACHE, fetchCached } from "../lib/util.mjs";
+import { readPolygons } from "../lib/gpkg.mjs";
+import { ClassGrid, toUTM } from "../lib/raster.mjs";
+import { GeoWindow } from "../lib/cog.mjs";
+import { execFileSync } from "node:child_process";
+
+export const name = "Piemonte";
+export const boundaryName = "Piemonte";
+export const weatherGrid = { lat0: 43.95, lon0: 6.5, step: 0.125, nlat: 22, nlon: 24 };
+
+export const sources = [
+  {
+    label: "Carta forestale del Piemonte ed. 2025 — Regione Piemonte, IPLA (CC BY 4.0)",
+    url: "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:130b499f-3e2d-4388-8cf0-66892cd7ee25",
+  },
+  {
+    label: "Carta dei suoli 1:50.000, reazione del topsoil — Regione Piemonte, IPLA",
+    url: "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/search?any=carta%20dei%20suoli",
+  },
+  {
+    label: "pH del suolo 0–10 cm, OpenLandMap 250 m — Hengl et al. (CC BY-SA 4.0), ricalibrato",
+    url: "https://doi.org/10.5281/zenodo.2525664",
+  },
+  {
+    label: "Confini regionali — openpolis/geojson-italy (CC BY 4.0)",
+    url: "https://github.com/openpolis/geojson-italy",
+  },
+];
+
+const FOREST_URL = "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/SIFOR/CF_2025.gpkg";
+const FOREST_RES = 40; // m
+
+// Categorie forestali (campo ca_1) → classi canoniche di lib/forest.ts.
+// Attenzione: QV = querceti di rovere, QR = querceti di roverella.
+const CATEGORIES = {
+  AB: "abetina",
+  AF: "latifoglie_mesofile",
+  AN: "alneto",
+  AS: "arbusteto",
+  OV: "arbusteto",
+  BS: "boscaglia",
+  CA: "castagneto",
+  CE: "cerreta",
+  FA: "faggeta",
+  SP: "ripariale",
+  LC: "lariceto",
+  OS: "orno_ostrieto",
+  PE: "pecceta",
+  PM: "pineta_marittima",
+  PS: "pineta_silvestre",
+  PN: "pineta_montana",
+  QV: "querceto_rovere",
+  QR: "querceto_roverella",
+  QC: "querco_carpineto",
+  RB: "robinieto",
+  RI: "rimboschimento",
+};
+
+/** I tipi forestali raffinano le boscaglie: BS10/BS20 sono betuleti, BS70 saliceti paludosi. */
+function canonicalClass(ca, tf) {
+  if (ca === "BS" && /^BS[12]/.test(tf ?? "")) return "betuleto";
+  if (ca === "BS" && /^BS7/.test(tf ?? "")) return "ripariale";
+  return CATEGORIES[ca] ?? null;
+}
+
+export async function loadForest(_bbox, log) {
+  const gpkg = path.join(CACHE, "piemonte", "CF_2025.gpkg");
+  if (!fs.existsSync(gpkg)) {
+    log("  scarico la Carta forestale 2025 (~194 MB)…");
+    await fetchCached(FOREST_URL, "piemonte/CF_2025.gpkg", { timeoutMs: 30 * 60 * 1000 });
+  }
+  const rasterFile = path.join(CACHE, "piemonte", `cf2025_${FOREST_RES}m.bin`);
+  const metaFile = rasterFile.replace(/\.bin$/, ".json");
+  // estensione in UTM 32N, con margine
+  const extent = [300000, 4870000, 530000, 5150000];
+  const grid = new ClassGrid(extent, FOREST_RES);
+  let classes;
+  if (fs.existsSync(rasterFile) && fs.existsSync(metaFile)) {
+    grid.data.set(fs.readFileSync(rasterFile));
+    classes = JSON.parse(fs.readFileSync(metaFile, "utf8")).classes;
+    log(`  raster forestale dalla cache (${grid.cols}×${grid.rows})`);
+  } else {
+    classes = [];
+    const ids = new Map();
+    let n = 0;
+    for (const { props, polygons } of readPolygons(gpkg, "CF_2025", ["ca_1", "tf_1"])) {
+      const c = canonicalClass(props.ca_1, props.tf_1);
+      if (!c) continue;
+      if (!ids.has(c)) {
+        classes.push(c);
+        ids.set(c, classes.length);
+      }
+      for (const rings of polygons) grid.fillPolygon(rings, ids.get(c));
+      if (++n % 10000 === 0) log(`  rasterizzati ${n} poligoni`);
+    }
+    fs.writeFileSync(rasterFile, grid.data);
+    fs.writeFileSync(metaFile, JSON.stringify({ classes }));
+    log(`  ${n} poligoni rasterizzati a ${FOREST_RES} m`);
+  }
+  return {
+    classify(lon, lat) {
+      const [x, y] = toUTM(lon, lat, 32);
+      const v = grid.get(x, y);
+      return v ? classes[v - 1] : null;
+    },
+  };
+}
+
+const PH_URL = (depth) =>
+  `https://s3.openlandmap.org/arco/ph.h2o_usda.4c1a2a_m_250m_${depth}_19500101_20171231_go_epsg.4326_v0.2.tif`;
+
+const SOIL50_URL = "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/AGRICOLTURA/CarteSuoli/Carta_Suoli_50.zip";
+/** Valore centrale delle classi di reazione A–G della Carta dei suoli. */
+const REACTION_PH = { A: 4.2, B: 4.95, C: 6.0, D: 6.95, E: 7.6, F: 8.2, G: 8.7 };
+const REACTION_CODES = Object.keys(REACTION_PH);
+
+async function loadRegionalReaction(log) {
+  const dir = path.join(CACHE, "piemonte", "suoli50");
+  const gpkg = path.join(dir, "Carta_Suoli_50.gpkg");
+  if (!fs.existsSync(gpkg)) {
+    log("  scarico la Carta dei suoli 1:50.000 (~216 MB)…");
+    const zip = path.join(CACHE, "piemonte", "Carta_Suoli_50.zip");
+    await fetchCached(SOIL50_URL, "piemonte/Carta_Suoli_50.zip", { timeoutMs: 30 * 60 * 1000 });
+    fs.mkdirSync(dir, { recursive: true });
+    // tar (bsdtar) estrae gli zip su Windows 10+, macOS e Linux
+    execFileSync("tar", ["-xf", zip, "-C", dir]);
+  }
+  const grid = new ClassGrid([300000, 4870000, 530000, 5150000], 100);
+  const cache = path.join(CACHE, "piemonte", "reazione_topsoil_100m.bin");
+  if (fs.existsSync(cache)) {
+    grid.data.set(fs.readFileSync(cache));
+  } else {
+    let n = 0;
+    for (const { props, polygons } of readPolygons(gpkg, "reazione_topsoil", ["fk_reazione_t"])) {
+      const v = REACTION_CODES.indexOf(props.fk_reazione_t) + 1;
+      if (!v) continue;
+      for (const rings of polygons) grid.fillPolygon(rings, v);
+      n++;
+    }
+    fs.writeFileSync(cache, grid.data);
+    log(`  ${n} poligoni di reazione del topsoil rasterizzati a 100 m`);
+  }
+  return (lon, lat) => {
+    const [x, y] = toUTM(lon, lat, 32);
+    const v = grid.get(x, y);
+    return v ? REACTION_PH[REACTION_CODES[v - 1]] : null;
+  };
+}
+
+export async function loadPh(bbox, log, { forest } = {}) {
+  const win = [bbox[0] - 0.05, bbox[1] - 0.05, bbox[2] + 0.05, bbox[3] + 0.05];
+  const layers = [];
+  for (const depth of ["b0cm", "b10cm"]) {
+    log(`  pH OpenLandMap ${depth}`);
+    layers.push(await GeoWindow.load(PH_URL(depth), win, `piemonte/ph_${depth}`, { scale: 0.1 }));
+  }
+  const olm = (lon, lat) => {
+    const v = layers.map((l) => l.sample(lon, lat)).filter((x) => x != null);
+    return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+  };
+  const regional = await loadRegionalReaction(log);
+
+  // calibrazione lineare regionale ~ OpenLandMap sui punti boscati coperti da entrambe le fonti
+  let n = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+  for (let lat = bbox[1]; lat <= bbox[3]; lat += 0.01)
+    for (let lon = bbox[0]; lon <= bbox[2]; lon += 0.01) {
+      if (forest && !forest.classify(lon, lat)) continue;
+      const r = regional(lon, lat);
+      const o = r == null ? null : olm(lon, lat);
+      if (o == null) continue;
+      n++;
+      sx += o;
+      sy += r;
+      sxx += o * o;
+      sxy += o * r;
+    }
+  const b = (n * sxy - sx * sy) / (n * sxx - sx * sx);
+  const a = (sy - b * sx) / n;
+  log(`  calibrazione su ${n} punti boscati: pH = ${a.toFixed(2)} + ${b.toFixed(2)} × OpenLandMap`);
+
+  return {
+    fallback: 5.5,
+    calibration: { a, b, n },
+    sample(lon, lat) {
+      const r = regional(lon, lat);
+      if (r != null) return r;
+      const o = olm(lon, lat);
+      return o == null ? null : Math.min(8.5, Math.max(3.8, a + b * o));
+    },
+  };
+}

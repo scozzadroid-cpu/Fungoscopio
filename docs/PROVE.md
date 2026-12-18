@@ -1,0 +1,130 @@
+# Prove fatte e decisioni
+
+Registro delle prove sul modello e sui contenuti, dalla più vecchia alla più recente: cosa è entrato, cosa no e
+perché. Il metodo è descritto in [METODO.md](METODO.md).
+
+Sigle usate:
+- **Val Sangone**: correlazione di Spearman tra l'indice medio dei porcini e i ritrovamenti per quindicina del
+  Fungometro di Funghi di Giaveno (stagione 2025, 16 quindicine).
+- **Settimanale Piemonte**: correlazione tra l'indice e le persone che osservano funghi ogni settimana su iNaturalist
+  (2025 per tarare, 2026 tenuto da parte).
+- **Regola svizzera**: sui dati SwissFungi un cambio entra solo se migliora in almeno 8 anni su 10, batte il placebo
+  e va nella stessa direzione per commestibili e tossiche.
+
+## Meteo e modello
+
+- **22/10/2026 · ICON-2I al posto di best_match.** Val Sangone 0,89 contro 0,66. Entrato.
+- **23/10/2026 · Pluviometri di Arpa Piemonte.** Nei punti di misura la pioggia è molto più giusta (errore sui 30
+  giorni da 23 a 14 mm), ma Val Sangone scende a 0,80–0,85: i pluviometri stanno in fondovalle e i funghi sui
+  versanti. Non entrati.
+- **23/10/2026 · Pioggia media di 4 modelli (0,81) e umidità del suolo di ECMWF (0,86–0,88).** Non entrate.
+- **23/10/2026 · Temperatura su 20 giorni per *B. edulis* e *B. pinophilus*.** Identica in Val Sangone; entrata
+  per coerenza con lo studio citato (Brejon Lamartinière & Hoffman 2025).
+- **23/10/2026 · Il modello calava troppo presto dopo le piogge** (verifica su iNaturalist). Per tutte le specie
+  `lag.max` +8 giorni e `cumulative.days` +10, storico meteo da 45 a 60 giorni. Settimanale Piemonte 0,58 → 0,73
+  (2025) e 0,46 → 0,70 (2026); Val Sangone 0,90 → 0,95; calcolo il 15–20% più lento. Entrato. I dati ICON-2I partono
+  dal 14/4/2025: gli anni prima non si possono verificare con lo stesso meteo.
+- **23/10/2026 · Umidità del suolo e dell'aria senza Open-Meteo (NASA POWER).** Secchio che evapora meno da secco,
+  secchio da 90–120 mm, secchio a due strati e umidità del suolo NASA peggiorano iNaturalist 2025 o 2026. Un freno
+  per l'aria secca (VPD 0,5–1,2 kPa, fino a −40%) migliorava (0,74 / 0,78 / Val Sangone 0,95), ma in letteratura
+  l'umidità dell'aria è ridondante con la pioggia e nessuno studio la usa per prevedere i funghi. Non entrati.
+- **23/10/2026 · Soleggiamento con le ombre delle montagne.** Per ogni cella, dal DEM, l'orizzonte in 36 direzioni
+  fino a 15 km e il sole rispetto al versante per 7 declinazioni, al posto della correzione fissa per l'esposizione;
+  sei varianti. Settimanale 2025 da 0,73 a 0,68–0,72, 2026 da 0,70 a 0,70–0,72, Val Sangone invariata; nello stesso
+  giorno le osservazioni iNaturalist non distinguono i versanti (AUC 0,52 per tutte). In letteratura nessun modello
+  usa l'insolazione, e il vantaggio dei versanti a nord cambia segno con il clima. Non entrato; da riprovare solo con
+  rilievi sul campo con GPS, compresi i punti senza funghi.
+- **23/10/2026 · Asciugatura dopo la pioggia.** Le osservazioni restano normali fino a circa 45 mm di
+  evapotraspirazione dall'ultima pioggia ≥ 5 mm, poi calano (×0,5 a 45–60 mm, ×0,3 oltre): è ciò che fa già il
+  secchio (umidità che cala da 32 mm e tocca il minimo, ×0,3, a 56 mm). Oltre il modello l'indicatore non aggiunge
+  nulla di stabile (−0,25 nel 2025, +0,13 nel 2026). Nessuna modifica.
+- **23/10/2026 · Fascia di temperatura del porcino.** Il trapezio più stretto [8, 11, 16, 19] dell'unico studio di
+  campo (preprint tedesco) peggiora i porcini osservati (AUC 0,80 → 0,76): in Piemonte il porcino esce anche a
+  17–20 °C di media. Non entrato.
+- **24/10/2026 · Vento.** Raffiche massime giornaliere ICON-2I: se negli ultimi 7 giorni superano 40 km/h l'indice
+  scende, fino a −40% da 80 km/h. Settimanale 2025 da 0,73 a 0,76, 2026 (non usato per scegliere) da 0,70 a 0,80;
+  al netto del calendario 0,54 → 0,59 e 0,53 → 0,63; Val Sangone invariata. Le raffiche di 3–7 giorni prima aiutano
+  quasi quanto tutte (0,75 e 0,79), quelle del giorno stesso no (2026 0,71): non è solo l'effetto delle persone che
+  col vento restano a casa. Il vento medio (3 o 7 giorni, sommato, azzerato dalla pioggia, attenuato dal bosco) non
+  cambia nulla. Entrato.
+- **25/10/2026 · Notti fredde ed evaporazione.** Freno per minime medie di 3 o 7 giorni sotto 7 °C (pieno a 2 °C):
+  settimanale 2025 da 0,73 a 0,66–0,68, al netto del calendario 0,54 → 0,42; molte specie d'autunno fruttificano
+  proprio con le notti fredde. Freno per evaporazione dei 3 giorni molto sopra la media del mese: nessun cambiamento.
+  Raffiche più notti fredde: peggio delle sole raffiche (2025 0,71). Non entrati.
+- **25/10/2026 · Meteo di dettaglio a richiesta** per la zona visualizzata (nodi a ~7 km), invece dell'aggiornamento
+  automatico a ogni spostamento: ogni zona costa chiamate a Open-Meteo e un nuovo calcolo, e la mappa non deve
+  cambiare mentre si esplora.
+- **17/12/2026 · Ritardo della pioggia per 4 specie** (regola svizzera). Porcino estivo `lag` 9/16/22 (pioggia di
+  fondo 30 giorni), boleto dal piede rosso 12/15/22 (36), laricino 12/17/22 (29), colombina 20/23/35 (42).
+  Migliorano in 8–9 anni su 10 e battono il placebo; commestibili 0,541 → 0,549 (10 anni su 11), tossiche invariate.
+  Porcino, porcinello e boleto baio confermati come sono. Sui dati svizzeri la pioggia che conta è quella di 14–20
+  giorni prima per le commestibili e 21–34 per le tossiche (logit con ritardi distribuiti), ma un ritardo più lungo
+  per tutte le specie non passa la regola. Val Sangone invariata (0,95). Entrato.
+- **17/12/2026 · Stagione del porcinello (*Leccinum*)** dai ritrovamenti SwissFungi pesati sullo sforzo: estate più
+  bassa (giugno 0,15, luglio 0,4, agosto 0,5, novembre 0,22). Migliora in 10 anni su 10, placebo più basso. La coda
+  di novembre non è stata alzata: in Svizzera i ritrovamenti di novembre sono un quinto di quelli di settembre.
+  Entrato.
+- **17/12/2026 · Stagione che cambia con la quota.** Nei dati SwissFungi le specie primaverili salgono e le tardive
+  d'autunno scendono di circa 3–4 giorni ogni 100 m. Sulla prova svizzera non migliora (commestibili 0,732 → 0,731
+  con 4 giorni ogni 100 m, 0,725 con 8) e il guadagno in un secondo disegno di prova lo dà quasi uguale anche il
+  placebo, anche specie per specie. Non entrato.
+- **17/12/2026 · Lettura del meteo in due tempi.** Lo storico completo (80 nodi × 60 giorni) costa circa 1.400
+  chiamate Open-Meteo, oltre il limite gratuito di 600 al minuto. La mappa parte con una lettura generica (un nodo su
+  nove, ~35 km, una sola richiesta) e passa a quella precisa appena arriva, senza bloccare chi la usa.
+
+## Specie e contenuti
+
+- **23/10/2026 · *Mycena pura*** tossica gastrointestinale incostante, non muscarinica (Guida della Regione
+  Piemonte 2021; Stijve 1982: muscarina sotto lo 0,01% del peso secco).
+- **23/10/2026 · Tartufi** solo come calendario nella guida "Come cercarli", non sulla mappa: sono ipogei, dipendono
+  dall'estate, esistono le carte ufficiali IPLA 2025 e le tartufaie riservate non sono mappate.
+- **23/10/2026 · Paxillo** mortale (sindrome paxillica) senza coppia con la giallarella: lo scambio è raro; il
+  pericolo vero è chi lo mangia apposta.
+- **25/10/2026 · Falsi amici rifatti sulle fonti**: rapporti regionali sulle intossicazioni (2015 e 2018–2025),
+  rapporti degli ispettorati micologici, Guida ragionata (Sitta et al. 2021), Centri antiveleni di Milano e Pavia, Tox
+  Info Suisse. In Piemonte le confusioni più frequenti sono il fungo dell'olivo preso per giallarella (21 episodi nel
+  2019–2025) e la falsa mazza per la mazza di tamburo (13); le più gravi le amatossine prese per prataioli, mazze e
+  colombine; la prima causa in assoluto non è una confusione ma il chiodino non prebollito e i boleti buoni crudi o in
+  eccesso. Undici coppie nuove. Non aggiunta la coppia giallarella–*Cortinarius orellanus*: nessun caso in Piemonte.
+  La Guida ragionata è meno severa del sito su *Verpa* (commestibile dopo cottura) e più severa su *Leccinum* (dopo
+  trattamento): punto aperto.
+- **11/11/2026 · Giallarelle unite in una voce** (*Cantharellus cibarius* con *C. amethysteus* e *C. pallens*): le tre
+  specie avevano 20, 0 e 3 avvistamenti GBIF. Modello = unione dei tre.
+- **11/11/2026 · Specie con meno di 5 avvistamenti GBIF** in Piemonte: restano sulla mappa ma non si scelgono da sole
+  e la scheda avvisa che la previsione poggia su pochi dati.
+- **12/11/2026 · Venti specie nuove**: mortali (galerina, amanite bianche, falsa spugnola), tossiche (inocibe
+  rossastra, inocibe geofila, boleto satana, scleroderma, coprino atramentario e lepiota aspra con la sindrome
+  coprinica, solo con l'alcol: Haberl et al. 2011), allucinogene con psilocibina costante secondo Samorini 1989 e
+  1992 più la tignosa gialla (muscimolo incostante), commestibili (lingua di bue, coprino chiomato, fungo solfo,
+  tignosa vinata, pé bleu). Molte hanno 0–3 avvistamenti; parametri meteo copiati da specie simili, non tarati.
+- **12/11/2026 · Falsi amici ricontrollati**: corrette la carne del *Sarcodon* (verde-grigiastra alla base del
+  gambo) e la sporata della *Panaeolina* (bruno scura, a volte porpora: distingue poco). Spugnola: Tox Info Suisse
+  2026 consiglia almeno 20 minuti di cottura e non più di 100 g freschi a pasto.
+- **18/11/2026 · Approfondimento sulle armillarie** con sei foto (rizomorfi, *A. cepistipes*, *A. ostoyae*,
+  *A. gallica*, specie senza anello). Le specie delle foto sono quelle indicate su Wikimedia Commons.
+- **07/12/2026 · Controllo delle osservazioni iNaturalist del Piemonte.** Avvistamenti recuperati: *Lepista nuda* da
+  0 a 12 (iNaturalist la chiama "Collybia nuda", nome che GBIF mette nel genere), armillarie con *A. cepistipes* e
+  *A. borealis* (76 → 90), *Leccinum* con *Leccinellum* (19 → 26). Nove specie nuove (ordinale, collibia vellutata,
+  *Lyophyllum decastes*, volvaria, tignosa citrina, boleto lurido, boleto calopode, lepiota bianca, lepiota
+  crestata), con calendario e quote dai ritrovamenti SwissFungi pesati sullo sforzo e boschi e meteo per analogia;
+  AUC dell'habitat 0,70–0,89 dove ci sono almeno 15 punti. Cinque coppie nuove. Non cambiato il calendario di
+  armillarie e porcini: in iNaturalist 2026 le armillarie arrivano al 6 dicembre, ma su SwissFungi fanno 367
+  ritrovamenti in ottobre, 117 in novembre e 8 in dicembre e i pesi attuali (novembre 0,65, dicembre 0,15) sono già
+  larghi.
+- **07/12/2026 · Approfondimento sull'ordinale** (perché si confonde, come si riconosce, i sosia uno per uno) con 12
+  foto e quattro sosia in più. Fonti: Wikipedia e le schede della Comunidad de Madrid; da far rivedere a un micologo.
+- **17/12/2026 · Scosse sismiche e fulmini come innesco della fruttificazione.** Nessuno studio sui terremoti.
+  Fulmini, scariche e suoni forti fanno fruttificare lo shiitake coltivato sui tronchi (Iwate University); le
+  vibrazioni aiutano il micelio in laboratorio (Kobayashi et al. 2023, *Ecology*). Non entra nel modello.
+
+## Domande aperte
+
+- Fulmini e scosse sismiche contro i ritrovamenti svizzeri (densità giornaliera dei fulmini, catalogo del Servizio
+  sismico svizzero), con placebo.
+- Carta dei suoli 1:250.000 per il pH dove manca la 1:50.000: provata, migliore di OpenLandMap, non ancora collegata.
+- Quota del finferlo fino a 1.850 m e pH della trombetta dei morti fino a 3,5: provati sui dati svizzeri, non ancora
+  nel modello.
+- Celle più piccole (H3 risoluzione 9) per le specie del legno e dei prati.
+- Coppie dei falsi amici ancora da fare: giallarella–cortinario orellano, porcino–boleti a pori rossi,
+  pioppino–*Pholiota populnea*; commestibilità di *Verpa* e *Leccinum*.
+- Umidità del suolo da satellite al posto del bilancio idrico stimato (Olano et al. 2020).

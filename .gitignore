@@ -1,0 +1,19 @@
+node_modules/
+.next/
+out/
+.vercel/
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+
+# cache dei download della pipeline dati (DEM, raster, vettoriali)
+.cache/
+
+.vercel
+.env*
+
+# file di contesto locali per gli strumenti di sviluppo (AGENTS.md viene ricreato da next dev)
+AGENTS.md
+CLAUDE.md
+.claude/

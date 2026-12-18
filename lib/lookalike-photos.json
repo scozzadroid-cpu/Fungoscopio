@@ -1,0 +1,2617 @@
+{
+  "boletus-edulis": [
+    {
+      "src": "/img/sosia/boletus-edulis-insieme.jpg",
+      "view": "insieme",
+      "alt": "Due porcini con cappello bruno e gambo chiaro e panciuto",
+      "width": 1000,
+      "height": 666,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:(Gemeine_Steinpilz)_Boletus_edulis.jpg"
+    },
+    {
+      "src": "/img/sosia/boletus-edulis-sotto.jpg",
+      "view": "sotto",
+      "alt": "Porcino tagliato: carne bianca che non cambia colore",
+      "width": 1000,
+      "height": 670,
+      "author": "Ernie",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "source": "https://commons.wikimedia.org/wiki/File:AD2009Sep13_Boletus_edulis_04.jpg"
+    }
+  ],
+  "boletus-aereus": [
+    {
+      "src": "/img/sosia/boletus-aereus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Porcino nero con cappello bruno scuro e gambo panciuto",
+      "width": 1000,
+      "height": 1000,
+      "author": "Paffka, Xth-Floor",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Boletus_aereusBG_crop.jpg"
+    },
+    {
+      "src": "/img/sosia/boletus-aereus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Porcino nero giovane: pori chiari e gambo senza rosso",
+      "width": 750,
+      "height": 1000,
+      "author": "Susanne Sourell (suse)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Boletus_aereus_437478.jpg"
+    }
+  ],
+  "cantharellus-cibarius": [
+    {
+      "src": "/img/sosia/cantharellus-cibarius-insieme.jpg",
+      "view": "insieme",
+      "alt": "Giallarelle giallo uovo nel muschio",
+      "width": 1000,
+      "height": 750,
+      "author": "Dr. Hans-Günter Wagner",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cantharellus_cibarius_(50199063302).jpg"
+    },
+    {
+      "src": "/img/sosia/cantharellus-cibarius-sotto.jpg",
+      "view": "sotto",
+      "alt": "Pieghe basse e forcate sotto il cappello della giallarella",
+      "width": 1000,
+      "height": 750,
+      "author": "Inger-Lise Fonneland",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cantharellus_cibarius_folds_hymenium_zoom.jpg"
+    }
+  ],
+  "tylopilus-felleus": [
+    {
+      "src": "/img/sosia/tylopilus-felleus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Porcini amari con reticolo scuro sul gambo",
+      "width": 1000,
+      "height": 666,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gemeine_Gallenr%C3%B6hrling_Tylopilus_felleus.jpg"
+    },
+    {
+      "src": "/img/sosia/tylopilus-felleus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Pori rosati e reticolo bruno del porcino amaro",
+      "width": 1000,
+      "height": 954,
+      "author": "alexandra241",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Tylopilus_felleus_pores.jpg"
+    }
+  ],
+  "rubroboletus-satanas": [
+    {
+      "src": "/img/sosia/rubroboletus-satanas-insieme.jpg",
+      "view": "insieme",
+      "alt": "Boleto satana: cappello biancastro e gambo panciuto rosso",
+      "width": 1000,
+      "height": 773,
+      "author": "Archenzo, Ak ccm",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Boletus_satanas_cropped.jpg"
+    },
+    {
+      "src": "/img/sosia/rubroboletus-satanas-sotto.jpg",
+      "view": "sotto",
+      "alt": "Boleto satana tagliato: la carne vira all'azzurro",
+      "width": 1000,
+      "height": 733,
+      "author": "bjoerns",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rubroboletus_satanas_cut.jpg"
+    }
+  ],
+  "neoboletus-luridiformis": [
+    {
+      "src": "/img/sosia/neoboletus-luridiformis-insieme.jpg",
+      "view": "insieme",
+      "alt": "Boleto dal piede rosso: gambo fitto di puntini rossi",
+      "width": 1000,
+      "height": 691,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Flockenstielige_Hexen-R%C3%B6hrling_Boletus_erythropus.jpg"
+    },
+    {
+      "src": "/img/sosia/neoboletus-luridiformis-sotto.jpg",
+      "view": "sotto",
+      "alt": "Pori rossi e carne che vira al blu scuro",
+      "width": 1000,
+      "height": 862,
+      "author": "George Chernilevsky",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Boletus_erythropus_2010_G1.jpg"
+    }
+  ],
+  "neoboletus-erythropus": [
+    {
+      "src": "/img/sosia/neoboletus-luridiformis-insieme.jpg",
+      "view": "insieme",
+      "alt": "Boleto dal piede rosso: gambo fitto di puntini rossi",
+      "width": 1000,
+      "height": 691,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Flockenstielige_Hexen-R%C3%B6hrling_Boletus_erythropus.jpg"
+    },
+    {
+      "src": "/img/sosia/neoboletus-luridiformis-sotto.jpg",
+      "view": "sotto",
+      "alt": "Pori rossi e carne che vira al blu scuro",
+      "width": 1000,
+      "height": 862,
+      "author": "George Chernilevsky",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Boletus_erythropus_2010_G1.jpg"
+    }
+  ],
+  "caloboletus-calopus": [
+    {
+      "src": "/img/sosia/caloboletus-calopus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Boleto calopode: cappello grigio chiaro e gambo rosso carminio",
+      "width": 1000,
+      "height": 666,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sch%C3%B6nfu%C3%9F-R%C3%B6hrling_Boletus_calopus.JPG"
+    },
+    {
+      "src": "/img/sosia/caloboletus-calopus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Pori gialli che virano al blu e gambo rosso",
+      "width": 1000,
+      "height": 750,
+      "author": "Jerzy Opioła",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Boletus_calopus_G2.jpg"
+    }
+  ],
+  "hygrophoropsis-aurantiaca": [
+    {
+      "src": "/img/sosia/hygrophoropsis-aurantiaca-insieme.jpg",
+      "view": "insieme",
+      "alt": "Falsi gallinacci arancio tra gli aghi",
+      "width": 1000,
+      "height": 691,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:False_Chanterelle_Hygrophoropsis_aurantiaca.jpg"
+    },
+    {
+      "src": "/img/sosia/hygrophoropsis-aurantiaca-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle vere, fitte e forcate del falso gallinaccio",
+      "width": 1000,
+      "height": 800,
+      "author": "Jason Hollinger",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hygrophoropsis_aurantiaca_(4037153647).jpg"
+    }
+  ],
+  "omphalotus-olearius": [
+    {
+      "src": "/img/sosia/omphalotus-olearius-insieme.jpg",
+      "view": "insieme",
+      "alt": "Cespo fitto di funghi dell'olivo su legno",
+      "width": 1000,
+      "height": 750,
+      "author": "Rafael Ortega Díaz",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Familiasetasmarrones_rafax.JPG"
+    },
+    {
+      "src": "/img/sosia/omphalotus-olearius-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle arancio che scendono sul gambo",
+      "width": 1000,
+      "height": 750,
+      "author": "JovanaK",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Omphalotus_olearius_-_listi%C4%87i.jpg"
+    }
+  ],
+  "cyclocybe-cylindracea": [
+    {
+      "src": "/img/sosia/cyclocybe-cylindracea-insieme.jpg",
+      "view": "insieme",
+      "alt": "Cespo di pioppini su un ceppo",
+      "width": 1000,
+      "height": 670,
+      "author": "Ramiro Barreiro",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Agrocybe_aegerita.jpg"
+    },
+    {
+      "src": "/img/sosia/cyclocybe-cylindracea-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle e anello membranoso del pioppino",
+      "width": 1000,
+      "height": 750,
+      "author": "zaca (Mushroom Observer)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2010-10-22_Agrocybe_cylindrica_(DC_1815_-_Fr.)_Maire_1938_113767.jpg"
+    }
+  ],
+  "galerina-marginata": [
+    {
+      "src": "/img/sosia/galerina-marginata-insieme.jpg",
+      "view": "insieme",
+      "alt": "Galerine color miele su legno marcio",
+      "width": 1000,
+      "height": 667,
+      "author": "USFWS - Pacific Region",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Galerina_marginata_(23766255521).jpg"
+    },
+    {
+      "src": "/img/sosia/galerina-marginata-sotto.jpg",
+      "view": "sotto",
+      "alt": "Gambi sottili che anneriscono verso la base",
+      "width": 1000,
+      "height": 651,
+      "author": "walt sturgeon (Mycowalt) (Mushroom Observer)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Galerina_marginata_(Batsch)_K%C3%BChner_867078.jpg"
+    }
+  ],
+  "pleurotus-ostreatus": [
+    {
+      "src": "/img/sosia/pleurotus-ostreatus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Pleuroti grigi sovrapposti su un tronco",
+      "width": 1000,
+      "height": 750,
+      "author": "Dominicus Johannes Bergsma",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Paddenstoelen_op_een_vlier_(Sambucus_nigra)_03.JPG"
+    },
+    {
+      "src": "/img/sosia/pleurotus-ostreatus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle del pleuroto che scendono sul gambo",
+      "width": 1000,
+      "height": 643,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Austern-Seitling_Austernpilz_Pleurotus_ostreatus.JPG"
+    }
+  ],
+  "pleurocybella-porrigens": [
+    {
+      "src": "/img/sosia/pleurocybella-porrigens-insieme.jpg",
+      "view": "insieme",
+      "alt": "Pleurocybella bianco candido su legno di conifera",
+      "width": 1000,
+      "height": 750,
+      "author": "Jan Eckstein",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pleurocybella_porrigens_Harz_Mountains.jpg"
+    },
+    {
+      "src": "/img/sosia/pleurocybella-porrigens-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle sottili e fitte della Pleurocybella",
+      "width": 1000,
+      "height": 750,
+      "author": "Jerzy Opioła",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pleurocybella_porrigens_G_7.JPG"
+    }
+  ],
+  "morchella-esculenta": [
+    {
+      "src": "/img/sosia/morchella-esculenta-insieme.jpg",
+      "view": "insieme",
+      "alt": "Spugnola con cappello a celle e gambo chiaro",
+      "width": 1000,
+      "height": 667,
+      "author": "Achim Lammerts (Syntaxys)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2026-04-04_Z5-3750E_Achim-Lammerts_Morchella-esculenta.jpg"
+    }
+  ],
+  "gyromitra-esculenta": [
+    {
+      "src": "/img/sosia/gyromitra-esculenta-insieme.jpg",
+      "view": "insieme",
+      "alt": "Falsa spugnola con cappello cerebriforme bruno-rossastro",
+      "width": 1000,
+      "height": 734,
+      "author": "Lukas",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gyromitra_esculenta_(26718909917).jpg"
+    }
+  ],
+  "amanita-caesarea": [
+    {
+      "src": "/img/sosia/amanita-caesarea-insieme.jpg",
+      "view": "insieme",
+      "alt": "Ovolo buono che esce dalla volva bianca a sacco",
+      "width": 896,
+      "height": 1000,
+      "author": "Archenzo, Ak ccm",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Amanita_caesarea_cropped.jpg"
+    },
+    {
+      "src": "/img/sosia/amanita-caesarea-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle e gambo gialli, volva bianca alla base",
+      "width": 1000,
+      "height": 664,
+      "author": "Traumrune",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Amanita-caesarea_02.JPG"
+    }
+  ],
+  "amanita-muscaria": [
+    {
+      "src": "/img/sosia/amanita-muscaria-insieme.jpg",
+      "view": "insieme",
+      "alt": "Ovolo malefico: cappello rosso con verruche e bulbo a cercini",
+      "width": 1000,
+      "height": 750,
+      "author": "Dr. Hans-Günter Wagner",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Amanaita_muscaria_(1)_(48991899998).jpg"
+    },
+    {
+      "src": "/img/sosia/amanita-muscaria-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle, gambo e anello bianchi dell'ovolo malefico",
+      "width": 1000,
+      "height": 670,
+      "author": "Scott Darbey",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%27Fly_Agaric%27,_Amanita_muscaria_var._muscaria.jpg"
+    }
+  ],
+  "laccaria-amethystina": [
+    {
+      "src": "/img/sosia/laccaria-amethystina-insieme.jpg",
+      "view": "insieme",
+      "alt": "Laccaria ametista viola",
+      "width": 1000,
+      "height": 666,
+      "author": "Krigore",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Laccaria_amethystina_-_Lak%C3%B3wka_ametystowa.jpg"
+    },
+    {
+      "src": "/img/sosia/laccaria-amethystina-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle viola, spesse e spaziate",
+      "width": 950,
+      "height": 1000,
+      "author": "Rosser1954",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Laccaria_amethystina_-_gills_detail.jpg"
+    }
+  ],
+  "mycena-pura": [
+    {
+      "src": "/img/sosia/mycena-pura-insieme.jpg",
+      "view": "insieme",
+      "alt": "Micene pure rosa-lilla nel muschio",
+      "width": 1000,
+      "height": 712,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mycena-pura-rettich-helmling.jpg"
+    },
+    {
+      "src": "/img/sosia/mycena-pura-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle biancastre della micena pura",
+      "width": 1000,
+      "height": 666,
+      "author": "Björn S...",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mycena_luteovariegata_(37547584585).jpg"
+    }
+  ],
+  "marasmius-oreades": [
+    {
+      "src": "/img/sosia/marasmius-oreades-insieme.jpg",
+      "view": "insieme",
+      "alt": "Gambesecche nell'erba: gambi dritti e regolari, lamelle rade e chiare",
+      "width": 1000,
+      "height": 750,
+      "author": "Thomas Pruß",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Feldschwindling_02.jpg"
+    },
+    {
+      "src": "/img/sosia/marasmius-oreades-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle color crema, spesse e molto rade",
+      "width": 1000,
+      "height": 750,
+      "author": "Jerzy Opioła",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Marasmius_oreades_a2_(3).jpg"
+    }
+  ],
+  "psilocybe-semilanceata": [
+    {
+      "src": "/img/sosia/psilocybe-semilanceata-insieme.jpg",
+      "view": "insieme",
+      "alt": "Semilanceate con il capezzolo in cima al cappello e il gambo ondulato",
+      "width": 1000,
+      "height": 750,
+      "author": "Alan Rockefeller",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Psilocybe.semilanceata.Alan.jpg"
+    },
+    {
+      "src": "/img/sosia/psilocybe-semilanceata-sotto.jpg",
+      "view": "sotto",
+      "alt": "Cappello rotto: la pellicina gelatinosa si stacca come una membrana; sotto, lamelle bruno-violacee",
+      "width": 1000,
+      "height": 750,
+      "author": "Rand Workman",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Psilocybe_semilanceata_332725852.jpg"
+    }
+  ],
+  "armillaria-mellea": [
+    {
+      "src": "/img/sosia/armillaria-mellea-insieme.jpg",
+      "view": "insieme",
+      "alt": "Cespo di chiodini color miele alla base di un ceppo",
+      "width": 1000,
+      "height": 815,
+      "author": "Stu's Images, Ak ccm",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2010-09-30_Armillaria_mellea_s.str._cropped.jpg"
+    },
+    {
+      "src": "/img/sosia/armillaria-mellea-sotto.jpg",
+      "view": "sotto",
+      "alt": "Chiodini a cespo fitto, con l'anello sul gambo",
+      "width": 1000,
+      "height": 750,
+      "author": "Andreas Eichler",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2015.10.10.-01-Viernheim--Honiggelber_Hallimasch.jpg"
+    }
+  ],
+  "hypholoma-fasciculare": [
+    {
+      "src": "/img/sosia/hypholoma-fasciculare-insieme.jpg",
+      "view": "insieme",
+      "alt": "Falsi chiodini giallo zolfo a cespo",
+      "width": 1000,
+      "height": 670,
+      "author": "Scott Darbey",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%22Sulpher_Tuft%22,_Naematoloma_fasciculare_(9875911505).jpg"
+    },
+    {
+      "src": "/img/sosia/hypholoma-fasciculare-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle giallo-verdastre, gambo senza anello",
+      "width": 1000,
+      "height": 750,
+      "author": "RhinoMind",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Decomposing_Stub_2.jpg"
+    }
+  ],
+  "cortinarius-rubellus": [
+    {
+      "src": "/img/sosia/cortinarius-rubellus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Cortinari arancio-fulvi nel muschio di pecceta",
+      "width": 1000,
+      "height": 750,
+      "author": "Svencapoeira",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:K%C3%BChmv%C3%B6%C3%B6dik.jpg"
+    },
+    {
+      "src": "/img/sosia/cortinarius-rubellus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle vere color ruggine e resti di cortina sul gambo",
+      "width": 1000,
+      "height": 750,
+      "author": "Andreas Kunze",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2007-07-07_Cortinarius_rubellus.jpg"
+    },
+    {
+      "src": "/img/sosia/cortinarius-orellanus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Cortinarius orellanus, l'altro cortinario mortale: cappelli bruno-arancio, lamelle fulvo-ruggine e gambo giallastro fibroso, nelle latifoglie",
+      "width": 1000,
+      "height": 750,
+      "author": "Inger-Lise Fonneland",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cortinarius_orellanus.jpg"
+    }
+  ],
+  "verpa-bohemica": [
+    {
+      "src": "/img/sosia/verpa-bohemica-insieme.jpg",
+      "view": "insieme",
+      "alt": "Verpa: cappello a ditale rugoso su un gambo lungo e chiaro",
+      "width": 1000,
+      "height": 750,
+      "author": "Ireen Trummer",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kurrel.JPG"
+    },
+    {
+      "src": "/img/sosia/verpa-bohemica-sotto.jpg",
+      "view": "sotto",
+      "alt": "Verpe tagliate: cappello attaccato solo in cima, gambo pieno di midollo cotonoso",
+      "width": 1000,
+      "height": 750,
+      "author": "J.H. · Mushroom Observer",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2009-03-30_Ptychoverpa_bohemica_(Krombholz)_Boudier_40186.jpg"
+    }
+  ],
+  "agaricus-campestris": [
+    {
+      "src": "/img/sosia/agaricus-campestris-insieme.jpg",
+      "view": "insieme",
+      "alt": "Prataioli nell'erba: cappello bianco, lamelle rosa",
+      "width": 1000,
+      "height": 750,
+      "author": "Andreas Kunze",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2010-08-07_Agaricus_campestris_cropped.jpg"
+    },
+    {
+      "src": "/img/sosia/agaricus-campestris-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle rosa vivo, libere dal gambo",
+      "width": 1000,
+      "height": 759,
+      "author": "Ak ccm",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2010-08-07_Agaricus_campestris_gills.jpg"
+    }
+  ],
+  "agaricus-xanthodermus": [
+    {
+      "src": "/img/sosia/agaricus-xanthodermus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Prataioli giallescenti con macchie gialle dove sono toccati",
+      "width": 1000,
+      "height": 708,
+      "author": "Byrain · Mushroom Observer",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2011-10-13_Agaricus_xanthodermus_Genev_181971.jpg"
+    },
+    {
+      "src": "/img/sosia/agaricus-xanthodermus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Base del gambo tagliata: giallo cromo vivo",
+      "width": 1000,
+      "height": 750,
+      "author": "Fornax",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Agaricus_xanthoderma_eF.jpg"
+    }
+  ],
+  "amanita-verna": [
+    {
+      "src": "/img/sosia/amanita-verna-insieme.jpg",
+      "view": "insieme",
+      "alt": "Amanite primaverili tutte bianche nella lettiera di latifoglie",
+      "width": 1000,
+      "height": 750,
+      "author": "Sinisa Radic",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Amanita_verna_4.jpg"
+    },
+    {
+      "src": "/img/sosia/amanita-verna-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle bianche, anello e volva bianca alla base",
+      "width": 1000,
+      "height": 750,
+      "author": "Sinisa Radic",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Amanita_verna_2.jpg"
+    }
+  ],
+  "macrolepiota-procera": [
+    {
+      "src": "/img/sosia/macrolepiota-procera-insieme.jpg",
+      "view": "insieme",
+      "alt": "Mazza di tamburo: cappello largo a squame, gambo alto e tigrato",
+      "width": 1000,
+      "height": 750,
+      "author": "Barbora Šoltészová",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bedla.jpg"
+    },
+    {
+      "src": "/img/sosia/macrolepiota-procera-sotto.jpg",
+      "view": "sotto",
+      "alt": "Mazza di tamburo nel prato con l'anello doppio sul gambo",
+      "width": 1000,
+      "height": 666,
+      "author": "Lubor Ferenc",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bedla_vysok%C3%A1_Star%C3%A9_Sedlo_%C5%99%C3%ADjen_2020.jpg"
+    }
+  ],
+  "lepiota-brunneoincarnata": [
+    {
+      "src": "/img/sosia/lepiota-brunneoincarnata-insieme.jpg",
+      "view": "insieme",
+      "alt": "Piccole lepiote con squame bruno-rosate sul cappello",
+      "width": 1000,
+      "height": 666,
+      "author": "Strobilomyces",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lepiota_brunneoincarnata_060823w.jpg"
+    },
+    {
+      "src": "/img/sosia/lepiota-brunneoincarnata-sotto.jpg",
+      "view": "sotto",
+      "alt": "Cappello a squame bruno-vinose e lamelle bianche",
+      "width": 1000,
+      "height": 666,
+      "author": "Strobilomyces",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lepiota_brunneoincarnata_170929w.JPG"
+    }
+  ],
+  "calocybe-gambosa": [
+    {
+      "src": "/img/sosia/calocybe-gambosa-insieme.jpg",
+      "view": "insieme",
+      "alt": "Prugnoli color crema nell'erba, in primavera",
+      "width": 1000,
+      "height": 708,
+      "author": "Strobilomyces, Ak ccm",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Calocybe_gambosa_080420wa_cropped.jpg"
+    },
+    {
+      "src": "/img/sosia/calocybe-gambosa-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle bianche, fittissime",
+      "width": 1000,
+      "height": 666,
+      "author": "Björn S...",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Calocybe_gambosa_(34412661523).jpg"
+    }
+  ],
+  "clitocybe-rivulosa": [
+    {
+      "src": "/img/sosia/clitocybe-rivulosa-insieme.jpg",
+      "view": "insieme",
+      "alt": "Clitocibi biancastri nell'erba di un prato",
+      "width": 1000,
+      "height": 666,
+      "author": "Strobilomyces",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Clitocybe_rivulosa_20081116w.JPG"
+    },
+    {
+      "src": "/img/sosia/clitocybe-rivulosa-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle fitte che scendono sul gambo",
+      "width": 1000,
+      "height": 750,
+      "author": "Karim Haddad",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Clitocybe_rivulosa_236914747.jpg"
+    }
+  ],
+  "entoloma-sinuatum": [
+    {
+      "src": "/img/sosia/entoloma-sinuatum-insieme.jpg",
+      "view": "insieme",
+      "alt": "Entolomi lividi grigio-crema nella lettiera di faggio",
+      "width": 1000,
+      "height": 765,
+      "author": "Archenzo, Ak ccm",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2005-09-25_Entoloma_sinuatum_cropped.jpg"
+    },
+    {
+      "src": "/img/sosia/entoloma-sinuatum-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle giallastre che poi diventano rosa",
+      "width": 1000,
+      "height": 768,
+      "author": "Inger-Lise Fonneland",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Entoloma_sinuatum_10.jpg"
+    }
+  ],
+  "amanita-rubescens": [
+    {
+      "src": "/img/sosia/amanita-rubescens-insieme.jpg",
+      "view": "insieme",
+      "alt": "Tignose vinate: cappello bruno-rosato con verruche grigiastre",
+      "width": 1000,
+      "height": 764,
+      "author": "Andreas Kunze",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2011-07-30_Amanita_rubescens_1.jpg"
+    },
+    {
+      "src": "/img/sosia/amanita-rubescens-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle bianche, gambo e bulbo macchiati di rosso vinoso",
+      "width": 1000,
+      "height": 800,
+      "author": "Ak ccm",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2011-07-30_Amanita_rubescens_2.jpg"
+    }
+  ],
+  "amanita-pantherina": [
+    {
+      "src": "/img/sosia/amanita-pantherina-insieme.jpg",
+      "view": "insieme",
+      "alt": "Tignosa bruna: cappello bruno con verruche bianche",
+      "width": 1000,
+      "height": 750,
+      "author": "ccfarmer (Prst), Ak ccm",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2008-10_Amanita_pantherina_cropped.jpg"
+    },
+    {
+      "src": "/img/sosia/amanita-pantherina-sotto.jpg",
+      "view": "sotto",
+      "alt": "Anello liscio e bulbo con un orlo netto, carne bianca",
+      "width": 1000,
+      "height": 750,
+      "author": "Thomas Pruß",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Amanita_pantherina_(3).JPG"
+    }
+  ],
+  "lactarius-torminosus": [
+    {
+      "src": "/img/sosia/lactarius-torminosus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Lattari torminosi rosa nel muschio, sotto le betulle",
+      "width": 1000,
+      "height": 750,
+      "author": "RussianSpy",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lactarius_torminosus_September_2011.jpg"
+    },
+    {
+      "src": "/img/sosia/lactarius-torminosus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Orlo del cappello coperto di peli lanosi, come una barba",
+      "width": 1000,
+      "height": 750,
+      "author": "Th. Kuhnigk",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lactarius_torminosus_(3).JPG"
+    }
+  ],
+  "craterellus-tubaeformis": [
+    {
+      "src": "/img/sosia/craterellus-tubaeformis-insieme.jpg",
+      "view": "insieme",
+      "alt": "Cantarelli tubiformi nel muschio: cappello bruno, gambo giallo",
+      "width": 1000,
+      "height": 750,
+      "author": "Manuel R.",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cantharellus-tubaeformis.JPG"
+    },
+    {
+      "src": "/img/sosia/craterellus-tubaeformis-sotto.jpg",
+      "view": "sotto",
+      "alt": "Pieghe basse e forcate grigiastre, gambo giallo e cavo",
+      "width": 1000,
+      "height": 751,
+      "author": "Jerzy Opioła",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cantharellus_tubaeformis_G28.JPG"
+    }
+  ],
+  "inosperma-erubescens": [
+    {
+      "src": "/img/sosia/inosperma-erubescens-insieme.jpg",
+      "view": "insieme",
+      "alt": "Inocibe di Patouillard: cappello fibroso a punta con macchie rosse",
+      "width": 1000,
+      "height": 682,
+      "author": "Svencapoeira",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Punakas_narmasnutt3.jpg"
+    },
+    {
+      "src": "/img/sosia/inosperma-erubescens-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle brunastre e gambo che arrossa al tocco",
+      "width": 1000,
+      "height": 750,
+      "author": "Andreas Kunze",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2010-05-27_Inocybe_erubescens.jpg"
+    }
+  ],
+  "lactarius-deliciosus": [
+    {
+      "src": "/img/sosia/lactarius-deliciosus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Sanguinello arancio a zone concentriche, sotto i pini",
+      "width": 1000,
+      "height": 666,
+      "author": "Strobilomyces",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lactarius_deliciosus_20100928w.JPG"
+    },
+    {
+      "src": "/img/sosia/lactarius-deliciosus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Sanguinello tagliato: latte arancio carota",
+      "width": 1000,
+      "height": 632,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Echte_Reizker_Lactarius_deliciosus.JPG"
+    }
+  ],
+  "amanita-phalloides": [
+    {
+      "src": "/img/sosia/amanita-phalloides-insieme.jpg",
+      "view": "insieme",
+      "alt": "Amanita falloide giovane, cappello verde oliva, nella lettiera",
+      "width": 1000,
+      "height": 748,
+      "author": "Krzysztof Ślusarczyk",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:02_Amanita_phalloides_in_Zalas,_Poland.jpg"
+    },
+    {
+      "src": "/img/sosia/amanita-phalloides-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle bianche, anello sul gambo e volva bianca a sacco alla base",
+      "width": 1000,
+      "height": 750,
+      "author": "Archenzo, Ak ccm",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2009-05_Amanita_phalloides_crop.jpg"
+    }
+  ],
+  "russula-cyanoxantha": [
+    {
+      "src": "/img/sosia/russula-cyanoxantha-insieme.jpg",
+      "view": "insieme",
+      "alt": "Colombine con cappello verde-violetto, lamelle e gambo bianchi",
+      "width": 1000,
+      "height": 750,
+      "author": "MediAtta, Ak ccm",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2010-09-29_Russula_cyanoxantha_cropped.jpg"
+    },
+    {
+      "src": "/img/sosia/russula-cyanoxantha-sotto.jpg",
+      "view": "sotto",
+      "alt": "Gambo bianco e diritto, senza anello né volva",
+      "width": 1000,
+      "height": 650,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Frauen-T%C3%A4ubling_Russula_cyanoxantha.jpg"
+    }
+  ],
+  "boletus-reticulatus": [
+    {
+      "src": "/img/sosia/boletus-reticulatus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Porcini estivi con cappello nocciola chiaro tra le foglie secche",
+      "width": 1000,
+      "height": 750,
+      "author": "Archenzo, Ak ccm",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2006-10-07_Boletus_aestivalis_cropped.jpg"
+    },
+    {
+      "src": "/img/sosia/boletus-reticulatus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Gambo coperto da un reticolo chiaro fin quasi alla base",
+      "width": 1000,
+      "height": 750,
+      "author": "Lucian Clanet",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Boletus_aestivalis_6.jpg"
+    }
+  ],
+  "boletus-pinophilus": [
+    {
+      "src": "/img/sosia/boletus-pinophilus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Porcini rossi con cappello rosso vinoso tra gli aghi di pino",
+      "width": 1000,
+      "height": 707,
+      "author": "Mariia Goncharskaia",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Boletus_pinophilus_15_cropped.jpg"
+    },
+    {
+      "src": "/img/sosia/boletus-pinophilus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Cappello rosso vinoso, pori giallo-olivastri e carne bianca",
+      "width": 1000,
+      "height": 649,
+      "author": "Irene Andersson (irenea) · Mushroom Observer",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2008-11-05_Boletus_pinophilus_Pil%C3%A1t_%26_Dermek_27980_crop.jpg"
+    }
+  ],
+  "cantharellus-amethysteus": [
+    {
+      "src": "/img/sosia/cantharellus-amethysteus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Gallinacci ametista con squamette lilla sul cappello",
+      "width": 1000,
+      "height": 766,
+      "author": "Gerhard Koller (Gerhard) · Mushroom Observer",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2008-08-12_Cantharellus_amethysteus_19170_cropped.JPG"
+    },
+    {
+      "src": "/img/sosia/cantharellus-amethysteus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Pieghe basse, forcate e unite da venature sotto il cappello",
+      "width": 1000,
+      "height": 751,
+      "author": "Jerzy Opioła",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cantharellus_amethysteus_G2.JPG"
+    }
+  ],
+  "cantharellus-pallens": [
+    {
+      "src": "/img/sosia/cantharellus-pallens-insieme.jpg",
+      "view": "insieme",
+      "alt": "Gallinacci pallidi con cappello giallo chiaro e pruinoso",
+      "width": 1000,
+      "height": 659,
+      "author": "paulanimigean",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cantharellus_pallens_group.jpg"
+    },
+    {
+      "src": "/img/sosia/cantharellus-pallens-sotto.jpg",
+      "view": "sotto",
+      "alt": "Pieghe gialle forcate e gambo biancastro",
+      "width": 1000,
+      "height": 645,
+      "author": "paulanimigean",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cantharellus_pallens_three.jpg"
+    }
+  ],
+  "craterellus-lutescens": [
+    {
+      "src": "/img/sosia/craterellus-lutescens-insieme.jpg",
+      "view": "insieme",
+      "alt": "Cappelli a imbuto bruno-grigi su gambi giallo-arancio",
+      "width": 1000,
+      "height": 750,
+      "author": "mycobel",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Craterellus_lutescens_collection.jpg"
+    },
+    {
+      "src": "/img/sosia/craterellus-lutescens-sotto.jpg",
+      "view": "sotto",
+      "alt": "Sotto il cappello solo vene basse giallo-arancio, niente lamelle",
+      "width": 1000,
+      "height": 750,
+      "author": "Svein Olav B. Drangeid",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Craterellus_lutescens_097cbd5f-d72a-446f-9022-1cd6db6dee40.jpg"
+    }
+  ],
+  "craterellus-cornucopioides": [
+    {
+      "src": "/img/sosia/craterellus-cornucopioides-insieme.jpg",
+      "view": "insieme",
+      "alt": "Trombette dei morti nere tra le foglie di faggio",
+      "width": 1000,
+      "height": 750,
+      "author": "Jean-Pol GRANDMONT",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:0_Craterellus_cornucopioides_-_Trompette_de_la_mort_(2).JPG"
+    },
+    {
+      "src": "/img/sosia/craterellus-cornucopioides-sotto.jpg",
+      "view": "sotto",
+      "alt": "Faccia esterna grigia e liscia, imbuto cavo fino alla base",
+      "width": 1000,
+      "height": 666,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Black_trumpet_Craterellus_cornucopioides.jpg"
+    }
+  ],
+  "urnula-craterium": [
+    {
+      "src": "/img/sosia/urnula-craterium-insieme.jpg",
+      "view": "insieme",
+      "alt": "Urnule giovani a forma di urna su un ramo caduto",
+      "width": 1000,
+      "height": 750,
+      "author": "Eike H. · Mushroom Observer",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Urnula_craterium_(Schwein.)_Fr_410470.jpg"
+    },
+    {
+      "src": "/img/sosia/urnula-craterium-sotto.jpg",
+      "view": "sotto",
+      "alt": "Coppa aperta: interno nero lucido, esterno bruno e ruvido",
+      "width": 1000,
+      "height": 750,
+      "author": "Svencapoeira",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pagana-urnseen2.jpg"
+    }
+  ],
+  "hydnum-repandum": [
+    {
+      "src": "/img/sosia/hydnum-repandum-insieme.jpg",
+      "view": "insieme",
+      "alt": "Steccherini dorati color crema-camoscio nella lettiera",
+      "width": 1000,
+      "height": 669,
+      "author": "Dr. Hans-Günter Wagner",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hydnum_repandum_(30087695611).jpg"
+    },
+    {
+      "src": "/img/sosia/hydnum-repandum-sotto.jpg",
+      "view": "sotto",
+      "alt": "Aculei fitti al posto delle lamelle sotto il cappello",
+      "width": 1000,
+      "height": 750,
+      "author": "Martin",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hydnum_repandum_102029247.jpg"
+    }
+  ],
+  "sarcodon-scabrosus": [
+    {
+      "src": "/img/sosia/sarcodon-scabrosus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Cappelli bruni coperti di grosse squame",
+      "width": 1000,
+      "height": 750,
+      "author": "caspar s",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sarcodon_scabrosus_(9734513169).jpg"
+    },
+    {
+      "src": "/img/sosia/sarcodon-scabrosus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Aculei bruni sotto il cappello e base del gambo verde-bluastra",
+      "width": 1000,
+      "height": 666,
+      "author": "caspar s",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sarcodon_scabrosus_(9523780843).jpg"
+    }
+  ],
+  "suillus-grevillei": [
+    {
+      "src": "/img/sosia/suillus-grevillei-insieme.jpg",
+      "view": "insieme",
+      "alt": "Laricino con cappello giallo-oro viscido e anello",
+      "width": 1000,
+      "height": 750,
+      "author": "Thomas Pruß",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Goldroehrling_(2).JPG"
+    },
+    {
+      "src": "/img/sosia/suillus-grevillei-sotto.jpg",
+      "view": "sotto",
+      "alt": "Pori gialli e anello biancastro sul gambo",
+      "width": 1000,
+      "height": 750,
+      "author": "Thomas Pruß",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Goldroehrling_(1).JPG"
+    }
+  ],
+  "suillus-viscidus": [
+    {
+      "src": "/img/sosia/suillus-viscidus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Boleto viscido con cappello grigio-biancastro nell'erba",
+      "width": 1000,
+      "height": 666,
+      "author": "Björn S...",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sengbachtalsperre_20.08.2017_Sticky_Bolete_-_Suillus_viscidus_(37384102516).jpg"
+    },
+    {
+      "src": "/img/sosia/suillus-viscidus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Pori grigi, larghi e angolosi",
+      "width": 1000,
+      "height": 750,
+      "author": "Jerzy Opioła",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Suillus_viscidus_a1_(3).JPG"
+    }
+  ],
+  "leccinum-scabrum": [
+    {
+      "src": "/img/sosia/leccinum-scabrum-insieme.jpg",
+      "view": "insieme",
+      "alt": "Porcinelli con cappello bruno e gambo punteggiato di scuro",
+      "width": 1000,
+      "height": 689,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Birken-R%C3%B6hrling_Leccinum_scabrum.JPG"
+    },
+    {
+      "src": "/img/sosia/leccinum-scabrum-sotto.jpg",
+      "view": "sotto",
+      "alt": "Gambo ruvido di squamette scure e pori biancastri",
+      "width": 1000,
+      "height": 750,
+      "author": "Thomas Pruß",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Birkenpilz_(29).jpg"
+    }
+  ],
+  "hygrophorus-marzuolus": [
+    {
+      "src": "/img/sosia/hygrophorus-marzuolus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Dormienti grigio scuri tra le foglie, accanto alla neve",
+      "width": 905,
+      "height": 680,
+      "author": "Sporulator",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hygrophorus_marzuolus_(1).jpg"
+    },
+    {
+      "src": "/img/sosia/hygrophorus-marzuolus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle spaziate grigio-biancastre e gambo bianco",
+      "width": 1000,
+      "height": 750,
+      "author": "GLJIVARSKO DRUSTVO NIS",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:HYGROPHORUS_MARZUOLUS_(F._Fr.)Bresadola_(5731126499).jpg"
+    }
+  ],
+  "entoloma-vernum": [
+    {
+      "src": "/img/sosia/entoloma-vernum-insieme.jpg",
+      "view": "insieme",
+      "alt": "Entolomi primaverili con cappello conico bruno tra gli aghi",
+      "width": 1000,
+      "height": 750,
+      "author": "Аимаина хикари",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Entoloma_vernum_Bykivnya13.JPG"
+    },
+    {
+      "src": "/img/sosia/entoloma-vernum-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle beige-rosate sotto il cappello bruno",
+      "width": 1000,
+      "height": 750,
+      "author": "Jerzy Opioła",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Entoloma_vernum_a1_(1).JPG"
+    }
+  ],
+  "pholiotina-rugosa": [
+    {
+      "src": "/img/sosia/pholiotina-rugosa-insieme.jpg",
+      "view": "insieme",
+      "alt": "Pholiotina con cappellino conico bruno-arancio tra le foglie",
+      "width": 1000,
+      "height": 750,
+      "author": "Ron Pastorino (Ronpast) · Mushroom Observer",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Conocybe_filaris_10092.jpg"
+    },
+    {
+      "src": "/img/sosia/pholiotina-rugosa-sotto.jpg",
+      "view": "sotto",
+      "alt": "Anello membranoso sul gambo sottile e lamelle color ruggine",
+      "width": 1000,
+      "height": 800,
+      "author": "billyd · Mushroom Observer",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Conocybe_rugosa_(Peck)_Watling_944497.jpg"
+    }
+  ],
+  "inocybe-geophylla": [
+    {
+      "src": "/img/sosia/inocybe-geophylla-insieme.jpg",
+      "view": "insieme",
+      "alt": "Inocibe con cappello bianco sericeo e umbone tra le foglie",
+      "width": 1000,
+      "height": 563,
+      "author": "Michel Langeveld",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Inocybe_geophylla_324144300.jpg"
+    },
+    {
+      "src": "/img/sosia/inocybe-geophylla-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle grigio-argilla e gambo bianco, dritto e sericeo",
+      "width": 1000,
+      "height": 750,
+      "author": "Matej Frančeškin",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Inocybe_geophylla_447322293.jpg"
+    }
+  ],
+  "panaeolina-foenisecii": [
+    {
+      "src": "/img/sosia/panaeolina-foenisecii-insieme.jpg",
+      "view": "insieme",
+      "alt": "Panaeoline nell'erba, cappelli bruni che schiariscono a bande",
+      "width": 1000,
+      "height": 793,
+      "author": "Svencapoeira",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Koppelseen.jpg"
+    },
+    {
+      "src": "/img/sosia/panaeolina-foenisecii-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle bruno scuro maculate, a chiazze chiare e scure",
+      "width": 1000,
+      "height": 750,
+      "author": "Alan Rockefeller",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Panaeolus_foenisecii_closeup.jpg"
+    }
+  ],
+  "imleria-badia": [
+    {
+      "src": "/img/sosia/imleria-badia-insieme.jpg",
+      "view": "insieme",
+      "alt": "Boleto baio: cappello bruno castagna lucido, pori giallo-verdastri e gambo giallastro striato, senza reticolo",
+      "width": 1000,
+      "height": 750,
+      "author": "Achim Lammerts (Syntaxys)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2025-11-04_D500-1630_Achim-Lammerts_Imleria-badia.jpg"
+    },
+    {
+      "src": "/img/sosia/imleria-badia-sotto.jpg",
+      "view": "sotto",
+      "alt": "Pori giallo pallido che premuti macchiano di blu-verde; gambo striato di bruno",
+      "width": 1000,
+      "height": 693,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Maronenr%C3%B6hling.jpg"
+    }
+  ],
+  "russula-virescens": [
+    {
+      "src": "/img/sosia/russula-virescens-insieme.jpg",
+      "view": "insieme",
+      "alt": "Colombina verde: cappello verde chiaro screpolato a piccole placche e gambo bianco",
+      "width": 1000,
+      "height": 666,
+      "author": "Björn S...",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Green-cracking_Russula_-_Russula_virescens_(37449179992).jpg"
+    },
+    {
+      "src": "/img/sosia/russula-virescens-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle bianche fitte e gambo bianco senza anello né volva; accanto il cappello verde screpolato",
+      "width": 1000,
+      "height": 689,
+      "author": "Davide Puddu",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Russula_virescens_Italia.jpg"
+    }
+  ],
+  "grifola-frondosa": [
+    {
+      "src": "/img/sosia/grifola-frondosa-insieme.jpg",
+      "view": "insieme",
+      "alt": "Griffone: cespo di ventagli grigio-bruni sovrapposti alla base di un tronco",
+      "width": 1000,
+      "height": 754,
+      "author": "Pethan",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Eikhaas.JPG"
+    },
+    {
+      "src": "/img/sosia/grifola-frondosa-sotto.jpg",
+      "view": "sotto",
+      "alt": "Cespo rovesciato: sotto i ventagli pori bianchi minuti che scendono sui rametti bianchi, niente lamelle",
+      "width": 1000,
+      "height": 750,
+      "author": "Sinisa Radic",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Grifola_frondosa_03.jpg"
+    }
+  ],
+  "chlorophyllum-rhacodes": [
+    {
+      "src": "/img/sosia/chlorophyllum-rhacodes-insieme.jpg",
+      "view": "insieme",
+      "alt": "Falsa mazza di tamburo: cappello a squame grossolane rialzate, anello spesso e gambo liscio senza zebrature",
+      "width": 1000,
+      "height": 666,
+      "author": "Dominicus Johannes Bergsma",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Knolparasolzwam_(Chlorophyllum_rhacodes)_26-10-2020_(d.j.b.).jpg"
+    },
+    {
+      "src": "/img/sosia/chlorophyllum-rhacodes-sotto.jpg",
+      "view": "sotto",
+      "alt": "Gambo tagliato: la carne bianca vira subito all'arancio-rosso; lamelle bianche e anello sul gambo",
+      "width": 1000,
+      "height": 663,
+      "author": "Gilles San Martin",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:20140906_193049_9320M2.JPG"
+    }
+  ],
+  "craterellus-cinereus": [
+    {
+      "src": "/img/sosia/craterellus-cinereus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Trombette grigie: imbuti nero-grigi con pieghe grigio-azzurre in rilievo sotto il cappello e sul gambo",
+      "width": 1000,
+      "height": 775,
+      "author": "Davide Puddu",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Craterellus_cinereus_Sardegna.jpg"
+    }
+  ],
+  "hydnum-rufescens": [
+    {
+      "src": "/img/sosia/hydnum-rufescens-insieme.jpg",
+      "view": "insieme",
+      "alt": "Steccherino rossiccio: cappello arancio-fulvo con aculei chiari al posto delle lamelle",
+      "width": 1000,
+      "height": 645,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:R%C3%B6tlicher_Stoppelpilz_Hydnum_rufescens.JPG"
+    }
+  ],
+  "lactarius-sanguifluus": [
+    {
+      "src": "/img/sosia/lactarius-sanguifluus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Sanguinello: lamelle rosa-vinose e rivoli di latte rosso vino seccato sul gambo",
+      "width": 1000,
+      "height": 645,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Weinroter_Kiefern-Reizker_Lactarius_sanguifluus.jpg"
+    }
+  ],
+  "suillus-tridentinus": [
+    {
+      "src": "/img/sosia/suillus-tridentinus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Suillus tridentinus: cappello bruno-arancio e pori ampi, angolosi, arancio-rossastri",
+      "width": 1000,
+      "height": 663,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rostroter_L%C3%A4rchen-R%C3%B6hrling_Suillus_tridentinus.jpg"
+    }
+  ],
+  "russula-emetica": [
+    {
+      "src": "/img/sosia/russula-emetica-insieme.jpg",
+      "view": "insieme",
+      "alt": "Russula emetica nel muschio: cappello rosso ciliegia lucido, lamelle e gambo bianchi",
+      "width": 1000,
+      "height": 750,
+      "author": "Thomas Pruß",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fichtenspeitaeubling.jpg"
+    }
+  ],
+  "hygrophorus-camarophyllus": [
+    {
+      "src": "/img/sosia/hygrophorus-camarophyllus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Igroforo fuligginoso: cappello bruno-grigio scuro, lamelle bianche spesse e decorrenti, gambo chiaro",
+      "width": 1000,
+      "height": 731,
+      "author": "Svencapoeira",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kitse-limanutt2.jpg"
+    }
+  ],
+  "pholiota-populnea": [
+    {
+      "src": "/img/sosia/pholiota-populnea-insieme.jpg",
+      "view": "insieme",
+      "alt": "Foliota del pioppo su un tronco tagliato: cappello bruno-arancio con fiocchi bianchi, gambo grosso e fioccoso",
+      "width": 1000,
+      "height": 780,
+      "author": "Ermell",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pappel-Sch%C3%BCppling_(Hemipholiota_populnea)-20201204-RM-155551.jpg"
+    }
+  ],
+  "pholiota-squarrosa": [
+    {
+      "src": "/img/sosia/pholiota-squarrosa-insieme.jpg",
+      "view": "insieme",
+      "alt": "Folta Pholiota squarrosa alla base di un tronco: cappelli e gambi giallo-ocra con squame rialzate",
+      "width": 1000,
+      "height": 673,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sparrige_Sch%C3%BCppling_(Pholiota_squarrosa).jpg"
+    }
+  ],
+  "mycena-rosea": [
+    {
+      "src": "/img/sosia/mycena-rosea-insieme.jpg",
+      "view": "insieme",
+      "alt": "Micene rosa: cappello rosa con orlo striato e gambo lungo, liscio e chiaro",
+      "width": 1000,
+      "height": 800,
+      "author": "Achim Lammerts (Syntaxys)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2025-10-14_D500-0972_Achim-Lammerts_Mycena-rosea.jpg"
+    }
+  ],
+  "amanita-excelsa": [
+    {
+      "src": "/img/sosia/amanita-excelsa-insieme.jpg",
+      "view": "insieme",
+      "alt": "Tignosa grigia: cappello bruno-grigio con verruche grigiastre e anello striato sul gambo bianco",
+      "width": 1000,
+      "height": 750,
+      "author": "George Chernilevsky",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Amanita_excelsa_2016_G3.jpg"
+    }
+  ],
+  "hypholoma-lateritium": [
+    {
+      "src": "/img/sosia/hypholoma-lateritium-insieme.jpg",
+      "view": "insieme",
+      "alt": "Cespo di Hypholoma lateritium su legno: cappelli rosso mattone con orlo più chiaro e gambi giallastri",
+      "width": 1000,
+      "height": 675,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ziegelrote_Schwefelkopf_Hypholoma_lateritium.jpg"
+    }
+  ],
+  "suillellus-luridus": [
+    {
+      "src": "/img/sosia/suillellus-luridus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Boleto lurido: cappello olivastro, pori arancio-rossi e gambo con reticolo rosso",
+      "width": 1000,
+      "height": 697,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Netzstieliger_Hexen-R%C3%B6hrling_Boletus_luridus.jpg"
+    },
+    {
+      "src": "/img/sosia/suillellus-luridus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Suillellus luridus da sotto: pori rosso-arancio e tubuli che virano al blu",
+      "width": 1000,
+      "height": 667,
+      "author": "Toffel",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Boletus_luridus_tubes.JPG"
+    }
+  ],
+  "xerocomus-subtomentosus": [
+    {
+      "src": "/img/sosia/xerocomus-subtomentosus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Xerocomus subtomentosus: cappello vellutato giallo-oliva, screpolato a mostrare la carne gialla",
+      "width": 1000,
+      "height": 691,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ziegenlippe_Xerocomus_subtomentosus.jpg"
+    }
+  ],
+  "russula-olivacea": [
+    {
+      "src": "/img/sosia/russula-olivacea-insieme.jpg",
+      "view": "insieme",
+      "alt": "Russula olivacea: cappelli verde oliva, lamelle giallo crema e gambi bianchi, i più grandi sfumati di rosa",
+      "width": 1000,
+      "height": 750,
+      "author": "Ryane Snow (snowman) · Mushroom Observer",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2009-12-03_Russula_olivacea_(Schaeff.)_Fr_67723.jpg"
+    }
+  ],
+  "russula-heterophylla": [
+    {
+      "src": "/img/sosia/russula-heterophylla-insieme.jpg",
+      "view": "insieme",
+      "alt": "Russula heterophylla: cappello grigio-verdastro, lamelle bianche fitte e gambo bianco",
+      "width": 1000,
+      "height": 666,
+      "author": "Strobilomyces",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Russula_heterophylla_060820w.jpg"
+    }
+  ],
+  "meripilus-giganteus": [
+    {
+      "src": "/img/sosia/meripilus-giganteus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Meripilus giganteus: grande rosetta di ventagli bruno-ocra alla base di una ceppaia",
+      "width": 1000,
+      "height": 695,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Riesenporling-Meripilus-giganteus.jpg"
+    }
+  ],
+  "polyporus-umbellatus": [
+    {
+      "src": "/img/sosia/polyporus-umbellatus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Polyporus umbellatus: cespo di cappellini tondi e ombelicati; a destra un ramo bianco con i pori",
+      "width": 1000,
+      "height": 681,
+      "author": "Svencapoeira",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Nabatorik1.jpg"
+    }
+  ],
+  "lepiota-cristata": [
+    {
+      "src": "/img/sosia/lepiota-cristata-insieme.jpg",
+      "view": "insieme",
+      "alt": "Lepiota cristata nell'erba: cappello bianco con disco bruno e squamette concentriche, lamelle bianche",
+      "width": 1000,
+      "height": 666,
+      "author": "Strobilomyces",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lepiota_cristata_20070819w.jpg"
+    }
+  ],
+  "clitocybe-nebularis": [
+    {
+      "src": "/img/sosia/clitocybe-nebularis-insieme.jpg",
+      "view": "insieme",
+      "alt": "Clitocybe nebularis: cappello grigio, gambo robusto e lamelle crema fitte",
+      "width": 1000,
+      "height": 677,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Clitocybe_nebularis_Nebelkappe_2.jpg"
+    },
+    {
+      "src": "/img/sosia/clitocybe-nebularis-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle color crema, fitte, che scendono appena sul gambo; accanto un cappello grigio-beige",
+      "width": 1000,
+      "height": 666,
+      "author": "Dr. Hans-Günter Wagner",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Clitocybe_nebularis_(30062749942).jpg"
+    }
+  ],
+  "clitopilus-prunulus": [
+    {
+      "src": "/img/sosia/clitopilus-prunulus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Clitopilus prunulus: cappelli bianchi e lamelle rosate decorrenti",
+      "width": 1000,
+      "height": 750,
+      "author": "Archenzo, Ak ccm",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Clitopilus_prunulus_cropped.jpg"
+    }
+  ],
+  "agaricus-arvensis": [
+    {
+      "src": "/img/sosia/agaricus-arvensis-insieme.jpg",
+      "view": "insieme",
+      "alt": "Prataiolo maggiore: cappelli bianchi, lamelle grigio-brune e anello ampio",
+      "width": 1000,
+      "height": 667,
+      "author": "Richard Daniel · Mushroom Observer",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Agaricus_arvensis_1292544.jpg"
+    }
+  ],
+  "macrolepiota-mastoidea": [
+    {
+      "src": "/img/sosia/macrolepiota-mastoidea-insieme.jpg",
+      "view": "insieme",
+      "alt": "Macrolepiota mastoidea: cappello con capezzolo centrale, squamette fini, anello mobile e gambo liscio",
+      "width": 1000,
+      "height": 694,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Zitzen-Riesenschirmling_Macrolepiota_mastoidea.JPG"
+    }
+  ],
+  "paxillus-involutus": [
+    {
+      "src": "/img/sosia/paxillus-involutus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Paxillus involutus nel muschio: cappello bruno-ocra a imbuto con l'orlo ancora arrotolato, lamelle decorrenti e gambo corto",
+      "width": 1000,
+      "height": 666,
+      "author": "Achim Lammerts (Syntaxys)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2025-10-15_D500-0990_Achim-Lammerts_Paxillus-involutus.jpg"
+    },
+    {
+      "src": "/img/sosia/paxillus-involutus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle fitte e decorrenti, macchiate di bruno dove sono state toccate; orlo del cappello arrotolato e feltroso",
+      "width": 1000,
+      "height": 750,
+      "author": "gailhampshire",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Brown_Roll_Rim._Paxillus_involutus_(45888983434).jpg"
+    }
+  ],
+  "cortinarius-orellanus": [
+    {
+      "src": "/img/sosia/cortinarius-orellanus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Cortinarius orellanus nella lettiera di latifoglie: cappelli bruno-arancio, lamelle fulvo-ruggine e gambo giallastro fibroso",
+      "width": 1000,
+      "height": 750,
+      "author": "Inger-Lise Fonneland",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cortinarius_orellanus.jpg"
+    }
+  ],
+  "tapinella-atrotomentosa": [
+    {
+      "src": "/img/sosia/tapinella-atrotomentosa-insieme.jpg",
+      "view": "insieme",
+      "alt": "Tapinella atrotomentosa nel muschio di un ceppo: cappello bruno vellutato, lamelle crema e gambo tozzo coperto di velluto bruno-nero",
+      "width": 1000,
+      "height": 692,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Samtfu%C3%9F-Holzkrempling_Tapinella_atrotomentosa.jpg"
+    }
+  ],
+  "clitocybe-phyllophila": [
+    {
+      "src": "/img/sosia/clitocybe-phyllophila-insieme.jpg",
+      "view": "insieme",
+      "alt": "Clitocybe phyllophila a ciuffo tra le foglie di quercia: cappelli bianchi come brinati con il centro camoscio, lamelle chiare e gambi bianchi",
+      "width": 1000,
+      "height": 749,
+      "author": "Strobilomyces",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Clitocybe_phyllophila_041031w.jpg"
+    }
+  ],
+  "infundibulicybe-geotropa": [
+    {
+      "src": "/img/sosia/infundibulicybe-geotropa-insieme.jpg",
+      "view": "insieme",
+      "alt": "Infundibulicybe geotropa: cappelli a imbuto color crema su gambi alti e robusti, lamelle fitte e decorrenti",
+      "width": 1000,
+      "height": 666,
+      "author": "Achim Lammerts (Syntaxys)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2025-10-26_D500-1240_Achim-Lammerts_Infundibulicybe-geotropa.jpg"
+    },
+    {
+      "src": "/img/sosia/infundibulicybe-geotropa-sotto.jpg",
+      "view": "sotto",
+      "alt": "Ordinale rovesciato: lamelle crema fitte che scendono sul gambo",
+      "width": 1000,
+      "height": 667,
+      "author": "Strobilomyces",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Infundibulicybe_geotropa_171028w.JPG"
+    }
+  ],
+  "chroogomphus-rutilus": [
+    {
+      "src": "/img/sosia/chroogomphus-rutilus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Chroogomphus rutilus: cappello bruno-rossastro lucido con un piccolo umbone, lamelle rade e decorrenti, gambo giallo-arancio",
+      "width": 1000,
+      "height": 683,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kupferrote_Gelbfu%C3%9F_Chroogomphus_rutilus.jpg"
+    }
+  ],
+  "scleroderma-citrinum": [
+    {
+      "src": "/img/sosia/scleroderma-citrinum-insieme.jpg",
+      "view": "insieme",
+      "alt": "Scleroderma citrinum: palla giallo-ocra dalla scorza spessa, screpolata in placche, senza gambo",
+      "width": 1000,
+      "height": 750,
+      "author": "Konrad Lackerbeck",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Dickschaliger_Kartoffelbovist_23._November_2006_006.jpg"
+    },
+    {
+      "src": "/img/sosia/scleroderma-citrinum-sotto.jpg",
+      "view": "sotto",
+      "alt": "Sclerodermi tagliati: scorza spessa e bianca, interno nero-violaceo già da giovane",
+      "width": 1000,
+      "height": 900,
+      "author": "Herbert Baker (Mushroom Observer)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2009-09-03_Scleroderma_citrinum_Pers_55647_crop.jpg"
+    }
+  ],
+  "lycoperdon-perlatum": [
+    {
+      "src": "/img/sosia/lycoperdon-perlatum-insieme.jpg",
+      "view": "insieme",
+      "alt": "Lycoperdon perlatum: due vesce bianche a forma di pera, coperte di aculei",
+      "width": 1000,
+      "height": 666,
+      "author": "Stu's Images",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Common_Puffball,_Lycoperdon_perlatum,_Enfield,_UK.jpg"
+    },
+    {
+      "src": "/img/sosia/lycoperdon-perlatum-sotto.jpg",
+      "view": "sotto",
+      "alt": "Superficie della vescia: aculei conici che si staccano lasciando un reticolo",
+      "width": 1000,
+      "height": 750,
+      "author": "AnemoneProjectors (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Common_Puffball_(Lycoperdon_perlatum).jpg"
+    }
+  ],
+  "coprinopsis-atramentaria": [
+    {
+      "src": "/img/sosia/coprinopsis-atramentaria-insieme.jpg",
+      "view": "insieme",
+      "alt": "Coprinopsis atramentaria: cespo di cappelli grigio-bruni a campana, lisci e striati",
+      "width": 1000,
+      "height": 750,
+      "author": "Donald Hobern",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Coprinopsis_atramentaria_(15024052749).jpg"
+    },
+    {
+      "src": "/img/sosia/coprinopsis-atramentaria-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle che si sciolgono in un liquido nero come inchiostro",
+      "width": 1000,
+      "height": 750,
+      "author": "Donald Hobern",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Coprinopsis_atramentaria_(15210850795).jpg"
+    }
+  ],
+  "coprinus-comatus": [
+    {
+      "src": "/img/sosia/coprinus-comatus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Coprinus comatus: cappelli bianchi allungati a cilindro, coperti di squame lanose",
+      "width": 1000,
+      "height": 666,
+      "author": "Nino Barbieri",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:-_Coprinus_comatus_-.jpg"
+    },
+    {
+      "src": "/img/sosia/coprinus-comatus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Coprino chiomato vecchio: l'orlo del cappello si scioglie in inchiostro nero",
+      "width": 1000,
+      "height": 750,
+      "author": "Flying jacket",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Coprin_chevelu_vieillissant.jpg"
+    }
+  ],
+  "echinoderma-asperum": [
+    {
+      "src": "/img/sosia/echinoderma-asperum-insieme.jpg",
+      "view": "insieme",
+      "alt": "Echinoderma asperum: cappello bruno coperto di verruche appuntite, gambo con anello",
+      "width": 1000,
+      "height": 666,
+      "author": "Strobilomyces",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Echinoderma_asperum20061022wa.jpg"
+    },
+    {
+      "src": "/img/sosia/echinoderma-asperum-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle bianche fittissime e anello membranoso bianco sotto il cappello",
+      "width": 1000,
+      "height": 750,
+      "author": "Jerzy Opioła",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Echinoderma_asperum_a1_(1).JPG"
+    }
+  ],
+  "amanita-gemmata": [
+    {
+      "src": "/img/sosia/amanita-gemmata-insieme.jpg",
+      "view": "insieme",
+      "alt": "Amanita gemmata: cappello giallo paglierino con fiocchi bianchi, gambo bianco",
+      "width": 1000,
+      "height": 740,
+      "author": "Andreas Kunze",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2009-07-21_Amanita_gemmata.jpg"
+    },
+    {
+      "src": "/img/sosia/amanita-gemmata-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle e gambo bianchi, bulbo bianco con un orlo di volva",
+      "width": 1000,
+      "height": 666,
+      "author": "Strobilomyces",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Amanita_gemmata_110921wb.JPG"
+    }
+  ],
+  "panaeolus-cinctulus": [
+    {
+      "src": "/img/sosia/panaeolus-cinctulus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Panaeolus cinctulus: cespetto di cappelli bruni a campana nell'erba accanto a sterco",
+      "width": 1000,
+      "height": 750,
+      "author": "Amanita77",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Panaeolus_cinctulus_on_dung.jpg"
+    },
+    {
+      "src": "/img/sosia/panaeolus-cinctulus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle grigio-brune maculate e gambi lunghi e sottili",
+      "width": 1000,
+      "height": 698,
+      "author": "Sava Krstic (sava) (Mushroom Observer)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2012-08-13_Panaeolus_cinctulus_(Bolton)_Britzelm_248623.jpg"
+    }
+  ],
+  "panaeolus-cyanescens": [
+    {
+      "src": "/img/sosia/panaeolus-cyanescens-insieme.jpg",
+      "view": "insieme",
+      "alt": "Panaeolus cyanescens in coltura: cappelli grigio-biancastri a campana su gambi lunghi e sottili",
+      "width": 1000,
+      "height": 750,
+      "author": "Prankster239",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Pancyan1.jpg"
+    }
+  ],
+  "pluteus-salicinus": [
+    {
+      "src": "/img/sosia/pluteus-salicinus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Pluteus salicinus: cappello grigio con il centro più scuro, gambo bianco, su legno marcio",
+      "width": 1000,
+      "height": 721,
+      "author": "Stu's Images",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pluteus_salicinus,_Willow_Shield,_UK.jpg"
+    },
+    {
+      "src": "/img/sosia/pluteus-salicinus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle libere, rosa carne per le spore",
+      "width": 1000,
+      "height": 666,
+      "author": "Björn S...",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pluteus_salicinus_(44035921505).jpg"
+    }
+  ],
+  "inocybe-corydalina": [
+    {
+      "src": "/img/sosia/inocybe-corydalina-insieme.jpg",
+      "view": "insieme",
+      "alt": "Inocybe corydalina: cappelli fibrillosi crema con il centro verdastro scuro e lamelle grigio-brune",
+      "width": 1000,
+      "height": 736,
+      "author": "Irene Andersson (irenea) (Mushroom Observer)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2008-10-19_Inocybe_corydalina_Qu%C3%A9l_25995.jpg"
+    }
+  ],
+  "psilocybe-cyanescens": [
+    {
+      "src": "/img/sosia/psilocybe-cyanescens-insieme.jpg",
+      "view": "insieme",
+      "alt": "Psilocybe cyanescens: cappelli bruno-caramello ondulati, gambi bianchi che virano al blu",
+      "width": 1000,
+      "height": 666,
+      "author": "Alan Rockefeller (Mushroom Observer)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2012-12-05_Psilocybe_cyanescens_Wakef_290264.jpg"
+    },
+    {
+      "src": "/img/sosia/psilocybe-cyanescens-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle bruno-violacee e gambo bianco",
+      "width": 1000,
+      "height": 666,
+      "author": "Alan Rockefeller (Mushroom Observer)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2012-12-05_Psilocybe_cyanescens_Wakef_290268.jpg"
+    }
+  ],
+  "fistulina-hepatica": [
+    {
+      "src": "/img/sosia/fistulina-hepatica-insieme.jpg",
+      "view": "insieme",
+      "alt": "Fistulina hepatica: mensola rosso-carne sul tronco di una quercia",
+      "width": 1000,
+      "height": 860,
+      "author": "gailhampshire",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Beefsteak_Fungus%5E_Fistulina_hepatica_-_Flickr_-_gailhampshire.jpg"
+    },
+    {
+      "src": "/img/sosia/fistulina-hepatica-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lingua di bue tagliata: carne rossa venata come la carne cruda, tubuli chiari sotto",
+      "width": 1000,
+      "height": 750,
+      "author": "dario.z (dario13) (Mushroom Observer)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2014-07-05_Fistulina_hepatica_(Schaeff.)_With_431989.jpg"
+    }
+  ],
+  "laetiporus-sulphureus": [
+    {
+      "src": "/img/sosia/laetiporus-sulphureus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Laetiporus sulphureus: mensole sovrapposte giallo-arancio sul tronco",
+      "width": 1000,
+      "height": 750,
+      "author": "Elvezio",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fungo_su_tronco_29_agosto_2009,_Montagnola_036.jpg"
+    },
+    {
+      "src": "/img/sosia/laetiporus-sulphureus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Margine delle mensole: carne gialla tenera e pori giallo zolfo",
+      "width": 1000,
+      "height": 732,
+      "author": "Gargoyle888",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:AnotherImpressiveGrowth6.jpg"
+    }
+  ],
+  "lepista-nuda": [
+    {
+      "src": "/img/sosia/lepista-nuda-insieme.jpg",
+      "view": "insieme",
+      "alt": "Lepista nuda: cappelli e gambi viola-lilla nella lettiera",
+      "width": 1000,
+      "height": 561,
+      "author": "Dan Molter (shroomydan)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Clitocybe_nuda_60302.jpg"
+    },
+    {
+      "src": "/img/sosia/lepista-nuda-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lamelle lilla, fitte, e gambo violaceo fibroso",
+      "width": 1000,
+      "height": 750,
+      "author": "FNeill",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Clitocybe_Nuda,_AKA_Lepista_Nuda,_AKA_Wood_Blewit.jpg"
+    }
+  ],
+  "pluteus-cervinus": [
+    {
+      "src": "/img/sosia/pluteus-cervinus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Pluteus cervinus: cappello bruno su legno marcio, gambo bianco",
+      "width": 1000,
+      "height": 750,
+      "author": "John Kirkpatrick (Mushroom Observer)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2007-12-23_Pluteus_cervinus_(Schaeff.)_P._Kumm_10099_crop.jpg"
+    }
+  ],
+  "armillaria-specie": [
+    {
+      "src": "/img/sosia/armillaria-rizomorfi.jpg",
+      "view": "insieme",
+      "label": "Rizomorfi: i lacci neri sotto la corteccia",
+      "alt": "Rizomorfi neri come lacci di scarpa sotto la corteccia di un tronco",
+      "width": 640,
+      "height": 480,
+      "author": "Lairich Rig",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rhizomorphs_(thick_fungal_threads)_of_Armillaria_mellea_-_geograph.org.uk_-_933530.jpg"
+    },
+    {
+      "src": "/img/sosia/armillaria-cepistipes-cespo.jpg",
+      "view": "insieme",
+      "label": "Armillaria cepistipes: cespo su legno",
+      "alt": "Cespo di Armillaria cepistipes su legno, cappelli bruni con squamette e gambi gialli",
+      "width": 1000,
+      "height": 698,
+      "author": "Stu's Images",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Armillaria_cepistipes,_UK.jpg"
+    },
+    {
+      "src": "/img/sosia/armillaria-cepistipes-cappello.jpg",
+      "view": "insieme",
+      "label": "Armillaria cepistipes: il cappello dall'alto",
+      "alt": "Cappello di Armillaria cepistipes visto dall'alto, color nocciola con squamette scure al centro",
+      "width": 1000,
+      "height": 666,
+      "author": "Jerzy Opioła",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Armillaria_cepistipes_PN7_(1).jpg"
+    },
+    {
+      "src": "/img/sosia/armillaria-ostoyae.jpg",
+      "view": "insieme",
+      "label": "Armillaria ostoyae: cappelli bruno-aranciati e sporata bianca",
+      "alt": "Cespo di Armillaria ostoyae con i cappelli ricoperti da una polvere bianca di spore",
+      "width": 1000,
+      "height": 668,
+      "author": "RomkeHoekstra",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_Donkere_hunningswam_(Armillaria_ostoyae).jpg"
+    },
+    {
+      "src": "/img/sosia/armillaria-gallica.jpg",
+      "view": "insieme",
+      "label": "Armillaria gallica: pochi gambi, base rigonfia",
+      "alt": "Tre cappelli di Armillaria gallica che escono dal terreno, con il gambo fibroso",
+      "width": 1000,
+      "height": 750,
+      "author": "Aleksandar Đukić",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Armillaria_galica.jpg"
+    },
+    {
+      "src": "/img/sosia/armillaria-senza-anello.jpg",
+      "view": "insieme",
+      "label": "Armillaria senza anello (A. tabescens)",
+      "alt": "Cespo di chiodini senza anello nell'erba",
+      "width": 1000,
+      "height": 750,
+      "author": "Thudfinger",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ringless_honey_mushrooms_September_2025.jpg"
+    }
+  ],
+  "flammulina-velutipes": [
+    {
+      "src": "/img/sosia/flammulina-velutipes-insieme.jpg",
+      "view": "insieme",
+      "alt": "Flammulina velutipes: cespo di cappelli arancio lucidi su un ceppo, gambi vellutati bruno scuro",
+      "width": 1000,
+      "height": 728,
+      "author": "Lukas from London, England",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Flammulina_velutipes_(31018025743).jpg"
+    },
+    {
+      "src": "/img/sosia/flammulina-velutipes-sotto.jpg",
+      "view": "sotto",
+      "alt": "Flammulina velutipes da sotto: lamelle crema e gambi vellutati, neri alla base",
+      "width": 1000,
+      "height": 599,
+      "author": "Tom Bruns (pogon) (Mushroom Observer)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Flammulina_velutipes_(Curtis)_Singer_(MO-706886).jpg"
+    }
+  ],
+  "lyophyllum-decastes": [
+    {
+      "src": "/img/sosia/lyophyllum-decastes-insieme.jpg",
+      "view": "insieme",
+      "alt": "Lyophyllum decastes: cespo di cappelli grigio-bruni tra le foglie, un esemplare rovesciato con le lamelle bianche",
+      "width": 1000,
+      "height": 750,
+      "author": "Adrien BENOIT à la GUILLAUME",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lyophyllum_decastes_(Haute-Loire,_France)_03.jpg"
+    },
+    {
+      "src": "/img/sosia/lyophyllum-decastes-sotto.jpg",
+      "view": "sotto",
+      "alt": "Lyophyllum decastes: cespo rovesciato con lamelle bianche fitte e gambi uniti alla base",
+      "width": 1000,
+      "height": 749,
+      "author": "Jose Angel Urquia Goitia",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lyophyllum_decastes_4.jpg"
+    }
+  ],
+  "volvopluteus-gloiocephalus": [
+    {
+      "src": "/img/sosia/volvopluteus-gloiocephalus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Volvopluteus gloiocephalus nell'erba: cappello grigio-biancastro e gambo bianco slanciato",
+      "width": 1000,
+      "height": 1416,
+      "author": "Agnes Monkelbaan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gewone_beurszwam_(Volvopluteus_gloiocephalus)._31-10-2022._(actm.)_05.jpg"
+    },
+    {
+      "src": "/img/sosia/volvopluteus-gloiocephalus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Volvopluteus gloiocephalus da sotto: lamelle fitte rosate, non bianche come nelle amanite",
+      "width": 1000,
+      "height": 750,
+      "author": "Thomas Pruß",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Scheidling_Grosser002.JPG"
+    }
+  ],
+  "amanita-citrina": [
+    {
+      "src": "/img/sosia/amanita-citrina-insieme.jpg",
+      "view": "insieme",
+      "alt": "Amanita citrina: cappello giallo pallido con placche di velo, anello e gambo bianchi",
+      "width": 1000,
+      "height": 667,
+      "author": "Katarzyna Kawka",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Amanita_citrina_(KK).jpg"
+    },
+    {
+      "src": "/img/sosia/amanita-citrina-sotto.jpg",
+      "view": "sotto",
+      "alt": "Amanita citrina: bulbo grosso e arrotondato con un orlo netto, non una volva a sacco",
+      "width": 1000,
+      "height": 1500,
+      "author": "Stu's Images",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Amanita_citrina_-_false_deathcap.JPG"
+    }
+  ],
+  "leucoagaricus-leucothites": [
+    {
+      "src": "/img/sosia/leucoagaricus-leucothites-insieme.jpg",
+      "view": "insieme",
+      "alt": "Leucoagaricus leucothites nell'erba: tre funghi bianchi, uno rovesciato con le lamelle bianche",
+      "width": 1000,
+      "height": 568,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gemeine_Egerlingsschirmling_Leucoagaricus_leucothites.JPG"
+    },
+    {
+      "src": "/img/sosia/leucoagaricus-leucothites-sotto.jpg",
+      "view": "sotto",
+      "alt": "Leucoagaricus leucothites: lamelle bianche, anello e base del gambo senza volva",
+      "width": 1000,
+      "height": 750,
+      "author": "Dušan Vučić",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Leucoagaricus_leucothites_(2).jpg"
+    }
+  ],
+  "leucopaxillus-giganteus": [
+    {
+      "src": "/img/sosia/leucopaxillus-giganteus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Leucopaxillus giganteus: grandi cappelli bianchi a imbuto, senza umbone, gambo corto",
+      "width": 1000,
+      "height": 667,
+      "author": "Strobilomyces",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Leucopaxillus_giganteus_20070817wa.JPG"
+    }
+  ],
+  "infundibulicybe-gibba": [
+    {
+      "src": "/img/sosia/infundibulicybe-gibba-insieme.jpg",
+      "view": "insieme",
+      "alt": "Infundibulicybe gibba: piccoli imbuti color camoscio su gambi sottili",
+      "width": 1000,
+      "height": 685,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Clitocybe-gibba.jpg"
+    }
+  ],
+  "ampulloclitocybe-clavipes": [
+    {
+      "src": "/img/sosia/ampulloclitocybe-clavipes-insieme.jpg",
+      "view": "insieme",
+      "alt": "Ampulloclitocybe clavipes: cappello grigio-bruno, lamelle crema decorrenti, gambo rigonfio alla base",
+      "width": 1000,
+      "height": 750,
+      "author": "Jerzy Opioła",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ampulloclitocybe_clavipes_a1_(1).JPG"
+    }
+  ],
+  "ordinale-dettagli": [
+    {
+      "src": "/img/sosia/ordinale-giovane-insieme.jpg",
+      "view": "insieme",
+      "alt": "Ordinale giovane tra le foglie: cappello convesso crema con l'umbone al centro, gambo robusto",
+      "width": 1000,
+      "height": 750,
+      "author": "Charles Sommer",
+      "license": "Pubblico dominio",
+      "licenseUrl": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Adolesent_Clitocybe_geotropa.JPG",
+      "label": "Giovane: cappello convesso con l'umbone al centro"
+    },
+    {
+      "src": "/img/sosia/ordinale-clava-insieme.jpg",
+      "view": "insieme",
+      "alt": "Ordinale giovane: cappello piccolo e chiuso su un gambo a clava più largo in basso",
+      "width": 1000,
+      "height": 750,
+      "author": "Jerzy Opioła",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Infundibulicybe_geotropa_G5_(5).JPG",
+      "label": "Giovane: gambo a clava, più grosso del cappello"
+    },
+    {
+      "src": "/img/sosia/ordinale-imbuto-insieme.jpg",
+      "view": "insieme",
+      "alt": "Ordinale adulto: cappello a imbuto con l'umbone ancora visibile al centro, lamelle crema decorrenti",
+      "width": 1000,
+      "height": 753,
+      "author": "Ermell",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Infundibulicybe_geotropa_(M%C3%B6nchskopf)_-20201108-RM-155413.jpg",
+      "label": "Adulto: imbuto con l'umbone ancora visibile"
+    },
+    {
+      "src": "/img/sosia/infundibulicybe-geotropa-sotto.jpg",
+      "view": "sotto",
+      "alt": "Ordinale rovesciato: lamelle crema fitte che scendono sul gambo",
+      "width": 1000,
+      "height": 667,
+      "author": "Strobilomyces",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Infundibulicybe_geotropa_171028w.JPG",
+      "label": "Lamelle crema, fitte, che scendono sul gambo"
+    },
+    {
+      "src": "/img/sosia/ordinale-fila-insieme.jpg",
+      "view": "insieme",
+      "alt": "Ordinali in fila tra le foglie, cappelli a imbuto su gambi alti",
+      "width": 1000,
+      "height": 667,
+      "author": "Stu's Images",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Clitocybe_geotropa,_Hertfordshire,_UK.JPG",
+      "label": "In file o cerchi ai margini del bosco"
+    },
+    {
+      "src": "/img/sosia/clitocybe-rivulosa-insieme.jpg",
+      "view": "insieme",
+      "alt": "Clitocibi biancastri nell'erba di un prato",
+      "width": 1000,
+      "height": 666,
+      "author": "Strobilomyces",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Clitocybe_rivulosa_20081116w.JPG",
+      "label": "Sosia tossico: clitocibe bianca dei prati, piccola (muscarina)"
+    },
+    {
+      "src": "/img/sosia/clitocybe-phyllophila-insieme.jpg",
+      "view": "insieme",
+      "alt": "Clitocybe phyllophila a ciuffo tra le foglie di quercia: cappelli bianchi come brinati con il centro camoscio, lamelle chiare e gambi bianchi",
+      "width": 1000,
+      "height": 749,
+      "author": "Strobilomyces",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Clitocybe_phyllophila_041031w.jpg",
+      "label": "Sosia tossico: Clitocybe phyllophila, bianca come brinata (muscarina)"
+    },
+    {
+      "src": "/img/sosia/clitocybe-nebularis-insieme.jpg",
+      "view": "insieme",
+      "alt": "Clitocybe nebularis: cappello grigio, gambo robusto e lamelle crema fitte",
+      "width": 1000,
+      "height": 677,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Clitocybe_nebularis_Nebelkappe_2.jpg",
+      "label": "Sosia: fungo delle nebbie, grigio, odore forte"
+    },
+    {
+      "src": "/img/sosia/ampulloclitocybe-clavipes-insieme.jpg",
+      "view": "insieme",
+      "alt": "Ampulloclitocybe clavipes: cappello grigio-bruno, lamelle crema decorrenti, gambo rigonfio alla base",
+      "width": 1000,
+      "height": 750,
+      "author": "Jerzy Opioła",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ampulloclitocybe_clavipes_a1_(1).JPG",
+      "label": "Sosia: Ampulloclitocybe clavipes, tossica con l'alcol"
+    },
+    {
+      "src": "/img/sosia/leucopaxillus-giganteus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Leucopaxillus giganteus: grandi cappelli bianchi a imbuto, senza umbone, gambo corto",
+      "width": 1000,
+      "height": 667,
+      "author": "Strobilomyces",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Leucopaxillus_giganteus_20070817wa.JPG",
+      "label": "Sosia: Leucopaxillus giganteus, bianco, senza umbone"
+    },
+    {
+      "src": "/img/sosia/infundibulicybe-gibba-insieme.jpg",
+      "view": "insieme",
+      "alt": "Infundibulicybe gibba: piccoli imbuti color camoscio su gambi sottili",
+      "width": 1000,
+      "height": 685,
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Clitocybe-gibba.jpg",
+      "label": "Sosia: Infundibulicybe gibba, piccola e sottile"
+    },
+    {
+      "src": "/img/sosia/entoloma-sinuatum-insieme.jpg",
+      "view": "insieme",
+      "alt": "Entolomi lividi grigio-crema nella lettiera di faggio",
+      "width": 1000,
+      "height": 765,
+      "author": "Archenzo, Ak ccm",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2005-09-25_Entoloma_sinuatum_cropped.jpg",
+      "label": "Sosia tossico: entoloma livido, lamelle che diventano rosa"
+    }
+  ]
+}

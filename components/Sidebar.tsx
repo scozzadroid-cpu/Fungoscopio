@@ -1,0 +1,568 @@
+"use client";
+
+import { Fragment, type Dispatch, type ReactNode, type SetStateAction } from "react";
+import { LAYERS, layerById, type LayerDef, type LayerId, type Stop } from "@/lib/layers";
+import { FOREST_CLASSES, FOREST_GROUPS, FOREST_INFO } from "@/lib/forest";
+import { isolateKeyOfClass } from "./forestTiles";
+import type { RegionConfig } from "@/lib/regions";
+import type { Validation } from "@/lib/validation";
+import { activeFilters, type Filters } from "@/lib/filters";
+import { useI18n } from "@/lib/i18n";
+import Logo from "./Logo";
+import { useCallout } from "./useCallout";
+import Select, { type SelectOption } from "./Select";
+import InstallButton from "./InstallButton";
+import type { Basemap } from "./MapView";
+import SpeciesPicker from "./SpeciesPicker";
+import { useIsMobile } from "./useIsMobile";
+import FiltersPanel from "./FiltersPanel";
+
+export interface SidebarUi {
+  collapsed: boolean;
+  overlaysOpen: boolean;
+  viewOpen: boolean;
+  filtersOpen: boolean;
+}
+
+interface Props {
+  region: RegionConfig;
+  /** Specie spuntate, sempre almeno una. */
+  selected: string[];
+  onSelected: (ids: string[]) => void;
+  /** Commestibili di stagione oggi, e la data di oggi (AAAA-MM-GG). */
+  seasonal: string[];
+  today: string;
+  layerId: LayerId;
+  onLayer: (id: LayerId) => void;
+  weatherState: "loading" | "ok" | "error";
+  weatherError?: string;
+  weatherTime?: string;
+  /** Meteo vecchio o di riserva: il motivo, da mostrare al posto della fonte. */
+  weatherNote?: string;
+  /** Lettura generica sulla mappa: "busy" mentre arriva il meteo preciso, "failed" se non è arrivato. */
+  weatherRefine?: "busy" | "failed" | null;
+  /** Il worker sta ancora calcolando la previsione per la selezione attuale. */
+  forecastPending: boolean;
+  /** Meteo di dettaglio della zona visualizzata: `mode` dice se la vista è troppo larga, se si può scaricare o se è già coperta. */
+  detail: {
+    mode: "far" | "ready" | "covered";
+    state: "idle" | "loading" | "error";
+    count: number;
+    onRefine: () => void;
+    onReset: () => void;
+  };
+  isolate: number | null;
+  onIsolate: (i: number | null) => void;
+  showSightings: boolean;
+  onShowSightings: (v: boolean) => void;
+  sightingsCount: number;
+  validation: Validation | null;
+  showZones: boolean;
+  onShowZones: (v: boolean) => void;
+  zonesCount: number;
+  terrain3d: boolean;
+  onTerrain3d: (v: boolean) => void;
+  columns: boolean;
+  onColumns: (v: boolean) => void;
+  basemap: Basemap;
+  onBasemap: (b: Basemap) => void;
+  opacity: number;
+  onOpacity: (v: number) => void;
+  ui: SidebarUi;
+  onUi: (patch: Partial<SidebarUi>) => void;
+  onHide: () => void;
+  onSpeciesInfo: (id: string) => void;
+  cellCount: number;
+  filters: Filters;
+  onFilters: Dispatch<SetStateAction<Filters>>;
+  filterIndexSource: "forecast" | "habitat";
+  filterStats: { shown: number; total: number } | null;
+  filterLowered: boolean;
+}
+
+/** Opacità del riempimento di un indice a quel valore, come sulla mappa. */
+function opacityAt(stops: Stop[], v: number): number {
+  const k = stops.findIndex((s) => s.value >= v);
+  if (k <= 0) return Number(stops[k < 0 ? stops.length - 1 : 0].color);
+  const a = stops[k - 1];
+  const b = stops[k];
+  return Number(a.color) + ((v - a.value) / (b.value - a.value)) * (Number(b.color) - Number(a.color));
+}
+
+/**
+ * Sfumatura della legenda. Con `fade` (l'opacità scelta) gli indici si sbiadiscono come sulla mappa, dove le
+ * celle "scarse" sono quasi trasparenti: a colori pieni la legenda le faceva sembrare ben visibili.
+ */
+export const layerGradient = (l: LayerDef, fade?: number) => {
+  if (l.kind === "categorical") {
+    const n = l.stops.length;
+    return `linear-gradient(90deg, ${l.stops.map((s, i) => `${s.color} ${(i / n) * 100}% ${((i + 1) / n) * 100}%`).join(", ")})`;
+  }
+  const lo = l.stops[0].value;
+  const hi = l.stops[l.stops.length - 1].value;
+  const fading = fade !== undefined && Array.isArray(l.opacity) ? l.opacity : null;
+  const alpha = (v: number) => Math.round(Math.min(1, Math.max(0, opacityAt(fading!, v) * fade!)) * 255);
+  const color = (s: Stop) => (fading ? `${s.color}${alpha(s.value).toString(16).padStart(2, "0")}` : s.color);
+  return `linear-gradient(90deg, ${l.stops.map((s) => `${color(s)} ${((s.value - lo) / (hi - lo)) * 100}%`).join(", ")})`;
+};
+
+export default function Sidebar(p: Props) {
+  const { t, loc } = useI18n();
+  const mobile = useIsMobile();
+  const layer = layerById(p.layerId);
+  const basemapOptions: SelectOption<Basemap>[] = [
+    { value: "dark", label: t("Scura"), hint: t("fa risaltare i dati"), swatch: <i className="swatch-tile tile-dark" /> },
+    { value: "satellite", label: t("Satellite"), hint: t("Sentinel-2: boschi e radure"), swatch: <i className="swatch-tile tile-sat" /> },
+    { value: "topo", label: t("Topografica"), hint: t("OpenTopoMap: sentieri e curve"), swatch: <i className="swatch-tile tile-topo" /> },
+  ];
+  const layerOptions: SelectOption<LayerId>[] = LAYERS.map((l) => ({
+    value: l.id,
+    label: t(l.label),
+    hint: l.needsWeather && p.weatherState !== "ok" ? t("in attesa del meteo") : l.daily ? t("cambia col giorno") : t("dato fisso"),
+    swatch: <i className="swatch-bar" style={{ background: layerGradient(l) }} />,
+    group: l.id === "forecast" || l.id === "habitat" ? t("Funghi") : l.needsWeather ? t("Meteo") : t("Territorio"),
+  }));
+
+  const speciesPicker = (
+    <div className="field-row">
+      <SpeciesPicker
+        label={mobile ? undefined : t("Specie")}
+        selected={p.selected}
+        onChange={p.onSelected}
+        seasonal={p.seasonal}
+        date={p.today}
+        onInfo={p.onSpeciesInfo}
+      />
+      <button
+        className="icon-btn info-btn"
+        onClick={() => p.onSpeciesInfo(p.selected[0])}
+        aria-label={t("Scheda della specie")}
+        title={t("Scheda della specie")}
+      >
+        i
+      </button>
+    </div>
+  );
+
+  // su telefono il pannello chiuso nasconde filtri e opzioni: il pulsante per aprirlo pulsa finché non lo si usa
+  const [calling, called] = useCallout("fungoscopio-panel-seen");
+
+  const activeCount = activeFilters(p.filters);
+
+  // su telefono la specie sale nella testata al posto del nome: da chiuso il pannello è alto due righe
+  return (
+    <aside className={`sidebar glass${p.ui.collapsed ? " is-collapsed" : ""}${mobile ? " is-mobile" : ""}`} aria-label={t("Controlli della mappa")}>
+      <header className="brand">
+        <Logo size={mobile ? 30 : 34} />
+        {mobile ? (
+          <>
+            <h1 className="sr-only">Fungoscopio</h1>
+            {speciesPicker}
+          </>
+        ) : (
+          <div className="brand-text">
+            <h1>
+              Fungo<span>scopio</span>
+            </h1>
+            <div className="brand-sub">{p.region.name}</div>
+          </div>
+        )}
+        <div className="panel-actions">
+          <button
+            className={`icon-btn has-cap${mobile && p.ui.collapsed && calling ? " is-calling" : ""}`}
+            onClick={() => {
+              p.onUi({ collapsed: !p.ui.collapsed });
+              if (p.ui.collapsed) called();
+            }}
+            aria-label={p.ui.collapsed ? t("Espandi il pannello") : t("Riduci il pannello")}
+            title={p.ui.collapsed ? t("Espandi") : t("Riduci")}
+          >
+            <Chevron up={!p.ui.collapsed} />
+            <span className="cap">{p.ui.collapsed ? t("Espandi") : t("Riduci")}</span>
+          </button>
+          {!mobile && (
+            <button className="icon-btn" onClick={p.onHide} aria-label={t("Nascondi il pannello")} title={t("Nascondi (H nasconde tutti i pannelli)")}>
+              <EyeOff />
+            </button>
+          )}
+        </div>
+      </header>
+
+      <div className="sidebar-body">
+        {!mobile && speciesPicker}
+
+        <Select
+          label={mobile ? undefined : t("Mappa")}
+          ariaLabel={t("Mappa")}
+          value={p.layerId}
+          options={layerOptions}
+          onChange={(id) => {
+            if (layerById(id).needsWeather && p.weatherState !== "ok") return;
+            p.onLayer(id);
+          }}
+        />
+        {p.ui.collapsed && layer.id === "forest" && <ForestStrip isolate={p.isolate} onIsolate={p.onIsolate} />}
+
+        <div className="detail">
+          <p className="layer-desc">{t(layer.description)}</p>
+          <Legend layer={layer} isolate={p.isolate} onIsolate={p.onIsolate} opacity={p.opacity} />
+          <label className="slider">
+            <span>{t("Opacità")}</span>
+            <input
+              type="range"
+              min={0.2}
+              max={1}
+              step={0.05}
+              value={p.opacity}
+              onChange={(e) => p.onOpacity(Number(e.target.value))}
+              aria-label={t("Opacità del livello")}
+            />
+            <span className="slider-val">{Math.round(p.opacity * 100)}%</span>
+          </label>
+
+          <Section
+            title={t("Filtri")}
+            note={activeCount ? `${activeCount} ${t(activeCount === 1 ? "attivo" : "attivi")}` : undefined}
+            open={p.ui.filtersOpen}
+            onToggle={() => p.onUi({ filtersOpen: !p.ui.filtersOpen })}
+          >
+            <FiltersPanel
+              filters={p.filters}
+              onChange={p.onFilters}
+              indexSource={p.filterIndexSource}
+              weatherReady={p.weatherState === "ok"}
+              stats={p.filterStats}
+              species={p.selected}
+              lowered={p.filterLowered}
+            />
+          </Section>
+
+          <Section title={t("Sovrapposizioni")} open={p.ui.overlaysOpen} onToggle={() => p.onUi({ overlaysOpen: !p.ui.overlaysOpen })}>
+            <Toggle
+              checked={p.showSightings}
+              onChange={p.onShowSightings}
+              label={t("Avvistamenti GBIF")}
+              note={`${p.sightingsCount}`}
+              icon={<i className="sighting-dot" />}
+            />
+            <Toggle
+              checked={p.showZones}
+              onChange={p.onShowZones}
+              label={t("Zone note dei cercatori")}
+              note={`${p.zonesCount}`}
+              icon={<i className="zone-ring" />}
+            />
+          </Section>
+
+          <Section title={t("Vista")} open={p.ui.viewOpen} onToggle={() => p.onUi({ viewOpen: !p.ui.viewOpen })}>
+            <Select label={t("Sfondo")} value={p.basemap} options={basemapOptions} onChange={p.onBasemap} />
+            <Toggle checked={p.terrain3d} onChange={p.onTerrain3d} label={t("Rilievo 3D")} />
+            <Toggle checked={p.columns} onChange={p.onColumns} label={t("Colonne 3D")} />
+          </Section>
+
+          <footer className="sidebar-foot">
+            {p.validation && (
+              <div
+                className="validation"
+                title={t("Quanto l'indice di habitat distingue le celle con avvistamenti GBIF dalle altre celle dello stesso ambiente, bosco o prato (0,5 = come il caso, 1 = perfetto).")}
+              >
+                <span className="validation-auc">
+                  AUC {p.validation.auc.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                </span>
+                <span>{t("verifica dell'habitat su {n} celle con avvistamenti", { n: p.validation.presenceCells })}</span>
+              </div>
+            )}
+            <WeatherStatus state={p.weatherState} error={p.weatherError} time={p.weatherTime} note={p.weatherNote} computing={p.forecastPending} refine={p.weatherRefine} />
+            {p.weatherState === "ok" && <DetailWeather {...p.detail} />}
+            <InstallButton />
+            <p className="fineprint">
+              {t(
+                "Indice sperimentale su {n} celle di bosco e di prato: non garantisce i funghi. Fai controllare il raccolto all'ispettorato micologico ASL.",
+                { n: p.cellCount.toLocaleString(loc) },
+              )}
+            </p>
+          </footer>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+function Section({ title, note, open, onToggle, children }: { title: string; note?: string; open: boolean; onToggle: () => void; children: ReactNode }) {
+  return (
+    <section className={`acc${open ? " is-open" : ""}`}>
+      <button className="acc-head" onClick={onToggle} aria-expanded={open}>
+        <span>
+          {title}
+          {note && <b className="acc-note">{note}</b>}
+        </span>
+        <Chevron up={open} />
+      </button>
+      {open && <div className="acc-body">{children}</div>}
+    </section>
+  );
+}
+
+function WeatherStatus({
+  state,
+  error,
+  time,
+  note,
+  computing,
+  refine,
+}: {
+  state: Props["weatherState"];
+  error?: string;
+  time?: string;
+  note?: string;
+  computing: boolean;
+  refine?: Props["weatherRefine"];
+}) {
+  const { t, loc } = useI18n();
+  if (state === "loading") return <div className="status is-loading">{t("Scarico pioggia e temperature…")}</div>;
+  if (state === "ok" && computing) return <div className="status is-loading">{t("Calcolo la previsione…")}</div>;
+  // lettura generica: discreta, la mappa si usa già; il meteo preciso la sostituisce da solo
+  if (state === "ok" && refine === "busy")
+    return (
+      <div className="status is-loading" title={t("La mappa usa un meteo più generico (un punto ogni 35 km circa) finché arriva quello preciso.")}>
+        {t("Meteo generico, sto affinando…")}
+      </div>
+    );
+  if (state === "ok" && refine === "failed")
+    return (
+      <div className="status is-warn" title={note}>
+        {t("Meteo generico: quello preciso non è arrivato, riprova più tardi.")}
+      </div>
+    );
+  if (state === "ok" && note) return <div className="status is-warn">{note}</div>;
+  if (state === "error")
+    return (
+      <div className="status is-error" title={error}>
+        {t("Meteo non disponibile: mostro solo l'habitat.")}
+      </div>
+    );
+  const d = time ? new Date(time) : null;
+  return (
+    <div className="status is-ok">
+      {t("Meteo Open-Meteo")}
+      {d ? ` · ${d.toLocaleString(loc, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}` : ""}
+    </div>
+  );
+}
+
+/**
+ * Meteo di dettaglio nella zona visualizzata: un tasto, non un aggiornamento automatico a ogni spostamento. Ogni zona
+ * costa chiamate a Open-Meteo e un nuovo calcolo della previsione, e la mappa non deve cambiare mentre si esplora.
+ */
+function DetailWeather({ mode, state, count, onRefine, onReset }: Props["detail"]) {
+  const { t } = useI18n();
+  if (state === "loading") return <div className="status is-loading">{t("Scarico il meteo di dettaglio…")}</div>;
+  if (state === "error")
+    return (
+      <div className="detail-weather">
+        <div className="status is-error">{t("Meteo di dettaglio non disponibile.")}</div>
+        <button className="link-btn" onClick={onRefine} disabled={mode === "far"}>
+          {t("Riprova")}
+        </button>
+      </div>
+    );
+  return (
+    <div className="detail-weather">
+      {mode === "ready" && (
+        <button
+          className="install-btn is-ghost"
+          onClick={onRefine}
+          title={t("Scarica pioggia e temperature con nodi ogni 7 km invece di 10 per la zona che vedi, e ricalcola la previsione lì")}
+        >
+          {t("Meteo di dettaglio in questa zona")}
+        </button>
+      )}
+      {mode === "covered" && <div className="status is-ok">{t("Meteo di dettaglio attivo in questa zona")}</div>}
+      {mode === "far" && <p className="fineprint">{t("Avvicina la mappa per avere il meteo di dettaglio della zona.")}</p>}
+      {count > 0 && (
+        <button className="link-btn" onClick={onReset} title={t("Toglie le zone di dettaglio e torna al meteo di base")}>
+          {count > 1 ? t("Torna al meteo di base ({n} zone)", { n: count }) : t("Torna al meteo di base")}
+        </button>
+      )}
+    </div>
+  );
+}
+
+function Toggle({ checked, onChange, label, note, icon }: { checked: boolean; onChange: (v: boolean) => void; label: string; note?: string; icon?: ReactNode }) {
+  return (
+    <label className="toggle">
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <span className="toggle-track" aria-hidden />
+      <span className="toggle-label">
+        {icon}
+        {label}
+      </span>
+      {note && <span className="toggle-note">{note}</span>}
+    </label>
+  );
+}
+
+/** Classi della Carta dei boschi (prati e "altro" vengono da altre fonti e non sono nella carta). */
+const MAP_FOREST_CLASSES = FOREST_CLASSES.filter((c) => c !== "prateria" && c !== "altro");
+
+/** Stato di un pulsante della legenda dei boschi mentre un gruppo o una classe è isolato. */
+const isolateState = (isolate: number | null, key: number, group?: number) =>
+  isolate === null ? "" : isolate === key || (group !== undefined && isolate === group) ? "is-on" : "is-dim";
+
+/**
+ * La legenda dei boschi a pannello ridotto (sul telefono il pulsante Boschi non apre il pannello): i colori in
+ * una striscia da scorrere, nell'ordine della legenda; un tocco isola il tipo di bosco, il nome intero e gli
+ * alberi sono nel pannello aperto.
+ */
+function ForestStrip({ isolate, onIsolate }: { isolate: number | null; onIsolate: (i: number | null) => void }) {
+  const { t } = useI18n();
+  const classes = FOREST_GROUPS.flatMap((g, gi) => MAP_FOREST_CLASSES.filter((c) => FOREST_INFO[c].group === g.id).map((c) => [c, gi] as const));
+  return (
+    <ul className="forest-strip" aria-label={t("Tipi di bosco")}>
+      {classes.map(([c, gi]) => {
+        const key = isolateKeyOfClass(c);
+        return (
+          <li key={c}>
+            <button
+              className={isolateState(isolate, key, gi)}
+              aria-pressed={isolate === key}
+              title={t(FOREST_INFO[c].trees)}
+              onClick={() => onIsolate(isolate === key ? null : key)}
+            >
+              <i style={{ background: FOREST_INFO[c].color }} />
+              {t(FOREST_INFO[c].label)}
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/**
+ * Legenda della Carta dei boschi: le classi raggruppate come nei filtri, ognuna con gli alberi che la formano
+ * (richiesta: riconoscere castagno, tiglio, frassino…). Un clic isola una classe o un gruppo.
+ */
+function ForestLegend({ isolate, onIsolate }: { isolate: number | null; onIsolate: (i: number | null) => void }) {
+  const { t } = useI18n();
+  const toggle = (key: number) => onIsolate(isolate === key ? null : key);
+  const state = (key: number, group?: number) => isolateState(isolate, key, group);
+  return (
+    <ul className="legend-forest">
+      {FOREST_GROUPS.map((g, gi) => {
+        const classes = MAP_FOREST_CLASSES.filter((c) => FOREST_INFO[c].group === g.id);
+        const many = classes.length > 1;
+        return (
+          <Fragment key={g.id}>
+            {many && (
+              <li className="legend-forest-group">
+                <button className={state(gi)} aria-pressed={isolate === gi} onClick={() => toggle(gi)}>
+                  {t(g.label)}
+                </button>
+              </li>
+            )}
+            {classes.map((c) => {
+              const key = isolateKeyOfClass(c);
+              return (
+                <li key={c} className={many ? "is-indent" : undefined}>
+                  <button className={state(key, many ? gi : undefined)} aria-pressed={isolate === key} onClick={() => toggle(key)}>
+                    <i style={{ background: FOREST_INFO[c].color }} />
+                    <span>
+                      {t(FOREST_INFO[c].label)}
+                      <small>{t(FOREST_INFO[c].trees)}</small>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </Fragment>
+        );
+      })}
+      <li className="legend-hint">
+        <span className="legend-glow" aria-hidden />
+        {t("Le zone schiarite sono quelle di fruttificazione del giorno, più chiare dove la previsione è più alta.")}
+      </li>
+      <li className="legend-hint">{isolate === null ? t("Clicca un bosco o un gruppo per isolarlo") : t("Clicca di nuovo per vederli tutti")}</li>
+    </ul>
+  );
+}
+
+function Legend({
+  layer,
+  isolate,
+  onIsolate,
+  opacity,
+}: {
+  layer: LayerDef;
+  isolate: number | null;
+  onIsolate: (i: number | null) => void;
+  opacity: number;
+}) {
+  const { t } = useI18n();
+  if (layer.id === "forest") return <ForestLegend isolate={isolate} onIsolate={onIsolate} />;
+  if (layer.kind === "categorical") {
+    return (
+      <ul className="legend-cat">
+        {FOREST_GROUPS.map((g, i) => (
+          <li key={g.id}>
+            <button className={isolate === i ? "is-on" : isolate !== null ? "is-dim" : ""} onClick={() => onIsolate(isolate === i ? null : i)}>
+              <i style={{ background: g.color }} />
+              {t(g.label)}
+            </button>
+          </li>
+        ))}
+        <li className="legend-hint">{isolate === null ? t("Clicca una voce per isolarla") : t("Clicca di nuovo per vederle tutte")}</li>
+      </ul>
+    );
+  }
+  const lo = layer.stops[0].value;
+  const hi = layer.stops[layer.stops.length - 1].value;
+  const isIndex = layer.id === "forecast" || layer.id === "habitat";
+  const ticks = isIndex
+    ? [
+        { v: 0.05, t: t("scarsa") },
+        { v: 0.35, t: t("media") },
+        { v: 0.65, t: t("alta") },
+        { v: 0.95, t: t("ottima") },
+      ]
+    : [0, 1 / 3, 2 / 3, 1].map((f) => ({ v: lo + f * (hi - lo), t: layer.format(lo + f * (hi - lo)) }));
+  return (
+    <div className="legend">
+      <div className="legend-bar" style={{ background: layerGradient(layer, opacity) }} />
+      <div className="legend-ticks">
+        {ticks.map((tk, i) => (
+          <span key={i} style={{ left: `${((tk.v - lo) / (hi - lo)) * 100}%` }} className={i === 0 ? "is-first" : i === ticks.length - 1 ? "is-last" : ""}>
+            {tk.t}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function Chevron({ up }: { up: boolean }) {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden style={{ transform: up ? "rotate(180deg)" : undefined }}>
+      <path d="M3 5.5 7 9.5l4-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function EyeOff() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden>
+      <path d="M2 8s2.3-4.5 6-4.5S14 8 14 8s-2.3 4.5-6 4.5S2 8 2 8Z" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="8" cy="8" r="1.9" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M2.5 13.5 13.5 2.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function Eye() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden>
+      <path d="M2 8s2.3-4.5 6-4.5S14 8 14 8s-2.3 4.5-6 4.5S2 8 2 8Z" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="8" cy="8" r="1.9" fill="none" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  );
+}

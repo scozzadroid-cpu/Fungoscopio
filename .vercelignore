@@ -1,0 +1,4 @@
+# la cache della pipeline dati e gli output locali non servono al deploy
+.cache
+node_modules
+.next

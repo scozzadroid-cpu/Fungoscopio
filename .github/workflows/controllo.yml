@@ -1,0 +1,50 @@
+# Controllo giornaliero del sito pubblicato: se qualcosa non risponde il lavoro fallisce e GitHub manda un'email.
+# Gira dopo il riscaldamento del meteo delle 5 UTC (vercel.json); si può lanciare a mano da "Actions".
+name: Controllo del sito
+
+on:
+  schedule:
+    - cron: "30 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  controllo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: https://fungoscopio.vercel.app
+    steps:
+      - name: Pagina, meteo, dati e tessere
+        run: |
+          fail=0
+          check() {
+            code=$(curl -s -o "out.$2" -w "%{http_code}" --max-time 90 "$BASE$1")
+            echo "$1 -> $code"
+            if [ "$code" != "200" ]; then echo "::error::$1 risponde $code"; fail=1; fi
+          }
+          check "/" page
+          check "/api/weather?region=piemonte" weather
+          check "/data/piemonte/cells.json" cells
+          check "/data/piemonte/sightings.json" sightings
+          check "/data/piemonte/zones.json" zones
+          check "/tiles/boschi/index.json" tiles
+          check "/manifest.webmanifest" manifest
+          [ "$fail" = 0 ] || exit 1
+      - name: Contenuto del meteo e dei dati
+        run: |
+          node -e '
+            const fs = require("fs");
+            const w = JSON.parse(fs.readFileSync("out.weather", "utf8"));
+            const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
+            const problems = [];
+            if (!Array.isArray(w.dates) || w.dates.length < 50) problems.push("meteo: giorni mancanti (" + (w.dates?.length ?? 0) + ")");
+            if (w.dates?.[w.todayIndex] !== today) problems.push("meteo: oggi è " + w.dates?.[w.todayIndex] + " invece di " + today);
+            if (!w.nodes?.length || w.precip?.length !== w.nodes.length) problems.push("meteo: nodi incompleti");
+            const c = JSON.parse(fs.readFileSync("out.cells", "utf8"));
+            if (!(c.h3?.length > 20000)) problems.push("celle: " + (c.h3?.length ?? 0));
+            const s = JSON.parse(fs.readFileSync("out.sightings", "utf8"));
+            if (!(s.points?.length > 500)) problems.push("avvistamenti: " + (s.points?.length ?? 0));
+            if (w.degraded) console.log("::warning::meteo di riserva: " + w.degraded);
+            if (problems.length) { for (const p of problems) console.log("::error::" + p); process.exit(1); }
+            console.log("meteo del " + w.generatedAt + ", " + w.nodes.length + " nodi, " + c.h3.length + " celle, " + s.points.length + " avvistamenti: tutto a posto");
+          '

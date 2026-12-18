@@ -1,0 +1,123 @@
+# Sviluppo
+
+Struttura del codice, pipeline dei dati e come estendere Fungoscopio. Il modello è descritto in
+[METODO.md](METODO.md).
+
+Next.js 16 (App Router, Turbopack), React 19, TypeScript, MapLibre GL 5, h3-js. Questa versione di Next.js cambia
+diverse API rispetto alle precedenti: prima di scrivere codice Next conviene leggere la guida in
+`node_modules/next/dist/docs/`.
+
+## Lingue
+
+I testi sono in italiano. Il tasto lingua (IT/PI/EN) usa `lib/i18n.tsx`: la chiave è il testo italiano, `t("...")`
+lo traduce se la voce c'è nel dizionario `DICT`, altrimenti resta in italiano; `{nome}` sono segnaposto
+(`t("... {n} ...", { n })`). Numeri e date seguono `loc` dal contesto (`it-IT` o `en-GB`). Sono tradotti barra,
+pannello, filtri, linea del tempo, livelli, legende, tour e suggerimenti; restano in italiano schede delle specie,
+guide, falsi amici e carte d'identità. Le voci piemontesi vanno ancora controllate da chi parla piemontese.
+
+## File principali
+
+| File | Ruolo |
+|---|---|
+| `components/App.tsx` | stato dell'app: specie scelte, livello, giorno, filtri, caricamento di celle e meteo, Carta dei boschi, schede aperte |
+| `components/MapView.tsx` | mappa MapLibre: celle H3 colorate via feature-state `v`, Carta dei boschi (raster), zone, avvistamenti, selezione |
+| `components/Sidebar.tsx` | pannello: specie, livello, legende (anche `ForestLegend` e `ForestStrip` a pannello ridotto), filtri, opzioni |
+| `components/Toolbar.tsx` | barra in alto e pulsanti laterali su telefono (Solo mappa, guide, Boschi, schermo intero), questi con il nome piccolissimo sotto l'icona (`.cap`, 8 px). Su computer la barra ha l'etichetta intera e, dove non entra, lo stesso nome piccolo (9 px) a gradini con i container query di `globals.css` (soglie = larghezze misurate: 998, 918, 724, 683 px; sotto 385 px solo icone): da rimisurare se cambiano pulsanti o testi |
+| `components/Tour.tsx` | tour guidato (6 passi, `STEPS`): al primo avvio dopo l'avviso del micologo, rivedibile da "Come funziona". Da aggiornare quando cambiano pulsanti o funzioni, anche la frase "In sei passi" e le voci in `lib/i18n.tsx` |
+| `components/Tips.tsx` | suggerimenti a scomparsa ("Lo sapevi?", lista `TIPS`): il primo 45 s dopo che la mappa è libera, poi ogni 4 minuti, al massimo 3 a visita, 12 s ciascuno; mai sopra avviso, tour, schede o ricerca. Ricorda in `localStorage["fungoscopio-tips"]` il prossimo da mostrare, o `off` |
+| `components/forestTiles.ts` | protocollo `boschi://`: decodifica le tessere della Carta dei boschi e le colora con `FOREST_INFO` |
+| `components/*Sheet.tsx` | pagine a schermo: specie, falsi amici, funghi tossici, come cercarli (con i tartufi), come funziona, zona |
+| `components/LookalikesSheet.tsx` | Falsi amici in tre viste: coppie a confronto (con le prove in ordine), le prove sul campo (`FieldTestsView`), la chiave passo passo (`IdKeyView`); link diretti `#falsi-amici`, `#prove`, `#chiave` |
+| `components/IdCardView.tsx`, `components/TestIcon.tsx` | carta d'identità di un fungo (scheda specie, funghi tossici, chiave) e icone delle prove |
+| `lib/species.ts` | le 71 specie: scheda, sosia, parametri del modello (`SpeciesModel`), gruppi; `includes` (specie unite in una voce), `fewSightings` (pochi avvistamenti) e `manualPick` (mai spuntata da sola) |
+| `lib/model.ts` | motore: habitat, interpolazione del meteo sulle celle, serie meteo, indice di fruttificazione |
+| `lib/forecast.worker.ts` | calcolo della previsione in un Web Worker, con risultati parziali |
+| `lib/forest.ts` | classi e gruppi forestali con colori e alberi |
+| `lib/layers.ts` | livelli della mappa e loro scale di colore |
+| `lib/edibility.ts` | commestibilità, sindromi, contrassegni (teschio, cappello da mago, triangolo) |
+| `lib/toxins.ts` + `components/ToxinView.tsx` | le sostanze tossiche e psicoattive spiegate (cosa fanno, cottura, tempi, cure); `toxinsOf()` le ricava da sindrome, slug e "tossico da crudo". Mostrate nella scheda specie (`ToxicityPanel` con `slug`), in ogni scheda dei tossici e nella sezione "Le sostanze" |
+| `lib/toxic.ts` | schede della pagina dei velenosi (prevalgono sulla scheda della specie con lo stesso slug) |
+| `lib/lookalikes.ts` + `lib/lookalike-photos.json` | 62 coppie dei falsi amici, ognuna con le prove in ordine (`tests`, la prima è la più decisiva) e le insidie (`traps`); foto con autore e licenza, `lookalikePhoto()` per i sosia delle schede |
+| `lib/fieldtests.ts` | le prove sul campo: come si fanno, con le fonti; prove popolari che non funzionano; cosa fare se si sta male |
+| `lib/idcards.ts` + `lib/idcards-data.ts` | carte d'identità di 87 funghi (specie della mappa e sosia): caratteri in parole (`text`) e valori per la chiave (`key`) |
+| `lib/idkey.ts` | chiave passo passo: domande, filtro prudente (un carattere che manca non esclude il fungo), avvisi che scattano con certe risposte |
+| `lib/filters.ts`, `lib/selection.ts` | filtri della mappa (con `autoLower`: se la probabilità minima è ancora su Alta e quel giorno passano meno di `MIN_SHOWN_CELLS` celle, `App.tsx` usa Media senza toccare lo stato, e il pannello lo dice); specie spuntate in automatico (commestibili di stagione senza sosia mortali) |
+| `lib/weatherFallback.ts` | copie di riserva del meteo (server e browser) riallineate a oggi |
+| `lib/validation.ts` | AUC presenza/sfondo dell'habitat sugli avvistamenti GBIF |
+| `app/api/weather/route.ts` | meteo da Open-Meteo per i nodi della griglia, con riserve e cache, e lettura generica con `?quick=1`; lo scarico vero sta in `lib/openmeteo.ts` |
+| `app/api/weather/zone/route.ts`, `lib/zoneWeather.ts` | meteo di dettaglio della zona visualizzata: nodi a metà passo (~7 km) sul reticolo della griglia di base, al massimo 150 per zona; `zoneGrid` sceglie la zona dalla vista, `refineWeather` la sovrappone al meteo di base per data |
+| `app/api/maps-link/route.ts` | apre i link corti di Google Maps (solo maps.app.goo.gl e goo.gl/maps) e restituisce il link lungo con le coordinate |
+| `lib/places.ts` | ricerca dei luoghi (Photon, riserva GeoNames), coordinate e link di Google Maps incollati, celle intorno al luogo, parcheggio e bordo strada più vicini a un punto |
+| `components/CarAccess.tsx` | nella scheda della zona: in auto al parcheggio più vicino al punto toccato (o al bordo strada, se fa risparmiare almeno 400 m), a piedi fino al punto, punto esatto; distanze in linea d'aria |
+| `app/layout.tsx` | intestazione, cattura precoce di `beforeinstallprompt`, Vercel Analytics |
+| `public/sw.js` | service worker: dati e tessere stale-while-revalidate, meteo rete-prima con copia offline |
+| `scripts/` | dati generati in locale e versionati (vedi sotto) |
+
+## Flusso dei dati
+
+Generati in locale e versionati (il deploy non li rigenera):
+
+- `scripts/build-region.mjs piemonte` + `scripts/regions/piemonte.mjs` → `public/data/piemonte/cells.json` (25.451
+  celle H3 risoluzione 8: quota, pendenza, esposizione, pH, classe forestale, copertura, prato) e
+  `data/piemonte/weather-nodes.json` (griglia meteo 0,125°). Download in `.cache/` (fuori da git).
+- `scripts/fetch-sightings.mjs piemonte` → `public/data/piemonte/sightings.json` (GBIF, chiavi in `TAXA`; una voce può
+  essere `{ key, verbatim }` per riprendere i record che GBIF ha messo nel genere perché non conosce il nome, come "Collybia nuda" di iNaturalist).
+- `scripts/build-parking.mjs piemonte` → `public/data/piemonte/parking.json` (24.379 parcheggi pubblici di OpenStreetMap,
+  [lat×10⁴, lon×10⁴, bit]; bit 1 sosta lungo la strada, bit 2 a pagamento). Overpass: overpass-api.de è spesso pieno,
+  lo script prova anche maps.mail.ru e private.coffee. Il bordo strada invece si chiede a OSRM (*nearest*) dal browser.
+- `scripts/make-forest-tiles.mjs` → `public/tiles/boschi/{z}/{x}/{y}.png` (z5–11, pixel = indice classe + 1) dalla
+  Carta forestale 2025 a 40 m in `.cache/piemonte/cf2025_40m.bin`.
+- `scripts/make-thumbs.mjs` → miniature `public/img/sosia/mini/<slug>.jpg` dalle foto di `lookalike-photos.json`.
+
+Nel browser: `cells.json` → `prepareCells`; `/api/weather` → `interpolateWeather` (bilineare, correzione per quota
+ed esposizione) → worker → `speciesForecast` per specie (cache per meteo) → massimo sulle specie → `MapView`.
+
+Meteo (`/api/weather`): storico di 60 giorni dalla Historical Forecast API, previsione di 8 giorni dalla Forecast API
+(cache 6 ore); `models=italia_meteo_arpae_icon_2i,best_match` fusi valore per valore. Lo storico va a gruppi di 20
+nodi (4 richieste alla volta) e a blocchi di 14 giorni fissi sul calendario: i blocchi chiusi restano in cache una
+settimana, quello in corso 24 ore, così ogni mattina si scarica solo l'ultimo blocco. Ogni gruppo ha la sua riserva:
+senza ICON-2I, poi dall'API di previsione; se manca la previsione, l'ultima copia buona (avviso `degraded`). Sul 429
+di Open-Meteo (limite al minuto, o troppe richieste insieme) si aspetta 20 s.
+Lettura generica (`/api/weather?quick=1`, `loadQuickWeather`): griglia a passo triplo (~35 km, 54 nodi), tutti i 68
+giorni in una richiesta all'API di previsione, cache 3 ore. Il browser chiede il meteo preciso; se non arriva entro
+1,5 s chiede anche quello generico, disegna la mappa con quello e lo sostituisce col preciso appena arriva (riprova
+fino a 5 volte, ogni 15–75 s). La previsione già calcolata resta sulla mappa durante il ricalcolo (`useForecast`,
+famiglia = stessa finestra di giorni) e il pannello dice "Meteo generico, sto affinando…". La copia generica non si
+salva nel browser e non abilita il meteo di dettaglio. Il lavoro programmato di Vercel (`vercel.json`, 5:00 UTC) richiama la route ogni mattina per
+riempire le cache. Non aggiungere `dynamic = "force-dynamic"`: disattiva la cache delle fetch.
+
+Meteo di dettaglio: nel pannello, sotto lo stato del meteo, un tasto "Meteo di dettaglio in questa
+zona" (da zoom 9) scarica `/api/weather/zone` per la vista, con nodi doppi, e ricalcola la previsione. Scelto il tasto al posto
+dell'aggiornamento automatico a ogni spostamento: ogni zona costa chiamate a Open-Meteo (60 giorni di storico per nodo) e un nuovo
+calcolo, e la mappa non deve cambiare mentre si esplora. Le zone (fino a 6) si sommano, hanno il contorno tratteggiato sulla
+mappa e si tolgono con "Torna al meteo di base"; la previsione di prima resta visibile finché arriva la nuova
+(`useForecast`, parametro `family`). L'indirizzo è sempre sul reticolo, quindi viste uguali condividono la cache.
+
+## Aggiungere una specie
+
+1. Voce in `SPECIES` (`lib/species.ts`) nel gruppo giusto: scheda, sosia (campo `photo` se il nome del sosia non
+   è un nome scientifico con foto), `model`. Partire da una specie simile già tarata.
+2. Chiavi GBIF in `TAXA` (`scripts/fetch-sightings.mjs`), poi `node scripts/fetch-sightings.mjs piemonte`.
+3. Carta d'identità in `lib/idcards-data.ts` con lo stesso id: nei valori di `key` tutti gli stati che si possono vedere
+   (giovane, vecchio, bagnato), perché escludere per errore un fungo mortale è peggio che tenerne uno di troppo.
+4. Foto: voci in `lib/lookalike-photos.json` con chiave = id della specie ("insieme" e "sotto", 1000 px, licenza
+   libera, autore e pagina del file), file in `public/img/sosia/`, poi `node scripts/make-thumbs.mjs`.
+5. Se è tossica e c'è già una scheda in `lib/toxic.ts`, tenerle coerenti. Sindromi nuove in `lib/edibility.ts`.
+6. Controllare l'AUC e la mappa (estensione per quota) prima di pubblicare.
+
+Una coppia nuova dei falsi amici vuole foto e carta d'identità per tutti e due i funghi, almeno una prova `decisiva` e
+le insidie. Un sosia mortale in una coppia toglie la specie buona da quelle spuntate da sole (`deadlyLookalikes`).
+
+## Aggiungere una regione
+
+Creare `scripts/regions/<regione>.mjs` sul modello di quello del Piemonte (`loadForest`, `loadPh`, griglia meteo,
+fonti), registrare la regione in `lib/regions.ts` e nella route meteo, poi lanciare `npm run data:region <regione>`.
+
+## Controlli
+
+- Tipi: `npx tsc --noEmit`.
+- Prove nel browser (per esempio con puppeteer-core): prima del caricamento impostare
+  `localStorage["fungoscopio-tour"]="done"` e, per schermate senza suggerimenti, `localStorage["fungoscopio-tips"]="off"`.
+- Controllo giornaliero del sito pubblicato: `.github/workflows/controllo.yml` alle 6:30 UTC verifica pagina, meteo di
+  oggi e dati; si lancia anche a mano da "Actions".
+- Il lavoro programmato in `vercel.json` (5:00 UTC) richiama la route del meteo ogni mattina per riempire le cache.

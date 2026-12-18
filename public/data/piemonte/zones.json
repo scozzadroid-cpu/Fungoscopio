@@ -1,0 +1,1003 @@
+{
+ "generatedAt": "2026-10-22",
+ "note": "Zone citate da riviste di settore, stampa locale, siti di parchi e Unioni Montane. Coordinate del centro abitato principale. Affidabilità: alta = più fonti sulla specie, almeno una specialistica o un ritrovamento documentato; media = una fonte attendibile sulla specie, oppure più episodi che documentano una raccolta intensa; bassa = fonte unica, debole o generica.",
+ "zones": [
+  {
+   "id": 0,
+   "name": "Alta Valle Tanaro (Garessio, Ormea, Viozene, Bagnasco)",
+   "province": "CN",
+   "lat": 44.204,
+   "lon": 8.016,
+   "forest": "castagneto, faggeta, bosco misto",
+   "altitude": "500-1500 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "ago-ott (stima)",
+   "notes": "Castagneti e faggete citati come habitat 'dai porcini all'ovulo reale'. Libero (8/9/2026) mette Ormea e Viozene tra le zone più produttive della stagione 2026. La parte alta ricade nel Parco Marguareis (Alta Valle Pesio e Tanaro): raccolta consentita con il titolo regionale.",
+   "source": "https://laguida.it/2023/12/26/prodotti-e-piatti-della-valle-tanaro",
+   "restricted": false,
+   "reliability": "alta"
+  },
+  {
+   "id": 1,
+   "name": "Val Casotto / Valle Mongia (Pamparato, Viola)",
+   "province": "CN",
+   "lat": 44.277,
+   "lon": 7.913,
+   "forest": "castagneto (oltre il 60% in Val Mongia), faggeta in quota, roverella in basso",
+   "altitude": "600-1750 m",
+   "species": [
+    "porcini"
+   ],
+   "months": "mag-lug, set",
+   "notes": "Val Casotto indicata come zona ricca e poco battuta. Nei castagneti di Viola il periodo migliore va da metà maggio a metà luglio, poi riprende verso il 7-8 settembre (fonte commerciale any-ways.com, ANEDDOTICO). Unione Montana Mongia-Cevetta-Langa Cebana-Alta Bormida: titolo annuale per residenti 20 euro, valido solo nell'Unione. Vietati i castagneti da frutto.",
+   "source": "https://siviaggia.it/idee-di-viaggio/raccolta-funghi-italia-luoghi/485337/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 2,
+   "name": "Monregalese: Frabosa Soprana / Prato Nevoso (valli Ellero, Corsaglia e Maudagna)",
+   "province": "CN",
+   "lat": 44.288,
+   "lon": 7.807,
+   "forest": "abetina (Prato Nevoso), castagneto in bassa e media Val Corsaglia",
+   "altitude": "900-1600 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "set (stima)",
+   "notes": "ANEDDOTICO: porcino da 1,4 kg trovato nell'abetina di Prato Nevoso (set 2026), segnalato da un lettore; dato dal solo snippet di ricerca. Stagione 2026 descritta come 'non particolarmente straordinaria'. Ottobre 2026: porcini 'gemelli' oltre 1,6 kg in Val Maudagna (cuneodice). 2022: porcini da 1,2 e 1,1 kg a Lurisia (Valle Ellero).",
+   "source": "https://www.unionemonregalese.it/news/territorio/317989/funghi-in-mostra-ma-anche-esemplari-da-scovare-sul-campo.html",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 3,
+   "name": "Valle Pesio (Chiusa di Pesio, Certosa, Pian delle Gorre)",
+   "province": "CN",
+   "lat": 44.323,
+   "lon": 7.677,
+   "forest": "faggeta, abete bianco",
+   "altitude": "800-1800 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "lug-nov (picco di cercatori da fine set a nov)",
+   "notes": "Parco del Marguareis: serve il titolo regionale, massimo 3 kg al giorno, vietati rastrelli e sacchetti di plastica. Titoli giornalieri e settimanali in vendita a Chiusa, Vigna, San Bartolomeo, Certosa e al Rifugio Pian delle Gorre. MyBoletus cita la valle per il B. pinophilus estivo.",
+   "source": "https://www.areeprotettealpimarittime.it/news/4231/tempo-di-funghi",
+   "restricted": false,
+   "reliability": "alta"
+  },
+  {
+   "id": 4,
+   "name": "Valle Gesso / Valle Vermenagna (Valdieri, Entracque, Vernante-Palanfrè)",
+   "province": "CN",
+   "lat": 44.277,
+   "lon": 7.397,
+   "forest": "faggeta (circa 80% dei boschi del parco), abete bianco, lariceto rado",
+   "altitude": "800-1800 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "lug-ott (stima)",
+   "notes": "Parco Alpi Marittime: raccolta con titolo e limite di 3 kg. Permessi in vendita a Valdieri, Entracque e Terme di Valdieri. Palanfrè è una riserva (bosco bandito dal 1979): verificare le regole prima di raccogliere.",
+   "source": "https://www.cuneodice.it/varie/cuneo-e-valli/tempo-di-raccolta-funghi-ecco-tutto-quello-che-c-e-da-sapere_125739.html",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 5,
+   "name": "Valle Stura e Valle Grana (Demonte, Vinadio, Pradleves)",
+   "province": "CN",
+   "lat": 44.316,
+   "lon": 7.297,
+   "forest": "bosco misto alpino: faggete e abetine in basso, lariceti in alto (stima)",
+   "altitude": "900-1800 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "lug-ott",
+   "notes": "MyBoletus cita la Val Grana e la Valle Stura tra le preferite dei raccoglitori esperti. Unione Montana Valle Stura 2026: titoli da 5, 10, 30, 60 e 90 euro via PiemontePAY, raccolta consentita tutti i giorni, minori di 14 anni gratis se accompagnati. Pradleves (Val Grana) si trova a circa 44.419, 7.283.",
+   "source": "https://myboletus.com/it/regioni/piemonte/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 6,
+   "name": "Valle Maira (Dronero, Stroppo)",
+   "province": "CN",
+   "lat": 44.466,
+   "lon": 7.366,
+   "forest": "boschi di bassa e media montagna, castagno e faggio (stima)",
+   "altitude": "600-1500 m (stima)",
+   "species": [
+    "porcini",
+    "giallarelle"
+   ],
+   "months": "set-ott",
+   "notes": "Porcino da 2,2 kg nei boschi di Dronero (5/10/2026). La zona attira cercatori da fuori provincia. invalmaira.it elenca il finferlo tra le specie della valle. In passato si sono persi dei cercatori: prudenza.",
+   "source": "https://www.targatocn.it/2026/10/05/leggi-notizia/argomenti/curiosita-11/articolo/un-porcino-da-oltre-due-chili-nei-boschi-di-dronero.html",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 7,
+   "name": "Valle Varaita (Sampeyre, media valle, Bosco dell'Alevè)",
+   "province": "CN",
+   "lat": 44.579,
+   "lon": 7.188,
+   "forest": "conifere e latifoglie; lariceto e cembreta in quota (stima)",
+   "altitude": "1000-1800 m (porcino record a circa 1600 m)",
+   "species": [
+    "porcini"
+   ],
+   "months": "ago-ott (stima)",
+   "notes": "ANEDDOTICO: B. edulis da 1,9 kg (set 2025) in una zona molto soleggiata e lontana dai faggi. Il cercatore si era fermato dopo aver visto delle Amanita muscaria, usate come 'spia'. L'Unione Montana vendeva ai residenti il titolo annuale a 20 euro (dato 2015, da verificare). Cartelli: vietata la raccolta in castagneti da frutto, giardini e fondi chiusi.",
+   "source": "https://www.targatocn.it/2025/09/24/leggi-notizia/argomenti/targato-curiosita/articolo/valle-varaita-ritrovato-un-porcino-da-record-di-19-chili.html",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 8,
+   "name": "Valle Po (Paesana, Crissolo)",
+   "province": "CN",
+   "lat": 44.684,
+   "lon": 7.274,
+   "forest": "castagneto sotto i 1000 m, conifere più in alto (stima)",
+   "altitude": "600-1800 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "ago-ott",
+   "notes": "ANEDDOTICO: porcino da 1,275 kg nei boschi sopra Paesana; gli esperti consigliano la seconda metà di agosto. Dato dal solo snippet (la pagina risponde 403), anno non verificato.",
+   "source": "https://www.montagna.tv/49616/fungo-porcino-di-oltre-un-chilo-trovato-nella-valle-del-po/amp/",
+   "restricted": false,
+   "reliability": "bassa"
+  },
+  {
+   "id": 9,
+   "name": "Ceva / Langa Cebana",
+   "province": "CN",
+   "lat": 44.386,
+   "lon": 8.03,
+   "forest": "castagneti e boschi del Cebano (stima)",
+   "altitude": "400-900 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "set (stima)",
+   "notes": "Sede della storica Mostra del Fungo del Gruppo Micologico Cebano (65ª edizione, 19-20/9/2026), con esemplari 'dai boschi del Cebano'. La fonte non nomina espressamente i porcini. PSA: segnalati cinghiali positivi a Saliceto (set 2026) e Camerana (ott 2026); verificare se il comune è in zona di restrizione. Unione Valli Mongia, Cevetta, Langa Cebana e Alta Valle Bormida 2026: residenti 20 euro l'anno, voucher da 5 e 10 euro negli esercizi convenzionati; vietati i castagneti da frutto pascolati o sfalciati e i fondi chiusi.",
+   "source": "https://www.gruppomicologicocebano.it/la-mostra-del-fungo/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 10,
+   "name": "Valli di Lanzo (Ceres, Viù, Usseglio, Balme, Val Grande di Lanzo)",
+   "province": "TO",
+   "lat": 45.313,
+   "lon": 7.39,
+   "forest": "castagneto, faggeta, lariceto (stima)",
+   "altitude": "700-1600 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "lug-ott (stima)",
+   "notes": "Funghi Magazine (3/7/2026): nascite 'in rapida crescita' nelle Valli di Lanzo e nel Canavese occidentale. Area protetta 'Ponte del Diavolo e Stura di Lanzo': raccolta non consentita (tabella regionale 2014). Settembre 2026: cercatore caduto nei boschi sopra Balmavenera (Chialamberto).",
+   "source": "https://funghimagazine.it/aggiornamento-nascite-funghi-03-07-2026/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 11,
+   "name": "Val Sangone (Giaveno, Coazze)",
+   "province": "TO",
+   "lat": 45.042,
+   "lon": 7.352,
+   "forest": "castagneto, faggeta (stima)",
+   "altitude": "500-1300 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "ago-ott",
+   "notes": "Primi porcini segnalati il 31/8/2026. L'Unione Montana Val Sangone offre il controllo gratuito dei funghi raccolti. A Giaveno in ottobre si tiene 'Fungo in Festa'. Fungo in Festa 2026 (1-11/10) è la prima edizione come Fiera Nazionale. Fungometro del 18/10/2026: porcini 'ancora abbastanza scarsi'.",
+   "source": "https://www.lagendanews.com/stagione-dei-funghi-in-val-sangone-trovati-i-primi-porcini-dellanno/",
+   "restricted": false,
+   "reliability": "alta"
+  },
+  {
+   "id": 12,
+   "name": "Alta Val di Susa (Oulx, Bardonecchia, Salbertrand)",
+   "province": "TO",
+   "lat": 45.033,
+   "lon": 6.833,
+   "forest": "lariceto, abetina, pineta di pino silvestre",
+   "altitude": "1000-1900 m (stima)",
+   "species": [
+    "porcini",
+    "giallarelle"
+   ],
+   "months": "lug-set (stima)",
+   "notes": "MyBoletus cita porcini e finferli nel Gran Bosco di Salbertrand, ma lì la raccolta è VIETATA, salvo i titolari di uso civico (tabella regionale 2014; lagendanews 2026). Unione Montana Valle Susa: residenti 20 euro l'anno invece di 30. Zona in genere più secca delle Valli di Lanzo (Funghi Magazine).",
+   "source": "https://funghimagazine.it/aggiornamento-nascite-funghi-03-07-2026/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 13,
+   "name": "Val Chisone e Germanasca (Perrero, Fenestrelle, Pragelato)",
+   "province": "TO",
+   "lat": 44.938,
+   "lon": 7.115,
+   "forest": "castagneto e pineta in basso, lariceti in alta valle",
+   "altitude": "700-1200 m per il porcino rosso primaverile; più in alto d'estate",
+   "species": [
+    "porcini"
+   ],
+   "months": "mag-giu; ago-ott",
+   "notes": "Con la Val Pellice è 'apripista' per il B. pinophilus a maggio. Parco Val Troncea (Pragelato): raccolta VIETATA. Orsiera-Rocciavrè: raccolta limitata ai residenti (tabella regionale 2014, da verificare). Unione Montana Valli Chisone e Germanasca: residenti 20 euro l'anno.",
+   "source": "https://funghimagazine.it/aggiornamento-funghi-maggio-2020-al-via-la-stagione-dei-funghi-porcini-ma-attenti-al-coronavirus/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 14,
+   "name": "Val Pellice (Torre Pellice, Villar Pellice, Bobbio Pellice)",
+   "province": "TO",
+   "lat": 44.82,
+   "lon": 7.223,
+   "forest": "castagneto, pineta (stima)",
+   "altitude": "700-1200 m",
+   "species": [
+    "porcini"
+   ],
+   "months": "mag-giu; set-ott (stima)",
+   "notes": "Nel Pinerolese e nelle Valli Valdesi il B. pinophilus compare 'già da inizio maggio'.",
+   "source": "https://funghimagazine.it/aggiornamento-funghi-maggio-2020-al-via-la-stagione-dei-funghi-porcini-ma-attenti-al-coronavirus/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 15,
+   "name": "Oasi Zegna / Bielmonte / alta Valle Sessera (Trivero-Valdilana)",
+   "province": "BI",
+   "lat": 45.671,
+   "lon": 8.162,
+   "forest": "faggeta, abetina, tappeti di muschio",
+   "altitude": "1000-1500 m (stima)",
+   "species": [
+    "porcini",
+    "giallarelle"
+   ],
+   "months": "lug-ott",
+   "notes": "Porcini estivi nelle 'faggete dell'alto Biellese' (Funghi Magazine, luglio 2024). Il Gruppo Micologico Biellese organizza uscite da Bocchetto Sessera; durante le uscite guidate non si raccoglie senza titolo. biellaclub: foto di B. edulis alla Panoramica Zegna (2011, 2014) e in Val Sessera (2012), di C. cibarius in Val Sessera (2008).",
+   "source": "https://funghimagazine.it/aggiornamento-funghi-25-07-2024/",
+   "restricted": false,
+   "reliability": "alta"
+  },
+  {
+   "id": 16,
+   "name": "Valle Elvo / Serra (Graglia, Sordevolo, Pollone, Andrate)",
+   "province": "BI",
+   "lat": 45.559,
+   "lon": 7.978,
+   "forest": "castagneto, faggeta (stima)",
+   "altitude": "600-1200 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "giu; set-nov",
+   "notes": "ANEDDOTICO: porcini trovati a giugno (2018). Funghi Magazine segnala il porcino rosso sulle colline fino al Mombarone di Graglia, con picco a fine autunno. Riserva della Bessa e Brich di Zumaglia: raccolta non consentita, salvo residenti e proprietari (tabella 2014). Versante canavese (Andrate, TO): Funghi Magazine pubblica le nascite per 'Andrate, alta Serra d'Ivrea e Mombarone'.",
+   "source": "https://laprovinciadibiella.it/attualita/cerca-funghi-nei-boschi-biellesi-cosa-simbatte/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 17,
+   "name": "Alta Valsesia (Alagna, Riva Valdobbia, Rima, Carcoforo)",
+   "province": "VC",
+   "lat": 45.854,
+   "lon": 7.937,
+   "forest": "faggio e abete bianco, abetina, lariceto",
+   "altitude": "1000-1800 m (stima)",
+   "species": [
+    "porcini",
+    "giallarelle"
+   ],
+   "months": "lug-ott",
+   "notes": "Il sito di Alagna cita porcini e finferli e il titolo giornaliero dell'Unione Montana. Parco Alta Valsesia: raccolta consentita con il titolo. MyBoletus cita l'anello di Rima (lariceti) per porcini e finferli.",
+   "source": "https://www.alagna.it/en/summer/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 18,
+   "name": "Media e bassa Valsesia (Varallo, Val Mastallone, Scopello, Piode, Rassa)",
+   "province": "VC",
+   "lat": 45.814,
+   "lon": 8.258,
+   "forest": "castagneto, faggeta (stima)",
+   "altitude": "500-1200 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "mag-giu; ott-nov",
+   "notes": "Il porcino rosso è 'più frequente lungo la bassa Valsesia'; intorno a Scopello è presente ma non abbondante. MyBoletus cita anche la Val Mastallone (Cervatto-Torno-Roj). Sacro Monte di Varallo: raccolta con titolo. Valsesia centrale (Campertogno, Alpe di Meggiana sopra Piode, boschi di Rassa): molti soccorsi a cercatori nel 2022-2026; stagione 2026 'particolarmente ricca di miceti' (notiziaoggi, 21/9/2026).",
+   "source": "https://funghimagazine.it/boletus-pinophilus-pinicola-il-porcino-rosso/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 19,
+   "name": "Val Vigezzo (Santa Maria Maggiore, Druogno, Craveggia)",
+   "province": "VCO",
+   "lat": 46.133,
+   "lon": 8.467,
+   "forest": "faggeta, pineta, lariceto (stima)",
+   "altitude": "900-1800 m (stima)",
+   "species": [
+    "porcini",
+    "giallarelle"
+   ],
+   "months": "lug-ott",
+   "notes": "Funghi Magazine (luglio 2026): nel triangolo ossolano 'soprattutto Finferli e Porcini' sulle montagne verso il confine, non nei fondovalle. Settembre 2026: cercatori dispersi o morti all'Alpe Campra, ad Arvogno e all'Alpe Blitz (ossolanews). Titolo unico delle Unioni Montane VCO.",
+   "source": "https://funghimagazine.it/aggiornamento-nascite-funghi-03-07-2026/",
+   "restricted": false,
+   "reliability": "alta"
+  },
+  {
+   "id": 20,
+   "name": "Valle Anzasca (Bannio Anzino, Macugnaga)",
+   "province": "VCO",
+   "lat": 45.985,
+   "lon": 8.146,
+   "forest": "castagneto, faggeta, lariceto (stima)",
+   "altitude": "700-1600 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "ago-set",
+   "notes": "A Bannio Anzino si tiene la Sagra del Fungo Porcino con mostra micologica (fine agosto-inizio settembre). Nel 2025 ci sono state cadute di cercatori.",
+   "source": "https://www.distrettolaghi.it/it/eventi/bannio-anzino-sagra-fungo-porcino",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 21,
+   "name": "Alta Ossola: Antigorio, Formazza, Devero (Baceno, Formazza)",
+   "province": "VCO",
+   "lat": 46.267,
+   "lon": 8.317,
+   "forest": "faggeta, abetina, boschi misti d'alta montagna",
+   "altitude": "1000-1800 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "lug-ott",
+   "notes": "Porcini rossi a chiazze nell'alto Ossola a luglio. Parco Veglia-Devero e Alta Valle Antrona: raccolta consentita con il titolo (tabella 2014). Regolamento VCO: per i titolari di uso civico nessun titolo e nessun limite sul proprio comune.",
+   "source": "https://funghimagazine.it/i-funghi-di-luglio/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 22,
+   "name": "Mottarone (Armeno NO, Stresa VCO)",
+   "province": "NO",
+   "lat": 45.88,
+   "lon": 8.45,
+   "forest": "faggeta, rimboschimenti di conifere (stima)",
+   "altitude": "800-1490 m",
+   "species": [
+    "porcini"
+   ],
+   "months": "ago-ott (stima)",
+   "notes": "Settembre 2020: due uomini intossicati da Amanita muscaria raccolta sulla vetta insieme a porcini. Forum funghiitaliani (2009): porcini del Mottarone identificati come B. edulis e B. aestivalis. La strada sommitale è a pedaggio. Controlli gratuiti all'ASL VCO. L'Unione Montana Cusio Mottarone è quella del VCO che nel 2023 ha incassato di più dal tesserino (34.221 euro).",
+   "source": "https://www.verbanonews.it/ambiente/2020/09/21/funghi-nel-vco-cinque-intossicati-in-una-settimana/916004/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 23,
+   "name": "Parco Nazionale Val Grande (Cossogno, Malesco, Premosello)",
+   "province": "VCO",
+   "lat": 45.964,
+   "lon": 8.509,
+   "forest": "faggeta, castagneto (stima)",
+   "altitude": "n.d.",
+   "species": [
+    "porcini"
+   ],
+   "months": "n.d.",
+   "notes": "ACCESSO LIMITATO: 'solo i residenti e i proprietari dei terreni possono raccogliere funghi'. Vietato nelle riserve integrale e orientata. Presenza dei porcini non verificata: la voce serve come area da escludere o da segnalare sulla mappa.",
+   "source": "https://www.parcovalgrande.it/pagina.php?id=31",
+   "restricted": true,
+   "reliability": "bassa"
+  },
+  {
+   "id": 24,
+   "name": "Alta Val Borbera (Cabella Ligure, Carrega Ligure, Cartasegna - faggete dei Crosi)",
+   "province": "AL",
+   "lat": 44.675,
+   "lon": 9.097,
+   "forest": "roverella e cerro in basso, castagneto, faggeta in quota",
+   "altitude": "440-1690 m",
+   "species": [
+    "porcini",
+    "giallarelle"
+   ],
+   "months": "giu-nov (stima)",
+   "notes": "Porcini e finferli citati per Val Borbera e Val Lemme (2016). Il Parco Alta Val Borbera ha organizzato uscite micologiche da Cartasegna alle faggete dei Crosi. Raccolta con titolo. Zona PSA: misure di biosicurezza (Ord. 4/2026); verificare se il comune è in zona II. Pallavicino (Cantalupo Ligure) è il 'ritrovo in autunno quando la cerca dei funghi e la cacciagione danno il meglio' (guida Alexala).",
+   "source": "https://ovadaonline.ilpiccolo.net/2016/10/04/autunno-andiamo-e-tempo-di-cercare-funghi-20230422-1540-476432/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 25,
+   "name": "Val Curone, Val Grue, Val Ossona (Fabbrica Curone, Caldirola, Monte Giarolo)",
+   "province": "AL",
+   "lat": 44.755,
+   "lon": 9.155,
+   "forest": "faggeta in quota, castagneto e querceto (stima)",
+   "altitude": "450-1470 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "giu-nov (stima)",
+   "notes": "La fonte consiglia di 'setacciare le Valli Curone, Grue e Ossona' ma non nomina le specie: fonte debole. Zona PSA, verificare. La guida Alexala parla di 'funghi che abbondanti si raccolgono nei boschi di tutta questa valle'.",
+   "source": "https://radiogold.it/community-gold/consigli/289350-dove-raccogliere-funghi-provincia-alessandria-autunno-2021/",
+   "restricted": false,
+   "reliability": "bassa"
+  },
+  {
+   "id": 26,
+   "name": "Val Lemme (Voltaggio, Carrosio)",
+   "province": "AL",
+   "lat": 44.623,
+   "lon": 8.844,
+   "forest": "castagneto prevalente, rovere e roverella, pino marittimo",
+   "altitude": "300-1170 m",
+   "species": [
+    "porcini",
+    "giallarelle"
+   ],
+   "months": "giu-nov (stima)",
+   "notes": "Copertura boschiva oltre l'86% (funghimagazine, voce 'Voltaggio'). Vietati i castagneti da frutto coltivati. Zona PSA.",
+   "source": "https://ovadaonline.ilpiccolo.net/2016/10/04/autunno-andiamo-e-tempo-di-cercare-funghi-20230422-1540-476432/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 27,
+   "name": "Parco Capanne di Marcarolo (Bosio, Mornese, Lerma, Monte Tobbio)",
+   "province": "AL",
+   "lat": 44.65,
+   "lon": 8.794,
+   "forest": "rovere e roverella, castagneto, pino silvestre e marittimo, sorbo montano",
+   "altitude": "250-1170 m",
+   "species": [
+    "porcini"
+   ],
+   "months": "giu-nov (stima)",
+   "notes": "Mornese 'assolutamente consigliata'. Il sorbo montano (Sorbus aria) di Capanne di Marcarolo-Lavagnina è associato a B. edulis (funghimagazine). Titolo acquistabile anche presso l'Ente Aree Protette Appennino Piemontese. Ovada è stato il primo focolaio PSA (2022). 24/9/2024: quattro cercatori soccorsi in un giorno tra Bosio, Lerma, Molare e le Capanne (OvadaOnline).",
+   "source": "https://radiogold.it/community-gold/consigli/289350-dove-raccogliere-funghi-provincia-alessandria-autunno-2021/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 28,
+   "name": "Ovadese collinare (Molare, Cassinelle, Monte Colma)",
+   "province": "AL",
+   "lat": 44.619,
+   "lon": 8.601,
+   "forest": "rovere, castagneto, pino silvestre e marittimo",
+   "altitude": "200-810 m",
+   "species": [
+    "porcini"
+   ],
+   "months": "set-nov (stima)",
+   "notes": "Le 'colline di Ovada e il Monte Colma' sono indicate come ottime zone per i porcini. Coldiretti 2023: Ovadese e Acquese 'gettonatissimi', Novese e Tortonese scarsi. Zona PSA. Sagra del Fungo Porcino a Cassinelle (10/9/2026). Un cercatore è morto nei boschi di Olbicella, frazione di Molare (settembre 2024).",
+   "source": "https://radiogold.it/community-gold/consigli/289350-dove-raccogliere-funghi-provincia-alessandria-autunno-2021/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 29,
+   "name": "Ponzone / Appennino Acquese (Valle Erro)",
+   "province": "AL",
+   "lat": 44.589,
+   "lon": 8.46,
+   "forest": "castagneti e roveri (oltre 4000 ha), pino silvestre in quota",
+   "altitude": "240-790 m",
+   "species": [
+    "porcini"
+   ],
+   "months": "set-nov (stima)",
+   "notes": "La Sagra del Fungo della Pro Loco è dedicata al porcino dell'Appennino ponzonese (43ª edizione, due weekend di settembre). Unione Montana Suol d'Aleramo: tariffe ridotte per i residenti (3,50/7/20 euro). Zona PSA. 7ª Festa del Fungo a Ciglione (2026). Un anziano cercatore è stato recuperato nei boschi di Miogliola (Pareto), lungo l'Erro (11/11/2024).",
+   "source": "https://www.camperonline.it/magazine/?p=357106",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 30,
+   "name": "Valle Bronda (Pagno, Brondello, Castellar)",
+   "province": "CN",
+   "lat": 44.614,
+   "lon": 7.43,
+   "forest": "faggeta, abetina e castagneto (edulis); querce e castagni (aereus); cedui e faggete (porcino moro)",
+   "altitude": "450-1200 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "mag-ott (aereus); fine estate-autunno (edulis)",
+   "notes": "Pagno ha un mercato dei funghi di origine trecentesca: in estate e autunno, ogni pomeriggio dalle 16, i raccoglitori della valle portano i funghi sotto l'ala del Mercato Comunale. La Regione elenca i 'funghi delle vallate piemontesi' tra i prodotti tradizionali. Le vecchie regole della Comunità Montana (non residenti a giorni alterni) sono probabilmente superate dal titolo regionale: verificare.",
+   "source": "https://www.saporidelpiemonte.net/blog/prodotti-tipici-del-piemonte/funghi-della-valle-bronda-pagno/",
+   "restricted": false,
+   "reliability": "alta"
+  },
+  {
+   "id": 31,
+   "name": "Valle Infernotto / Montoso (Bagnolo Piemonte, Barge)",
+   "province": "CN",
+   "lat": 44.767,
+   "lon": 7.317,
+   "forest": "castagneti in basso; faggio e betulla tra 1000 e 1300 m",
+   "altitude": "650-1300 m",
+   "species": [
+    "porcini"
+   ],
+   "months": "ago-ott (stima)",
+   "notes": "Dal sito del Comune (2010): 'a Bagnolo Piemonte, la parola funghi significa automaticamente porcini, o meglio bulè'. Barge ha industrie di raccolta e conservazione dei porcini. Unione Montana Barge-Bagnolo 2026: residenti 20 euro l'anno, raccolta dall'alba al tramonto, vietata nei castagneti da frutto.",
+   "source": "https://www.targatocn.it/234?cHash=5501d9ff2dd70d9eeea73fa196c9e764&tx_ttnews%5Bcat%5D=232&tx_ttnews%5Bday%5D=01&tx_ttnews%5Bmonth%5D=09&tx_ttnews%5Btt_news%5D=281276&tx_ttnews%5Byear%5D=2010",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 32,
+   "name": "Colline di Busca e Rossana (Monte Pagliano)",
+   "province": "CN",
+   "lat": 44.543,
+   "lon": 7.433,
+   "forest": "castagneti",
+   "altitude": "450-1000 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "set-ott (stima)",
+   "notes": "Sagra della Castagna e del Fungo di Rossana (2-4/10/2026) con porcini freschi e mostra micologica del Gruppo Micologico Bovesano. ANEDDOTICO: porcino da 1 kg in zona Monte Pagliano, sulla collina buschese (28/10/2015). È la fascia collinare bassa, ai piedi della Valle Varaita.",
+   "source": "https://www.targatocn.it/2026/09/25/leggi-notizia/argomenti/gusto-e-gusti/articolo/rossana-sagra-della-castagna-e-del-fungo-quando-a-finire-in-tavola-e-il-bosco-autunnale-3.html",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 33,
+   "name": "Roero (Pocapaglia, Monteu Roero, Montà, Santo Stefano Roero)",
+   "province": "CN",
+   "lat": 44.719,
+   "lon": 7.887,
+   "forest": "boschi collinari e castagneti delle Rocche",
+   "altitude": "250-450 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "lug-ott (stima)",
+   "notes": "Roero Turismo cita 'il fragrante e scurissimo porcino' (B. aereus), che secondo Funghi Magazine (11/10/2024) nasce bene sulle colline Po-Monferrato-Langhe-Roero. ANEDDOTICO: fungo da 1,178 kg nei boschi attorno a Pocapaglia (27/9/2026, specie non indicata). Nelle estati calde le colline si seccano già a fine giugno. Vietati i castagneti da frutto.",
+   "source": "https://roeroturismo.it/prodotti-tipici/i-funghi-guardiani-dei-boschi-del-roero/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 34,
+   "name": "Langa Astigiana (Roccaverano, Serole, Olmo Gentile, Vesime)",
+   "province": "AT",
+   "lat": 44.593,
+   "lon": 8.273,
+   "forest": "latifoglie e conifere",
+   "altitude": "400-850 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "set-ott",
+   "notes": "Funghi Magazine (25/9/2026): 'possibile boom di porcini in Appennino Astigiano-Alessandrino, dove già si sta raccogliendo bene', senza nominare comuni. Unione Montana Langa Astigiana Val Bormida: vietati i castagneti da frutto e quelli pascolati o sfalciati, vietato l'ovolo chiuso; PSA, zona di restrizione II: disinfettare mezzi, scarpe e cani. Controllo gratuito ASL AT dal 15/9 al 14/11.",
+   "source": "https://funghimagazine.it/aggiornamento-nascite-25-09-2026/",
+   "restricted": false,
+   "reliability": "bassa"
+  },
+  {
+   "id": 35,
+   "name": "Anfiteatro Morenico di Ivrea (Cossano Canavese, Caravino - Castello di Masino)",
+   "province": "TO",
+   "lat": 45.388,
+   "lon": 7.992,
+   "forest": "castagno e quercia",
+   "altitude": "circa 400 m",
+   "species": [
+    "porcini"
+   ],
+   "months": "set-ott (stima)",
+   "notes": "La Sagra del Fungo di Cossano (3-4/10/2026) celebra i 'bôlè dell'Anfiteatro Morenico di Ivrea', che crescono nei boschi di castagni e querce. SiViaggia (2024): al Castello di Masino (FAI) 'si trovano tantissimi porcini'; regole del FAI nel parco non trovate.",
+   "source": "https://www.cittametropolitana.torino.it/comunicazione/giaveno-il-fungo-e-festa-dal-1deg-all11-ottobre-e-cossano-canavese-si-celebrano-i",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 36,
+   "name": "Bassa Valle Dora Baltea (Quassolo, Quincinetto, Settimo Vittone)",
+   "province": "TO",
+   "lat": 45.525,
+   "lon": 7.833,
+   "forest": "castagneti secolari",
+   "altitude": "500-700 m",
+   "species": [
+    "porcini"
+   ],
+   "months": "set-ott",
+   "notes": "A Quassolo la Sagra del Porcino è alla 20ª edizione (17-20/9/2026), con trekking nei boschi. La Sentinella (2006) raccontava il 'trekking del porcino' nei castagneti con un micologo dell'Associazione Micologica Valdostana.",
+   "source": "https://sagr.it/piemonte/torino-e-dintorni/eventi/sagra-del-porcino-mt1alfu8",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 37,
+   "name": "Val Lemina (San Pietro Val Lemina)",
+   "province": "TO",
+   "lat": 44.934,
+   "lon": 7.284,
+   "forest": "n.d.",
+   "altitude": "n.d.",
+   "species": [
+    "porcini",
+    "giallarelle"
+   ],
+   "months": "set-ott (stima)",
+   "notes": "Turismo Torino la indica con Giaveno tra le 'patrie' dei funghi. Sagra del fungo con porcini e gialli (56ª edizione nel 2023). Unione Montana del Pinerolese: residenti 20 euro l'anno, limite 3 kg, multa 86 euro senza titolo.",
+   "source": "https://turismotorino.org/en/visita/cosa-fare-e-vedere/enogastronomia/i-prodotti-tipici/i-funghi",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 38,
+   "name": "Cumiana / Parco Monte Tre Denti-Freidour",
+   "province": "TO",
+   "lat": 44.98,
+   "lon": 7.377,
+   "forest": "castagno, faggio, rovere, carpino, pino silvestre",
+   "altitude": "563-1445 m",
+   "species": [
+    "porcini",
+    "giallarelle"
+   ],
+   "months": "set-ott (stima)",
+   "notes": "Scheda del parco: in autunno 'il bosco è percorso da persone in cerca di funghi (soprattutto i prelibati Boleti ed i Reali)'; per Cumiana cita anche i gallinacci. Due fungaioli recuperati in elicottero in località Bastianoni, sotto il Tre Denti (17/10/2025). Regole del parco non trovate.",
+   "source": "https://www.parks.it/parco.monte.tre.denti.freidour/par.php",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 39,
+   "name": "Media Val di Susa (Mompantero, Giaglione, Susa)",
+   "province": "TO",
+   "lat": 45.142,
+   "lon": 7.064,
+   "forest": "faggio e abete bianco; castagno-faggio",
+   "altitude": "800-1500 m",
+   "species": [
+    "porcini",
+    "giallarelle"
+   ],
+   "months": "porcini metà set-fine ott (da giugno nelle annate calde); finferli giu-ago",
+   "notes": "Visit Val di Susa indica per i porcini la fascia 900-1400 m in faggeta o castagno-faggio. NaturNext (2025) cita i boschi di Mompantero e Giaglione; ANEDDOTICO: oltre 300 finferli contati su un pendio sopra Susa (2019). Titolo: Unione Montana Valle Susa (Mompantero, Susa) o Alta Valle Susa (Giaglione), residenti 20 euro l'anno.",
+   "source": "https://visitvaldisusa.it/funghi-valdisusa/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 40,
+   "name": "Collina torinese (Superga, Pino Torinese, Baldissero, Pecetto)",
+   "province": "TO",
+   "lat": 45.04,
+   "lon": 7.777,
+   "forest": "querce e castagni",
+   "altitude": "300-670 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "mag-ott (stima)",
+   "notes": "Il libro IPLA di Igor Boni (2018, 350 specie) mette B. aereus e B. aestivalis (reticulatus) tra i funghi più ricercati della collina. Nessuna località precisa. Il titolo regionale si può pagare anche all'Ente Parco Po e Collina.",
+   "source": "https://iltorinese.it/2020/02/11/collina-torinese-perla-biodiversita-funghi/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 41,
+   "name": "Valchiusella (Trausella, Traversella, Brosso)",
+   "province": "TO",
+   "lat": 45.49,
+   "lon": 7.763,
+   "forest": "n.d.",
+   "altitude": "n.d.",
+   "species": [
+    "porcini"
+   ],
+   "months": "set (stima)",
+   "notes": "ANEDDOTICO: un fungaiolo è stato soccorso nei boschi di Cima Bossola, a Trausella (19/9/2025). Unione Valchiusella 2026: titolo per residenti 20 euro, valido nei 3 comuni.",
+   "source": "https://www.quotidianocanavese.it/cronaca/trausella-cercatore-funghi-malore-soccorso-alpino-57014",
+   "restricted": false,
+   "reliability": "bassa"
+  },
+  {
+   "id": 42,
+   "name": "Bassa Valle Orco (Locana, Sparone, Ribordone, Alpette)",
+   "province": "TO",
+   "lat": 45.418,
+   "lon": 7.459,
+   "forest": "n.d.",
+   "altitude": "n.d.",
+   "species": [],
+   "months": "set (stima)",
+   "notes": "ANEDDOTICO: un cercatore di funghi è scivolato nei boschi di Piane di Locana (18/9/2026); specie non indicata. Le parti alte dei comuni sono nel Parco Gran Paradiso, dove la raccolta è riservata ai residenti.",
+   "source": "https://www.quotidianocanavese.it/cronaca/locana-soccorso-alpino-cercatore-di-funghi-62135",
+   "restricted": false,
+   "reliability": "bassa"
+  },
+  {
+   "id": 43,
+   "name": "Valle Cervo (Rosazza, Piedicavallo, Campiglia Cervo)",
+   "province": "BI",
+   "lat": 45.676,
+   "lon": 7.977,
+   "forest": "faggete",
+   "altitude": "900-1600 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "metà lug-fine ott",
+   "notes": "biellaclub pubblica una foto di B. edulis a Oneglie (Campiglia Cervo, ottobre 2014). Valle frequentata dai cercatori: due persi a Piedicavallo (2022), uno morto a Rosazza (2018).",
+   "source": "https://www.biellaclub.it/territorio/funghi/index.php",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 44,
+   "name": "Valle Oropa (Cossila, Pralungo)",
+   "province": "BI",
+   "lat": 45.627,
+   "lon": 7.981,
+   "forest": "n.d.",
+   "altitude": "700-1200 m (stima)",
+   "species": [
+    "giallarelle"
+   ],
+   "months": "lug-ott (stima)",
+   "notes": "biellaclub: foto di C. cibarius a Oropa (luglio 2013). Funghi Magazine (2018) la definisce 'storicamente meta dei raccoglitori di funghi'. Riserva Speciale Sacro Monte di Oropa: regole di raccolta da verificare.",
+   "source": "https://www.biellaclub.it/territorio/funghi/index.php",
+   "restricted": false,
+   "reliability": "bassa"
+  },
+  {
+   "id": 45,
+   "name": "Callabiana (Valle Mosso)",
+   "province": "BI",
+   "lat": 45.631,
+   "lon": 8.097,
+   "forest": "n.d.",
+   "altitude": "600-1000 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "set (stima)",
+   "notes": "ANEDDOTICO: un 79enne del posto multato per un porcino raccolto senza tesserino (28/9/2023).",
+   "source": "https://laprovinciadibiella.it/cronaca/a-callabiana-cento-euro-di-multa-per-un-fungo-porcino/",
+   "restricted": false,
+   "reliability": "bassa"
+  },
+  {
+   "id": 46,
+   "name": "Bassa Val Sermenza (Boccioleto: Fervento, Pallancato)",
+   "province": "VC",
+   "lat": 45.83,
+   "lon": 8.113,
+   "forest": "n.d.",
+   "altitude": "700-1400 m (stima)",
+   "species": [],
+   "months": "set",
+   "notes": "Le fonti non indicano la specie. Un cercatore è morto in un canalone a Fervento, 'un luogo che conosceva bene' (6/9/2024); un altro è stato soccorso a Pallancato (2022). Tesserino dell'Unione Montana Valsesia.",
+   "source": "https://www.valsesianotizie.it/2024/09/07/leggi-notizia/argomenti/cronaca-9/articolo/tragedia-in-valsesia-cercatore-di-funghi-novarese-muore-precipitando-in-una-scarpata-1.html",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 47,
+   "name": "Valle Strona e Quarne (Quarna Sotto, Alpe Camasca, Campello Monti)",
+   "province": "VCO",
+   "lat": 45.869,
+   "lon": 8.364,
+   "forest": "latifoglie e castagni in bassa valle",
+   "altitude": "800-1300 m (stima)",
+   "species": [],
+   "months": "set-ott",
+   "notes": "Zona molto battuta: molti soccorsi a cercatori all'Alpe Camasca e tra la Bocchetta di Foglia e l'Alpe Nagaria (2025-2026). Le fonti non indicano la specie; Funghi Magazine (2023) segnala porcini rossi nel Cusio già da 500 m. La parte ovest è nel Parco Alta Valsesia e Alta Val Strona. Tesserino unico VCO.",
+   "source": "https://www.ecorisveglio.it/2026/09/10/trovato-morto-allalpe-camasca-il-cercatore-di-funghi-disperso-la-lettera-accorata-di-un-soccorritore/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 48,
+   "name": "Lago d'Orta, sponda ovest (Madonna del Sasso, Arola)",
+   "province": "VCO",
+   "lat": 45.788,
+   "lon": 8.347,
+   "forest": "betulla e faggio",
+   "altitude": "500-900 m (stima)",
+   "species": [],
+   "months": "set",
+   "notes": "ANEDDOTICO: un cercatore di Gozzano si è perso di notte ed è arrivato da solo ad Arola (4/9/2022). Specie non indicata.",
+   "source": "https://notiziaoggi.it/cronaca/ricerche-nella-notte-per-un-cercatore-di-funghi-disperso/",
+   "restricted": false,
+   "reliability": "bassa"
+  },
+  {
+   "id": 49,
+   "name": "Valle Cannobina (Gurro, Falmenta, Cursolo-Orasso)",
+   "province": "VCO",
+   "lat": 46.086,
+   "lon": 8.57,
+   "forest": "castagneti in basso, faggete in quota",
+   "altitude": "700-1400 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "fine ago-ott",
+   "notes": "Un cercatore di Omegna ha filmato una 'fungaia spettacolare in faggeto… dopo tante ore di cammino' (YouTube, ottobre 2013; ANEDDOTICO). Soccorsi a cercatori sopra Gurro (2022) e sul sentiero Nivetta-Calachina (2025). Cursolo-Orasso è in parte nel Parco Val Grande. Tesserino unico VCO.",
+   "source": "https://www.youtube.com/watch?v=GfZf0E0HoGM",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 50,
+   "name": "Val Bognanco (San Bernardo, Alpe Arza, rio Rasiga)",
+   "province": "VCO",
+   "lat": 46.126,
+   "lon": 8.201,
+   "forest": "conifere e boschi misti",
+   "altitude": "700-1800 m (stima)",
+   "species": [],
+   "months": "ago-ott (stima)",
+   "notes": "Un cercatore con baita a San Bernardo scende verso il rio Rasiga, 'versante nord, meno frequentato e più umido': 'una zona davvero speciale per i funghi' (valbognanco.com, 2016; ANEDDOTICO). Escursione micologica con il guardiaparco Dario Gisotti da San Bernardo (2024). Ricerche di una cercatrice a San Bernardo (19/9/2026). Tesserino unico VCO.",
+   "source": "https://www.valbognanco.com/news/funghi",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 51,
+   "name": "Val Divedro (Varzo, Trasquera)",
+   "province": "VCO",
+   "lat": 46.207,
+   "lon": 8.254,
+   "forest": "n.d.",
+   "altitude": "700-1700 m (stima)",
+   "species": [],
+   "months": "ott",
+   "notes": "Le fonti non indicano la specie. Un cercatore disperso tra Fraccia (Trasquera) e Gebbo, poi ritrovato (ottobre 2024); un altro morto in zona Paglino (ottobre 2025). L'Alpe Veglia è nel Parco Veglia-Devero. Tesserino unico VCO.",
+   "source": "https://www.verbanonews.it/aree-geografiche/piemonte/2025/10/03/a-varzo-tragico-incidente-nei-boschi-cercatore-di-funghi-di-55-anni-trovato-senza-vita/1009924/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 52,
+   "name": "Trontano (Alpe Briasca)",
+   "province": "VCO",
+   "lat": 46.09,
+   "lon": 8.363,
+   "forest": "n.d.",
+   "altitude": "600-1600 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "set",
+   "notes": "La Sagra del Fungo, nata nel 1985, valorizza 'il fungo porcino' dei boschi locali (40ª edizione, 18-20/9/2026). Un cercatore è morto all'Alpe Briasca (settembre 2025). Il comune è in parte nel Parco Val Grande: verificare se l'alpe è dentro il parco.",
+   "source": "https://www.verbanonews.it/aree-geografiche/piemonte/2024/09/10/porcini-protagonisti-torna-la-sagra-del-fungo-di-trontano/988767/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 53,
+   "name": "Valle del Ticino piemontese (Cameri, Trecate)",
+   "province": "NO",
+   "lat": 45.516,
+   "lon": 8.661,
+   "forest": "boschi planiziali, querceti (stima)",
+   "altitude": "100-200 m",
+   "species": [
+    "porcini"
+   ],
+   "months": "lug-set (stima)",
+   "notes": "Funghi Magazine (10/8/2023): 'lungo il Ticino si è avuta una buona buttata di Porcini Estivi e Neri-Bronzini'; non è chiaro se sulla sponda piemontese o lombarda. Regole del Parco del Ticino piemontese da verificare.",
+   "source": "https://funghimagazine.it/aggiornamento-funghi-10-08-2023/",
+   "restricted": false,
+   "reliability": "bassa"
+  },
+  {
+   "id": 54,
+   "name": "Val Spinti (Grondona)",
+   "province": "AL",
+   "lat": 44.691,
+   "lon": 8.957,
+   "forest": "castagni e querce",
+   "altitude": "300-900 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "set-ott (stima)",
+   "notes": "Radio Gold (2021) cita le 'valli Borbera, Spinti e Lemme' tra le zone di raccolta del Novese; la guida Alexala parla dei 'funghi porcini della Valle Spinti'. Un cercatore locale (2016): 'ci vogliono due-tre giorni di pioggia continua'. Zona PSA: verificare le ordinanze.",
+   "source": "https://radiogold.it/community-gold/consigli/289350-dove-raccogliere-funghi-provincia-alessandria-autunno-2021/",
+   "restricted": false,
+   "reliability": "media"
+  },
+  {
+   "id": 55,
+   "name": "Colline tra Scrivia e Val Grue (Sardigliano, Sant'Agata Fossili)",
+   "province": "AL",
+   "lat": 44.753,
+   "lon": 8.896,
+   "forest": "n.d.",
+   "altitude": "250-500 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "set-ott (stima)",
+   "notes": "La guida Alexala (non datata) la dice 'conosciuta per i pregiati funghi porcini, dal colore marrone intenso e molto profumati'. Unica fonte, turistica.",
+   "source": "https://sid.alexala.it/uploads/download/84e6db24075274b51b46385c6ec7c941/89e107cb6ff3921fa7488fa32636dbe8/dei-tesori-della-campagnadef.pdf",
+   "restricted": false,
+   "reliability": "bassa"
+  },
+  {
+   "id": 56,
+   "name": "Val Cerrina e Valle Ghenza (Cerrina Monferrato, Odalengo Grande e Piccolo)",
+   "province": "AL",
+   "lat": 45.121,
+   "lon": 8.214,
+   "forest": "n.d.",
+   "altitude": "200-450 m (stima)",
+   "species": [
+    "porcini"
+   ],
+   "months": "set-nov (stima)",
+   "notes": "La guida Alexala: 'il sottobosco è anche il terreno ideale per i funghi porcini' (zona da tartufi). Unica fonte, turistica.",
+   "source": "https://sid.alexala.it/uploads/download/84e6db24075274b51b46385c6ec7c941/89e107cb6ff3921fa7488fa32636dbe8/dei-tesori-della-campagnadef.pdf",
+   "restricted": false,
+   "reliability": "bassa"
+  },
+  {
+   "id": 57,
+   "name": "Parco Nazionale Gran Paradiso, versante piemontese (Ceresole Reale, Noasca, Valprato Soana, Ronco Canavese)",
+   "province": "TO",
+   "lat": 45.454,
+   "lon": 7.315,
+   "forest": "n.d.",
+   "altitude": "n.d.",
+   "species": [],
+   "months": "n.d.",
+   "notes": "ACCESSO LIMITATO: il regolamento del parco vieta la raccolta dei prodotti del sottobosco, funghi compresi. Possono raccogliere solo i residenti nel proprio comune e i proprietari di immobili nel parco, con le norme regionali; vietati rastrelli e uncini. La voce serve come area da escludere.",
+   "source": "https://www.pngp.it/regolamento-fruizione",
+   "restricted": true,
+   "reliability": "bassa"
+  },
+  {
+   "id": 58,
+   "name": "Parco La Mandria, area cintata (Venaria Reale, Druento)",
+   "province": "TO",
+   "lat": 45.166,
+   "lon": 7.569,
+   "forest": "n.d.",
+   "altitude": "n.d.",
+   "species": [],
+   "months": "n.d.",
+   "notes": "VIETATO: nell'area cintata del Parco La Mandria la raccolta dei funghi è vietata anche con il titolo regionale, salvo motivi scientifici o didattici. La voce serve come area da escludere.",
+   "source": "https://www.parchireali.it/divieto-di-raccolta-funghi/",
+   "restricted": true,
+   "reliability": "bassa"
+  }
+ ]
+}

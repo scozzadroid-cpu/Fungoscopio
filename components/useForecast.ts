@@ -1,0 +1,85 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { forecastScores, type CellWeather, type Cells } from "@/lib/model";
+import { speciesById, type Species } from "@/lib/species";
+import type { ForecastReply, ForecastRequest } from "@/lib/forecast.worker";
+
+let seq = 0;
+
+interface Result {
+  ids: string;
+  cw: CellWeather;
+  family: object | null;
+  from: number;
+  to: number;
+  data: Float32Array;
+  done: boolean;
+}
+
+/**
+ * Previsione per le specie scelte, calcolata in un worker per non bloccare la mappa.
+ * Cambiando specie resta visibile il calcolo precedente finché arriva il nuovo (`pending`);
+ * le specie lunghe da calcolare arrivano a pezzi, una alla volta.
+ * `family`: un oggetto che resta lo stesso finché resta la stessa finestra di giorni. Un `cw` con il meteo di dettaglio
+ * di una zona, o il meteo preciso che sostituisce la lettura generica, resta della stessa famiglia, e il calcolo di
+ * prima si tiene sulla mappa finché arriva quello nuovo.
+ */
+export function useForecast(species: Species[], cells: Cells | null, cw: CellWeather | null, from: number, to: number, family: object | null = cw) {
+  const ids = species.map((s) => s.id).join(",");
+  const workerRef = useRef<Worker | null>(null);
+  const [broken, setBroken] = useState(false);
+  const [result, setResult] = useState<Result | null>(null);
+  // un calcolo su un altro meteo o un'altra finestra non è utilizzabile nemmeno in attesa del nuovo
+  const usable = !!result && result.family === family && result.from === from && result.to === to;
+  const usableRef = useRef(usable);
+  // aggiornato prima dell'effetto che manda la richiesta (gli effetti girano nell'ordine in cui sono scritti)
+  useEffect(() => {
+    usableRef.current = usable;
+  });
+
+  useEffect(() => {
+    if (!cells || !cw || broken) return;
+    let w: Worker;
+    try {
+      w = new Worker(new URL("../lib/forecast.worker.ts", import.meta.url), { type: "module" });
+    } catch {
+      setBroken(true);
+      return;
+    }
+    w.addEventListener("error", () => setBroken(true));
+    const { n, elev, slope, ph, f1, f2, s1, cover, grass } = cells;
+    w.postMessage({ type: "init", cells: { n, elev, slope, ph, f1, f2, s1, cover, grass }, cw } satisfies ForecastRequest);
+    workerRef.current = w;
+    return () => {
+      w.terminate();
+      workerRef.current = null;
+    };
+  }, [cells, cw, broken]);
+
+  useEffect(() => {
+    if (!cells || !cw) return;
+    const list = ids.split(",");
+    const w = workerRef.current;
+    if (!w) {
+      // senza worker si calcola qui, e la pagina si ferma per un attimo
+      setResult({ ids, cw, family, from, to, data: forecastScores(list.map(speciesById), cells, cw, from, to), done: true });
+      return;
+    }
+    const id = ++seq;
+    const onMessage = (e: MessageEvent<ForecastReply>) => {
+      if (e.data.id === id) setResult({ ids, cw, family, from, to, data: e.data.out, done: e.data.done });
+    };
+    w.addEventListener("message", onMessage);
+    // a pezzi solo se la mappa non ha ancora niente da mostrare
+    w.postMessage({ type: "forecast", id, species: list, from, to, partial: !usableRef.current } satisfies ForecastRequest);
+    return () => w.removeEventListener("message", onMessage);
+  }, [ids, cells, cw, family, from, to, broken]);
+
+  return {
+    forecast: usable ? result!.data : null,
+    pending: !usable || result!.cw !== cw || result!.ids !== ids || !result!.done,
+    /** Si ricalcola solo perché è cambiato il meteo (stessa famiglia, stesse specie): la mappa mostra il calcolo di prima. */
+    refreshing: usable && result!.ids === ids && result!.cw !== cw,
+  };
+}

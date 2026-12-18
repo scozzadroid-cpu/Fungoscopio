@@ -1,0 +1,49 @@
+import { seasonWeight } from "./model";
+import { deadlyLookalikes } from "./lookalikes";
+import { GROUPS, SPECIES, speciesById, type Species } from "./species";
+
+/** Peso stagionale minimo perché una specie conti come "di stagione". */
+export const IN_SEASON = 0.3;
+
+/** Commestibili da raccogliere: niente tossici, spugnole e funghi tossici da crudi (il chiodino). */
+export const edible = (s: Species) => s.group !== "tossici" && s.group !== "spugnole" && s.edibility === "commestibile";
+
+/**
+ * Si spuntano da sole solo le commestibili senza sosia mortali. Tossici, allucinogeni, spugnole, chiodini
+ * e le specie che si confondono con un fungo mortale (l'ovolo buono con la tignosa verdognola) vanno
+ * scelti apposta. Anche quelle con pochi avvistamenti (fewSightings) restano da spuntare a mano.
+ */
+export const autoPick = (s: Species) => edible(s) && !s.fewSightings && !s.manualPick && deadlyLookalikes(s).length === 0;
+
+export const AUTO_PICK_IDS = SPECIES.filter(autoPick).map((s) => s.id);
+export const EDIBLE_IDS = SPECIES.filter(edible).map((s) => s.id);
+
+export const inSeason = (s: Species, isoDate: string) => seasonWeight(s, isoDate) >= IN_SEASON;
+
+/** Data di oggi nel fuso del browser, AAAA-MM-GG. */
+export function localIsoDate(d = new Date()): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+/**
+ * Specie spuntate all'apertura: le commestibili di stagione alla data indicata. Se nessuna è
+ * di stagione resta la più vicina alla sua stagione, perché la mappa non resti mai vuota.
+ */
+export function seasonalSelection(isoDate: string): string[] {
+  const picked = SPECIES.filter((s) => autoPick(s) && inSeason(s, isoDate)).map((s) => s.id);
+  if (picked.length) return picked;
+  const best = SPECIES.filter(autoPick).reduce((a, b) => (seasonWeight(b, isoDate) > seasonWeight(a, isoDate) ? b : a));
+  return [best.id];
+}
+
+export const sameSelection = (a: string[], b: string[]) => a.length === b.length && a.every((id) => b.includes(id));
+
+/** Nome breve della selezione, per il menu e per la scheda del luogo. */
+export function selectionName(ids: string[], seasonal?: string[]): string {
+  if (ids.length === 1) return speciesById(ids[0]).name;
+  if (seasonal && sameSelection(ids, seasonal)) return "Commestibili di stagione";
+  const group = GROUPS.find((g) => sameSelection(ids, g.species));
+  if (group) return `${group.label} (tutti)`;
+  return `${ids.length} specie`;
+}
