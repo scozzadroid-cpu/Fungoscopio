@@ -1,0 +1,54 @@
+---
+title: Fungoscopio
+---
+<section class="apertura">
+  <h1>Dove possono spuntare i funghi in Piemonte, <span>giorno per giorno</span></h1>
+  <p>Fungoscopio è una mappa gratuita che stima dove e quando possono nascere 71 specie di funghi, incrociando boschi,
+    suolo, quota e meteo. Qui c'è tutto quello che sta dietro: come funziona, come l'abbiamo verificata e da dove
+    vengono i dati.</p>
+  <div class="bottoni">
+    <a class="bottone pieno" href="{{ site.sito }}">Apri la mappa</a>
+    <a class="bottone" href="{{ '/METODO.html' | relative_url }}">Come funziona</a>
+  </div>
+</section>
+
+<p class="attenzione">La mappa dice dove le condizioni sono buone, non riconosce i funghi. Prima di mangiarli
+  fai controllare il raccolto all'ispettorato micologico dell'ASL: è gratis.</p>
+
+<section class="gruppo">
+  <h2>Usare il sito</h2>
+  <p>Le guide si aprono direttamente nel sito, anche dal telefono.</p>
+  <ul class="schede">
+    <li><a class="scheda fuori" href="{{ site.sito }}"><b>La mappa</b><span>Le zone favorevoli di oggi, dei 60 giorni passati e dei prossimi 7.</span></a></li>
+    <li><a class="scheda fuori" href="{{ site.sito }}/#falsi-amici"><b>Falsi amici</b><span>62 coppie di funghi che si somigliano, con le foto e come distinguerli.</span></a></li>
+    <li><a class="scheda fuori" href="{{ site.sito }}/#prove"><b>Prove sul campo</b><span>Le prove che servono davvero, e i trucchi popolari che non funzionano.</span></a></li>
+    <li><a class="scheda fuori" href="{{ site.sito }}/#chiave"><b>Che fungo è?</b><span>Una domanda alla volta, con gli avvisi sui gruppi mortali.</span></a></li>
+    <li><a class="scheda fuori" href="{{ site.sito }}/#funghi-tossici"><b>Funghi tossici</b><span>Cosa fanno le tossine, dopo quanto tempo, e cosa fare se si sta male.</span></a></li>
+    <li><a class="scheda fuori" href="{{ site.sito }}/#come-cercarli"><b>Come cercarli</b><span>Regole di raccolta e calendario dei tartufi.</span></a></li>
+  </ul>
+</section>
+
+<section class="gruppo">
+  <h2>Per chi fa ricerca</h2>
+  <p>Il modello, le verifiche sui dati veri e tutte le prove fatte, comprese quelle che non hanno funzionato.</p>
+  <ul class="schede">
+    <li><a class="scheda" href="{{ '/METODO.html' | relative_url }}"><b>Il metodo</b><span>Habitat, stagione e meteo: come si calcola l'indice, passo per passo.</span></a></li>
+    <li><a class="scheda" href="{{ '/METODO.html#verifiche' | relative_url }}"><b>Come è stato verificato</b><span>Avvistamenti GBIF, iNaturalist, Val Sangone e i dati svizzeri.</span></a></li>
+    <li><a class="scheda" href="{{ '/METODO.html#limiti-noti' | relative_url }}"><b>Limiti</b><span>Cosa la mappa non può vedere.</span></a></li>
+    <li><a class="scheda" href="{{ '/PROVE.html' | relative_url }}"><b>Prove fatte</b><span>Ogni modifica provata, con i numeri: cosa è entrato nel modello e cosa no.</span></a></li>
+    <li><a class="scheda" href="{{ '/PROVE.html#domande-aperte' | relative_url }}"><b>Domande aperte</b><span>Le cose ancora da provare.</span></a></li>
+    <li><a class="scheda" href="{{ '/METODO.html#studi-di-riferimento' | relative_url }}"><b>Studi di riferimento</b><span>La letteratura usata per tarare il modello.</span></a></li>
+    <li><a class="scheda" href="{{ '/FONTI.html' | relative_url }}"><b>Fonti dei dati</b><span>Boschi, suolo, meteo, avvistamenti e foto, con le licenze.</span></a></li>
+    <li><a class="scheda" href="{{ '/zone-di-raccolta.html' | relative_url }}"><b>Zone di raccolta</b><span>Le zone citate in rete, con le fonti e le regole locali.</span></a></li>
+  </ul>
+</section>
+
+<section class="gruppo">
+  <h2>Per chi vuole guardare il codice</h2>
+  <p>Il sito è fatto con Next.js e MapLibre; i dati sono generati da script inclusi nel repository.</p>
+  <ul class="schede">
+    <li><a class="scheda" href="{{ '/SVILUPPO.html' | relative_url }}"><b>Come è fatto</b><span>I file principali e come scorrono i dati.</span></a></li>
+    <li><a class="scheda" href="{{ '/SVILUPPO.html#aggiungere-una-specie' | relative_url }}"><b>Aggiungere una specie</b><span>Cosa serve: parametri, avvistamenti, foto e carta d'identità.</span></a></li>
+    <li><a class="scheda fuori" href="{{ site.repo }}"><b>Il codice su GitHub</b><span>Tutto il codice del sito e dei dati.</span></a></li>
+  </ul>
+</section>

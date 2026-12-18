@@ -1,0 +1,14 @@
+title: Fungoscopio
+description: Come funziona la mappa dei funghi del Piemonte, le prove fatte e le fonti dei dati.
+lang: it
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+sito: https://fungoscopio.vercel.app
+repo: https://github.com/scozzadroid-cpu/Fungoscopio
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

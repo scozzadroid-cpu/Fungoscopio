@@ -2,7 +2,8 @@
 
 Mappa gratuita del Piemonte che stima, giorno per giorno, dove possono spuntare **71 specie di funghi**.
 
-Sito: **https://fungoscopio.vercel.app** (si installa sul telefono come app e funziona anche con poco segnale).
+- **La mappa**: https://fungoscopio.vercel.app (si installa sul telefono come app e funziona anche con poco segnale)
+- **Come funziona, prove e fonti**, in pagine facili da sfogliare: https://scozzadroid-cpu.github.io/Fungoscopio/
 
 Fungoscopio è un progetto di ricerca indipendente e senza scopo di lucro. L'indice è sperimentale: dice dove le
 condizioni sono favorevoli, non garantisce che i funghi ci siano. Nessun fungo va mangiato perché "lo dice la
@@ -47,14 +48,16 @@ indice(giorno) = habitat × stagione × meteo
 Il meteo viene dal modello ItaliaMeteo-ARPAE ICON-2I (2 km) tramite Open-Meteo, su una griglia di 0,125° interpolata
 su ogni esagono e corretta per quota ed esposizione.
 
-Documentazione per chi fa ricerca:
+Per chi fa ricerca (le stesse pagine si leggono più comodamente su
+[scozzadroid-cpu.github.io/Fungoscopio](https://scozzadroid-cpu.github.io/Fungoscopio/)):
 
 | Documento | Contenuto |
 |---|---|
-| [docs/METODO.md](docs/METODO.md) | il modello passo per passo, i dati, come è stato verificato e i limiti |
-| [docs/PROVE.md](docs/PROVE.md) | registro delle prove fatte: cosa è entrato nel modello, cosa no e perché, con i numeri |
-| [docs/SVILUPPO.md](docs/SVILUPPO.md) | struttura del codice, pipeline dei dati, come aggiungere una specie o una regione |
-| [data/piemonte/zone-candidate-2026-10-22.md](data/piemonte/zone-candidate-2026-10-22.md) | ricerca sulle zone di raccolta citate in rete, con le fonti |
+| [Il metodo](docs/METODO.md) | il modello passo per passo, come è stato verificato e i limiti |
+| [Prove fatte](docs/PROVE.md) | ogni modifica provata, con i numeri: cosa è entrato nel modello, cosa no e perché |
+| [Fonti dei dati](docs/FONTI.md) | boschi, suolo, meteo, avvistamenti e foto, con le licenze |
+| [Zone di raccolta](docs/zone-di-raccolta.md) | le zone citate in rete, con le fonti e le regole locali |
+| [Come è fatto il codice](docs/SVILUPPO.md) | file principali, dati, come aggiungere una specie o una regione |
 
 ## Provarlo in locale
 
@@ -75,32 +78,9 @@ Tecnologie: Next.js 16 (App Router), React 19, TypeScript, MapLibre GL 5, h3-js.
 
 ## Fonti dei dati
 
-- Boschi: [Carta forestale del Piemonte ed. 2025](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:130b499f-3e2d-4388-8cf0-66892cd7ee25),
-  Regione Piemonte e IPLA (CC BY 4.0)
-- Suolo: [Carta dei suoli 1:50.000](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/search?any=carta%20dei%20suoli),
-  reazione del topsoil, Regione Piemonte e IPLA; dove manca, pH 0–10 cm di
-  [OpenLandMap](https://doi.org/10.5281/zenodo.2525664) a 250 m (Hengl et al., CC BY-SA 4.0), ricalibrato
-- Prati e pascoli: [ESA WorldCover 2021 v200](https://esa-worldcover.org/) (CC BY 4.0)
-- Rilievo: [Terrain Tiles su AWS Open Data](https://registry.opendata.aws/terrain-tiles/)
-- Meteo: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) con il modello
-  [ItaliaMeteo-ARPAE ICON-2I](https://open-meteo.com/en/docs/italia-meteo-arpae-api); i giorni passati dalla
-  Historical Forecast API
-- Avvistamenti: [GBIF](https://www.gbif.org/) (licenze dei singoli dataset)
-- Confini: [openpolis/geojson-italy](https://github.com/openpolis/geojson-italy) (CC BY 4.0)
-- Commestibilità e tossicità: Regione Piemonte, *Guida ragionata alla commestibilità dei funghi* (Sitta et al.,
-  2021), dati regionali sulle intossicazioni e sull'attività degli ispettorati micologici
-- Foto: [Wikimedia Commons](https://commons.wikimedia.org/), con autore e licenza accanto a ogni foto
-  (`lib/lookalike-photos.json`)
-- Mappa di base: © [CARTO](https://carto.com/attributions), © contributori
-  [OpenStreetMap](https://www.openstreetmap.org/copyright); [OpenFreeMap](https://openfreemap.org/) di riserva;
-  satellite [EOX Sentinel-2 cloudless 2020](https://s2maps.eu) (CC BY-NC-SA 4.0); topografica
-  [OpenTopoMap](https://opentopomap.org) (CC BY-SA)
-- Luoghi e percorsi: [Photon](https://photon.komoot.io/) e Open-Meteo Geocoding (GeoNames) per la ricerca, Open-Meteo
-  Elevation per la quota, parcheggi di OpenStreetMap (ODbL) via Overpass, bordo strada da
-  [OSRM](https://project-osrm.org/)
-
-Gli studi usati per tarare il modello sono in [docs/METODO.md](docs/METODO.md) e nella pagina "Come funziona" del
-sito.
+Boschi e suolo dalla Regione Piemonte e IPLA (Carta forestale 2025, Carta dei suoli 1:50.000), meteo da Open-Meteo con
+il modello ItaliaMeteo-ARPAE ICON-2I, avvistamenti da GBIF, foto da Wikimedia Commons. L'elenco completo, con le
+licenze, è in [docs/FONTI.md](docs/FONTI.md).
 
 ## Avvertenze
 

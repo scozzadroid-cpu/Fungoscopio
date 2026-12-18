@@ -1,4 +1,4 @@
-# Nuove zone di raccolta funghi in Piemonte: ricerca web del 22/10/2026
+# Zone di raccolta citate in rete (ricerca del 22/10/2026)
 
 Il report raccoglie le zone citate online che **non sono già** in `public/data/piemonte/zones.json` (30 zone). Ogni candidata è stata confrontata per nome e per distanza con le zone esistenti.
 
