@@ -1,0 +1,7075 @@
+[
+ {
+  "id": "imleria-badia",
+  "nome": "Boleto baio",
+  "scientifico": "Imleria badia",
+  "gruppo": "Porcini e altri boleti",
+  "ordine": 0,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.05,
+   0.2,
+   0.5,
+   0.9,
+   1,
+   0.35,
+   0.05
+  ],
+  "stagioneTesto": "settembre e ottobre",
+  "gbif": {
+   "totale": 26,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    2,
+    5,
+    14,
+    4,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0.07,
+    0,
+    0,
+    0.14,
+    0.36,
+    1,
+    0.29,
+    0
+   ],
+   "testo": "ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 1
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.9
+   },
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 0.85
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.6
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.55
+   },
+   {
+    "nome": "Lariceto / cembreta",
+    "valore": 0.5
+   },
+   {
+    "nome": "Betuleto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Pineta di pino marittimo",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   100,
+   300,
+   1500,
+   1900
+  ],
+  "ph": [
+   3.5,
+   4,
+   5.5,
+   6.5
+  ]
+ },
+ {
+  "id": "neoboletus-erythropus",
+  "nome": "Boleto dal piede rosso",
+  "scientifico": "Neoboletus erythropus",
+  "gruppo": "Porcini e altri boleti",
+  "ordine": 0,
+  "commestibilita": "tossico da crudo",
+  "etichetta": "Solo ben cotto",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.2,
+   0.4,
+   0.35,
+   0.65,
+   1,
+   0.6,
+   0.1,
+   0
+  ],
+  "stagioneTesto": "settembre",
+  "gbif": {
+   "totale": 30,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    3,
+    1,
+    2,
+    14,
+    8,
+    1,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0.07,
+    0.21,
+    0.07,
+    0.14,
+    1,
+    0.57,
+    0.07,
+    0
+   ],
+   "testo": "settembre e ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Faggeta",
+    "valore": 1
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.95
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.95
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.6
+   },
+   {
+    "nome": "Betuleto",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   250,
+   450,
+   1450,
+   1850
+  ],
+  "ph": [
+   3.5,
+   4,
+   5.8,
+   7
+  ]
+ },
+ {
+  "id": "suillellus-luridus",
+  "nome": "Boleto lurido",
+  "scientifico": "Suillellus luridus",
+  "gruppo": "Porcini e altri boleti",
+  "ordine": 0,
+  "commestibilita": "tossico da crudo",
+  "etichetta": "Solo ben cotto",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.15,
+   0.65,
+   1,
+   0.65,
+   0.35,
+   0.1,
+   0,
+   0
+  ],
+  "stagioneTesto": "luglio",
+  "gbif": {
+   "totale": 18,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    6,
+    2,
+    2,
+    2,
+    4,
+    2,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0.33,
+    0.33,
+    0.33,
+    0.67,
+    0.33,
+    0,
+    0
+   ],
+   "testo": "maggio e settembre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Faggeta",
+    "valore": 1
+   },
+   {
+    "nome": "Querceto di roverella",
+    "valore": 0.9
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Orno-ostrieto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.7
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.6
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.6
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   100,
+   250,
+   1500,
+   1900
+  ],
+  "ph": [
+   5.5,
+   6.5,
+   8.5,
+   9
+  ]
+ },
+ {
+  "id": "boletus-edulis",
+  "nome": "Porcino",
+  "scientifico": "Boletus edulis",
+  "gruppo": "Porcini e altri boleti",
+  "ordine": 0,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.05,
+   0.3,
+   0.55,
+   0.8,
+   1,
+   1,
+   0.45,
+   0.05
+  ],
+  "stagioneTesto": "agosto, settembre e ottobre",
+  "gbif": {
+   "totale": 60,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    10,
+    20,
+    21,
+    6,
+    1
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.05,
+    0.05,
+    0.48,
+    0.95,
+    1,
+    0.29,
+    0.05
+   ],
+   "testo": "settembre e ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Faggeta",
+    "valore": 1
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 1
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.9
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 0.75
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.65
+   },
+   {
+    "nome": "Betuleto",
+    "valore": 0.65
+   },
+   {
+    "nome": "Boscaglia pioniera",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   200,
+   500,
+   1700,
+   2150
+  ],
+  "ph": [
+   3.5,
+   4.2,
+   5.6,
+   7
+  ]
+ },
+ {
+  "id": "boletus-reticulatus",
+  "nome": "Porcino estivo",
+  "scientifico": "Boletus reticulatus",
+  "gruppo": "Porcini e altri boleti",
+  "ordine": 0,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0.05,
+   0.45,
+   0.8,
+   1,
+   1,
+   0.8,
+   0.45,
+   0.1,
+   0
+  ],
+  "stagioneTesto": "giugno, luglio, agosto e settembre",
+  "gbif": {
+   "totale": 23,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    5,
+    4,
+    1,
+    7,
+    5,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0.14,
+    0.71,
+    0.57,
+    0.14,
+    1,
+    0.71,
+    0,
+    0
+   ],
+   "testo": "giugno, luglio, settembre e ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Castagneto",
+    "valore": 1
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.9
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.85
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.8
+   },
+   {
+    "nome": "Querceto di roverella",
+    "valore": 0.75
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Betuleto",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   100,
+   200,
+   1000,
+   1600
+  ],
+  "ph": [
+   4.2,
+   4.8,
+   6.8,
+   7.6
+  ]
+ },
+ {
+  "id": "boletus-aereus",
+  "nome": "Porcino nero",
+  "scientifico": "Boletus aereus",
+  "gruppo": "Porcini e altri boleti",
+  "ordine": 0,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.1,
+   0.25,
+   0.45,
+   0.7,
+   1,
+   1,
+   0.35,
+   0.05
+  ],
+  "stagioneTesto": "agosto, settembre e ottobre",
+  "gbif": {
+   "totale": 10,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    9,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.11,
+    0,
+    1,
+    0,
+    0
+   ],
+   "testo": "ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Castagneto",
+    "valore": 1
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.9
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.9
+   },
+   {
+    "nome": "Querceto di roverella",
+    "valore": 0.85
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   100,
+   200,
+   1000,
+   1400
+  ],
+  "ph": [
+   4,
+   4.5,
+   6.8,
+   8
+  ]
+ },
+ {
+  "id": "boletus-pinophilus",
+  "nome": "Porcino rosso",
+  "scientifico": "Boletus pinophilus",
+  "gruppo": "Porcini e altri boleti",
+  "ordine": 0,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.15,
+   0.4,
+   0.35,
+   0.4,
+   0.9,
+   1,
+   0.4,
+   0.05
+  ],
+  "stagioneTesto": "settembre e ottobre",
+  "gbif": {
+   "totale": 7,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    2,
+    3,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.33,
+    0,
+    0.33,
+    0.67,
+    1,
+    0
+   ],
+   "testo": "ottobre e novembre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 1
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 1
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.85
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.8
+   },
+   {
+    "nome": "Pineta di pino marittimo",
+    "valore": 0.6
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.55
+   }
+  ],
+  "quota": [
+   250,
+   400,
+   1400,
+   1900
+  ],
+  "ph": [
+   3.5,
+   4,
+   5.5,
+   6.5
+  ]
+ },
+ {
+  "id": "craterellus-lutescens",
+  "nome": "Cantarello giallo",
+  "scientifico": "Craterellus lutescens",
+  "gruppo": "Giallarelle e cantarelli",
+  "ordine": 1,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.05,
+   0.2,
+   0.5,
+   0.9,
+   1,
+   0.7,
+   0.15
+  ],
+  "stagioneTesto": "settembre, ottobre e novembre",
+  "gbif": {
+   "totale": 3,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.5,
+    1,
+    0
+   ],
+   "testo": "ottobre e novembre"
+  },
+  "pochiDati": true,
+  "boschi": [
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 1
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 1
+   },
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 0.7
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.6
+   },
+   {
+    "nome": "Lariceto / cembreta",
+    "valore": 0.5
+   },
+   {
+    "nome": "Pineta di pino montano",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   300,
+   700,
+   1700,
+   2000
+  ],
+  "ph": [
+   4,
+   5,
+   7.8,
+   8.5
+  ]
+ },
+ {
+  "id": "craterellus-tubaeformis",
+  "nome": "Cantarello tubiforme",
+  "scientifico": "Craterellus tubaeformis",
+  "gruppo": "Giallarelle e cantarelli",
+  "ordine": 1,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.05,
+   0.2,
+   0.55,
+   0.9,
+   1,
+   0.75,
+   0.2
+  ],
+  "stagioneTesto": "settembre, ottobre e novembre",
+  "gbif": {
+   "totale": 4,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    1,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0.33,
+    0
+   ],
+   "testo": "ottobre"
+  },
+  "pochiDati": true,
+  "boschi": [
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 1
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 1
+   },
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 0.7
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.55
+   }
+  ],
+  "quota": [
+   400,
+   800,
+   1800,
+   2100
+  ],
+  "ph": [
+   3.5,
+   4,
+   5.5,
+   6.5
+  ]
+ },
+ {
+  "id": "cantharellus-cibarius",
+  "nome": "Giallarelle",
+  "scientifico": "Cantharellus cibarius e affini",
+  "gruppo": "Giallarelle e cantarelli",
+  "ordine": 1,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.15,
+   0.6,
+   1,
+   1,
+   0.9,
+   0.55,
+   0.15,
+   0
+  ],
+  "stagioneTesto": "luglio, agosto e settembre",
+  "gbif": {
+   "totale": 23,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    4,
+    8,
+    6,
+    4,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0.13,
+    0,
+    0.5,
+    1,
+    0.75,
+    0.5,
+    0,
+    0
+   ],
+   "testo": "luglio, agosto, settembre e ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Faggeta",
+    "valore": 1
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 1
+   },
+   {
+    "nome": "Querceto di roverella",
+    "valore": 1
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.9
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.9
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.9
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.85
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.85
+   },
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 0.8
+   },
+   {
+    "nome": "Betuleto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Pineta di pino marittimo",
+    "valore": 0.6
+   },
+   {
+    "nome": "Orno-ostrieto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   50,
+   150,
+   1600,
+   2000
+  ],
+  "ph": [
+   3.5,
+   4,
+   7,
+   8
+  ]
+ },
+ {
+  "id": "craterellus-cornucopioides",
+  "nome": "Trombetta dei morti",
+  "scientifico": "Craterellus cornucopioides",
+  "gruppo": "Giallarelle e cantarelli",
+  "ordine": 1,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.1,
+   0.35,
+   0.7,
+   1,
+   1,
+   0.6,
+   0.1
+  ],
+  "stagioneTesto": "agosto, settembre e ottobre",
+  "gbif": {
+   "totale": 21,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    3,
+    5,
+    9,
+    2,
+    1
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.11,
+    0.33,
+    0.56,
+    1,
+    0.22,
+    0.11
+   ],
+   "testo": "settembre e ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Faggeta",
+    "valore": 1
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.75
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.6
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.6
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   100,
+   300,
+   1300,
+   1600
+  ],
+  "ph": [
+   4.5,
+   5.5,
+   7.8,
+   8.5
+  ]
+ },
+ {
+  "id": "russula-cyanoxantha",
+  "nome": "Colombina",
+  "scientifico": "Russula cyanoxantha",
+  "gruppo": "Altri funghi del bosco",
+  "ordine": 2,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.1,
+   0.5,
+   0.85,
+   1,
+   0.9,
+   0.6,
+   0.15,
+   0
+  ],
+  "stagioneTesto": "luglio, agosto e settembre",
+  "gbif": {
+   "totale": 6,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    0,
+    2,
+    1,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0.5,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0.5,
+    0
+   ],
+   "testo": "maggio, giugno, ottobre e novembre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Faggeta",
+    "valore": 1
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.95
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.9
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.8
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Querceto di roverella",
+    "valore": 0.6
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.5
+   },
+   {
+    "nome": "Betuleto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   100,
+   250,
+   1400,
+   1700
+  ],
+  "ph": [
+   3.8,
+   4.5,
+   7,
+   8
+  ]
+ },
+ {
+  "id": "russula-virescens",
+  "nome": "Colombina verde",
+  "scientifico": "Russula virescens",
+  "gruppo": "Altri funghi del bosco",
+  "ordine": 2,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.05,
+   0.25,
+   0.9,
+   1,
+   0.85,
+   0.3,
+   0.03,
+   0
+  ],
+  "stagioneTesto": "luglio, agosto e settembre",
+  "gbif": {
+   "totale": 19,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    6,
+    5,
+    4,
+    1,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0.17,
+    0.33,
+    1,
+    0.83,
+    0.67,
+    0.17,
+    0,
+    0
+   ],
+   "testo": "luglio, agosto e settembre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Castagneto",
+    "valore": 1
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 1
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 1
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.7
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.7
+   }
+  ],
+  "quota": [
+   50,
+   150,
+   900,
+   1400
+  ],
+  "ph": [
+   3.8,
+   4.5,
+   6.5,
+   7.4
+  ]
+ },
+ {
+  "id": "hygrophorus-marzuolus",
+  "nome": "Dormiente",
+  "scientifico": "Hygrophorus marzuolus",
+  "gruppo": "Altri funghi del bosco",
+  "ordine": 2,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0.3,
+   0.85,
+   1,
+   0.65,
+   0.2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "stagioneTesto": "marzo e aprile",
+  "gbif": {
+   "totale": 5,
+   "mesi": [
+    0,
+    1,
+    3,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0.33,
+    1,
+    0,
+    0,
+    0,
+    0.33,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "testo": "marzo"
+  },
+  "pochiDati": true,
+  "boschi": [
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 1
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.85
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.7
+   }
+  ],
+  "quota": [
+   400,
+   700,
+   1500,
+   1900
+  ],
+  "ph": [
+   4,
+   4.8,
+   7.2,
+   8
+  ]
+ },
+ {
+  "id": "suillus-grevillei",
+  "nome": "Laricino",
+  "scientifico": "Suillus grevillei",
+  "gruppo": "Altri funghi del bosco",
+  "ordine": 2,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.25,
+   0.6,
+   0.95,
+   1,
+   0.6,
+   0.15,
+   0
+  ],
+  "stagioneTesto": "agosto e settembre",
+  "gbif": {
+   "totale": 49,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    7,
+    16,
+    12,
+    11,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0.06,
+    0.13,
+    0.44,
+    1,
+    0.75,
+    0.69,
+    0,
+    0
+   ],
+   "testo": "agosto, settembre e ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Lariceto / cembreta",
+    "valore": 1
+   }
+  ],
+  "quota": [
+   500,
+   1000,
+   2100,
+   2400
+  ],
+  "ph": [
+   3.8,
+   4.5,
+   7.5,
+   8.2
+  ]
+ },
+ {
+  "id": "lyophyllum-decastes",
+  "nome": "Lyophyllum a cespi",
+  "scientifico": "Lyophyllum decastes",
+  "gruppo": "Altri funghi del bosco",
+  "ordine": 2,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0.03,
+   0.1,
+   0.05,
+   0.05,
+   0.1,
+   0.5,
+   1,
+   0.85,
+   0.4
+  ],
+  "stagioneTesto": "ottobre e novembre",
+  "gbif": {
+   "totale": 7,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    3,
+    3,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.33,
+    1,
+    1,
+    0
+   ],
+   "testo": "ottobre e novembre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Boscaglia pioniera",
+    "valore": 0.9
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Robinieto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.7
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Saliceto / pioppeto ripario",
+    "valore": 0.6
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.6
+   },
+   {
+    "nome": "Orno-ostrieto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.5
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.5
+   },
+   {
+    "nome": "Prato-pascolo",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   -10,
+   100,
+   1200,
+   1600
+  ],
+  "ph": [
+   5,
+   6,
+   8.2,
+   8.8
+  ]
+ },
+ {
+  "id": "infundibulicybe-geotropa",
+  "nome": "Ordinale",
+  "scientifico": "Infundibulicybe geotropa",
+  "gruppo": "Altri funghi del bosco",
+  "ordine": 2,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0.2,
+   0.05,
+   0,
+   0,
+   0,
+   0,
+   0.03,
+   0.05,
+   0.25,
+   0.8,
+   1,
+   0.65
+  ],
+  "stagioneTesto": "ottobre e novembre",
+  "gbif": {
+   "totale": 16,
+   "mesi": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    7,
+    4
+   ],
+   "relativi": [
+    0.43,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.29,
+    1,
+    0.57
+   ],
+   "testo": "novembre e dicembre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Faggeta",
+    "valore": 1
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.7
+   },
+   {
+    "nome": "Querceto di roverella",
+    "valore": 0.7
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.7
+   },
+   {
+    "nome": "Orno-ostrieto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.6
+   },
+   {
+    "nome": "Boscaglia pioniera",
+    "valore": 0.6
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.5
+   },
+   {
+    "nome": "Robinieto",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   -10,
+   100,
+   1300,
+   1700
+  ],
+  "ph": [
+   5,
+   6,
+   8.2,
+   8.8
+  ]
+ },
+ {
+  "id": "amanita-caesarea",
+  "nome": "Ovolo buono",
+  "scientifico": "Amanita caesarea",
+  "gruppo": "Altri funghi del bosco",
+  "ordine": 2,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.05,
+   0.4,
+   0.75,
+   1,
+   0.9,
+   0.4,
+   0.05,
+   0
+  ],
+  "stagioneTesto": "luglio, agosto e settembre",
+  "gbif": {
+   "totale": 20,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    8,
+    6,
+    2,
+    2,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.25,
+    0,
+    1,
+    0.75,
+    0.25,
+    0.25,
+    0
+   ],
+   "testo": "agosto e settembre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Castagneto",
+    "valore": 1
+   },
+   {
+    "nome": "Querceto di roverella",
+    "valore": 1
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.9
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.9
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   50,
+   150,
+   800,
+   1100
+  ],
+  "ph": [
+   4.5,
+   5.2,
+   7.5,
+   8.2
+  ]
+ },
+ {
+  "id": "lepista-nuda",
+  "nome": "Pé bleu",
+  "scientifico": "Lepista nuda",
+  "gruppo": "Altri funghi del bosco",
+  "ordine": 2,
+  "commestibilita": "tossico da crudo",
+  "etichetta": "Solo ben cotto",
+  "stagione": [
+   0.15,
+   0.05,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.02,
+   0.15,
+   0.85,
+   1,
+   0.6
+  ],
+  "stagioneTesto": "ottobre e novembre",
+  "gbif": {
+   "totale": 12,
+   "mesi": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    3,
+    1
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0.14,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0.43,
+    0.14
+   ],
+   "testo": "ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Faggeta",
+    "valore": 1
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 1
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.8
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.8
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.7
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.7
+   },
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 0.6
+   },
+   {
+    "nome": "Robinieto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Boscaglia pioniera",
+    "valore": 0.5
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   -10,
+   100,
+   1400,
+   1900
+  ],
+  "ph": [
+   3.5,
+   4.5,
+   8,
+   8.8
+  ]
+ },
+ {
+  "id": "leccinum-scabrum",
+  "nome": "Porcinello",
+  "scientifico": "Leccinum spp.",
+  "gruppo": "Altri funghi del bosco",
+  "ordine": 2,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.08,
+   0.15,
+   0.4,
+   0.5,
+   1,
+   0.8,
+   0.22,
+   0.03
+  ],
+  "stagioneTesto": "settembre e ottobre",
+  "gbif": {
+   "totale": 26,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    8,
+    15,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.2,
+    0.53,
+    1,
+    0,
+    0
+   ],
+   "testo": "settembre e ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Betuleto",
+    "valore": 1
+   },
+   {
+    "nome": "Boscaglia pioniera",
+    "valore": 0.7
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   100,
+   250,
+   1700,
+   2100
+  ],
+  "ph": [
+   3.5,
+   4.2,
+   6.5,
+   7.5
+  ]
+ },
+ {
+  "id": "lactarius-deliciosus",
+  "nome": "Sanguinello",
+  "scientifico": "Lactarius deliciosus e affini",
+  "gruppo": "Altri funghi del bosco",
+  "ordine": 2,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.1,
+   0.3,
+   0.7,
+   1,
+   0.95,
+   0.5,
+   0.1
+  ],
+  "stagioneTesto": "agosto, settembre e ottobre",
+  "gbif": {
+   "totale": 9,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    2,
+    1,
+    4,
+    1,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0.25,
+    0,
+    0,
+    0.5,
+    0.25,
+    1,
+    0.25,
+    0
+   ],
+   "testo": "agosto e ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 1
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 1
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.9
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.85
+   },
+   {
+    "nome": "Pineta di pino marittimo",
+    "valore": 0.7
+   },
+   {
+    "nome": "Pineta di pino montano",
+    "valore": 0.6
+   }
+  ],
+  "quota": [
+   150,
+   400,
+   1800,
+   2100
+  ],
+  "ph": [
+   4.5,
+   5.5,
+   8,
+   8.6
+  ]
+ },
+ {
+  "id": "hydnum-repandum",
+  "nome": "Steccherino dorato",
+  "scientifico": "Hydnum repandum",
+  "gruppo": "Altri funghi del bosco",
+  "ordine": 2,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.1,
+   0.3,
+   0.65,
+   1,
+   1,
+   0.7,
+   0.2
+  ],
+  "stagioneTesto": "settembre, ottobre e novembre",
+  "gbif": {
+   "totale": 7,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    1,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0.17,
+    0
+   ],
+   "testo": "ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Faggeta",
+    "valore": 1
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.9
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.85
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.8
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.7
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 0.6
+   }
+  ],
+  "quota": [
+   100,
+   300,
+   1600,
+   1900
+  ],
+  "ph": [
+   4,
+   5,
+   7.8,
+   8.5
+  ]
+ },
+ {
+  "id": "amanita-rubescens",
+  "nome": "Tignosa vinata",
+  "scientifico": "Amanita rubescens",
+  "gruppo": "Altri funghi del bosco",
+  "ordine": 2,
+  "commestibilita": "tossico da crudo",
+  "etichetta": "Solo ben cotto",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.1,
+   0.55,
+   0.8,
+   0.95,
+   1,
+   0.6,
+   0.15,
+   0
+  ],
+  "stagioneTesto": "luglio, agosto e settembre",
+  "gbif": {
+   "totale": 82,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    9,
+    16,
+    14,
+    20,
+    17,
+    5,
+    1
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.45,
+    0.8,
+    0.7,
+    1,
+    0.85,
+    0.25,
+    0.05
+   ],
+   "testo": "luglio, agosto, settembre e ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Castagneto",
+    "valore": 1
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 1
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.9
+   },
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 0.9
+   },
+   {
+    "nome": "Betuleto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.8
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.8
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.7
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.6
+   },
+   {
+    "nome": "Querceto di roverella",
+    "valore": 0.6
+   },
+   {
+    "nome": "Lariceto / cembreta",
+    "valore": 0.5
+   },
+   {
+    "nome": "Boscaglia pioniera",
+    "valore": 0.5
+   },
+   {
+    "nome": "Pineta di pino marittimo",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   -10,
+   100,
+   1600,
+   2000
+  ],
+  "ph": [
+   3.5,
+   4,
+   7.5,
+   8.3
+  ]
+ },
+ {
+  "id": "armillaria-mellea",
+  "nome": "Chiodino",
+  "scientifico": "Armillaria spp.",
+  "gruppo": "Funghi del legno",
+  "ordine": 3,
+  "commestibilita": "tossico da crudo",
+  "etichetta": "Solo ben cotto",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.05,
+   0.1,
+   0.25,
+   0.75,
+   1,
+   0.65,
+   0.15
+  ],
+  "stagioneTesto": "settembre e ottobre",
+  "gbif": {
+   "totale": 90,
+   "mesi": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    44,
+    44,
+    0
+   ],
+   "relativi": [
+    0.02,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.02,
+    1,
+    1,
+    0
+   ],
+   "testo": "ottobre e novembre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Castagneto",
+    "valore": 1
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.85
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.8
+   },
+   {
+    "nome": "Querceto di roverella",
+    "valore": 0.75
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.75
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.7
+   },
+   {
+    "nome": "Robinieto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Saliceto / pioppeto ripario",
+    "valore": 0.6
+   },
+   {
+    "nome": "Boscaglia pioniera",
+    "valore": 0.6
+   },
+   {
+    "nome": "Orno-ostrieto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.6
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.6
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.6
+   },
+   {
+    "nome": "Alneto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Betuleto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   -10,
+   50,
+   1300,
+   1700
+  ],
+  "ph": [
+   3,
+   3.5,
+   8.6,
+   9.5
+  ]
+ },
+ {
+  "id": "flammulina-velutipes",
+  "nome": "Collibia vellutata",
+  "scientifico": "Flammulina velutipes",
+  "gruppo": "Funghi del legno",
+  "ordine": 3,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   1,
+   0.7,
+   0.3,
+   0.05,
+   0,
+   0,
+   0,
+   0,
+   0.02,
+   0.1,
+   0.5,
+   0.95
+  ],
+  "stagioneTesto": "gennaio, febbraio e dicembre",
+  "gbif": {
+   "totale": 3,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   "testo": "settembre, ottobre e novembre"
+  },
+  "pochiDati": true,
+  "boschi": [
+   {
+    "nome": "Saliceto / pioppeto ripario",
+    "valore": 1
+   },
+   {
+    "nome": "Alneto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.8
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Robinieto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Boscaglia pioniera",
+    "valore": 0.6
+   }
+  ],
+  "quota": [
+   -10,
+   50,
+   1000,
+   1500
+  ],
+  "ph": [
+   3,
+   3.5,
+   8.6,
+   9.5
+  ]
+ },
+ {
+  "id": "laetiporus-sulphureus",
+  "nome": "Fungo solfo",
+  "scientifico": "Laetiporus sulphureus",
+  "gruppo": "Funghi del legno",
+  "ordine": 3,
+  "commestibilita": "tossico da crudo",
+  "etichetta": "Solo ben cotto",
+  "stagione": [
+   0,
+   0,
+   0,
+   0.1,
+   0.6,
+   1,
+   0.9,
+   0.7,
+   0.5,
+   0.2,
+   0,
+   0
+  ],
+  "stagioneTesto": "giugno, luglio e agosto",
+  "gbif": {
+   "totale": 123,
+   "mesi": [
+    2,
+    0,
+    0,
+    4,
+    11,
+    6,
+    12,
+    35,
+    39,
+    13,
+    1,
+    0
+   ],
+   "relativi": [
+    0.05,
+    0,
+    0,
+    0.1,
+    0.28,
+    0.15,
+    0.31,
+    0.9,
+    1,
+    0.33,
+    0.03,
+    0
+   ],
+   "testo": "agosto e settembre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Saliceto / pioppeto ripario",
+    "valore": 1
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.9
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.8
+   },
+   {
+    "nome": "Robinieto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Querceto di roverella",
+    "valore": 0.7
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Alneto",
+    "valore": 0.6
+   }
+  ],
+  "quota": [
+   -10,
+   50,
+   1000,
+   1400
+  ],
+  "ph": [
+   3,
+   3.5,
+   8.6,
+   9.5
+  ]
+ },
+ {
+  "id": "grifola-frondosa",
+  "nome": "Griffone",
+  "scientifico": "Grifola frondosa",
+  "gruppo": "Funghi del legno",
+  "ordine": 3,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.03,
+   0.05,
+   0.3,
+   1,
+   0.75,
+   0.1,
+   0
+  ],
+  "stagioneTesto": "settembre e ottobre",
+  "gbif": {
+   "totale": 8,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    5,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.6,
+    1,
+    0,
+    0
+   ],
+   "testo": "settembre e ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Castagneto",
+    "valore": 1
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.85
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.6
+   },
+   {
+    "nome": "Querceto di roverella",
+    "valore": 0.55
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.55
+   }
+  ],
+  "quota": [
+   150,
+   350,
+   1000,
+   1300
+  ],
+  "ph": [
+   3,
+   3.5,
+   8.6,
+   9.5
+  ]
+ },
+ {
+  "id": "fistulina-hepatica",
+  "nome": "Lingua di bue",
+  "scientifico": "Fistulina hepatica",
+  "gruppo": "Funghi del legno",
+  "ordine": 3,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.1,
+   0.3,
+   0.8,
+   1,
+   0.6,
+   0.1,
+   0
+  ],
+  "stagioneTesto": "agosto e settembre",
+  "gbif": {
+   "totale": 87,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    8,
+    54,
+    23,
+    1,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.02,
+    0.15,
+    1,
+    0.43,
+    0.02,
+    0
+   ],
+   "testo": "settembre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Castagneto",
+    "valore": 1
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.9
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.6
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.6
+   }
+  ],
+  "quota": [
+   -10,
+   150,
+   900,
+   1200
+  ],
+  "ph": [
+   3,
+   3.5,
+   8.6,
+   9.5
+  ]
+ },
+ {
+  "id": "cyclocybe-cylindracea",
+  "nome": "Pioppino",
+  "scientifico": "Cyclocybe cylindracea",
+  "gruppo": "Funghi del legno",
+  "ordine": 3,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0.1,
+   0.45,
+   0.85,
+   0.75,
+   0.4,
+   0.35,
+   0.75,
+   0.9,
+   0.45,
+   0.05
+  ],
+  "stagioneTesto": "maggio, giugno, settembre e ottobre",
+  "gbif": {
+   "totale": 19,
+   "mesi": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    2,
+    10,
+    5,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0.2,
+    0,
+    0,
+    0,
+    0,
+    0.2,
+    1,
+    0.5,
+    0
+   ],
+   "testo": "ottobre e novembre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Saliceto / pioppeto ripario",
+    "valore": 1
+   },
+   {
+    "nome": "Alneto",
+    "valore": 0.6
+   }
+  ],
+  "quota": [
+   -10,
+   50,
+   600,
+   900
+  ],
+  "ph": [
+   3,
+   3.5,
+   8.6,
+   9.5
+  ]
+ },
+ {
+  "id": "pleurotus-ostreatus",
+  "nome": "Pleuroto",
+  "scientifico": "Pleurotus ostreatus",
+  "gruppo": "Funghi del legno",
+  "ordine": 3,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0.8,
+   0.7,
+   0.5,
+   0.3,
+   0.1,
+   0,
+   0,
+   0,
+   0.1,
+   0.5,
+   1,
+   0.95
+  ],
+  "stagioneTesto": "gennaio, febbraio, novembre e dicembre",
+  "gbif": {
+   "totale": 28,
+   "mesi": [
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    8,
+    8
+   ],
+   "relativi": [
+    0.38,
+    0.38,
+    0.13,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.63,
+    1,
+    1
+   ],
+   "testo": "ottobre, novembre e dicembre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Saliceto / pioppeto ripario",
+    "valore": 1
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.9
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.85
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.75
+   },
+   {
+    "nome": "Alneto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Robinieto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Boscaglia pioniera",
+    "valore": 0.5
+   },
+   {
+    "nome": "Betuleto",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   -10,
+   50,
+   1100,
+   1500
+  ],
+  "ph": [
+   3,
+   3.5,
+   8.6,
+   9.5
+  ]
+ },
+ {
+  "id": "coprinus-comatus",
+  "nome": "Coprino chiomato",
+  "scientifico": "Coprinus comatus",
+  "gruppo": "Funghi dei prati",
+  "ordine": 4,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0.05,
+   0.3,
+   0.45,
+   0.35,
+   0.3,
+   0.45,
+   0.85,
+   1,
+   0.75,
+   0.15
+  ],
+  "stagioneTesto": "settembre, ottobre e novembre",
+  "gbif": {
+   "totale": 145,
+   "mesi": [
+    0,
+    0,
+    5,
+    8,
+    3,
+    0,
+    1,
+    1,
+    14,
+    64,
+    48,
+    1
+   ],
+   "relativi": [
+    0,
+    0,
+    0.08,
+    0.13,
+    0.05,
+    0,
+    0.02,
+    0.02,
+    0.22,
+    1,
+    0.75,
+    0.02
+   ],
+   "testo": "ottobre e novembre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Prato-pascolo",
+    "valore": 1
+   }
+  ],
+  "quota": [
+   -10,
+   50,
+   1500,
+   2000
+  ],
+  "ph": [
+   5,
+   6,
+   8.3,
+   9
+  ]
+ },
+ {
+  "id": "marasmius-oreades",
+  "nome": "Gambesecche",
+  "scientifico": "Marasmius oreades",
+  "gruppo": "Funghi dei prati",
+  "ordine": 4,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0.05,
+   0.35,
+   0.85,
+   1,
+   0.8,
+   0.8,
+   0.9,
+   0.75,
+   0.3,
+   0.05
+  ],
+  "stagioneTesto": "maggio, giugno, luglio, agosto, settembre e ottobre",
+  "gbif": {
+   "totale": 30,
+   "mesi": [
+    0,
+    0,
+    0,
+    1,
+    4,
+    4,
+    1,
+    2,
+    3,
+    6,
+    9,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0.11,
+    0.44,
+    0.44,
+    0.11,
+    0.22,
+    0.33,
+    0.67,
+    1,
+    0
+   ],
+   "testo": "ottobre e novembre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Prato-pascolo",
+    "valore": 1
+   }
+  ],
+  "quota": [
+   -10,
+   100,
+   2000,
+   2400
+  ],
+  "ph": [
+   4.5,
+   5.5,
+   8,
+   8.6
+  ]
+ },
+ {
+  "id": "macrolepiota-procera",
+  "nome": "Mazza di tamburo",
+  "scientifico": "Macrolepiota procera",
+  "gruppo": "Funghi dei prati",
+  "ordine": 4,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.05,
+   0.3,
+   0.55,
+   0.85,
+   1,
+   0.8,
+   0.3,
+   0.05
+  ],
+  "stagioneTesto": "agosto, settembre e ottobre",
+  "gbif": {
+   "totale": 277,
+   "mesi": [
+    1,
+    0,
+    0,
+    1,
+    17,
+    10,
+    6,
+    23,
+    68,
+    109,
+    39,
+    3
+   ],
+   "relativi": [
+    0.01,
+    0,
+    0,
+    0.01,
+    0.16,
+    0.09,
+    0.06,
+    0.21,
+    0.62,
+    1,
+    0.36,
+    0.03
+   ],
+   "testo": "settembre e ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Prato-pascolo",
+    "valore": 0.75
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.6
+   },
+   {
+    "nome": "Querceto di roverella",
+    "valore": 0.6
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.6
+   },
+   {
+    "nome": "Boscaglia pioniera",
+    "valore": 0.6
+   },
+   {
+    "nome": "Arbusteto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Robinieto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Lariceto / cembreta",
+    "valore": 0.6
+   },
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 0.5
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Betuleto",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   50,
+   150,
+   1400,
+   1800
+  ],
+  "ph": [
+   4,
+   5,
+   7.8,
+   8.5
+  ]
+ },
+ {
+  "id": "agaricus-campestris",
+  "nome": "Prataiolo",
+  "scientifico": "Agaricus campestris",
+  "gruppo": "Funghi dei prati",
+  "ordine": 4,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0.05,
+   0.3,
+   0.45,
+   0.5,
+   0.75,
+   1,
+   0.85,
+   0.35,
+   0.05
+  ],
+  "stagioneTesto": "agosto, settembre e ottobre",
+  "gbif": {
+   "totale": 13,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    2,
+    8,
+    2,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0.13,
+    0,
+    0,
+    0,
+    0.25,
+    1,
+    0.25,
+    0
+   ],
+   "testo": "ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Prato-pascolo",
+    "valore": 1
+   }
+  ],
+  "quota": [
+   -10,
+   50,
+   1600,
+   2100
+  ],
+  "ph": [
+   5,
+   6,
+   8,
+   8.6
+  ]
+ },
+ {
+  "id": "calocybe-gambosa",
+  "nome": "Prugnolo",
+  "scientifico": "Calocybe gambosa",
+  "gruppo": "Funghi dei prati",
+  "ordine": 4,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0.1,
+   0.6,
+   1,
+   0.6,
+   0.1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "stagioneTesto": "maggio",
+  "gbif": {
+   "totale": 3,
+   "mesi": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "testo": "aprile, maggio e giugno"
+  },
+  "pochiDati": true,
+  "boschi": [
+   {
+    "nome": "Arbusteto",
+    "valore": 1
+   },
+   {
+    "nome": "Prato-pascolo",
+    "valore": 0.8
+   },
+   {
+    "nome": "Boscaglia pioniera",
+    "valore": 0.6
+   },
+   {
+    "nome": "Querceto di roverella",
+    "valore": 0.5
+   },
+   {
+    "nome": "Orno-ostrieto",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   100,
+   300,
+   1800,
+   2200
+  ],
+  "ph": [
+   5.5,
+   6.5,
+   8.2,
+   8.8
+  ]
+ },
+ {
+  "id": "volvopluteus-gloiocephalus",
+  "nome": "Volvaria",
+  "scientifico": "Volvopluteus gloiocephalus",
+  "gruppo": "Funghi dei prati",
+  "ordine": 4,
+  "commestibilita": "commestibile",
+  "etichetta": "Commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0.05,
+   0.2,
+   0.15,
+   0.05,
+   0.05,
+   0.15,
+   0.6,
+   1,
+   0.3
+  ],
+  "stagioneTesto": "novembre",
+  "gbif": {
+   "totale": 27,
+   "mesi": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    10,
+    12,
+    2
+   ],
+   "relativi": [
+    0,
+    0.08,
+    0,
+    0,
+    0,
+    0.08,
+    0,
+    0,
+    0.08,
+    0.83,
+    1,
+    0.17
+   ],
+   "testo": "ottobre e novembre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Prato-pascolo",
+    "valore": 1
+   }
+  ],
+  "quota": [
+   -10,
+   50,
+   700,
+   1100
+  ],
+  "ph": [
+   5.5,
+   6.5,
+   8.5,
+   9
+  ]
+ },
+ {
+  "id": "morchella-esculenta",
+  "nome": "Spugnola",
+  "scientifico": "Morchella spp.",
+  "gruppo": "Spugnole",
+  "ordine": 5,
+  "commestibilita": "tossico da crudo",
+  "etichetta": "Solo ben cotto",
+  "stagione": [
+   0,
+   0.05,
+   0.5,
+   1,
+   0.85,
+   0.25,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "stagioneTesto": "aprile e maggio",
+  "gbif": {
+   "totale": 55,
+   "mesi": [
+    0,
+    0,
+    4,
+    32,
+    12,
+    5,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0.13,
+    1,
+    0.38,
+    0.16,
+    0.06,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "testo": "aprile"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Saliceto / pioppeto ripario",
+    "valore": 1
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Lariceto / cembreta",
+    "valore": 0.75
+   },
+   {
+    "nome": "Robinieto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Alneto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.55
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.5
+   },
+   {
+    "nome": "Orno-ostrieto",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   -10,
+   80,
+   1600,
+   2000
+  ],
+  "ph": [
+   4.3,
+   5.5,
+   8.3,
+   9
+  ]
+ },
+ {
+  "id": "amanita-verna",
+  "nome": "Amanite bianche mortali",
+  "scientifico": "Amanita virosa e A. verna",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "mortale",
+  "etichetta": "Mortale",
+  "stagione": [
+   0,
+   0,
+   0,
+   0.2,
+   0.35,
+   0.35,
+   0.5,
+   0.85,
+   1,
+   0.75,
+   0.15,
+   0
+  ],
+  "stagioneTesto": "agosto, settembre e ottobre",
+  "gbif": {
+   "totale": 1,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "testo": "settembre"
+  },
+  "pochiDati": true,
+  "boschi": [
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 1
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 1
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.9
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.6
+   },
+   {
+    "nome": "Betuleto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Querceto di roverella",
+    "valore": 0.5
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   100,
+   300,
+   1800,
+   2000
+  ],
+  "ph": [
+   3.5,
+   4,
+   7.5,
+   8.3
+  ]
+ },
+ {
+  "id": "caloboletus-calopus",
+  "nome": "Boleto calopode",
+  "scientifico": "Caloboletus calopus",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "non commestibile",
+  "etichetta": "Non commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.05,
+   0.5,
+   1,
+   0.75,
+   0.45,
+   0.1,
+   0,
+   0
+  ],
+  "stagioneTesto": "luglio e agosto",
+  "gbif": {
+   "totale": 15,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    3,
+    1,
+    7,
+    3,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.14,
+    0.43,
+    0.14,
+    1,
+    0.43,
+    0,
+    0
+   ],
+   "testo": "settembre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 1
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 1
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.8
+   }
+  ],
+  "quota": [
+   400,
+   700,
+   1800,
+   2100
+  ],
+  "ph": [
+   3.5,
+   4,
+   6,
+   7
+  ]
+ },
+ {
+  "id": "rubroboletus-satanas",
+  "nome": "Boleto satana",
+  "scientifico": "Rubroboletus satanas",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "tossico",
+  "etichetta": "Tossico",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.05,
+   0.5,
+   1,
+   0.95,
+   0.6,
+   0.15,
+   0,
+   0
+  ],
+  "stagioneTesto": "luglio e agosto",
+  "gbif": {
+   "totale": 11,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    4,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0.57,
+    0,
+    0
+   ],
+   "testo": "settembre e ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Querceto di roverella",
+    "valore": 1
+   },
+   {
+    "nome": "Orno-ostrieto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.8
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   100,
+   200,
+   900,
+   1200
+  ],
+  "ph": [
+   6,
+   7,
+   8.5,
+   9
+  ]
+ },
+ {
+  "id": "clitocybe-rivulosa",
+  "nome": "Clitocibe biancastra",
+  "scientifico": "Collybia rivulosa",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "tossico",
+  "etichetta": "Tossico",
+  "stagione": [
+   0,
+   0,
+   0.05,
+   0.05,
+   0.1,
+   0.2,
+   0.3,
+   0.5,
+   0.9,
+   1,
+   0.7,
+   0.2
+  ],
+  "stagioneTesto": "settembre, ottobre e novembre",
+  "gbif": {
+   "totale": 1,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "testo": "ottobre"
+  },
+  "pochiDati": true,
+  "boschi": [
+   {
+    "nome": "Prato-pascolo",
+    "valore": 1
+   }
+  ],
+  "quota": [
+   -10,
+   100,
+   1300,
+   1800
+  ],
+  "ph": [
+   4.5,
+   5.5,
+   8,
+   8.6
+  ]
+ },
+ {
+  "id": "coprinopsis-atramentaria",
+  "nome": "Coprino atramentario",
+  "scientifico": "Coprinopsis atramentaria",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "tossico",
+  "etichetta": "Tossico",
+  "stagione": [
+   0,
+   0,
+   0.05,
+   0.3,
+   0.5,
+   0.45,
+   0.35,
+   0.4,
+   0.75,
+   1,
+   0.7,
+   0.15
+  ],
+  "stagioneTesto": "settembre, ottobre e novembre",
+  "gbif": {
+   "totale": 17,
+   "mesi": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    12,
+    3,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0.17,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0.25,
+    0
+   ],
+   "testo": "ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Prato-pascolo",
+    "valore": 1
+   },
+   {
+    "nome": "Robinieto",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   -10,
+   50,
+   900,
+   1300
+  ],
+  "ph": [
+   5,
+   6,
+   8.3,
+   9
+  ]
+ },
+ {
+  "id": "cortinarius-rubellus",
+  "nome": "Cortinari mortali",
+  "scientifico": "Cortinarius orellanus e C. rubellus",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "mortale",
+  "etichetta": "Mortale",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.1,
+   0.5,
+   0.9,
+   1,
+   0.9,
+   0.3,
+   0
+  ],
+  "stagioneTesto": "agosto, settembre e ottobre",
+  "gbif": {
+   "totale": 2,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "testo": "luglio e ottobre"
+  },
+  "pochiDati": true,
+  "boschi": [
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 1
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.9
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.75
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.5
+   },
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   100,
+   300,
+   1800,
+   2100
+  ],
+  "ph": [
+   3.5,
+   4,
+   6,
+   6.8
+  ]
+ },
+ {
+  "id": "entoloma-sinuatum",
+  "nome": "Entoloma livido",
+  "scientifico": "Entoloma sinuatum",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "tossico",
+  "etichetta": "Tossico",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.05,
+   0.3,
+   0.8,
+   1,
+   0.3,
+   0.05
+  ],
+  "stagioneTesto": "settembre e ottobre",
+  "gbif": {
+   "totale": 9,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    5,
+    2,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.4,
+    1,
+    0.4,
+    0
+   ],
+   "testo": "ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Querco-carpineto",
+    "valore": 1
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.9
+   },
+   {
+    "nome": "Querceto di roverella",
+    "valore": 0.85
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.75
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.6
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Orno-ostrieto",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   100,
+   200,
+   900,
+   1300
+  ],
+  "ph": [
+   5,
+   5.8,
+   8,
+   8.6
+  ]
+ },
+ {
+  "id": "chlorophyllum-rhacodes",
+  "nome": "Falsa mazza di tamburo",
+  "scientifico": "Chlorophyllum rhacodes e affini",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "tossico",
+  "etichetta": "Tossico",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.05,
+   0.1,
+   0.15,
+   0.25,
+   0.5,
+   1,
+   0.45,
+   0.1
+  ],
+  "stagioneTesto": "ottobre",
+  "gbif": {
+   "totale": 15,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    9,
+    3,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.11,
+    0.22,
+    1,
+    0.33,
+    0
+   ],
+   "testo": "ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Robinieto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Saliceto / pioppeto ripario",
+    "valore": 0.5
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   -10,
+   80,
+   800,
+   1300
+  ],
+  "ph": [
+   4,
+   5,
+   8.3,
+   9
+  ]
+ },
+ {
+  "id": "gyromitra-esculenta",
+  "nome": "Falsa spugnola",
+  "scientifico": "Gyromitra esculenta",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "mortale",
+  "etichetta": "Mortale",
+  "stagione": [
+   0,
+   0,
+   0.1,
+   0.6,
+   1,
+   0.6,
+   0.1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "stagioneTesto": "maggio",
+  "gbif": {
+   "totale": 1,
+   "mesi": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "testo": "aprile"
+  },
+  "pochiDati": true,
+  "boschi": [
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 1
+   },
+   {
+    "nome": "Pineta di pino montano",
+    "valore": 1
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.8
+   },
+   {
+    "nome": "Lariceto / cembreta",
+    "valore": 0.7
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.6
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   400,
+   800,
+   1800,
+   2100
+  ],
+  "ph": [
+   3.5,
+   4,
+   6,
+   6.8
+  ]
+ },
+ {
+  "id": "hypholoma-fasciculare",
+  "nome": "Falso chiodino",
+  "scientifico": "Hypholoma fasciculare",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "tossico",
+  "etichetta": "Tossico",
+  "stagione": [
+   0.15,
+   0.1,
+   0.2,
+   0.35,
+   0.45,
+   0.45,
+   0.45,
+   0.55,
+   0.85,
+   1,
+   0.85,
+   0.4
+  ],
+  "stagioneTesto": "settembre, ottobre e novembre",
+  "gbif": {
+   "totale": 55,
+   "mesi": [
+    1,
+    0,
+    1,
+    2,
+    2,
+    2,
+    0,
+    0,
+    9,
+    27,
+    11,
+    0
+   ],
+   "relativi": [
+    0.04,
+    0,
+    0.04,
+    0.07,
+    0.07,
+    0.07,
+    0,
+    0,
+    0.33,
+    1,
+    0.41,
+    0
+   ],
+   "testo": "ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Castagneto",
+    "valore": 1
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.9
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.9
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.8
+   },
+   {
+    "nome": "Querceto di roverella",
+    "valore": 0.8
+   },
+   {
+    "nome": "Robinieto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Boscaglia pioniera",
+    "valore": 0.8
+   },
+   {
+    "nome": "Betuleto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.8
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.8
+   },
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 0.8
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.8
+   },
+   {
+    "nome": "Saliceto / pioppeto ripario",
+    "valore": 0.7
+   },
+   {
+    "nome": "Alneto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Lariceto / cembreta",
+    "valore": 0.6
+   },
+   {
+    "nome": "Orno-ostrieto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Pineta di pino marittimo",
+    "valore": 0.6
+   },
+   {
+    "nome": "Pineta di pino montano",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   -10,
+   50,
+   1600,
+   2000
+  ],
+  "ph": [
+   3,
+   3.5,
+   8.6,
+   9.5
+  ]
+ },
+ {
+  "id": "omphalotus-olearius",
+  "nome": "Fungo dell'olivo",
+  "scientifico": "Omphalotus olearius",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "tossico",
+  "etichetta": "Tossico",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.05,
+   0.1,
+   0.25,
+   1,
+   0.95,
+   0.15,
+   0.03
+  ],
+  "stagioneTesto": "settembre e ottobre",
+  "gbif": {
+   "totale": 40,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    18,
+    19,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.05,
+    0,
+    0.11,
+    0.95,
+    1,
+    0,
+    0
+   ],
+   "testo": "settembre e ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Querceto di roverella",
+    "valore": 1
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 1
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.85
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.85
+   },
+   {
+    "nome": "Orno-ostrieto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Robinieto",
+    "valore": 0.6
+   }
+  ],
+  "quota": [
+   50,
+   120,
+   650,
+   950
+  ],
+  "ph": [
+   3,
+   3.5,
+   8.6,
+   9.5
+  ]
+ },
+ {
+  "id": "clitocybe-nebularis",
+  "nome": "Fungo delle nebbie",
+  "scientifico": "Clitocybe nebularis",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "tossico",
+  "etichetta": "Tossico",
+  "stagione": [
+   0.1,
+   0.03,
+   0,
+   0,
+   0,
+   0,
+   0.02,
+   0.05,
+   0.2,
+   1,
+   0.9,
+   0.55
+  ],
+  "stagioneTesto": "ottobre e novembre",
+  "gbif": {
+   "totale": 46,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    22,
+    14,
+    6
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.05,
+    0.05,
+    0.09,
+    1,
+    0.64,
+    0.27
+   ],
+   "testo": "ottobre e novembre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Querco-carpineto",
+    "valore": 1
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 1
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.85
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.8
+   },
+   {
+    "nome": "Betuleto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.7
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.7
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.6
+   },
+   {
+    "nome": "Boscaglia pioniera",
+    "valore": 0.6
+   },
+   {
+    "nome": "Orno-ostrieto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 0.6
+   },
+   {
+    "nome": "Lariceto / cembreta",
+    "valore": 0.5
+   },
+   {
+    "nome": "Querceto di roverella",
+    "valore": 0.5
+   },
+   {
+    "nome": "Robinieto",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   -10,
+   100,
+   1600,
+   2100
+  ],
+  "ph": [
+   3.5,
+   4.5,
+   8,
+   8.8
+  ]
+ },
+ {
+  "id": "galerina-marginata",
+  "nome": "Galerina",
+  "scientifico": "Galerina marginata",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "mortale",
+  "etichetta": "Mortale",
+  "stagione": [
+   0.1,
+   0.05,
+   0.1,
+   0.2,
+   0.25,
+   0.2,
+   0.15,
+   0.3,
+   0.75,
+   1,
+   0.9,
+   0.35
+  ],
+  "stagioneTesto": "settembre, ottobre e novembre",
+  "gbif": {
+   "totale": 2,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "testo": "ottobre"
+  },
+  "pochiDati": true,
+  "boschi": [
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 1
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 1
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.9
+   },
+   {
+    "nome": "Lariceto / cembreta",
+    "valore": 0.8
+   },
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 0.8
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.7
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.6
+   },
+   {
+    "nome": "Betuleto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Pineta di pino montano",
+    "valore": 0.5
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   -10,
+   200,
+   1700,
+   2100
+  ],
+  "ph": [
+   3,
+   3.5,
+   8.6,
+   9.5
+  ]
+ },
+ {
+  "id": "inocybe-corydalina",
+  "nome": "Inocibe dal centro verde",
+  "scientifico": "Inocybe corydalina e I. haemacta",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "allucinogeno",
+  "etichetta": "Allucinogeno",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.1,
+   0.4,
+   0.9,
+   1,
+   0.7,
+   0.2,
+   0
+  ],
+  "stagioneTesto": "agosto, settembre e ottobre",
+  "gbif": {
+   "totale": 1,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "testo": "ottobre"
+  },
+  "pochiDati": true,
+  "boschi": [
+   {
+    "nome": "Faggeta",
+    "valore": 1
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Querceto di roverella",
+    "valore": 0.7
+   },
+   {
+    "nome": "Orno-ostrieto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.6
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   100,
+   200,
+   1400,
+   1800
+  ],
+  "ph": [
+   5.5,
+   6.5,
+   8.3,
+   9
+  ]
+ },
+ {
+  "id": "inocybe-geophylla",
+  "nome": "Inocibe geofila",
+  "scientifico": "Inocybe geophylla e affini",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "tossico",
+  "etichetta": "Tossico",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.05,
+   0.2,
+   0.5,
+   0.8,
+   1,
+   0.9,
+   0.4,
+   0.05
+  ],
+  "stagioneTesto": "agosto, settembre e ottobre",
+  "gbif": {
+   "totale": 3,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "testo": "maggio, luglio e ottobre"
+  },
+  "pochiDati": true,
+  "boschi": [
+   {
+    "nome": "Faggeta",
+    "valore": 1
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.8
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.8
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.8
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.7
+   },
+   {
+    "nome": "Querceto di roverella",
+    "valore": 0.7
+   },
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 0.7
+   },
+   {
+    "nome": "Betuleto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.6
+   },
+   {
+    "nome": "Lariceto / cembreta",
+    "valore": 0.5
+   },
+   {
+    "nome": "Orno-ostrieto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Boscaglia pioniera",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   -10,
+   100,
+   1600,
+   2000
+  ],
+  "ph": [
+   4,
+   5,
+   8,
+   8.8
+  ]
+ },
+ {
+  "id": "inosperma-erubescens",
+  "nome": "Inocibe rossastra",
+  "scientifico": "Inosperma erubescens",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "tossico",
+  "etichetta": "Tossico",
+  "stagione": [
+   0,
+   0,
+   0,
+   0.1,
+   0.8,
+   1,
+   0.7,
+   0.3,
+   0.25,
+   0.1,
+   0,
+   0
+  ],
+  "stagioneTesto": "maggio, giugno e luglio",
+  "gbif": {
+   "totale": 0,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "testo": ""
+  },
+  "pochiDati": true,
+  "boschi": [
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 1
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.9
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Querceto di roverella",
+    "valore": 0.7
+   },
+   {
+    "nome": "Orno-ostrieto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   -10,
+   80,
+   900,
+   1300
+  ],
+  "ph": [
+   5.5,
+   6.5,
+   8.3,
+   9
+  ]
+ },
+ {
+  "id": "echinoderma-asperum",
+  "nome": "Lepiota aspra",
+  "scientifico": "Echinoderma asperum",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "tossico",
+  "etichetta": "Tossico",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.1,
+   0.3,
+   0.7,
+   1,
+   0.9,
+   0.4,
+   0.05
+  ],
+  "stagioneTesto": "agosto, settembre e ottobre",
+  "gbif": {
+   "totale": 13,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    7,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.86,
+    1,
+    0,
+    0
+   ],
+   "testo": "settembre e ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 1
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.8
+   },
+   {
+    "nome": "Robinieto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Saliceto / pioppeto ripario",
+    "valore": 0.6
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.6
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.5
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Orno-ostrieto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   -10,
+   50,
+   1000,
+   1400
+  ],
+  "ph": [
+   5,
+   6,
+   8.3,
+   9
+  ]
+ },
+ {
+  "id": "leucoagaricus-leucothites",
+  "nome": "Lepiota bianca",
+  "scientifico": "Leucoagaricus leucothites",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "tossico",
+  "etichetta": "Tossico",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.15,
+   0.2,
+   0.25,
+   0.45,
+   0.8,
+   1,
+   0.75,
+   0.1
+  ],
+  "stagioneTesto": "settembre, ottobre e novembre",
+  "gbif": {
+   "totale": 0,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "testo": ""
+  },
+  "pochiDati": true,
+  "boschi": [
+   {
+    "nome": "Prato-pascolo",
+    "valore": 1
+   }
+  ],
+  "quota": [
+   -10,
+   50,
+   800,
+   1200
+  ],
+  "ph": [
+   5.5,
+   6.5,
+   8.5,
+   9
+  ]
+ },
+ {
+  "id": "lepiota-brunneoincarnata",
+  "nome": "Lepiota bruno-incarnata",
+  "scientifico": "Lepiota brunneoincarnata e affini",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "mortale",
+  "etichetta": "Mortale",
+  "stagione": [
+   0.05,
+   0,
+   0,
+   0,
+   0.1,
+   0.3,
+   0.3,
+   0.4,
+   0.7,
+   1,
+   0.9,
+   0.4
+  ],
+  "stagioneTesto": "settembre, ottobre e novembre",
+  "gbif": {
+   "totale": 3,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    1,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0.5,
+    0
+   ],
+   "testo": "ottobre e novembre"
+  },
+  "pochiDati": true,
+  "boschi": [
+   {
+    "nome": "Prato-pascolo",
+    "valore": 0.8
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.6
+   }
+  ],
+  "quota": [
+   -10,
+   50,
+   600,
+   1000
+  ],
+  "ph": [
+   4,
+   5,
+   8.3,
+   9
+  ]
+ },
+ {
+  "id": "lepiota-cristata",
+  "nome": "Lepiota crestata",
+  "scientifico": "Lepiota cristata",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "tossico",
+  "etichetta": "Tossico",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.02,
+   0.1,
+   0.15,
+   0.45,
+   0.75,
+   1,
+   0.6,
+   0.2
+  ],
+  "stagioneTesto": "settembre e ottobre",
+  "gbif": {
+   "totale": 9,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    6,
+    2,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.17,
+    0,
+    1,
+    0.33,
+    0
+   ],
+   "testo": "ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 1
+   },
+   {
+    "nome": "Robinieto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Boscaglia pioniera",
+    "valore": 0.8
+   },
+   {
+    "nome": "Saliceto / pioppeto ripario",
+    "valore": 0.8
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.8
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.6
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.6
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.5
+   },
+   {
+    "nome": "Prato-pascolo",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   -10,
+   100,
+   1300,
+   1700
+  ],
+  "ph": [
+   5,
+   6,
+   8.5,
+   9
+  ]
+ },
+ {
+  "id": "mycena-pura",
+  "nome": "Micena pura",
+  "scientifico": "Mycena pura",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "tossico",
+  "etichetta": "Tossico",
+  "stagione": [
+   0,
+   0,
+   0.05,
+   0.15,
+   0.35,
+   0.5,
+   0.55,
+   0.65,
+   0.9,
+   1,
+   0.6,
+   0.15
+  ],
+  "stagioneTesto": "settembre e ottobre",
+  "gbif": {
+   "totale": 7,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    4,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0.25,
+    0,
+    0,
+    0.25,
+    0.25,
+    1,
+    0,
+    0
+   ],
+   "testo": "ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Faggeta",
+    "valore": 1
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.9
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.9
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.6
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 0.6
+   },
+   {
+    "nome": "Lariceto / cembreta",
+    "valore": 0.5
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.5
+   },
+   {
+    "nome": "Betuleto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   100,
+   300,
+   1700,
+   2100
+  ],
+  "ph": [
+   3.5,
+   4,
+   6.5,
+   7.6
+  ]
+ },
+ {
+  "id": "amanita-muscaria",
+  "nome": "Ovolo malefico",
+  "scientifico": "Amanita muscaria",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "tossico",
+  "etichetta": "Tossico",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.15,
+   0.4,
+   0.7,
+   0.95,
+   1,
+   0.5,
+   0.05
+  ],
+  "stagioneTesto": "agosto, settembre e ottobre",
+  "gbif": {
+   "totale": 247,
+   "mesi": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    2,
+    9,
+    62,
+    139,
+    32,
+    2
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0.01,
+    0,
+    0,
+    0.01,
+    0.06,
+    0.45,
+    1,
+    0.23,
+    0.01
+   ],
+   "testo": "ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Betuleto",
+    "valore": 1
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 1
+   },
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 0.9
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.8
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.8
+   },
+   {
+    "nome": "Lariceto / cembreta",
+    "valore": 0.75
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.6
+   },
+   {
+    "nome": "Pineta di pino montano",
+    "valore": 0.6
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.5
+   },
+   {
+    "nome": "Pineta di pino marittimo",
+    "valore": 0.5
+   },
+   {
+    "nome": "Boscaglia pioniera",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   200,
+   400,
+   1800,
+   2200
+  ],
+  "ph": [
+   3.5,
+   4,
+   5.6,
+   6.6
+  ]
+ },
+ {
+  "id": "panaeolus-cyanescens",
+  "nome": "Paneolo blu",
+  "scientifico": "Panaeolus cyanescens",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "allucinogeno",
+  "etichetta": "Allucinogeno",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.1,
+   0.6,
+   1,
+   1,
+   0.6,
+   0.1,
+   0,
+   0
+  ],
+  "stagioneTesto": "luglio e agosto",
+  "gbif": {
+   "totale": 0,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "testo": ""
+  },
+  "pochiDati": true,
+  "boschi": [
+   {
+    "nome": "Prato-pascolo",
+    "valore": 1
+   }
+  ],
+  "quota": [
+   -10,
+   50,
+   500,
+   800
+  ],
+  "ph": [
+   5,
+   6,
+   8,
+   8.6
+  ]
+ },
+ {
+  "id": "panaeolus-cinctulus",
+  "nome": "Paneolo fasciato",
+  "scientifico": "Panaeolus cinctulus",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "allucinogeno",
+  "etichetta": "Allucinogeno",
+  "stagione": [
+   0,
+   0,
+   0,
+   0.05,
+   0.3,
+   0.6,
+   0.8,
+   0.9,
+   1,
+   0.75,
+   0.25,
+   0
+  ],
+  "stagioneTesto": "luglio, agosto, settembre e ottobre",
+  "gbif": {
+   "totale": 0,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "testo": ""
+  },
+  "pochiDati": true,
+  "boschi": [
+   {
+    "nome": "Prato-pascolo",
+    "valore": 1
+   }
+  ],
+  "quota": [
+   -10,
+   50,
+   1600,
+   2100
+  ],
+  "ph": [
+   5,
+   6,
+   8,
+   8.6
+  ]
+ },
+ {
+  "id": "paxillus-involutus",
+  "nome": "Paxillo",
+  "scientifico": "Paxillus involutus e affini",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "mortale",
+  "etichetta": "Mortale",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.03,
+   0.15,
+   0.3,
+   0.5,
+   0.85,
+   1,
+   0.45,
+   0.1
+  ],
+  "stagioneTesto": "settembre e ottobre",
+  "gbif": {
+   "totale": 17,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    3,
+    12,
+    1,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.08,
+    0.25,
+    1,
+    0.08,
+    0
+   ],
+   "testo": "ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Betuleto",
+    "valore": 1
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 1
+   },
+   {
+    "nome": "Boscaglia pioniera",
+    "valore": 0.8
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.75
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 0.7
+   },
+   {
+    "nome": "Alneto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.5
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   -10,
+   120,
+   1300,
+   1800
+  ],
+  "ph": [
+   3.5,
+   4.2,
+   6.5,
+   7.5
+  ]
+ },
+ {
+  "id": "pluteus-salicinus",
+  "nome": "Pluteo dei salici",
+  "scientifico": "Pluteus salicinus",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "allucinogeno",
+  "etichetta": "Allucinogeno",
+  "stagione": [
+   0,
+   0,
+   0,
+   0.1,
+   0.5,
+   0.6,
+   0.5,
+   0.5,
+   0.8,
+   1,
+   0.5,
+   0.05
+  ],
+  "stagioneTesto": "settembre e ottobre",
+  "gbif": {
+   "totale": 0,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "testo": ""
+  },
+  "pochiDati": true,
+  "boschi": [
+   {
+    "nome": "Saliceto / pioppeto ripario",
+    "valore": 1
+   },
+   {
+    "nome": "Alneto",
+    "valore": 1
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.6
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.6
+   }
+  ],
+  "quota": [
+   -10,
+   50,
+   1000,
+   1400
+  ],
+  "ph": [
+   3,
+   3.5,
+   8.6,
+   9.5
+  ]
+ },
+ {
+  "id": "agaricus-xanthodermus",
+  "nome": "Prataiolo giallo",
+  "scientifico": "Agaricus xanthodermus e affini",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "tossico",
+  "etichetta": "Tossico",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.03,
+   0.05,
+   0.1,
+   0.2,
+   0.45,
+   1,
+   0.45,
+   0.05
+  ],
+  "stagioneTesto": "ottobre",
+  "gbif": {
+   "totale": 13,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    10,
+    2,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.1,
+    1,
+    0.2,
+    0
+   ],
+   "testo": "ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Robinieto",
+    "valore": 0.7
+   }
+  ],
+  "quota": [
+   -10,
+   80,
+   600,
+   1100
+  ],
+  "ph": [
+   5.5,
+   6.5,
+   8,
+   8.5
+  ]
+ },
+ {
+  "id": "psilocybe-cyanescens",
+  "nome": "Psilocibe ondulata",
+  "scientifico": "Psilocybe cyanescens",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "allucinogeno",
+  "etichetta": "Allucinogeno",
+  "stagione": [
+   0.1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.15,
+   0.8,
+   1,
+   0.6
+  ],
+  "stagioneTesto": "ottobre e novembre",
+  "gbif": {
+   "totale": 0,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "testo": ""
+  },
+  "pochiDati": true,
+  "boschi": [
+   {
+    "nome": "Robinieto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.6
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   -10,
+   50,
+   800,
+   1200
+  ],
+  "ph": [
+   3.5,
+   4.5,
+   8,
+   8.8
+  ]
+ },
+ {
+  "id": "scleroderma-citrinum",
+  "nome": "Scleroderma",
+  "scientifico": "Scleroderma citrinum e affini",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "tossico",
+  "etichetta": "Tossico",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.05,
+   0.2,
+   0.6,
+   0.9,
+   1,
+   0.8,
+   0.3,
+   0
+  ],
+  "stagioneTesto": "agosto, settembre e ottobre",
+  "gbif": {
+   "totale": 35,
+   "mesi": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    6,
+    6,
+    13,
+    7,
+    1,
+    1
+   ],
+   "relativi": [
+    0,
+    0,
+    0.08,
+    0,
+    0,
+    0,
+    0.46,
+    0.46,
+    1,
+    0.54,
+    0.08,
+    0.08
+   ],
+   "testo": "settembre e ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Castagneto",
+    "valore": 1
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 1
+   },
+   {
+    "nome": "Betuleto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 0.8
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.7
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.6
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.6
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   -10,
+   100,
+   1200,
+   1600
+  ],
+  "ph": [
+   3,
+   3.5,
+   6,
+   7
+  ]
+ },
+ {
+  "id": "psilocybe-semilanceata",
+  "nome": "Semilanceata",
+  "scientifico": "Psilocybe semilanceata",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "allucinogeno",
+  "etichetta": "Allucinogeno",
+  "stagione": [
+   0.05,
+   0,
+   0,
+   0,
+   0.05,
+   0.1,
+   0.15,
+   0.3,
+   0.75,
+   1,
+   0.7,
+   0.2
+  ],
+  "stagioneTesto": "settembre, ottobre e novembre",
+  "gbif": {
+   "totale": 1,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "testo": "maggio"
+  },
+  "pochiDati": true,
+  "boschi": [
+   {
+    "nome": "Prato-pascolo",
+    "valore": 1
+   }
+  ],
+  "quota": [
+   300,
+   700,
+   2000,
+   2400
+  ],
+  "ph": [
+   3.8,
+   4.5,
+   6.5,
+   7.5
+  ]
+ },
+ {
+  "id": "amanita-pantherina",
+  "nome": "Tignosa bruna",
+  "scientifico": "Amanita pantherina",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "tossico",
+  "etichetta": "Tossico",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.1,
+   0.45,
+   0.75,
+   0.95,
+   1,
+   0.6,
+   0.15,
+   0
+  ],
+  "stagioneTesto": "luglio, agosto e settembre",
+  "gbif": {
+   "totale": 38,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    3,
+    10,
+    13,
+    7,
+    1
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0.08,
+    0.08,
+    0.15,
+    0.23,
+    0.77,
+    1,
+    0.54,
+    0.08
+   ],
+   "testo": "settembre, ottobre e novembre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Faggeta",
+    "valore": 0.9
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.9
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.8
+   },
+   {
+    "nome": "Querceto di roverella",
+    "valore": 0.8
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 0.8
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.7
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.7
+   },
+   {
+    "nome": "Betuleto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.5
+   },
+   {
+    "nome": "Boscaglia pioniera",
+    "valore": 0.5
+   },
+   {
+    "nome": "Pineta di pino marittimo",
+    "valore": 0.5
+   },
+   {
+    "nome": "Orno-ostrieto",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   100,
+   200,
+   1600,
+   2000
+  ],
+  "ph": [
+   4,
+   5,
+   7.8,
+   8.5
+  ]
+ },
+ {
+  "id": "amanita-citrina",
+  "nome": "Tignosa citrina",
+  "scientifico": "Amanita citrina",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "non commestibile",
+  "etichetta": "Non commestibile",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.03,
+   0.05,
+   0.08,
+   0.25,
+   0.7,
+   1,
+   0.6,
+   0.1
+  ],
+  "stagioneTesto": "settembre e ottobre",
+  "gbif": {
+   "totale": 45,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    26,
+    11,
+    2
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.23,
+    1,
+    0.42,
+    0.08
+   ],
+   "testo": "ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Faggeta",
+    "valore": 1
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.9
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.8
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.8
+   },
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 0.8
+   },
+   {
+    "nome": "Betuleto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.6
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   -10,
+   150,
+   1300,
+   1700
+  ],
+  "ph": [
+   3.5,
+   4,
+   6,
+   7
+  ]
+ },
+ {
+  "id": "amanita-gemmata",
+  "nome": "Tignosa gialla",
+  "scientifico": "Amanita gemmata",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "tossico",
+  "etichetta": "Tossico",
+  "stagione": [
+   0,
+   0,
+   0,
+   0.1,
+   0.7,
+   1,
+   0.8,
+   0.4,
+   0.4,
+   0.35,
+   0.1,
+   0
+  ],
+  "stagioneTesto": "maggio, giugno e luglio",
+  "gbif": {
+   "totale": 9,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    1,
+    0,
+    1,
+    1,
+    2,
+    1,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0.33,
+    0,
+    0.33,
+    0.33,
+    0.67,
+    0.33,
+    0
+   ],
+   "testo": "maggio e ottobre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Pineta di pino silvestre",
+    "valore": 1
+   },
+   {
+    "nome": "Pineta di pino marittimo",
+    "valore": 0.9
+   },
+   {
+    "nome": "Rimboschimento di conifere",
+    "valore": 0.8
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Querceto di rovere",
+    "valore": 0.6
+   },
+   {
+    "nome": "Pecceta (abete rosso)",
+    "valore": 0.6
+   },
+   {
+    "nome": "Abetina (abete bianco)",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   -10,
+   100,
+   1400,
+   1800
+  ],
+  "ph": [
+   3.5,
+   4,
+   6.5,
+   7.5
+  ]
+ },
+ {
+  "id": "amanita-phalloides",
+  "nome": "Tignosa verdognola",
+  "scientifico": "Amanita phalloides",
+  "gruppo": "Tossici e allucinogeni",
+  "ordine": 6,
+  "commestibilita": "mortale",
+  "etichetta": "Mortale",
+  "stagione": [
+   0,
+   0,
+   0,
+   0,
+   0.05,
+   0.25,
+   0.45,
+   0.75,
+   1,
+   0.9,
+   0.35,
+   0.05
+  ],
+  "stagioneTesto": "agosto, settembre e ottobre",
+  "gbif": {
+   "totale": 51,
+   "mesi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    13,
+    23,
+    12,
+    0
+   ],
+   "relativi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.04,
+    0,
+    0.09,
+    0.57,
+    1,
+    0.52,
+    0
+   ],
+   "testo": "settembre, ottobre e novembre"
+  },
+  "pochiDati": false,
+  "boschi": [
+   {
+    "nome": "Querceto di rovere",
+    "valore": 1
+   },
+   {
+    "nome": "Castagneto",
+    "valore": 0.95
+   },
+   {
+    "nome": "Querco-carpineto",
+    "valore": 0.95
+   },
+   {
+    "nome": "Cerreta",
+    "valore": 0.9
+   },
+   {
+    "nome": "Querceto di roverella",
+    "valore": 0.85
+   },
+   {
+    "nome": "Faggeta",
+    "valore": 0.7
+   },
+   {
+    "nome": "Acero-tiglio-frassineto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Betuleto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Orno-ostrieto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Boscaglia pioniera",
+    "valore": 0.5
+   }
+  ],
+  "quota": [
+   50,
+   100,
+   1000,
+   1400
+  ],
+  "ph": [
+   4,
+   5,
+   7.8,
+   8.5
+  ]
+ }
+]

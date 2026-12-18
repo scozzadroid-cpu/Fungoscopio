@@ -1,0 +1,99 @@
+---
+title: Le specie
+description: Le 71 specie di Fungoscopio con calendario del modello, avvistamenti GBIF per mese, boschi, quota e pH.
+larga: true
+---
+{% assign tutte = site.data.specie %}
+{% assign iniziali = "G,F,M,A,M,G,L,A,S,O,N,D" | split: "," %}
+{% assign mesi = "gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre" | split: "," %}
+<h1>Le specie</h1>
+<p>Le {{ tutte.size }} specie della mappa con i parametri che usa il modello: il calendario mese per mese, i boschi
+  in cui la specie è più probabile, la quota e il pH del suolo. Accanto al calendario ci sono gli avvistamenti GBIF in
+  Piemonte per mese, per confrontare il modello con i ritrovamenti. Come si usano questi parametri è spiegato nel
+  <a href="{{ '/METODO.html' | relative_url }}">modello</a>; i parametri meteo completi sono nel campo <code>model</code>
+  di <code>lib/species.ts</code>.</p>
+<p class="scarica"><a href="{{ '/dati/specie.csv' | relative_url }}" download>Scarica la tabella in CSV</a>
+  (una riga per specie, valori di ogni mese in colonne separate).</p>
+
+<fieldset class="filtri">
+  <legend>Mostra</legend>
+  <label><input type="radio" name="ed" value="" checked>Tutte</label>
+  <label><input type="radio" name="ed" value="commestibile">Commestibili</label>
+  <label><input type="radio" name="ed" value="tossico da crudo">Solo ben cotte</label>
+  <label><input type="radio" name="ed" value="non commestibile">Non commestibili</label>
+  <label><input type="radio" name="ed" value="tossico">Tossiche</label>
+  <label><input type="radio" name="ed" value="allucinogeno">Allucinogene</label>
+  <label><input type="radio" name="ed" value="mortale">Mortali</label>
+</fieldset>
+<p class="conteggio" aria-live="polite">{{ tutte.size }} specie</p>
+
+<div class="tabella-specie" tabindex="0" role="region" aria-label="Tabella delle specie">
+<table class="specie">
+  <thead>
+    <tr>
+      <th scope="col">Specie</th>
+      <th scope="col">Commestibilità</th>
+      <th scope="col">Mesi: modello e avvistamenti</th>
+      <th scope="col" class="num">Avvistamenti GBIF</th>
+      <th scope="col">Boschi più adatti</th>
+      <th scope="col" class="num">Quota e pH ottimali</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for s in tutte %}
+    <tr id="{{ s.id }}" data-ed="{{ s.commestibilita }}">
+      <td class="nome"><b>{{ s.nome }}</b><i>{{ s.scientifico }}</i></td>
+      <td data-t="Commestibilità"><span class="ed ed-{{ s.commestibilita | replace: ' ', '-' }}">{{ s.etichetta }}</span></td>
+      <td data-t="Mesi: modello e avvistamenti">
+        <div class="mesi">
+          <span></span>{% for l in iniziali %}<span class="t" aria-hidden="true">{{ l }}</span>{% endfor %}
+          <span class="e">Modello</span>
+          <span class="nascosto">mesi migliori: {{ s.stagioneTesto }}</span>
+          {% for v in s.stagione %}<i style="--c: rgb(31 90 59 / {{ v }})" title="{{ mesi[forloop.index0] }}: {{ v | replace: '.', ',' }}" aria-hidden="true"></i>{% endfor %}
+          <span class="e">GBIF</span>
+          <span class="nascosto">{% if s.gbif.totale > 0 %}più avvistamenti in {{ s.gbif.testo }}{% else %}nessun avvistamento{% endif %}</span>
+          {% for v in s.gbif.relativi %}<i style="--c: rgb(155 74 28 / {{ v }})" title="{{ mesi[forloop.index0] }}: {{ s.gbif.mesi[forloop.index0] }} avvistamenti" aria-hidden="true"></i>{% endfor %}
+        </div>
+      </td>
+      <td data-t="Avvistamenti GBIF" class="num">{{ s.gbif.totale }}{% if s.pochiDati %}<span class="pochi">pochi dati</span>{% endif %}</td>
+      <td data-t="Boschi più adatti" class="boschi">{% for b in s.boschi limit: 3 %}{{ b.nome }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% if s.boschi.size > 3 %} e altri {{ s.boschi.size | minus: 3 }}{% endif %}</td>
+      <td data-t="Quota e pH ottimali" class="num">{{ s.quota[1] }}–{{ s.quota[2] }} m<br>pH {{ s.ph[1] | replace: '.', ',' }}–{{ s.ph[2] | replace: '.', ',' }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2>Come leggere la tabella</h2>
+<ul>
+  <li><strong>Modello</strong>: il peso della stagione per ogni mese, da 0 (vuoto) a 1 (verde pieno). Fra un mese e
+    l'altro il modello interpola giorno per giorno.</li>
+  <li><strong>GBIF</strong>: gli avvistamenti in Piemonte per mese, in proporzione al mese con più avvistamenti di
+    quella specie. Passando sopra un quadretto si vede il numero. Dipendono da quando la gente va nei boschi e
+    fotografa, quindi non misurano l'abbondanza.</li>
+  <li><strong>Pochi dati</strong>: meno di 5 avvistamenti in Piemonte; per queste specie la previsione poggia sulla
+    letteratura più che sui dati locali.</li>
+  <li><strong>Boschi più adatti</strong>: le classi della Carta forestale con idoneità di almeno 0,5 su 1, dalla più
+    adatta. I valori di tutte le classi sono nel CSV.</li>
+  <li><strong>Quota e pH</strong>: il tratto in cui il fattore vale 1; fuori scende fino a zero ai limiti, che sono
+    nel CSV.</li>
+</ul>
+
+<script>
+  // filtro per commestibilità, ricordato nell'indirizzo (#mortale, #commestibile…)
+  const righe = [...document.querySelectorAll("table.specie tbody tr")];
+  const conteggio = document.querySelector(".conteggio");
+  const scelte = [...document.querySelectorAll(".filtri input")];
+  function filtra(ed) {
+    let n = 0;
+    for (const r of righe) { const ok = !ed || r.dataset.ed === ed; r.hidden = !ok; if (ok) n++; }
+    conteggio.textContent = n === 1 ? "1 specie" : `${n} specie`;
+  }
+  for (const s of scelte) s.addEventListener("change", () => {
+    filtra(s.value);
+    history.replaceState(null, "", s.value ? "#" + s.value.replaceAll(" ", "-") : location.pathname);
+  });
+  const h = decodeURIComponent(location.hash.slice(1)).replaceAll("-", " ");
+  const scelta = scelte.find((s) => s.value && s.value === h);
+  if (scelta) { scelta.checked = true; filtra(scelta.value); }
+</script>

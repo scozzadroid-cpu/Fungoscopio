@@ -3,81 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.url == "/" %}Fungoscopio · documentazione{% else %}{{ page.title | default: site.title }} · Fungoscopio{% endif %}</title>
+  <title>{% if page.url == "/" %}Fungoscopio: documentazione{% else %}{{ page.title | default: site.title }}, Fungoscopio{% endif %}</title>
   <meta name="description" content="{{ page.description | default: site.description }}">
+  <meta name="theme-color" content="#f4f6f1">
   <link rel="icon" href="{{ '/assets/icon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/font/literata-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/stile.css' | relative_url }}">
 </head>
-<body class="{% if page.url == '/' %}home{% else %}doc{% endif %}">
+{% assign voci = "/|Inizio,/METODO.html|Il modello,/specie.html|Le specie,/VERIFICHE.html|Verifiche e limiti,/PROVE.html|Prove fatte,/FONTI.html|Dati e fonti,/zone-di-raccolta.html|Zone citate in rete,/SVILUPPO.html|Il codice" | split: "," %}
+<body class="{% if page.url == '/' %}home{% else %}doc{% endif %}{% if page.larga %} larga{% endif %}">
   <a class="salta" href="#contenuto">Vai al contenuto</a>
   <header class="testata">
     <a class="marchio" href="{{ '/' | relative_url }}">
-      <img src="{{ '/assets/icon.svg' | relative_url }}" alt="" width="36" height="36">
+      <img src="{{ '/assets/icon.svg' | relative_url }}" alt="" width="32" height="32">
       <span>Fungoscopio <small>documentazione</small></span>
     </a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    <nav id="menu" class="menu" aria-label="Sezioni">
-      {% assign voci = "/|Inizio,/METODO.html|Il metodo,/PROVE.html|Prove fatte,/FONTI.html|Fonti,/zone-di-raccolta.html|Zone,/SVILUPPO.html|Codice" | split: "," %}
-      {% for v in voci %}{% assign p = v | split: "|" %}
-      <a href="{{ p[0] | relative_url }}"{% if page.url == p[0] %} aria-current="page"{% endif %}>{{ p[1] }}</a>
-      {% endfor %}
-      <a class="mappa" href="{{ site.sito }}">Apri la mappa</a>
-    </nav>
+    <a class="apri-mappa" href="{{ site.sito }}">Apri la mappa</a>
   </header>
 
-  <main id="contenuto">
-    {% if page.url != "/" %}
-    <div class="pagina">
-      <aside class="indice" hidden>
-        <p>In questa pagina</p>
-        <ol></ol>
-      </aside>
-      <article class="testo">
-        {{ content }}
-        <p class="torna"><a href="{{ '/' | relative_url }}">← Torna all'inizio</a></p>
-      </article>
-    </div>
-    {% else %}
-    {{ content }}
-    {% endif %}
-  </main>
+  {% if page.url == "/" %}
+  <main id="contenuto">{{ content }}</main>
+  {% else %}
+  <div class="pagina">
+    <nav class="sommario" aria-label="Pagine della documentazione">
+      <details open>
+        <summary>Tutte le pagine</summary>
+        <ol>
+          {% for v in voci %}{% assign p = v | split: "|" %}
+          <li><a href="{{ p[0] | relative_url }}"{% if page.url == p[0] %} aria-current="page"{% endif %}>{{ p[1] }}</a>{% if page.url == p[0] %}<ol class="sezioni"></ol>{% endif %}</li>
+          {% endfor %}
+        </ol>
+      </details>
+    </nav>
+    <main id="contenuto" class="testo">
+      {{ content }}
+      {% for v in voci %}{% assign p = v | split: "|" %}{% if page.url == p[0] %}{% assign dopo = forloop.index %}{% endif %}{% endfor %}
+      {% if dopo and dopo < voci.size %}{% assign p = voci[dopo] | split: "|" %}
+      <p class="seguente">Pagina successiva: <a href="{{ p[0] | relative_url }}">{{ p[1] }}</a></p>
+      {% endif %}
+    </main>
+  </div>
+  {% endif %}
 
   <footer class="piede">
-    <p class="avviso">La mappa non riconosce i funghi. Prima di mangiarli fai controllare il raccolto, gratis, all'ispettorato
-      micologico dell'ASL. Se stai male dopo un pasto di funghi chiama il <b>112</b> e porta gli avanzi.</p>
-    <p><a href="{{ site.sito }}">fungoscopio.vercel.app</a> · <a href="{{ site.repo }}">codice su GitHub</a></p>
+    <p class="avviso">La mappa non riconosce i funghi. Prima di mangiarli fai controllare il raccolto, gratis,
+      all'ispettorato micologico dell'ASL. Se stai male dopo un pasto di funghi chiama il <b>112</b> e porta gli avanzi.</p>
+    <p><a href="{{ site.sito }}">La mappa</a> <a href="{{ site.repo }}">Il codice su GitHub</a> <a href="{{ '/FONTI.html' | relative_url }}">Dati e fonti</a></p>
   </footer>
 
   <script>
-    // menu a tendina su telefono
-    const btn = document.querySelector(".menu-btn"), nav = document.getElementById("menu");
-    btn.addEventListener("click", () => {
-      const aperto = nav.classList.toggle("aperto");
-      btn.setAttribute("aria-expanded", aperto);
-    });
+    // su telefono il sommario parte chiuso, su schermo grande aperto
+    const sommario = document.querySelector(".sommario details");
+    if (sommario && matchMedia("(max-width: 960px)").matches) sommario.open = false;
 
-    // indice della pagina dai titoli di sezione, con indirizzi semplici (#domande-aperte)
     const testo = document.querySelector(".testo");
     if (testo) {
+      // indirizzi semplici per i titoli di sezione (#domande-aperte) e sezioni della pagina nel sommario
       const slug = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
         .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-      const titoli = [...testo.querySelectorAll("h2")];
-      testo.querySelectorAll("h2, h3").forEach((h) => { h.id = slug(h.textContent); });
-      const indice = document.querySelector(".indice"), lista = indice.querySelector("ol");
-      if (titoli.length > 1) {
-        for (const h of titoli) {
-          const li = document.createElement("li"), a = document.createElement("a");
-          a.href = "#" + h.id; a.textContent = h.textContent; li.append(a); lista.append(li);
-        }
-        indice.hidden = false;
+      testo.querySelectorAll("h2, h3").forEach((h) => { if (!h.id) h.id = slug(h.textContent); });
+      const lista = document.querySelector(".sommario .sezioni");
+      if (lista) for (const h of testo.querySelectorAll("h2")) {
+        const li = document.createElement("li"), a = document.createElement("a");
+        a.href = "#" + h.id; a.textContent = h.textContent; li.append(a); lista.append(li);
       }
       // tabelle larghe: scorrono da sole senza allargare la pagina
-      testo.querySelectorAll("table").forEach((t) => {
-        const box = document.createElement("div"); box.className = "tabella";
+      testo.querySelectorAll("table:not(.specie)").forEach((t) => {
+        const box = document.createElement("div"); box.className = "tabella"; box.tabIndex = 0;
+        box.setAttribute("role", "region"); box.setAttribute("aria-label", "Tabella");
         t.replaceWith(box); box.append(t);
       });
-      // su telefono l'indice va sotto il titolo, non sopra
-      if (matchMedia("(max-width: 960px)").matches) testo.querySelector("h1")?.after(indice);
       if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
     }
   </script>

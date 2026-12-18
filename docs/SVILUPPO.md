@@ -104,6 +104,8 @@ mappa e si tolgono con "Torna al meteo di base"; la previsione di prima resta vi
    libera, autore e pagina del file), file in `public/img/sosia/`, poi `node scripts/make-thumbs.mjs`.
 5. Se è tossica e c'è già una scheda in `lib/toxic.ts`, tenerle coerenti. Sindromi nuove in `lib/edibility.ts`.
 6. Controllare l'AUC e la mappa (estensione per quota) prima di pubblicare.
+7. Aggiornare la tabella delle specie della documentazione: `npm run docs:data` (riscrive `docs/_data/specie.json` e
+   `docs/dati/specie.csv`).
 
 Una coppia nuova dei falsi amici vuole foto e carta d'identità per tutti e due i funghi, almeno una prova `decisiva` e
 le insidie. Un sosia mortale in una coppia toglie la specie buona da quelle spuntate da sole (`deadlyLookalikes`).
@@ -112,6 +114,13 @@ le insidie. Un sosia mortale in una coppia toglie la specie buona da quelle spun
 
 Creare `scripts/regions/<regione>.mjs` sul modello di quello del Piemonte (`loadForest`, `loadPh`, griglia meteo,
 fonti), registrare la regione in `lib/regions.ts` e nella route meteo, poi lanciare `npm run data:region <regione>`.
+
+## La documentazione
+
+Le pagine in `docs/` sono pubblicate con GitHub Pages (Jekyll) a ogni push su `main`: i testi sono in Markdown, la
+grafica in `docs/_layouts/default.html` e `docs/assets/stile.css`, la pagina iniziale in `docs/index.html`. La pagina
+delle specie (`docs/specie.html`) legge `docs/_data/specie.json`, generato da `scripts/docs-data.mjs`. I font
+(Literata e Atkinson Hyperlegible Next, licenza SIL OFL) sono in `docs/assets/font/`.
 
 ## Controlli
 

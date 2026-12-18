@@ -2,53 +2,74 @@
 title: Fungoscopio
 ---
 <section class="apertura">
-  <h1>Dove possono spuntare i funghi in Piemonte, <span>giorno per giorno</span></h1>
-  <p>Fungoscopio è una mappa gratuita che stima dove e quando possono nascere 71 specie di funghi, incrociando boschi,
-    suolo, quota e meteo. Qui c'è tutto quello che sta dietro: come funziona, come l'abbiamo verificata e da dove
-    vengono i dati.</p>
-  <div class="bottoni">
-    <a class="bottone pieno" href="{{ site.sito }}">Apri la mappa</a>
-    <a class="bottone" href="{{ '/METODO.html' | relative_url }}">Come funziona</a>
+  <div>
+    <h1>Dove possono spuntare i funghi in Piemonte, giorno per giorno</h1>
+    <p>Fungoscopio è una mappa gratuita che stima dove e quando possono fruttificare 71 specie di funghi, incrociando
+      il tipo di bosco, il suolo, la quota e il meteo. Queste pagine spiegano come funziona, come è stata verificata e
+      da dove vengono i dati.</p>
+    <div class="bottoni">
+      <a class="bottone" href="{{ site.sito }}">Apri la mappa</a>
+      <a class="bottone vuoto" href="{{ '/METODO.html' | relative_url }}">Leggi come funziona</a>
+    </div>
+  </div>
+  <figure>
+    <img src="{{ '/assets/mappa-boschi.jpg' | relative_url }}" width="1600" height="1000"
+      alt="La mappa di Fungoscopio con la Carta forestale del Piemonte 2025 accesa: i tipi di bosco colorati e, a sinistra, la legenda con pinete, castagneti, abetine e querceti.">
+    <figcaption>La mappa con lo strato dei boschi acceso: i tipi della Carta forestale del Piemonte 2025 (Regione
+      Piemonte e IPLA).</figcaption>
+  </figure>
+</section>
+
+<section class="blocco">
+  <h2>Il modello in una riga</h2>
+  <p>Per ogni esagono di circa 0,7 km² e per ogni giorno l'indice è il prodotto di tre fattori, ciascuno tra 0 e 1.</p>
+  <div class="formula">
+    <a href="{{ '/METODO.html#habitat' | relative_url }}"><b>Habitat</b><span>Il bosco giusto per la specie, il pH del
+      suolo, la quota, la copertura e la pendenza.</span></a>
+    <span class="per" aria-hidden="true">×</span>
+    <a href="{{ '/METODO.html#stagione' | relative_url }}"><b>Stagione</b><span>Un calendario mese per mese per ogni
+      specie.</span></a>
+    <span class="per" aria-hidden="true">×</span>
+    <a href="{{ '/METODO.html#meteo' | relative_url }}"><b>Meteo</b><span>La pioggia che fa partire i funghi, il
+      terreno umido, la temperatura, il gelo e il vento.</span></a>
   </div>
 </section>
 
-<p class="attenzione">La mappa dice dove le condizioni sono buone, non riconosce i funghi. Prima di mangiarli
-  fai controllare il raccolto all'ispettorato micologico dell'ASL: è gratis.</p>
-
-<section class="gruppo">
-  <h2>Usare il sito</h2>
-  <p>Le guide si aprono direttamente nel sito, anche dal telefono.</p>
-  <ul class="schede">
-    <li><a class="scheda fuori" href="{{ site.sito }}"><b>La mappa</b><span>Le zone favorevoli di oggi, dei 60 giorni passati e dei prossimi 7.</span></a></li>
-    <li><a class="scheda fuori" href="{{ site.sito }}/#falsi-amici"><b>Falsi amici</b><span>62 coppie di funghi che si somigliano, con le foto e come distinguerli.</span></a></li>
-    <li><a class="scheda fuori" href="{{ site.sito }}/#prove"><b>Prove sul campo</b><span>Le prove che servono davvero, e i trucchi popolari che non funzionano.</span></a></li>
-    <li><a class="scheda fuori" href="{{ site.sito }}/#chiave"><b>Che fungo è?</b><span>Una domanda alla volta, con gli avvisi sui gruppi mortali.</span></a></li>
-    <li><a class="scheda fuori" href="{{ site.sito }}/#funghi-tossici"><b>Funghi tossici</b><span>Cosa fanno le tossine, dopo quanto tempo, e cosa fare se si sta male.</span></a></li>
-    <li><a class="scheda fuori" href="{{ site.sito }}/#come-cercarli"><b>Come cercarli</b><span>Regole di raccolta e calendario dei tartufi.</span></a></li>
+<section class="blocco">
+  <h2>Cosa trovi in queste pagine</h2>
+  <ul class="domande">
+    <li><a href="{{ '/METODO.html' | relative_url }}"><span class="d">Come si calcola la previsione?</span>
+      <span class="r">Celle, boschi, suolo, meteo e gli studi usati per tarare il modello.</span><span class="p">Il modello</span></a></li>
+    <li><a href="{{ '/specie.html' | relative_url }}"><span class="d">Quali funghi, e con quali parametri?</span>
+      <span class="r">Le 71 specie con calendario, avvistamenti per mese, boschi, quota e pH. Si scarica anche in CSV.</span><span class="p">Le specie</span></a></li>
+    <li><a href="{{ '/VERIFICHE.html' | relative_url }}"><span class="d">Funziona davvero?</span>
+      <span class="r">I controlli su GBIF, iNaturalist, Val Sangone e i dati svizzeri, e cosa la mappa non può vedere.</span><span class="p">Verifiche e limiti</span></a></li>
+    <li><a href="{{ '/PROVE.html' | relative_url }}"><span class="d">Cosa è stato provato e scartato?</span>
+      <span class="r">Ogni modifica provata, con i numeri, comprese quelle che non hanno funzionato.</span><span class="p">Prove fatte</span></a></li>
+    <li><a href="{{ '/PROVE.html#domande-aperte' | relative_url }}"><span class="d">Cosa resta da capire?</span>
+      <span class="r">Le domande ancora aperte sul modello e sui dati.</span><span class="p">Domande aperte</span></a></li>
+    <li><a href="{{ '/FONTI.html' | relative_url }}"><span class="d">Da dove vengono i dati?</span>
+      <span class="r">Boschi, suolo, meteo, avvistamenti e foto, con le licenze, e i file da scaricare.</span><span class="p">Dati e fonti</span></a></li>
+    <li><a href="{{ '/zone-di-raccolta.html' | relative_url }}"><span class="d">Quali zone sono citate in rete?</span>
+      <span class="r">Le zone di raccolta nominate da siti e associazioni, con le fonti e le regole locali.</span><span class="p">Zone citate in rete</span></a></li>
+    <li><a href="{{ '/SVILUPPO.html' | relative_url }}"><span class="d">Come è fatto il programma?</span>
+      <span class="r">I file principali, come scorrono i dati, come aggiungere una specie o una regione.</span><span class="p">Il codice</span></a></li>
   </ul>
 </section>
 
-<section class="gruppo">
-  <h2>Per chi fa ricerca</h2>
-  <p>Il modello, le verifiche sui dati veri e tutte le prove fatte, comprese quelle che non hanno funzionato.</p>
-  <ul class="schede">
-    <li><a class="scheda" href="{{ '/METODO.html' | relative_url }}"><b>Il metodo</b><span>Habitat, stagione e meteo: come si calcola l'indice, passo per passo.</span></a></li>
-    <li><a class="scheda" href="{{ '/METODO.html#verifiche' | relative_url }}"><b>Come è stato verificato</b><span>Avvistamenti GBIF, iNaturalist, Val Sangone e i dati svizzeri.</span></a></li>
-    <li><a class="scheda" href="{{ '/METODO.html#limiti-noti' | relative_url }}"><b>Limiti</b><span>Cosa la mappa non può vedere.</span></a></li>
-    <li><a class="scheda" href="{{ '/PROVE.html' | relative_url }}"><b>Prove fatte</b><span>Ogni modifica provata, con i numeri: cosa è entrato nel modello e cosa no.</span></a></li>
-    <li><a class="scheda" href="{{ '/PROVE.html#domande-aperte' | relative_url }}"><b>Domande aperte</b><span>Le cose ancora da provare.</span></a></li>
-    <li><a class="scheda" href="{{ '/METODO.html#studi-di-riferimento' | relative_url }}"><b>Studi di riferimento</b><span>La letteratura usata per tarare il modello.</span></a></li>
-    <li><a class="scheda" href="{{ '/FONTI.html' | relative_url }}"><b>Fonti dei dati</b><span>Boschi, suolo, meteo, avvistamenti e foto, con le licenze.</span></a></li>
-    <li><a class="scheda" href="{{ '/zone-di-raccolta.html' | relative_url }}"><b>Zone di raccolta</b><span>Le zone citate in rete, con le fonti e le regole locali.</span></a></li>
+<section class="blocco">
+  <h2>Le guide dentro la mappa</h2>
+  <p>Si aprono direttamente nel sito, anche dal telefono.</p>
+  <ul class="guide">
+    <li><a href="{{ site.sito }}/#falsi-amici">Falsi amici</a> <span>62 coppie di funghi che si somigliano</span></li>
+    <li><a href="{{ site.sito }}/#prove">Prove sul campo</a> <span>quelle che servono e quelle che non funzionano</span></li>
+    <li><a href="{{ site.sito }}/#chiave">Che fungo è?</a> <span>una domanda alla volta</span></li>
+    <li><a href="{{ site.sito }}/#funghi-tossici">Funghi tossici</a> <span>sindromi, tempi e cure</span></li>
+    <li><a href="{{ site.sito }}/#come-cercarli">Come cercarli</a> <span>regole di raccolta e tartufi</span></li>
   </ul>
 </section>
 
-<section class="gruppo">
-  <h2>Per chi vuole guardare il codice</h2>
-  <p>Il sito è fatto con Next.js e MapLibre; i dati sono generati da script inclusi nel repository.</p>
-  <ul class="schede">
-    <li><a class="scheda" href="{{ '/SVILUPPO.html' | relative_url }}"><b>Come è fatto</b><span>I file principali e come scorrono i dati.</span></a></li>
-    <li><a class="scheda" href="{{ '/SVILUPPO.html#aggiungere-una-specie' | relative_url }}"><b>Aggiungere una specie</b><span>Cosa serve: parametri, avvistamenti, foto e carta d'identità.</span></a></li>
-    <li><a class="scheda fuori" href="{{ site.repo }}"><b>Il codice su GitHub</b><span>Tutto il codice del sito e dei dati.</span></a></li>
-  </ul>
+<section class="blocco">
+  <p class="attenzione">La mappa dice dove le condizioni sono buone, non riconosce i funghi. Prima di mangiarli fai
+    controllare il raccolto all'ispettorato micologico dell'ASL: è gratis.</p>
 </section>

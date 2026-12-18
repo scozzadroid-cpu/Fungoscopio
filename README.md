@@ -53,9 +53,11 @@ Per chi fa ricerca (le stesse pagine si leggono più comodamente su
 
 | Documento | Contenuto |
 |---|---|
-| [Il metodo](docs/METODO.md) | il modello passo per passo, come è stato verificato e i limiti |
+| [Il modello](docs/METODO.md) | habitat, stagione e meteo passo per passo, con gli studi usati per tararlo |
+| [Le specie](https://scozzadroid-cpu.github.io/Fungoscopio/specie.html) | le 71 specie con calendario, avvistamenti GBIF per mese, boschi, quota e pH ([CSV](docs/dati/specie.csv)) |
+| [Verifiche e limiti](docs/VERIFICHE.md) | i controlli su GBIF, iNaturalist, Val Sangone e SwissFungi, e cosa la mappa non vede |
 | [Prove fatte](docs/PROVE.md) | ogni modifica provata, con i numeri: cosa è entrato nel modello, cosa no e perché |
-| [Fonti dei dati](docs/FONTI.md) | boschi, suolo, meteo, avvistamenti e foto, con le licenze |
+| [Dati e fonti](docs/FONTI.md) | boschi, suolo, meteo, avvistamenti e foto, con le licenze, e i file di dati |
 | [Zone di raccolta](docs/zone-di-raccolta.md) | le zone citate in rete, con le fonti e le regole locali |
 | [Come è fatto il codice](docs/SVILUPPO.md) | file principali, dati, come aggiungere una specie o una regione |
 

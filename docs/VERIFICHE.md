@@ -1,0 +1,49 @@
+# Verifiche e limiti
+
+Come è stato controllato il modello descritto nel [metodo](METODO.md), con quali dati e con quali risultati, e cosa
+la mappa non può vedere. I numeri di ogni singola prova sono nel [registro delle prove](PROVE.md).
+
+| Cosa si controlla | Dati | Risultato |
+|---|---|---|
+| Dove: l'habitat | avvistamenti GBIF in Piemonte | AUC 0,70–0,89 per le specie aggiunte a dicembre 2026 con almeno 15 punti |
+| Quando: una valle | Fungometro, Val Sangone, 2025 | Spearman 0,95 su 16 quindicine |
+| Quando: la regione | iNaturalist, Piemonte, 2025 e 2026 | correlazione settimanale 0,76 e 0,80 |
+| Se un cambio del modello aiuta | SwissFungi, circa 48.000 uscite, 2016–2026 | regola di accettazione, vedi sotto |
+
+## Dove: l'habitat sugli avvistamenti GBIF
+
+Per ogni specie si calcola l'AUC presenza/sfondo dell'indice di habitat sulle celle con avvistamenti
+(`lib/validation.ts`); il valore compare anche nel pannello della mappa. Per le specie aggiunte a dicembre 2026 va da
+0,70 a 0,89 dove ci sono almeno 15 punti. Le specie con meno di 5 avvistamenti in Piemonte sono segnate
+(`fewSightings`) e la loro scheda avvisa che la previsione poggia su pochi dati. Il numero di avvistamenti di ogni
+specie, mese per mese, è nella [tabella delle specie](specie.html).
+
+## Quando: una valle, la Val Sangone
+
+Nella stagione 2025 l'indice medio dei porcini ha seguito i ritrovamenti per quindicina pubblicati dal
+[Fungometro di Funghi di Giaveno](https://www.funghidigiaveno.it/fungometro/), con una correlazione di Spearman di
+0,95 su 16 quindicine. È una sola valle e una sola stagione.
+
+## Quando: tutto il Piemonte, con iNaturalist
+
+Osservazioni di funghi su iNaturalist nel 2025 (usate per tarare) e nel 2026 (tenute da parte), contando ogni
+settimana le persone che osservano funghi e non le foto. La correlazione settimanale è 0,76 nel 2025 e 0,80 nel 2026
+dopo l'aggiunta del vento (ottobre 2026); prima era 0,58 e 0,46. iNaturalist dice quando la gente trova funghi, non
+quanti.
+
+## Se un cambio del modello aiuta: i dati svizzeri
+
+SwissFungi: circa 48.000 uscite, anche con specie tossiche, su circa dieci anni (2016–2026). Un cambio del modello
+viene accettato solo se migliora in almeno 8 anni su 10, batte un placebo e va nella stessa direzione per
+commestibili e tossiche. Gli script e i dati di queste prove non sono in questo repository, perché alcuni dati di
+partenza non sono ridistribuibili.
+
+## Limiti noti
+
+- I funghi dipendono anche da ciò che i dati non vedono: età e gestione del bosco, micelio, raccolta, microclima.
+- La Carta forestale descrive il bosco prevalente; specie legate ad alberi sparsi o a impianti possono sfuggire.
+- Il meteo è di modello: in fondovalle e sui crinali può differire dal reale (le raffiche reali nel bosco sono più
+  basse dei valori del modello).
+- Gli avvistamenti GBIF e iNaturalist dipendono da dove va la gente e da quando osserva: sono una verifica, non una
+  misura dell'abbondanza.
+- Per molte specie tossiche, allucinogene o rare i parametri meteo sono copiati da specie simili e non tarati.

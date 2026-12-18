@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "data": "node scripts/build-region.mjs piemonte && node scripts/fetch-sightings.mjs piemonte",
     "data:region": "node scripts/build-region.mjs",
-    "data:sightings": "node scripts/fetch-sightings.mjs"
+    "data:sightings": "node scripts/fetch-sightings.mjs",
+    "docs:data": "node --no-warnings scripts/docs-data.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
