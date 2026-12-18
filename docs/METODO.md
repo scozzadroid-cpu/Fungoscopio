@@ -1,8 +1,8 @@
 # Metodo
 
 Come Fungoscopio calcola l'indice di fruttificazione, con quali dati, come è stato verificato e dove sono i limiti.
-Le prove fatte una per una, con i numeri, sono in [PROVE.md](PROVE.md); il codice è descritto in
-[SVILUPPO.md](SVILUPPO.md).
+Le prove fatte una per una, con i numeri, sono nel [registro delle prove](PROVE.md); il codice è descritto in
+[come è fatto il codice](SVILUPPO.md).
 
 ## In una riga
 

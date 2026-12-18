@@ -1,7 +1,7 @@
 # Prove fatte e decisioni
 
 Registro delle prove sul modello e sui contenuti, dalla più vecchia alla più recente: cosa è entrato, cosa no e
-perché. Il metodo è descritto in [METODO.md](METODO.md).
+perché. Il modello è descritto nel [metodo](METODO.md).
 
 Sigle usate:
 - **Val Sangone**: correlazione di Spearman tra l'indice medio dei porcini e i ritrovamenti per quindicina del

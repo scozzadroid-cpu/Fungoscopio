@@ -76,6 +76,8 @@
         const box = document.createElement("div"); box.className = "tabella";
         t.replaceWith(box); box.append(t);
       });
+      // su telefono l'indice va sotto il titolo, non sopra
+      if (matchMedia("(max-width: 960px)").matches) testo.querySelector("h1")?.after(indice);
       if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
     }
   </script>

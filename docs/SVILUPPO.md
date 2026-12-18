@@ -1,7 +1,7 @@
 # Sviluppo
 
-Struttura del codice, pipeline dei dati e come estendere Fungoscopio. Il modello è descritto in
-[METODO.md](METODO.md).
+Struttura del codice, pipeline dei dati e come estendere Fungoscopio. Il modello è descritto nel
+[metodo](METODO.md).
 
 Next.js 16 (App Router, Turbopack), React 19, TypeScript, MapLibre GL 5, h3-js. Questa versione di Next.js cambia
 diverse API rispetto alle precedenti: prima di scrivere codice Next conviene leggere la guida in

@@ -1,7 +1,7 @@
 # Fonti dei dati
 
-Da dove vengono i dati che usa la mappa, con la licenza di ciascuno. Gli studi usati per tarare il modello sono in
-[METODO.md](METODO.md#studi-di-riferimento).
+Da dove vengono i dati che usa la mappa, con la licenza di ciascuno. Gli studi usati per tarare il modello sono nel
+[metodo](METODO.md#studi-di-riferimento).
 
 
 - Boschi: [Carta forestale del Piemonte ed. 2025](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:130b499f-3e2d-4388-8cf0-66892cd7ee25),
