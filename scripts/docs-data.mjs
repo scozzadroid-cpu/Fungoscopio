@@ -1,12 +1,25 @@
 // Prepara i dati della pagina "Le specie" del sito di documentazione (docs/):
 //   docs/_data/specie.json  letto da docs/specie.html
 //   docs/dati/specie.csv    la stessa tabella da scaricare
-// Legge lib/species.ts e lib/forest.ts direttamente (serve Node 22.18 o più recente) e conta gli avvistamenti GBIF
+// Legge lib/species.ts e lib/forest.ts direttamente (serve Node 22.18 o più recente, per registerHooks e i file .ts) e conta gli avvistamenti GBIF
 // per mese da public/data/piemonte/sightings.json. Da rilanciare dopo aver cambiato una specie: npm run docs:data
 import fs from "node:fs";
 import path from "node:path";
-import { SPECIES, GROUPS } from "../lib/species.ts";
-import { FOREST_INFO } from "../lib/forest.ts";
+import { registerHooks } from "node:module";
+
+// i moduli di lib/ si importano fra loro senza estensione (come vuole Next): qui si aggiunge ".ts"
+registerHooks({
+  resolve(spec, ctx, next) {
+    try {
+      return next(spec, ctx);
+    } catch (err) {
+      if (spec.startsWith(".") && !path.extname(spec)) return next(`${spec}.ts`, ctx);
+      throw err;
+    }
+  },
+});
+const { SPECIES, GROUPS } = await import("../lib/species.ts");
+const { FOREST_INFO } = await import("../lib/forest.ts");
 
 const root = path.resolve(import.meta.dirname, "..");
 const sightings = JSON.parse(fs.readFileSync(path.join(root, "public/data/piemonte/sightings.json"), "utf8"));

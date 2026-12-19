@@ -58,7 +58,7 @@ guide, falsi amici e carte d'identità. Le voci piemontesi vanno ancora controll
 Generati in locale e versionati (il deploy non li rigenera):
 
 - `scripts/build-region.mjs piemonte` + `scripts/regions/piemonte.mjs` → `public/data/piemonte/cells.json` (25.451
-  celle H3 risoluzione 8: quota, pendenza, esposizione, pH, classe forestale, copertura, prato) e
+  celle H3 risoluzione 8: quota, pendenza, esposizione, pH, composizione del bosco, copertura, prato) e
   `data/piemonte/weather-nodes.json` (griglia meteo 0,125°). Download in `.cache/` (fuori da git).
 - `scripts/fetch-sightings.mjs piemonte` → `public/data/piemonte/sightings.json` (GBIF, chiavi in `TAXA`; una voce può
   essere `{ key, verbatim }` per riprendere i record che GBIF ha messo nel genere perché non conosce il nome, come "Collybia nuda" di iNaturalist).
@@ -66,7 +66,9 @@ Generati in locale e versionati (il deploy non li rigenera):
   [lat×10⁴, lon×10⁴, bit]; bit 1 sosta lungo la strada, bit 2 a pagamento). Overpass: overpass-api.de è spesso pieno,
   lo script prova anche maps.mail.ru e private.coffee. Il bordo strada invece si chiede a OSRM (*nearest*) dal browser.
 - `scripts/make-forest-tiles.mjs` → `public/tiles/boschi/{z}/{x}/{y}.png` (z5–11, pixel = indice classe + 1) dalla
-  Carta forestale 2025 a 40 m in `.cache/piemonte/cf2025_40m.bin`.
+  Carta forestale 2025 a 40 m in `.cache/piemonte/cf2025_tipi_40m.bin`. Classi da categoria, tipo e variante in
+  `canonicalClass` di `scripts/regions/piemonte.mjs`; se cambia la classificazione va cambiato anche il nome della
+  cache, altrimenti si rilegge il raster vecchio.
 - `scripts/make-thumbs.mjs` → miniature `public/img/sosia/mini/<slug>.jpg` dalle foto di `lookalike-photos.json`.
 
 Nel browser: `cells.json` → `prepareCells`; `/api/weather` → `interpolateWeather` (bilineare, correzione per quota

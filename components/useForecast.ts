@@ -48,8 +48,8 @@ export function useForecast(species: Species[], cells: Cells | null, cw: CellWea
       return;
     }
     w.addEventListener("error", () => setBroken(true));
-    const { n, elev, slope, ph, f1, f2, s1, cover, grass } = cells;
-    w.postMessage({ type: "init", cells: { n, elev, slope, ph, f1, f2, s1, cover, grass }, cw } satisfies ForecastRequest);
+    const { n, elev, slope, ph, f1, f2, s1, cover, grass, mix } = cells;
+    w.postMessage({ type: "init", cells: { n, elev, slope, ph, f1, f2, s1, cover, grass, mix }, cw } satisfies ForecastRequest);
     workerRef.current = w;
     return () => {
       w.terminate();

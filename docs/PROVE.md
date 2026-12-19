@@ -71,6 +71,25 @@ Sigle usate:
 - **17/12/2026 · Lettura del meteo in due tempi.** Lo storico completo (80 nodi × 60 giorni) costa circa 1.400
   chiamate Open-Meteo, oltre il limite gratuito di 600 al minuto. La mappa parte con una lettura generica (un nodo su
   nove, ~35 km, una sola richiesta) e passa a quella precisa appena arriva, senza bloccare chi la usa.
+- **19/12/2026 · Tipi e varianti della Carta forestale.** Le categorie che mettono insieme boschi diversi si dividono
+  per tipo o variante (codici del manuale IPLA *I tipi forestali del Piemonte*):
+  - noccioleto: corileto d'invasione e boscaglia rupestre a nocciolo;
+  - pioppeto di pioppo tremolo;
+  - carpineto: querco-carpineti a carpino bianco;
+  - tiglieto: tiglieto e varianti a tiglio;
+  - cembreta: cembreta xero-acidofila e larici-cembreto a cembro.
+
+  La boscaglia rupestre a betulla passa al betuleto. Le classi nuove prendono il valore della classe da cui vengono,
+  salvo dieci valori dove l'albero non ospita la specie (porcinello con nocciolo, tremolo e tiglio; laricino con
+  cembro; porcino nero, ovolo buono, porcino estivo, griffone e lingua di bue con carpino; porcino estivo con tiglio).
+  Cambia la classe principale di circa 360 celle su 25.451.
+
+  Sugli avvistamenti GBIF (36 specie con almeno 10 celle) l'AUC media dell'habitat scende da 0,720 a 0,719. Il modello
+  guardava solo le prime due classi di ogni cella, e dividere una categoria cambia quali due restano. Così ogni cella
+  ora tiene la composizione completa del bosco, i 19 punti campionati, e gli ospiti sono la media su tutte le classi:
+  AUC media 0,723, +0,003 (bootstrap al 95% da +0,000 a +0,005; 21 specie migliorano, 13 peggiorano). Con la
+  composizione completa la sola classificazione nuova, senza valori propri delle specie, non cambia nulla, come deve.
+  Entrato. Il guadagno vero arriverà dai valori di ogni specie per nocciolo, tremolo, carpino, tiglio e cembro.
 
 ## Specie e contenuti
 
@@ -125,6 +144,8 @@ Sigle usate:
 - Quota del finferlo fino a 1.850 m e pH della trombetta dei morti fino a 3,5: provati sui dati svizzeri, non ancora
   nel modello.
 - Celle più piccole (H3 risoluzione 9) per le specie del legno e dei prati.
+- Valori propri di ogni specie per noccioleti, pioppeti di tremolo, carpineti, tiglieti e cembrete, oggi in gran
+  parte ereditati dalla categoria; e le varianti "con X" (X fra il 25 e il 50%) come bosco misto.
 - Coppie dei falsi amici ancora da fare: giallarella–cortinario orellano, porcino–boleti a pori rossi,
   pioppino–*Pholiota populnea*; commestibilità di *Verpa* e *Leccinum*.
 - Umidità del suolo da satellite al posto del bilancio idrico stimato (Olano et al. 2020).

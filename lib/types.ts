@@ -28,6 +28,11 @@ export interface CellsFile {
   cover: number[];
   /** Prati e pascoli fuori dal bosco (%). */
   grass: number[];
+  /**
+   * Composizione del bosco: per ogni cella [classe, punti, classe, punti, …] (classe = indice in forestClasses) sui
+   * punti boscati del campionamento, dalla più frequente; vuoto senza bosco. Assente nei file più vecchi.
+   */
+  mix?: number[][];
 }
 
 export interface SightingsFile {

@@ -76,7 +76,7 @@ const classId = (c) => {
   return vocabIdx.get(c);
 };
 
-const out = { h3: [], elev: [], slope: [], aspect: [], ph: [], f1: [], f2: [], s1: [], cover: [], grass: [] };
+const out = { h3: [], elev: [], slope: [], aspect: [], ph: [], f1: [], f2: [], s1: [], cover: [], grass: [], mix: [] };
 let phMissing = 0;
 const elevs = new Array(pattern.length);
 for (let n = 0; n < all.length; n++) {
@@ -123,6 +123,8 @@ for (let n = 0; n < all.length; n++) {
   out.s1.push(forested ? Math.round((n1 / forested) * 100) : 100);
   out.cover.push(Math.round(cover * 100));
   out.grass.push(Math.round(grass * 100));
+  // tutta la composizione: il modello fa la media dei simbionti su ogni classe presente, non solo sulle prime due
+  out.mix.push(forested ? ranked.flatMap(([c, k]) => [classId(c), k]) : []);
   if (n % 5000 === 0) log(`  ${n}/${all.length} celle esaminate, ${out.h3.length} tenute`);
 }
 log(`${out.h3.length} celle di bosco o prato (copertura ≥ ${MIN_COVER * 100}%), pH mancante in ${phMissing}`);

@@ -66,6 +66,8 @@ export interface Cells {
   s1: Float32Array;
   cover: Float32Array;
   grass: Float32Array;
+  /** Composizione del bosco della cella: [classe, quota dei punti boscati]; null se il file non la contiene. */
+  mix: [ForestClass, number][][] | null;
   raw: CellsFile;
 }
 
@@ -92,12 +94,21 @@ export function prepareCells(file: CellsFile): Cells {
     s1: Float32Array.from(file.s1, (v) => v / 100),
     cover: Float32Array.from(file.cover, (v) => v / 100),
     grass: file.grass ? Float32Array.from(file.grass, (v) => v / 100) : new Float32Array(n),
+    mix: file.mix ? file.mix.map(decodeMix(file.forestClasses)) : null,
     raw: file,
   };
 }
 
+const decodeMix = (vocab: ForestClass[]) => (flat: number[]): [ForestClass, number][] => {
+  let tot = 0;
+  for (let k = 1; k < flat.length; k += 2) tot += flat[k];
+  const out: [ForestClass, number][] = [];
+  for (let k = 0; k < flat.length; k += 2) out.push([vocab[flat[k]], flat[k + 1] / tot]);
+  return out;
+};
+
 /** I campi delle celle che servono al calcolo dell'indice: è ciò che riceve il worker. */
-export type HabitatCells = Pick<Cells, "n" | "elev" | "slope" | "ph" | "f1" | "f2" | "s1" | "cover" | "grass">;
+export type HabitatCells = Pick<Cells, "n" | "elev" | "slope" | "ph" | "f1" | "f2" | "s1" | "cover" | "grass" | "mix">;
 
 export interface HabitatBreakdown {
   host: number;
@@ -116,10 +127,17 @@ export function habitatBreakdown(sp: Species, c: HabitatCells, i: number): Habit
   let host = 0;
   let cover = 0;
   if (c.cover[i] > 0) {
-    const h1 = m.hosts[c.f1[i]] ?? 0;
-    const f2 = c.f2[i];
-    const h2 = f2 ? (m.hosts[f2] ?? 0) : h1;
-    host = c.s1[i] * h1 + (1 - c.s1[i]) * h2;
+    const mix = c.mix?.[i];
+    if (mix?.length) {
+      // media dei simbionti su tutto il bosco della cella
+      for (const [k, w] of mix) host += w * (m.hosts[k] ?? 0);
+    } else {
+      // file senza composizione: le prime due classi
+      const h1 = m.hosts[c.f1[i]] ?? 0;
+      const f2 = c.f2[i];
+      const h2 = f2 ? (m.hosts[f2] ?? 0) : h1;
+      host = c.s1[i] * h1 + (1 - c.s1[i]) * h2;
+    }
     cover = coverFactor(c.cover[i]);
   }
   // prato-pascolo: conta solo per le specie che lo hanno tra gli habitat, e vince se rende di più del bosco

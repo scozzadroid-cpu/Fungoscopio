@@ -38,7 +38,7 @@ file è anche nel campo `sources` di `public/data/piemonte/cells.json`.
 | File | Cosa contiene |
 |---|---|
 | [`docs/dati/specie.csv`](dati/specie.csv) | le 71 specie: commestibilità, calendario del modello, avvistamenti GBIF per mese, boschi, quota e pH (la stessa [tabella delle specie](specie.html)) |
-| `public/data/piemonte/cells.json` | le 25.451 celle H3: quota, pendenza, esposizione, pH, prima e seconda classe forestale, copertura |
+| `public/data/piemonte/cells.json` | le 25.451 celle H3: quota, pendenza, esposizione, pH, composizione del bosco per classe forestale, copertura |
 | `public/data/piemonte/sightings.json` | gli avvistamenti GBIF usati per le verifiche: longitudine, latitudine, specie, anno, mese |
 | `public/data/piemonte/zones.json` | le zone di raccolta citate in rete, con le fonti ([versione da leggere](zone-di-raccolta.md)) |
 | `public/data/piemonte/parking.json` | i parcheggi pubblici da OpenStreetMap |

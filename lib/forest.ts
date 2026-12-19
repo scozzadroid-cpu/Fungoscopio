@@ -27,6 +27,12 @@ export const FOREST_CLASSES = [
   "arbusteto",
   "prateria",
   "altro",
+  // classi ricavate dal tipo forestale o dalla variante: in coda, così le tessere già in cache restano valide
+  "noccioleto",
+  "pioppeto_tremolo",
+  "carpineto",
+  "tiglieto",
+  "cembreta",
 ] as const;
 
 export type ForestClass = (typeof FOREST_CLASSES)[number];
@@ -56,9 +62,15 @@ export type ForestGroupId = (typeof FOREST_GROUPS)[number]["id"];
  * della mappa: il 92% dei confini passa tutti i controlli anche per deuteranopia e protanopia (prima il 79%;
  * faggeta e castagneto, che restano vicini per chi non distingue rosso e verde, si separano col nome al
  * passaggio del mouse e isolando la classe). Nessuna classe è più chiara di L 0,80: il chiaro resta alle zone di
- * fruttificazione che si accendono sopra. `trees`: gli alberi che la caratterizzano, come li cerca chi va per funghi.
+ * fruttificazione che si accendono sopra. Le cinque classi aggiunte dopo (noccioleto, pioppeto di tremolo,
+ * carpineto, tiglieto, cembreta) distano almeno 0,079 in OKLab da tutte le altre, ma non sono ancora passate dal
+ * validatore sui confini. `trees`: gli alberi che la caratterizzano, come li cerca chi va per funghi.
+ * `parent`: la classe da cui la classe è stata staccata; una specie che non la nomina eredita il valore del genitore.
  */
-export const FOREST_INFO: Record<ForestClass, { label: string; group: ForestGroupId; color: string; trees: string }> = {
+export const FOREST_INFO: Record<
+  ForestClass,
+  { label: string; group: ForestGroupId; color: string; trees: string; parent?: ForestClass }
+> = {
   faggeta: { label: "Faggeta", group: "faggete", color: "#00a42b", trees: "faggio" },
   castagneto: { label: "Castagneto", group: "castagneti", color: "#ff5a00", trees: "castagno" },
   querceto_rovere: { label: "Querceto di rovere", group: "querceti", color: "#eaac5e", trees: "rovere" },
@@ -70,9 +82,9 @@ export const FOREST_INFO: Record<ForestClass, { label: string; group: ForestGrou
   pineta_silvestre: { label: "Pineta di pino silvestre", group: "pinete", color: "#3179c5", trees: "pino silvestre" },
   pineta_montana: { label: "Pineta di pino montano", group: "pinete", color: "#4eb0ff", trees: "pino uncinato e mugo" },
   pineta_marittima: { label: "Pineta di pino marittimo", group: "pinete", color: "#4d5fcb", trees: "pino marittimo" },
-  lariceto: { label: "Lariceto / cembreta", group: "lariceti", color: "#882aff", trees: "larice e pino cembro" },
+  lariceto: { label: "Lariceto e larici-cembreto", group: "lariceti", color: "#882aff", trees: "larice, anche con pino cembro" },
   rimboschimento: { label: "Rimboschimento di conifere", group: "pinete", color: "#6b84ff", trees: "conifere piantate: pino nero, douglasia…" },
-  boscaglia: { label: "Boscaglia pioniera", group: "latifoglie", color: "#a885a0", trees: "betulla, pioppo tremolo, nocciolo" },
+  boscaglia: { label: "Boscaglia pioniera", group: "latifoglie", color: "#a885a0", trees: "ciliegio, sorbi, olmo, maggiociondolo, salicone…" },
   betuleto: { label: "Betuleto", group: "latifoglie", color: "#f88fff", trees: "betulla" },
   latifoglie_mesofile: { label: "Acero-tiglio-frassineto", group: "latifoglie", color: "#ce0392", trees: "acero, tiglio, frassino" },
   orno_ostrieto: { label: "Orno-ostrieto", group: "latifoglie", color: "#b73871", trees: "orniello e carpino nero" },
@@ -82,7 +94,31 @@ export const FOREST_INFO: Record<ForestClass, { label: string; group: ForestGrou
   arbusteto: { label: "Arbusteto", group: "altro", color: "#a55133", trees: "arbusti: ontano verde, nocciolo, ginepro…" },
   prateria: { label: "Prato-pascolo", group: "altro", color: "#c9a96e", trees: "prati e pascoli" },
   altro: { label: "Altra copertura arborea", group: "altro", color: "#8a8494", trees: "" },
+  noccioleto: { label: "Noccioleto", group: "latifoglie", color: "#7d4f8c", trees: "nocciolo", parent: "boscaglia" },
+  pioppeto_tremolo: {
+    label: "Pioppeto di pioppo tremolo",
+    group: "latifoglie",
+    color: "#e070c0",
+    trees: "pioppo tremolo",
+    parent: "boscaglia",
+  },
+  carpineto: { label: "Carpineto", group: "querceti", color: "#3f6b2a", trees: "carpino bianco", parent: "querco_carpineto" },
+  tiglieto: { label: "Tiglieto", group: "latifoglie", color: "#ff4fa0", trees: "tiglio", parent: "latifoglie_mesofile" },
+  cembreta: { label: "Cembreta", group: "lariceti", color: "#3d1f8f", trees: "pino cembro", parent: "lariceto" },
 };
+
+/**
+ * Completa i simbionti di una specie con le classi che non nomina e che sono state staccate da una classe che nomina
+ * (per esempio il noccioleto dalle boscaglie): prendono il valore del genitore.
+ */
+export function withInheritedHosts<T extends Partial<Record<ForestClass, number>>>(hosts: T): T {
+  const out: Partial<Record<ForestClass, number>> = { ...hosts };
+  for (const c of FOREST_CLASSES) {
+    const p = FOREST_INFO[c].parent;
+    if (out[c] === undefined && p && hosts[p] !== undefined) out[c] = hosts[p];
+  }
+  return out as T;
+}
 
 export const forestGroupIndex = (c: ForestClass): number =>
   FOREST_GROUPS.findIndex((g) => g.id === FOREST_INFO[c].group);

@@ -5,7 +5,7 @@ la mappa non può vedere. I numeri di ogni singola prova sono nel [registro dell
 
 | Cosa si controlla | Dati | Risultato |
 |---|---|---|
-| Dove: l'habitat | avvistamenti GBIF in Piemonte | AUC 0,70–0,89 per le specie aggiunte a dicembre 2026 con almeno 15 punti |
+| Dove: l'habitat | avvistamenti GBIF in Piemonte | AUC media 0,72 sulle 36 specie con abbastanza avvistamenti (da 0,50 a 0,90) |
 | Quando: una valle | Fungometro, Val Sangone, 2025 | Spearman 0,95 su 16 quindicine |
 | Quando: la regione | iNaturalist, Piemonte, 2025 e 2026 | correlazione settimanale 0,76 e 0,80 |
 | Se un cambio del modello aiuta | SwissFungi, circa 48.000 uscite, 2016–2026 | regola di accettazione, vedi sotto |
@@ -13,8 +13,10 @@ la mappa non può vedere. I numeri di ogni singola prova sono nel [registro dell
 ## Dove: l'habitat sugli avvistamenti GBIF
 
 Per ogni specie si calcola l'AUC presenza/sfondo dell'indice di habitat sulle celle con avvistamenti
-(`lib/validation.ts`); il valore compare anche nel pannello della mappa. Per le specie aggiunte a dicembre 2026 va da
-0,70 a 0,89 dove ci sono almeno 15 punti. Le specie con meno di 5 avvistamenti in Piemonte sono segnate
+(`lib/validation.ts`); il valore compare anche nel pannello della mappa. Sulle 36 specie con avvistamenti in almeno
+10 celle la media è 0,723 e la mediana 0,72; 23 specie sono sopra 0,70. Le più basse sono le specie dei prati e
+quelle che crescono quasi ovunque (gambesecche 0,50, coprino chiomato 0,52, mazza di tamburo 0,54), per cui il bosco
+dice poco; la più alta è *Echinoderma asperum* (0,90). Le specie con meno di 5 avvistamenti in Piemonte sono segnate
 (`fewSightings`) e la loro scheda avvisa che la previsione poggia su pochi dati. Il numero di avvistamenti di ogni
 specie, mese per mese, è nella [tabella delle specie](specie.html).
 

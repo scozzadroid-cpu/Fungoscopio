@@ -1,5 +1,5 @@
 import type { Edibility, SyndromeId } from "./edibility";
-import type { ForestClass } from "./forest";
+import { withInheritedHosts, type ForestClass } from "./forest";
 
 /** Trapezio [min, ottimo-min, ottimo-max, max]: 0 fuori da min..max, 1 nel plateau. */
 export type Trapezoid = [number, number, number, number];
@@ -104,7 +104,7 @@ const PORCINO_LOOKALIKES: Species["lookalikes"] = [
   },
 ];
 
-export const SPECIES: Species[] = [
+const SPECIES_DATA: Species[] = [
   {
     id: "boletus-edulis",
     group: "porcini",
@@ -214,6 +214,7 @@ export const SPECIES: Species[] = [
         pineta_silvestre: 0.15,
         latifoglie_mesofile: 0.1,
         altro: 0.05,
+        carpineto: 0.25,
       },
       ph: [4.0, 4.5, 6.8, 8.0],
       elevation: [100, 200, 1000, 1400],
@@ -273,6 +274,8 @@ export const SPECIES: Species[] = [
         robinieto: 0.1,
         arbusteto: 0.05,
         altro: 0.05,
+        carpineto: 0.4,
+        tiglieto: 0.5,
       },
       ph: [4.2, 4.8, 6.8, 7.6],
       elevation: [100, 200, 1000, 1600],
@@ -838,6 +841,7 @@ export const SPECIES: Species[] = [
         boscaglia: 0.2,
         robinieto: 0.1,
         altro: 0.05,
+        carpineto: 0.25,
       },
       ph: [4.5, 5.2, 7.5, 8.2],
       elevation: [50, 150, 800, 1100],
@@ -1025,6 +1029,7 @@ export const SPECIES: Species[] = [
         rimboschimento: 0.3,
         pecceta: 0.15,
         altro: 0.05,
+        cembreta: 0.3,
       },
       ph: [3.8, 4.5, 7.5, 8.2],
       elevation: [500, 1000, 2100, 2400],
@@ -1233,6 +1238,9 @@ export const SPECIES: Species[] = [
         faggeta: 0.25,
         lariceto: 0.2,
         altro: 0.1,
+        noccioleto: 0.15,
+        pioppeto_tremolo: 0.2,
+        tiglieto: 0.1,
       },
       ph: [3.5, 4.2, 6.5, 7.5],
       elevation: [100, 250, 1700, 2100],
@@ -1619,6 +1627,7 @@ export const SPECIES: Species[] = [
         querco_carpineto: 0.55,
         latifoglie_mesofile: 0.25,
         faggeta: 0.2,
+        carpineto: 0.2,
       },
       ph: [3.0, 3.5, 8.6, 9.5],
       elevation: [150, 350, 1000, 1300],
@@ -4055,6 +4064,7 @@ export const SPECIES: Species[] = [
         cerreta: 0.6,
         querco_carpineto: 0.6,
         querceto_roverella: 0.4,
+        carpineto: 0.15,
       },
       ph: [3.0, 3.5, 8.6, 9.5],
       elevation: [-10, 150, 900, 1200],
@@ -5008,6 +5018,12 @@ export const SPECIES: Species[] = [
     },
   },
 ];
+
+/** Le specie con i simbionti completati: le classi forestali staccate da una classe madre ne ereditano il valore. */
+export const SPECIES: Species[] = SPECIES_DATA.map((s) => ({
+  ...s,
+  model: { ...s.model, hosts: withInheritedHosts(s.model.hosts) },
+}));
 
 export interface SpeciesGroup {
   id: SpeciesGroupId;

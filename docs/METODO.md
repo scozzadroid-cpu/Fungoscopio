@@ -20,15 +20,22 @@ i parametri vengono dalla letteratura micologica e dall'esperienza dei cercatori
 
 - Griglia H3 a risoluzione 8: esagoni di circa 0,74 km², 25.451 celle di bosco o di prato-pascolo in Piemonte.
 - Per ogni cella (`public/data/piemonte/cells.json`): quota, pendenza ed esposizione dal DEM; pH dello strato
-  superficiale; prima e seconda classe forestale con la loro quota; copertura di bosco; quota di prato-pascolo.
+  superficiale; composizione del bosco (le classi forestali nei 19 punti campionati della cella); copertura di
+  bosco; quota di prato-pascolo.
 
 ## Habitat
 
 `habitat = ospiti × pH × quota × copertura × pendenza`, ogni fattore tra 0 e 1.
 
 - **Ospiti** (`hosts`): idoneità di ogni classe forestale come partner micorrizico o come substrato (legno,
-  lettiera); `prateria` per le specie dei prati. Le classi sono quelle canoniche di `lib/forest.ts`, ricavate dai
-  21 tipi della Carta forestale 2025.
+  lettiera); `prateria` per le specie dei prati. Le classi sono quelle canoniche di `lib/forest.ts`, ricavate dalle
+  21 categorie della Carta forestale 2025. Dove una categoria mette insieme boschi diversi si scende al tipo o alla
+  variante, con i codici del manuale IPLA *I tipi forestali del Piemonte*: dalle boscaglie pioniere si staccano
+  betuleti, noccioleti e pioppeti di pioppo tremolo, dai querco-carpineti i carpineti (variante a carpino bianco),
+  dagli acero-tiglio-frassineti i tiglieti, dai lariceti le cembrete. Le varianti "a X" (X oltre il 75%) contano
+  come bosco di X, quelle "con X" restano nel loro tipo. Se una specie non dà un valore a una classe staccata, prende
+  quello della classe da cui viene. Il valore della cella è la media sulle classi presenti, pesata per quanti punti
+  ne occupano.
 - **pH, quota**: trapezi `[min, ottimo-min, ottimo-max, max]` per specie (0 fuori da min–max, 1 nel tratto piano).
 - **Suolo**: classi di reazione del topsoil della Carta dei suoli 1:50.000 (Regione Piemonte e IPLA) dove esiste,
   convertite nel valore centrale della classe (A 4,2 … G 8,7); altrove il pH 0–10 cm di OpenLandMap a 250 m,

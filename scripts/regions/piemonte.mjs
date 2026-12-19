@@ -65,10 +65,26 @@ const CATEGORIES = {
   RI: "rimboschimento",
 };
 
-/** I tipi forestali raffinano le boscaglie: BS10/BS20 sono betuleti, BS70 saliceti paludosi. */
-function canonicalClass(ca, tf) {
-  if (ca === "BS" && /^BS[12]/.test(tf ?? "")) return "betuleto";
-  if (ca === "BS" && /^BS7/.test(tf ?? "")) return "ripariale";
+// Tipi forestali (campo tf_1: categoria, tipo, sottotipo e variante; es. QC10D = querco-carpineto della bassa
+// pianura, variante a carpino bianco), con i codici del manuale IPLA "I tipi forestali del Piemonte" (2008).
+// Le categorie che mettono insieme boschi diversi si dividono per tipo; le varianti "a X", dove X supera il 75%,
+// contano come bosco di X. Le varianti "con X" (X fra il 25 e il 50%) restano nel loro tipo.
+const TYPES = [
+  [/^BS[12]/, "betuleto"], // betuleto planiziale di brughiera, betuleto montano
+  [/^BS80B/, "betuleto"], // boscaglia rupestre pioniera, var. a betulla
+  [/^BS4/, "noccioleto"], // corileto d'invasione
+  [/^BS80C/, "noccioleto"], // boscaglia rupestre pioniera, var. a nocciolo
+  [/^BS5/, "pioppeto_tremolo"], // pioppeto d'invasione a pioppo tremolo
+  [/^BS7/, "ripariale"], // saliceto paludoso a Salix cinerea
+  [/^QC(10D|20G|40C)/, "carpineto"], // querco-carpineti, var. a carpino bianco
+  [/^AF6/, "tiglieto"], // tiglieto di tiglio a grandi foglie
+  [/^AF(50A|40D)/, "tiglieto"], // acero-tiglio-frassineti, var. a tiglio cordato
+  [/^LC7/, "cembreta"], // cembreta xero-acidofila
+  [/^LC52C/, "cembreta"], // larici-cembreto superiore, var. a pino cembro
+];
+
+export function canonicalClass(ca, tf) {
+  for (const [re, c] of TYPES) if (re.test(tf ?? "")) return c;
   return CATEGORIES[ca] ?? null;
 }
 
@@ -78,7 +94,8 @@ export async function loadForest(_bbox, log) {
     log("  scarico la Carta forestale 2025 (~194 MB)…");
     await fetchCached(FOREST_URL, "piemonte/CF_2025.gpkg", { timeoutMs: 30 * 60 * 1000 });
   }
-  const rasterFile = path.join(CACHE, "piemonte", `cf2025_${FOREST_RES}m.bin`);
+  // il nome cambia con la classificazione: una cache fatta con la classificazione vecchia non va riletta
+  const rasterFile = path.join(CACHE, "piemonte", `cf2025_tipi_${FOREST_RES}m.bin`);
   const metaFile = rasterFile.replace(/\.bin$/, ".json");
   // estensione in UTM 32N, con margine
   const extent = [300000, 4870000, 530000, 5150000];

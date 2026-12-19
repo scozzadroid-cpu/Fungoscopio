@@ -81,7 +81,7 @@
     "valore": 0.55
    },
    {
-    "nome": "Lariceto / cembreta",
+    "nome": "Lariceto e larici-cembreto",
     "valore": 0.5
    },
    {
@@ -90,6 +90,10 @@
    },
    {
     "nome": "Pineta di pino marittimo",
+    "valore": 0.5
+   },
+   {
+    "nome": "Cembreta",
     "valore": 0.5
    }
   ],
@@ -275,7 +279,15 @@
     "valore": 0.9
    },
    {
+    "nome": "Carpineto",
+    "valore": 0.9
+   },
+   {
     "nome": "Acero-tiglio-frassineto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Tiglieto",
     "valore": 0.8
    },
    {
@@ -396,6 +408,14 @@
    {
     "nome": "Boscaglia pioniera",
     "valore": 0.5
+   },
+   {
+    "nome": "Noccioleto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Pioppeto di pioppo tremolo",
+    "valore": 0.5
    }
   ],
   "quota": [
@@ -494,6 +514,10 @@
    },
    {
     "nome": "Betuleto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Tiglieto",
     "valore": 0.5
    }
   ],
@@ -778,11 +802,15 @@
     "valore": 0.6
    },
    {
-    "nome": "Lariceto / cembreta",
+    "nome": "Lariceto e larici-cembreto",
     "valore": 0.5
    },
    {
     "nome": "Pineta di pino montano",
+    "valore": 0.5
+   },
+   {
+    "nome": "Cembreta",
     "valore": 0.5
    }
   ],
@@ -976,6 +1004,10 @@
     "valore": 0.85
    },
    {
+    "nome": "Carpineto",
+    "valore": 0.85
+   },
+   {
     "nome": "Pineta di pino silvestre",
     "valore": 0.8
    },
@@ -1083,6 +1115,10 @@
     "valore": 0.7
    },
    {
+    "nome": "Carpineto",
+    "valore": 0.7
+   },
+   {
     "nome": "Cerreta",
     "valore": 0.6
    },
@@ -1092,6 +1128,10 @@
    },
    {
     "nome": "Acero-tiglio-frassineto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Tiglieto",
     "valore": 0.5
    }
   ],
@@ -1186,6 +1226,10 @@
     "valore": 0.8
    },
    {
+    "nome": "Carpineto",
+    "valore": 0.8
+   },
+   {
     "nome": "Querceto di roverella",
     "valore": 0.6
    },
@@ -1199,6 +1243,10 @@
    },
    {
     "nome": "Acero-tiglio-frassineto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Tiglieto",
     "valore": 0.5
    }
   ],
@@ -1282,6 +1330,10 @@
    },
    {
     "nome": "Querceto di rovere",
+    "valore": 1
+   },
+   {
+    "nome": "Carpineto",
     "valore": 1
    },
    {
@@ -1447,7 +1499,7 @@
   "pochiDati": false,
   "boschi": [
    {
-    "nome": "Lariceto / cembreta",
+    "nome": "Lariceto e larici-cembreto",
     "valore": 1
    }
   ],
@@ -1526,6 +1578,14 @@
     "valore": 0.9
    },
    {
+    "nome": "Noccioleto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Pioppeto di pioppo tremolo",
+    "valore": 0.9
+   },
+   {
     "nome": "Acero-tiglio-frassineto",
     "valore": 0.8
    },
@@ -1535,6 +1595,14 @@
    },
    {
     "nome": "Robinieto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Carpineto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Tiglieto",
     "valore": 0.8
    },
    {
@@ -1653,6 +1721,14 @@
     "valore": 0.9
    },
    {
+    "nome": "Carpineto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Tiglieto",
+    "valore": 0.9
+   },
+   {
     "nome": "Castagneto",
     "valore": 0.7
    },
@@ -1678,6 +1754,14 @@
    },
    {
     "nome": "Boscaglia pioniera",
+    "valore": 0.6
+   },
+   {
+    "nome": "Noccioleto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Pioppeto di pioppo tremolo",
     "valore": 0.6
    },
    {
@@ -1859,7 +1943,15 @@
     "valore": 1
    },
    {
+    "nome": "Carpineto",
+    "valore": 1
+   },
+   {
     "nome": "Acero-tiglio-frassineto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Tiglieto",
     "valore": 0.9
    },
    {
@@ -1896,6 +1988,14 @@
    },
    {
     "nome": "Cerreta",
+    "valore": 0.5
+   },
+   {
+    "nome": "Noccioleto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Pioppeto di pioppo tremolo",
     "valore": 0.5
    }
   ],
@@ -1979,6 +2079,10 @@
    },
    {
     "nome": "Querco-carpineto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Carpineto",
     "valore": 0.6
    },
    {
@@ -2184,6 +2288,10 @@
     "valore": 0.7
    },
    {
+    "nome": "Carpineto",
+    "valore": 0.7
+   },
+   {
     "nome": "Pineta di pino silvestre",
     "valore": 0.6
    }
@@ -2295,6 +2403,10 @@
     "valore": 0.7
    },
    {
+    "nome": "Carpineto",
+    "valore": 0.7
+   },
+   {
     "nome": "Rimboschimento di conifere",
     "valore": 0.6
    },
@@ -2303,7 +2415,7 @@
     "valore": 0.6
    },
    {
-    "nome": "Lariceto / cembreta",
+    "nome": "Lariceto e larici-cembreto",
     "valore": 0.5
    },
    {
@@ -2312,6 +2424,18 @@
    },
    {
     "nome": "Pineta di pino marittimo",
+    "valore": 0.5
+   },
+   {
+    "nome": "Noccioleto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Pioppeto di pioppo tremolo",
+    "valore": 0.5
+   },
+   {
+    "nome": "Cembreta",
     "valore": 0.5
    }
   ],
@@ -2402,11 +2526,19 @@
     "valore": 0.8
    },
    {
+    "nome": "Carpineto",
+    "valore": 0.8
+   },
+   {
     "nome": "Querceto di roverella",
     "valore": 0.75
    },
    {
     "nome": "Acero-tiglio-frassineto",
+    "valore": 0.75
+   },
+   {
+    "nome": "Tiglieto",
     "valore": 0.75
    },
    {
@@ -2439,6 +2571,14 @@
    },
    {
     "nome": "Rimboschimento di conifere",
+    "valore": 0.6
+   },
+   {
+    "nome": "Noccioleto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Pioppeto di pioppo tremolo",
     "valore": 0.6
    },
    {
@@ -2541,7 +2681,15 @@
     "valore": 0.8
    },
    {
+    "nome": "Tiglieto",
+    "valore": 0.8
+   },
+   {
     "nome": "Querco-carpineto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Carpineto",
     "valore": 0.7
    },
    {
@@ -2550,6 +2698,14 @@
    },
    {
     "nome": "Boscaglia pioniera",
+    "valore": 0.6
+   },
+   {
+    "nome": "Noccioleto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Pioppeto di pioppo tremolo",
     "valore": 0.6
    }
   ],
@@ -2640,6 +2796,10 @@
     "valore": 0.9
    },
    {
+    "nome": "Carpineto",
+    "valore": 0.9
+   },
+   {
     "nome": "Cerreta",
     "valore": 0.8
    },
@@ -2653,6 +2813,10 @@
    },
    {
     "nome": "Acero-tiglio-frassineto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Tiglieto",
     "valore": 0.7
    },
    {
@@ -3000,7 +3164,15 @@
     "valore": 0.85
    },
    {
+    "nome": "Tiglieto",
+    "valore": 0.85
+   },
+   {
     "nome": "Querco-carpineto",
+    "valore": 0.75
+   },
+   {
+    "nome": "Carpineto",
     "valore": 0.75
    },
    {
@@ -3017,6 +3189,14 @@
    },
    {
     "nome": "Betuleto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Noccioleto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Pioppeto di pioppo tremolo",
     "valore": 0.5
    }
   ],
@@ -3273,7 +3453,19 @@
     "valore": 0.6
    },
    {
-    "nome": "Lariceto / cembreta",
+    "nome": "Lariceto e larici-cembreto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Noccioleto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Pioppeto di pioppo tremolo",
+    "valore": 0.6
+   },
+   {
+    "nome": "Cembreta",
     "valore": 0.6
    },
    {
@@ -3286,6 +3478,10 @@
    },
    {
     "nome": "Betuleto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Carpineto",
     "valore": 0.5
    }
   ],
@@ -3444,6 +3640,14 @@
    },
    {
     "nome": "Boscaglia pioniera",
+    "valore": 0.6
+   },
+   {
+    "nome": "Noccioleto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Pioppeto di pioppo tremolo",
     "valore": 0.6
    },
    {
@@ -3609,7 +3813,15 @@
     "valore": 0.9
    },
    {
-    "nome": "Lariceto / cembreta",
+    "nome": "Tiglieto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Lariceto e larici-cembreto",
+    "valore": 0.75
+   },
+   {
+    "nome": "Cembreta",
     "valore": 0.75
    },
    {
@@ -3622,6 +3834,10 @@
    },
    {
     "nome": "Querco-carpineto",
+    "valore": 0.55
+   },
+   {
+    "nome": "Carpineto",
     "valore": 0.55
    },
    {
@@ -3910,6 +4126,14 @@
     "valore": 0.6
    },
    {
+    "nome": "Carpineto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Tiglieto",
+    "valore": 0.6
+   },
+   {
     "nome": "Querceto di rovere",
     "valore": 0.5
    }
@@ -4165,6 +4389,10 @@
    {
     "nome": "Pineta di pino silvestre",
     "valore": 0.5
+   },
+   {
+    "nome": "Carpineto",
+    "valore": 0.5
    }
   ],
   "quota": [
@@ -4242,6 +4470,10 @@
     "valore": 1
    },
    {
+    "nome": "Carpineto",
+    "valore": 1
+   },
+   {
     "nome": "Querceto di rovere",
     "valore": 0.9
    },
@@ -4255,6 +4487,10 @@
    },
    {
     "nome": "Acero-tiglio-frassineto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Tiglieto",
     "valore": 0.7
    },
    {
@@ -4353,6 +4589,14 @@
     "valore": 0.6
    },
    {
+    "nome": "Carpineto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Tiglieto",
+    "valore": 0.6
+   },
+   {
     "nome": "Saliceto / pioppeto ripario",
     "valore": 0.5
    },
@@ -4448,7 +4692,11 @@
     "valore": 0.8
    },
    {
-    "nome": "Lariceto / cembreta",
+    "nome": "Lariceto e larici-cembreto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Cembreta",
     "valore": 0.7
    },
    {
@@ -4551,6 +4799,14 @@
     "valore": 0.9
    },
    {
+    "nome": "Carpineto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Tiglieto",
+    "valore": 0.9
+   },
+   {
     "nome": "Cerreta",
     "valore": 0.8
    },
@@ -4587,6 +4843,14 @@
     "valore": 0.8
    },
    {
+    "nome": "Noccioleto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Pioppeto di pioppo tremolo",
+    "valore": 0.8
+   },
+   {
     "nome": "Saliceto / pioppeto ripario",
     "valore": 0.7
    },
@@ -4595,7 +4859,7 @@
     "valore": 0.7
    },
    {
-    "nome": "Lariceto / cembreta",
+    "nome": "Lariceto e larici-cembreto",
     "valore": 0.6
    },
    {
@@ -4604,6 +4868,10 @@
    },
    {
     "nome": "Pineta di pino marittimo",
+    "valore": 0.6
+   },
+   {
+    "nome": "Cembreta",
     "valore": 0.6
    },
    {
@@ -4702,6 +4970,10 @@
     "valore": 0.85
    },
    {
+    "nome": "Carpineto",
+    "valore": 0.85
+   },
+   {
     "nome": "Orno-ostrieto",
     "valore": 0.6
    },
@@ -4789,11 +5061,19 @@
     "valore": 1
    },
    {
+    "nome": "Carpineto",
+    "valore": 1
+   },
+   {
     "nome": "Castagneto",
     "valore": 0.9
    },
    {
     "nome": "Acero-tiglio-frassineto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Tiglieto",
     "valore": 0.9
    },
    {
@@ -4833,7 +5113,15 @@
     "valore": 0.6
    },
    {
-    "nome": "Lariceto / cembreta",
+    "nome": "Noccioleto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Pioppeto di pioppo tremolo",
+    "valore": 0.6
+   },
+   {
+    "nome": "Lariceto e larici-cembreto",
     "valore": 0.5
    },
    {
@@ -4842,6 +5130,10 @@
    },
    {
     "nome": "Robinieto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Cembreta",
     "valore": 0.5
    }
   ],
@@ -4928,7 +5220,7 @@
     "valore": 0.9
    },
    {
-    "nome": "Lariceto / cembreta",
+    "nome": "Lariceto e larici-cembreto",
     "valore": 0.8
    },
    {
@@ -4940,11 +5232,19 @@
     "valore": 0.8
    },
    {
+    "nome": "Cembreta",
+    "valore": 0.8
+   },
+   {
     "nome": "Querceto di rovere",
     "valore": 0.7
    },
    {
     "nome": "Acero-tiglio-frassineto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Tiglieto",
     "valore": 0.7
    },
    {
@@ -4957,6 +5257,10 @@
    },
    {
     "nome": "Betuleto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Carpineto",
     "valore": 0.6
    },
    {
@@ -5047,7 +5351,15 @@
     "valore": 0.9
    },
    {
+    "nome": "Carpineto",
+    "valore": 0.9
+   },
+   {
     "nome": "Acero-tiglio-frassineto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Tiglieto",
     "valore": 0.8
    },
    {
@@ -5146,6 +5458,10 @@
     "valore": 0.9
    },
    {
+    "nome": "Carpineto",
+    "valore": 0.9
+   },
+   {
     "nome": "Castagneto",
     "valore": 0.8
    },
@@ -5163,6 +5479,10 @@
    },
    {
     "nome": "Acero-tiglio-frassineto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Tiglieto",
     "valore": 0.8
    },
    {
@@ -5186,7 +5506,7 @@
     "valore": 0.6
    },
    {
-    "nome": "Lariceto / cembreta",
+    "nome": "Lariceto e larici-cembreto",
     "valore": 0.5
    },
    {
@@ -5195,6 +5515,18 @@
    },
    {
     "nome": "Boscaglia pioniera",
+    "valore": 0.5
+   },
+   {
+    "nome": "Noccioleto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Pioppeto di pioppo tremolo",
+    "valore": 0.5
+   },
+   {
+    "nome": "Cembreta",
     "valore": 0.5
    }
   ],
@@ -5273,11 +5605,19 @@
     "valore": 1
    },
    {
+    "nome": "Tiglieto",
+    "valore": 1
+   },
+   {
     "nome": "Faggeta",
     "valore": 0.9
    },
    {
     "nome": "Querco-carpineto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Carpineto",
     "valore": 0.9
    },
    {
@@ -5368,7 +5708,15 @@
     "valore": 1
    },
    {
+    "nome": "Tiglieto",
+    "valore": 1
+   },
+   {
     "nome": "Querco-carpineto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Carpineto",
     "valore": 0.9
    },
    {
@@ -5633,11 +5981,19 @@
     "valore": 1
    },
    {
+    "nome": "Tiglieto",
+    "valore": 1
+   },
+   {
     "nome": "Robinieto",
     "valore": 0.9
    },
    {
     "nome": "Querco-carpineto",
+    "valore": 0.9
+   },
+   {
+    "nome": "Carpineto",
     "valore": 0.9
    },
    {
@@ -5650,6 +6006,14 @@
    },
    {
     "nome": "Faggeta",
+    "valore": 0.8
+   },
+   {
+    "nome": "Noccioleto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Pioppeto di pioppo tremolo",
     "valore": 0.8
    },
    {
@@ -5776,7 +6140,15 @@
     "valore": 0.6
    },
    {
-    "nome": "Lariceto / cembreta",
+    "nome": "Carpineto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Tiglieto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Lariceto e larici-cembreto",
     "valore": 0.5
    },
    {
@@ -5789,6 +6161,10 @@
    },
    {
     "nome": "Rimboschimento di conifere",
+    "valore": 0.5
+   },
+   {
+    "nome": "Cembreta",
     "valore": 0.5
    }
   ],
@@ -5883,7 +6259,11 @@
     "valore": 0.8
    },
    {
-    "nome": "Lariceto / cembreta",
+    "nome": "Lariceto e larici-cembreto",
+    "valore": 0.75
+   },
+   {
+    "nome": "Cembreta",
     "valore": 0.75
    },
    {
@@ -5908,6 +6288,14 @@
    },
    {
     "nome": "Boscaglia pioniera",
+    "valore": 0.5
+   },
+   {
+    "nome": "Noccioleto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Pioppeto di pioppo tremolo",
     "valore": 0.5
    }
   ],
@@ -6144,6 +6532,14 @@
     "valore": 0.8
    },
    {
+    "nome": "Noccioleto",
+    "valore": 0.8
+   },
+   {
+    "nome": "Pioppeto di pioppo tremolo",
+    "valore": 0.8
+   },
+   {
     "nome": "Querceto di rovere",
     "valore": 0.75
    },
@@ -6153,6 +6549,10 @@
    },
    {
     "nome": "Pineta di pino silvestre",
+    "valore": 0.7
+   },
+   {
+    "nome": "Carpineto",
     "valore": 0.7
    },
    {
@@ -6253,6 +6653,10 @@
    {
     "nome": "Acero-tiglio-frassineto",
     "valore": 0.6
+   },
+   {
+    "nome": "Tiglieto",
+    "valore": 0.6
    }
   ],
   "quota": [
@@ -6335,6 +6739,14 @@
    },
    {
     "nome": "Robinieto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Carpineto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Tiglieto",
     "valore": 0.7
    }
   ],
@@ -6422,6 +6834,14 @@
    },
    {
     "nome": "Querco-carpineto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Carpineto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Tiglieto",
     "valore": 0.5
    }
   ],
@@ -6517,6 +6937,10 @@
    },
    {
     "nome": "Querco-carpineto",
+    "valore": 0.7
+   },
+   {
+    "nome": "Carpineto",
     "valore": 0.7
    },
    {
@@ -6706,6 +7130,10 @@
     "valore": 0.8
    },
    {
+    "nome": "Carpineto",
+    "valore": 0.8
+   },
+   {
     "nome": "Abetina (abete bianco)",
     "valore": 0.7
    },
@@ -6731,6 +7159,14 @@
    },
    {
     "nome": "Orno-ostrieto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Noccioleto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Pioppeto di pioppo tremolo",
     "valore": 0.5
    }
   ],
@@ -6837,11 +7273,19 @@
     "valore": 0.7
    },
    {
+    "nome": "Carpineto",
+    "valore": 0.7
+   },
+   {
     "nome": "Rimboschimento di conifere",
     "valore": 0.6
    },
    {
     "nome": "Acero-tiglio-frassineto",
+    "valore": 0.6
+   },
+   {
+    "nome": "Tiglieto",
     "valore": 0.6
    },
    {
@@ -7031,6 +7475,10 @@
     "valore": 0.95
    },
    {
+    "nome": "Carpineto",
+    "valore": 0.95
+   },
+   {
     "nome": "Cerreta",
     "valore": 0.9
    },
@@ -7047,6 +7495,10 @@
     "valore": 0.6
    },
    {
+    "nome": "Tiglieto",
+    "valore": 0.6
+   },
+   {
     "nome": "Betuleto",
     "valore": 0.5
    },
@@ -7056,6 +7508,14 @@
    },
    {
     "nome": "Boscaglia pioniera",
+    "valore": 0.5
+   },
+   {
+    "nome": "Noccioleto",
+    "valore": 0.5
+   },
+   {
+    "nome": "Pioppeto di pioppo tremolo",
     "valore": 0.5
    }
   ],
