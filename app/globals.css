@@ -721,6 +721,49 @@ h3 {
 .status.is-warn::before {
   background: var(--warning);
 }
+/* simulatore dei giorni passati e report */
+.sim {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.sim .fineprint {
+  margin: 0;
+}
+.sim-day {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-2);
+  font-size: 13px;
+}
+.sim-day input {
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  color-scheme: dark;
+}
+.sim-day input:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+}
+.sim-report {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 4px;
+}
+.sim-report button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 .detail-weather {
   display: grid;
   gap: 6px;

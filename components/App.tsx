@@ -49,6 +49,7 @@ import SafetyNotice from "./SafetyNotice";
 import SlowNotice, { useSlow } from "./SlowNotice";
 import Tips from "./Tips";
 import { useForecast } from "./useForecast";
+import { downloadText, reportCsv, reportHtml, reportName, type ReportInput } from "@/lib/report";
 
 /** Se il meteo preciso non arriva entro questo tempo, si chiede anche la lettura generica. */
 const QUICK_AFTER_MS = 1500;
@@ -135,6 +136,7 @@ export default function App() {
       overlaysOpen: true,
       viewOpen: false,
       filtersOpen: false,
+      simOpen: false,
       days: "open" as "open" | "compact" | "hidden",
       focus: false,
       basemap: "dark" as Basemap,
@@ -249,6 +251,28 @@ export default function App() {
 
   const cells = cellsLoad.status === "ok" ? cellsLoad.data.cells : null;
 
+  // Simulatore: un giorno passato al posto di oggi, con il meteo osservato allora (archivio di Open-Meteo)
+  const [simDay, setSimDay] = useState<string | null>(null);
+  const [simLoad, setSimLoad] = useState<Load<WeatherPayload>>({ status: "loading" });
+  useEffect(() => {
+    if (!simDay) return;
+    let alive = true;
+    setSimLoad({ status: "loading" });
+    const load = (attempt: number) =>
+      getJson<WeatherPayload>(`/api/weather?region=${region.id}&date=${simDay}`)
+        .then((data) => alive && setSimLoad({ status: "ok", data }))
+        .catch((e) => {
+          if (!alive) return;
+          // un 429 di Open-Meteo passa in un minuto: un secondo tentativo, poi l'errore
+          if (attempt === 0) setTimeout(() => alive && load(1), 20000);
+          else setSimLoad({ status: "error", error: String(e.message ?? e) });
+        });
+    load(0);
+    return () => {
+      alive = false;
+    };
+  }, [simDay, region.id]);
+
   // il simbolo del sosia mortale, ovunque sia, apre il confronto completo nei Falsi amici
   const openPair = useCallback((p: LookalikePair) => setSheet({ kind: "lookalikes", group: p.group, pair: p.id }), []);
 
@@ -271,7 +295,8 @@ export default function App() {
   useEffect(() => {
     if (cells && !notice && !tourSeen() && !fromLink.current) setTour("ask");
   }, [cells, notice]);
-  const weather = weatherLoad.status === "ok" ? weatherLoad.data : null;
+  const activeLoad = simDay ? simLoad : weatherLoad;
+  const weather = activeLoad.status === "ok" ? activeLoad.data : null;
 
   const baseCw = useMemo(() => (cells && weather ? interpolateWeather(cells, weather) : null), [cells, weather]);
 
@@ -293,7 +318,7 @@ export default function App() {
   const cw = useMemo(() => (cells && baseCw ? refineWeather(baseCw, cells, detail) : baseCw), [cells, baseCw, detail]);
   const wantedZone = useMemo(
     // con la lettura generica la griglia è larga: il dettaglio si calcola sulla griglia del meteo preciso
-    () => (weather && !weather.quick && viewport && viewport.zoom >= ZONE_MIN_ZOOM ? zoneGrid(weather.grid, viewport.bbox, region.bbox) : null),
+    () => (weather && !weather.quick && !weather.past && viewport && viewport.zoom >= ZONE_MIN_ZOOM ? zoneGrid(weather.grid, viewport.bbox, region.bbox) : null),
     [weather, viewport, region.bbox],
   );
   const detailMode = !wantedZone ? "far" : zoneCovered(wantedZone, detail) ? "covered" : "ready";
@@ -331,7 +356,7 @@ export default function App() {
   const waiting =
     cellsLoad.status === "loading"
       ? "cells"
-      : weatherLoad.status === "loading"
+      : activeLoad.status === "loading"
         ? "weather"
         : // un ricalcolo solo per il meteo nuovo (preciso o di dettaglio) avviene con la mappa già visibile: niente avviso
           cw && forecastPending && !forecastRefreshing
@@ -457,6 +482,29 @@ export default function App() {
     }
     return { rain, area };
   }, [cells, cw, forecast, span, mask]);
+
+  // dati del report: quello che mostra la mappa nel giorno scelto
+  const report = useMemo<ReportInput | null>(() => {
+    if (!cells || !cw || !forecast || !timelineStats || !weather) return null;
+    return {
+      species,
+      cells,
+      dates: cw.dates,
+      todayIndex: cw.todayIndex,
+      from,
+      to,
+      dayIdx,
+      forecast,
+      rain: timelineStats.rain,
+      area: timelineStats.area,
+      zones: zonesFile?.zones ?? [],
+      simulated: !!weather.past,
+      weatherSource: weather.source,
+      weatherNote: weather.degraded,
+      cellAreaKm2: CELL_AREA_KM2,
+      favorable: FAVORABLE,
+    };
+  }, [cells, cw, forecast, timelineStats, weather, species, from, to, dayIdx, zonesFile]);
 
   const sightings = useMemo<SightingPoint[]>(() => {
     if (!sightingsFile) return [];
@@ -654,11 +702,27 @@ export default function App() {
           setLayerId(id);
           setIsolate(null);
         }}
-        weatherState={weatherLoad.status}
-        weatherError={weatherLoad.status === "error" ? weatherLoad.error : undefined}
+        weatherState={activeLoad.status}
+        weatherError={activeLoad.status === "error" ? activeLoad.error : undefined}
         weatherTime={weather?.generatedAt}
         weatherNote={weather?.degraded}
         weatherRefine={weather?.quick ? refine ?? "failed" : null}
+        sim={{
+          day: simDay,
+          state: simDay ? simLoad.status : null,
+          today: today ?? "",
+          onDay: (d) => {
+            setPlaying(false);
+            setDayOffset(0);
+            setSimDay(d);
+          },
+          canReport: !!report,
+          onReport: (kind) => {
+            if (!report) return;
+            if (kind === "csv") downloadText(reportName(report, "csv"), reportCsv(report), "text/csv");
+            else downloadText(reportName(report, "html"), reportHtml(report), "text/html");
+          },
+        }}
         forecastPending={forecastPending}
         detail={{ mode: detailMode, state: detailState, count: detail.length, onRefine: refineHere, onReset: resetDetail }}
         isolate={isolate}
@@ -678,7 +742,7 @@ export default function App() {
         onBasemap={(basemap) => setUi({ basemap })}
         opacity={ui.opacity}
         onOpacity={(opacity) => setUi({ opacity })}
-        ui={{ collapsed: ui.collapsed, overlaysOpen: ui.overlaysOpen, viewOpen: ui.viewOpen, filtersOpen: ui.filtersOpen }}
+        ui={{ collapsed: ui.collapsed, overlaysOpen: ui.overlaysOpen, viewOpen: ui.viewOpen, filtersOpen: ui.filtersOpen, simOpen: ui.simOpen }}
         onUi={setUi}
         onHide={() => setUi({ sidebarHidden: true })}
         onSpeciesInfo={(id) => setSheet({ kind: "species", id })}
@@ -716,6 +780,7 @@ export default function App() {
           rain={timelineStats.rain}
           area={timelineStats.area}
           active={effectiveLayer.daily}
+          simulated={!!weather?.past}
         />
       )}
 

@@ -22,6 +22,18 @@ export interface SidebarUi {
   overlaysOpen: boolean;
   viewOpen: boolean;
   filtersOpen: boolean;
+  simOpen: boolean;
+}
+
+/** Simulatore dei giorni passati e report scaricabili. */
+export interface SimProps {
+  /** Giorno simulato (AAAA-MM-GG), null = oggi. */
+  day: string | null;
+  state: "loading" | "ok" | "error" | null;
+  today: string;
+  onDay: (day: string | null) => void;
+  canReport: boolean;
+  onReport: (kind: "html" | "csv") => void;
 }
 
 interface Props {
@@ -78,6 +90,7 @@ interface Props {
   filterIndexSource: "forecast" | "habitat";
   filterStats: { shown: number; total: number } | null;
   filterLowered: boolean;
+  sim: SimProps;
 }
 
 /** Opacità del riempimento di un indice a quel valore, come sulla mappa. */
@@ -237,6 +250,15 @@ export default function Sidebar(p: Props) {
             />
           </Section>
 
+          <Section
+            title={t("Simulatore e report")}
+            note={p.sim.day ? t("giorno passato") : undefined}
+            open={p.ui.simOpen}
+            onToggle={() => p.onUi({ simOpen: !p.ui.simOpen })}
+          >
+            <SimPanel {...p.sim} />
+          </Section>
+
           <Section title={t("Sovrapposizioni")} open={p.ui.overlaysOpen} onToggle={() => p.onUi({ overlaysOpen: !p.ui.overlaysOpen })}>
             <Toggle
               checked={p.showSightings}
@@ -300,6 +322,54 @@ function Section({ title, note, open, onToggle, children }: { title: string; not
       </button>
       {open && <div className="acc-body">{children}</div>}
     </section>
+  );
+}
+
+/** Primo giorno accettato dal simulatore (lo stesso controllo è sul server). */
+const SIM_FIRST_DAY = "2022-03-15";
+
+function SimPanel({ day, state, today, onDay, canReport, onReport }: SimProps) {
+  const { t, loc } = useI18n();
+  const yesterday = today ? new Date(Date.parse(today + "T12:00:00Z") - 86400000).toISOString().slice(0, 10) : "";
+  const label = (iso: string) =>
+    new Intl.DateTimeFormat(loc, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T12:00:00Z"));
+  return (
+    <div className="sim">
+      <p className="fineprint">
+        {t("Scegli un giorno passato: la mappa mostra la previsione come sarebbe stata quel giorno, con il meteo osservato allora.")}
+      </p>
+      <label className="sim-day">
+        <span>{t("Giorno")}</span>
+        <input
+          type="date"
+          min={SIM_FIRST_DAY}
+          max={yesterday}
+          value={day ?? ""}
+          onChange={(e) => {
+            const v = e.target.value;
+            if (v && v >= SIM_FIRST_DAY && v <= yesterday) onDay(v);
+          }}
+        />
+      </label>
+      {day && state === "loading" && <div className="status is-loading">{t("Scarico il meteo del {d}…", { d: label(day) })}</div>}
+      {day && state === "error" && <div className="status is-error">{t("Meteo di quel giorno non disponibile: riprova tra un minuto.")}</div>}
+      {day && state === "ok" && <div className="status is-ok">{t("Mappa al {d}, con il meteo di allora", { d: label(day) })}</div>}
+      {day && (
+        <button className="link-btn" onClick={() => onDay(null)}>
+          {t("Torna a oggi")}
+        </button>
+      )}
+      <div className="sim-report">
+        <button className="install-btn is-ghost" disabled={!canReport} onClick={() => onReport("html")}
+          title={t("Pagina da leggere, stampare o salvare in PDF: superficie favorevole, pioggia, zone note")}>
+          {t("Scarica il report")}
+        </button>
+        <button className="link-btn" disabled={!canReport} onClick={() => onReport("csv")}
+          title={t("L'indice di ogni cella per ogni giorno della linea del tempo")}>
+          {t("Dati delle celle (CSV)")}
+        </button>
+      </div>
+    </div>
   );
 }
 

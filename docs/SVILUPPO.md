@@ -74,6 +74,14 @@ Generati in locale e versionati (il deploy non li rigenera):
 Nel browser: `cells.json` → `prepareCells`; `/api/weather` → `interpolateWeather` (bilineare, correzione per quota
 ed esposizione) → worker → `speciesForecast` per specie (cache per meteo) → massimo sulle specie → `MapView`.
 
+Simulatore (`/api/weather?date=AAAA-MM-GG`, sezione "Simulatore e report" del pannello): il meteo osservato nei 60
+giorni prima di un giorno passato e fino a 7 dopo (non oltre ieri), dal 15/3/2022. Solo best_match e sulla griglia
+larga della lettura generica: l'archivio di ICON-2I rispondeva in 20–90 s per richiesta, e la griglia precisa
+costerebbe circa 400 chiamate Open-Meteo per giorno invece di 270. Al massimo 4 richieste insieme (oltre, 429
+"Too many concurrent requests"); blocchi chiusi in cache un mese. Il report (`lib/report.ts`) si genera nel browser:
+una pagina HTML da stampare o salvare in PDF (superficie favorevole per classe e per giorno, pioggia, zone note) e un
+CSV con l'indice di ogni cella per ogni giorno della linea del tempo.
+
 Meteo (`/api/weather`): storico di 60 giorni dalla Historical Forecast API, previsione di 8 giorni dalla Forecast API
 (cache 6 ore); `models=italia_meteo_arpae_icon_2i,best_match` fusi valore per valore. Lo storico va a gruppi di 20
 nodi (4 richieste alla volta) e a blocchi di 14 giorni fissi sul calendario: i blocchi chiusi restano in cache una

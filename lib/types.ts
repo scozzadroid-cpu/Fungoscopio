@@ -92,4 +92,6 @@ export interface WeatherPayload {
   degraded?: string;
   /** Lettura generica (griglia larga), mostrata subito mentre arriva quella precisa: mai salvata come copia buona. */
   quick?: boolean;
+  /** Simulatore: il giorno passato che fa da "oggi" (AAAA-MM-GG); il meteo è quello osservato allora. */
+  past?: string;
 }

@@ -319,6 +319,26 @@ export async function loadWeather(region: string, grid: WeatherGrid, nodes: numb
  */
 export async function loadQuickWeather(region: string, grid: WeatherGrid, nodes: number[]): Promise<WeatherPayload> {
   const today = todayInRome();
+  const { coarse, quickNodes } = coarseGrid(grid, nodes);
+  const span = { start: isoOf(dayNum(today) - WEATHER_PAST_DAYS), end: isoOf(dayNum(today) + WEATHER_FORECAST_DAYS - 1) };
+  const notes: string[] = [];
+  const load = async (batch: number[]) => {
+    try {
+      return await fetchNodes("forecast", coarse, batch, MODELS, span, QUICK_REVALIDATE_SECONDS, true);
+    } catch (err) {
+      console.error("meteo generico: ICON-2I non disponibile, riprovo con best_match:", err);
+    }
+    const out = await fetchNodes("forecast", coarse, batch, FALLBACK_MODELS, span, QUICK_REVALIDATE_SECONDS, true);
+    notes.push("senza il modello ICON-2I");
+    return out;
+  };
+  const locs = (await Promise.all(chunks(quickNodes, BATCH).map(load))).flat();
+  const series = locs.map(seriesOf);
+  return payloadOf(region, coarse, quickNodes, series, locs.map((l) => l.elevation), today, notes, { quick: true });
+}
+
+/** La griglia larga della lettura generica (un nodo ogni tre) e i suoi nodi intorno ai nodi attivi. */
+function coarseGrid(grid: WeatherGrid, nodes: number[]) {
   const s = QUICK_STRIDE;
   const coarse: WeatherGrid = {
     lat0: grid.lat0,
@@ -336,19 +356,54 @@ export async function loadQuickWeather(region: string, grid: WeatherGrid, nodes:
       for (const b of [Math.floor(j / s), Math.ceil(j / s)]) set.add(a * coarse.nlon + b);
   }
   const quickNodes = [...set].sort((a, b) => a - b);
-  const span = { start: isoOf(dayNum(today) - WEATHER_PAST_DAYS), end: isoOf(dayNum(today) + WEATHER_FORECAST_DAYS - 1) };
-  const notes: string[] = [];
-  const load = async (batch: number[]) => {
-    try {
-      return await fetchNodes("forecast", coarse, batch, MODELS, span, QUICK_REVALIDATE_SECONDS, true);
-    } catch (err) {
-      console.error("meteo generico: ICON-2I non disponibile, riprovo con best_match:", err);
-    }
-    const out = await fetchNodes("forecast", coarse, batch, FALLBACK_MODELS, span, QUICK_REVALIDATE_SECONDS, true);
-    notes.push("senza il modello ICON-2I");
-    return out;
+  return { coarse, quickNodes };
+}
+
+/**
+ * Primo giorno che il simulatore accetta: l'archivio delle previsioni di Open-Meteo parte dal 2022 e servono i 60
+ * giorni prima. ICON-2I c'è dal 14/4/2025; prima, valore per valore, resta best_match.
+ */
+export const PAST_FIRST_DAY = "2022-03-15";
+/** I blocchi del simulatore sono tutti chiusi (giorni passati): restano in cache un mese. */
+const PAST_REVALIDATE_SECONDS = 2592000;
+/** Più di 4 richieste insieme e Open-Meteo risponde 429 "Too many concurrent requests" (provato il 19/12/2026). */
+const PAST_PARALLEL = 4;
+
+/**
+ * Meteo di un giorno passato per il simulatore: i 60 giorni prima e fino a 7 dopo (non oltre ieri), tutti
+ * dall'archivio delle previsioni, sulla griglia larga della lettura generica. Con la griglia precisa un giorno
+ * non in cache costerebbe circa 400 delle 600 chiamate al minuto gratuite di Open-Meteo, con quella larga 270;
+ * i blocchi di 14 giorni sono fissi sul calendario, così due giorni vicini ne condividono quasi tutti.
+ * Solo best_match: il 19/12/2026 l'archivio di ICON-2I rispondeva in 20–90 s per 5–20 nodi e 14 giorni (best_match
+ * in 2 s), e un giorno simulato con ICON-2I richiedeva circa 4 minuti.
+ */
+export async function loadPastWeather(region: string, grid: WeatherGrid, nodes: number[], day: string): Promise<WeatherPayload> {
+  const { coarse, quickNodes } = coarseGrid(grid, nodes);
+  const yesterday = dayNum(todayInRome()) - 1;
+  const first = dayNum(day) - WEATHER_PAST_DAYS;
+  const last = Math.min(dayNum(day) + WEATHER_FORECAST_DAYS - 1, yesterday);
+  const blocks: { start: number; end: number }[] = [];
+  for (let b = Math.floor(first / BLOCK_DAYS); b <= Math.floor(last / BLOCK_DAYS); b++) {
+    blocks.push({ start: b * BLOCK_DAYS, end: Math.min(b * BLOCK_DAYS + BLOCK_DAYS - 1, yesterday) });
+  }
+  const history = async (batch: number[], block: { start: number; end: number }) => {
+    const span = { start: isoOf(block.start), end: isoOf(block.end) };
+    const revalidate = block.end < yesterday ? PAST_REVALIDATE_SECONDS : HISTORY_REVALIDATE_SECONDS;
+    return fetchNodes("archive", coarse, batch, FALLBACK_MODELS, span, revalidate);
   };
-  const locs = (await Promise.all(chunks(quickNodes, BATCH).map(load))).flat();
-  const series = locs.map(seriesOf);
-  return payloadOf(region, coarse, quickNodes, series, locs.map((l) => l.elevation), today, notes, { quick: true });
+  const batches = chunks(quickNodes, HISTORY_BATCH);
+  const past = await pooled(
+    batches.flatMap((batch) => blocks.map((block) => () => history(batch, block))),
+    PAST_PARALLEL,
+  );
+  const series: NodeSeries[] = [];
+  batches.forEach((batch, bi) => {
+    const perBlock = past.slice(bi * blocks.length, (bi + 1) * blocks.length);
+    batch.forEach((_, k) => series.push(joinSeries(perBlock.map((r) => seriesOf(r[k])), isoOf(first), isoOf(last))));
+  });
+  const elev = batches.flatMap((batch, bi) => batch.map((_, k) => past[bi * blocks.length][k].elevation));
+  return payloadOf(region, coarse, quickNodes, series, elev, day, [], {
+    past: day,
+    source: "Open-Meteo, archivio delle previsioni: best_match (senza ICON-2I), griglia di circa 35 km; CC BY 4.0",
+  });
 }

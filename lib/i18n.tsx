@@ -17,6 +17,25 @@ const KEY = "fungoscopio-lang";
  * Le voci `pi` marcate da rivedere non sono ancora controllate da un madrelingua; dove manca `pi`, resta l'italiano.
  */
 const DICT: Record<string, { pi?: string; en: string }> = {
+  // simulatore dei giorni passati e report
+  "Simulatore e report": { en: "Simulator and reports" },
+  "giorno passato": { en: "past day" },
+  "Scegli un giorno passato: la mappa mostra la previsione come sarebbe stata quel giorno, con il meteo osservato allora.": {
+    en: "Pick a past day: the map shows the forecast as it would have been that day, with the weather observed at the time.",
+  },
+  "Scarico il meteo del {d}…": { en: "Downloading the weather for {d}…" },
+  "Meteo di quel giorno non disponibile: riprova tra un minuto.": { en: "Weather for that day is not available: try again in a minute." },
+  "Mappa al {d}, con il meteo di allora": { en: "Map as of {d}, with the weather at the time" },
+  "Torna a oggi": { en: "Back to today" },
+  "Scarica il report": { en: "Download the report" },
+  "Pagina da leggere, stampare o salvare in PDF: superficie favorevole, pioggia, zone note": {
+    en: "A page to read, print or save as PDF (in Italian): favourable area, rain, known spots",
+  },
+  "Dati delle celle (CSV)": { en: "Cell data (CSV)" },
+  "L'indice di ogni cella per ogni giorno della linea del tempo": { en: "The index of every cell for every day of the timeline" },
+  "giorno simulato": { en: "simulated day" },
+  "{n} gg dopo": { en: "{n} days later" },
+  "{n} gg prima": { en: "{n} days earlier" },
   // barra in alto e guide
   "Come cercarli": { pi: "Coma serché ij fonc", en: "How to find them" },
   Cercarli: { pi: "Serché", en: "Finding" },

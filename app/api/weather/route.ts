@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { REGIONS, type WeatherGrid } from "@/lib/regions";
 import type { WeatherPayload } from "@/lib/types";
-import { loadQuickWeather, loadWeather } from "@/lib/openmeteo";
-import { rebaseToday } from "@/lib/weatherFallback";
+import { PAST_FIRST_DAY, loadPastWeather, loadQuickWeather, loadWeather } from "@/lib/openmeteo";
+import { rebaseToday, todayInRome } from "@/lib/weatherFallback";
 import piemonteNodes from "@/data/piemonte/weather-nodes.json";
 
 // Griglia meteo e nodi attivi per regione (generati da scripts/build-region.mjs).
@@ -23,6 +23,26 @@ export async function GET(request: Request) {
   const wn = WEATHER_NODES[region];
   if (!cfg || !wn || wn.nodes.length === 0) {
     return NextResponse.json({ error: `Regione non disponibile: ${region}` }, { status: 404 });
+  }
+  // ?date=AAAA-MM-GG: simulatore, il meteo osservato intorno a un giorno passato (non cambia più: cache lunga)
+  const day = params.get("date");
+  if (day) {
+    const valid = /^\d{4}-\d{2}-\d{2}$/.test(day) && !Number.isNaN(Date.parse(day));
+    if (!valid || day < PAST_FIRST_DAY || day >= todayInRome()) {
+      return NextResponse.json(
+        { error: `Giorno non valido: va da ${PAST_FIRST_DAY} a ieri` },
+        { status: 400, headers: { "Cache-Control": "no-store" } },
+      );
+    }
+    try {
+      const payload = await loadPastWeather(region, wn.grid, wn.nodes, day);
+      return NextResponse.json(payload, {
+        headers: { "Cache-Control": payload.degraded ? "public, s-maxage=3600" : "public, s-maxage=604800, stale-while-revalidate=2592000" },
+      });
+    } catch (err) {
+      console.error(`meteo del ${day} non disponibile:`, err);
+      return NextResponse.json({ error: "Meteo di quel giorno non disponibile" }, { status: 502, headers: { "Cache-Control": "no-store" } });
+    }
   }
   // ?quick=1: lettura generica (griglia larga, una richiesta sola), per disegnare subito la mappa; il browser chiede
   // intanto quella precisa e la sostituisce quando arriva

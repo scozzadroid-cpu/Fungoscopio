@@ -22,6 +22,8 @@ interface Props {
   compact: boolean;
   onCompact: () => void;
   onHide: () => void;
+  /** Simulatore: "oggi" è un giorno passato e i giorni dopo sono osservati, non previsti. */
+  simulated?: boolean;
 }
 
 /** Data breve, per esempio "lun 5 ott" in italiano o "Mon 5 Oct" in inglese. */
@@ -61,7 +63,17 @@ export default function Timeline(p: Props) {
   const selK = sel - p.from;
   const atEnd = sel >= p.to;
   const progress = p.to > p.from ? (sel - p.from) / (p.to - p.from) : 0;
-  const rel = p.dayOffset === 0 ? t("oggi") : p.dayOffset > 0 ? t("tra {n} gg · previsione", { n: p.dayOffset }) : t("{n} gg fa", { n: -p.dayOffset });
+  const rel = p.simulated
+    ? p.dayOffset === 0
+      ? t("giorno simulato")
+      : p.dayOffset > 0
+        ? t("{n} gg dopo", { n: p.dayOffset })
+        : t("{n} gg prima", { n: -p.dayOffset })
+    : p.dayOffset === 0
+      ? t("oggi")
+      : p.dayOffset > 0
+        ? t("tra {n} gg · previsione", { n: p.dayOffset })
+        : t("{n} gg fa", { n: -p.dayOffset });
   const num = (v: number, digits = 0) => v.toLocaleString(loc, { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
   return (
