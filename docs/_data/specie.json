@@ -52,7 +52,8 @@
     0.29,
     0
    ],
-   "testo": "ottobre"
+   "testo": "ottobre",
+   "elenco": "mag 1, ago 2, set 5, ott 14, nov 4"
   },
   "pochiDati": false,
   "boschi": [
@@ -163,7 +164,8 @@
     0.07,
     0
    ],
-   "testo": "settembre e ottobre"
+   "testo": "settembre e ottobre",
+   "elenco": "mag 1, giu 3, lug 1, ago 2, set 14, ott 8, nov 1"
   },
   "pochiDati": false,
   "boschi": [
@@ -258,7 +260,8 @@
     0,
     0
    ],
-   "testo": "maggio e settembre"
+   "testo": "maggio e settembre",
+   "elenco": "mag 6, giu 2, lug 2, ago 2, set 4, ott 2"
   },
   "pochiDati": false,
   "boschi": [
@@ -373,7 +376,8 @@
     0.29,
     0.05
    ],
-   "testo": "settembre e ottobre"
+   "testo": "settembre e ottobre",
+   "elenco": "giu 1, lug 1, ago 10, set 20, ott 21, nov 6, dic 1"
   },
   "pochiDati": false,
   "boschi": [
@@ -484,7 +488,8 @@
     0,
     0
    ],
-   "testo": "giugno, luglio, settembre e ottobre"
+   "testo": "giugno, luglio, settembre e ottobre",
+   "elenco": "mag 1, giu 5, lug 4, ago 1, set 7, ott 5"
   },
   "pochiDati": false,
   "boschi": [
@@ -587,7 +592,8 @@
     0,
     0
    ],
-   "testo": "ottobre"
+   "testo": "ottobre",
+   "elenco": "ago 1, ott 9"
   },
   "pochiDati": false,
   "boschi": [
@@ -641,8 +647,8 @@
    0,
    0,
    0,
-   0,
-   0.15,
+   0.1,
+   0.55,
    0.4,
    0.35,
    0.4,
@@ -682,7 +688,8 @@
     1,
     0
    ],
-   "testo": "ottobre e novembre"
+   "testo": "ottobre e novembre",
+   "elenco": "lug 1, set 1, ott 2, nov 3"
   },
   "pochiDati": false,
   "boschi": [
@@ -781,7 +788,8 @@
     1,
     0
    ],
-   "testo": "ottobre e novembre"
+   "testo": "ottobre e novembre",
+   "elenco": "ott 1, nov 2"
   },
   "pochiDati": true,
   "boschi": [
@@ -880,7 +888,8 @@
     0.33,
     0
    ],
-   "testo": "ottobre"
+   "testo": "ottobre",
+   "elenco": "ott 3, nov 1"
   },
   "pochiDati": true,
   "boschi": [
@@ -967,7 +976,8 @@
     0,
     0
    ],
-   "testo": "luglio, agosto, settembre e ottobre"
+   "testo": "luglio, agosto, settembre e ottobre",
+   "elenco": "mag 1, lug 4, ago 8, set 6, ott 4"
   },
   "pochiDati": false,
   "boschi": [
@@ -1094,7 +1104,8 @@
     0.22,
     0.11
    ],
-   "testo": "settembre e ottobre"
+   "testo": "settembre e ottobre",
+   "elenco": "lug 1, ago 3, set 5, ott 9, nov 2, dic 1"
   },
   "pochiDati": false,
   "boschi": [
@@ -1201,7 +1212,8 @@
     0.5,
     0
    ],
-   "testo": "maggio, giugno, ottobre e novembre"
+   "testo": "maggio, giugno, ottobre e novembre",
+   "elenco": "mag 1, giu 2, ott 2, nov 1"
   },
   "pochiDati": false,
   "boschi": [
@@ -1316,7 +1328,8 @@
     0,
     0
    ],
-   "testo": "luglio, agosto e settembre"
+   "testo": "luglio, agosto e settembre",
+   "elenco": "mag 1, giu 2, lug 6, ago 5, set 4, ott 1"
   },
   "pochiDati": false,
   "boschi": [
@@ -1411,7 +1424,8 @@
     0,
     0
    ],
-   "testo": "marzo"
+   "testo": "marzo",
+   "elenco": "feb 1, mar 3, lug 1"
   },
   "pochiDati": true,
   "boschi": [
@@ -1494,7 +1508,8 @@
     0,
     0
    ],
-   "testo": "agosto, settembre e ottobre"
+   "testo": "agosto, settembre e ottobre",
+   "elenco": "mag 1, giu 2, lug 7, ago 16, set 12, ott 11"
   },
   "pochiDati": false,
   "boschi": [
@@ -1569,7 +1584,8 @@
     1,
     0
    ],
-   "testo": "ottobre e novembre"
+   "testo": "ottobre e novembre",
+   "elenco": "set 1, ott 3, nov 3"
   },
   "pochiDati": false,
   "boschi": [
@@ -1704,7 +1720,8 @@
     1,
     0.57
    ],
-   "testo": "novembre e dicembre"
+   "testo": "novembre e dicembre",
+   "elenco": "gen 3, ott 2, nov 7, dic 4"
   },
   "pochiDati": false,
   "boschi": [
@@ -1839,7 +1856,8 @@
     0.25,
     0
    ],
-   "testo": "agosto e settembre"
+   "testo": "agosto e settembre",
+   "elenco": "giu 2, ago 8, set 6, ott 2, nov 2"
   },
   "pochiDati": false,
   "boschi": [
@@ -1930,7 +1948,8 @@
     0.43,
     0.14
    ],
-   "testo": "ottobre"
+   "testo": "ottobre",
+   "elenco": "apr 1, ott 7, nov 3, dic 1"
   },
   "pochiDati": false,
   "boschi": [
@@ -2065,7 +2084,8 @@
     0,
     0
    ],
-   "testo": "settembre e ottobre"
+   "testo": "settembre e ottobre",
+   "elenco": "ago 3, set 8, ott 15"
   },
   "pochiDati": false,
   "boschi": [
@@ -2160,7 +2180,8 @@
     0.25,
     0
    ],
-   "testo": "agosto e ottobre"
+   "testo": "agosto e ottobre",
+   "elenco": "mag 1, ago 2, set 1, ott 4, nov 1"
   },
   "pochiDati": false,
   "boschi": [
@@ -2255,7 +2276,8 @@
     0.17,
     0
    ],
-   "testo": "ottobre"
+   "testo": "ottobre",
+   "elenco": "ott 6, nov 1"
   },
   "pochiDati": false,
   "boschi": [
@@ -2362,7 +2384,8 @@
     0.25,
     0.05
    ],
-   "testo": "luglio, agosto, settembre e ottobre"
+   "testo": "luglio, agosto, settembre e ottobre",
+   "elenco": "giu 9, lug 16, ago 14, set 20, ott 17, nov 5, dic 1"
   },
   "pochiDati": false,
   "boschi": [
@@ -2505,7 +2528,8 @@
     1,
     0
    ],
-   "testo": "ottobre e novembre"
+   "testo": "ottobre e novembre",
+   "elenco": "gen 1, set 1, ott 44, nov 44"
   },
   "pochiDati": false,
   "boschi": [
@@ -2660,7 +2684,8 @@
     1,
     0
    ],
-   "testo": "settembre, ottobre e novembre"
+   "testo": "settembre, ottobre e novembre",
+   "elenco": "set 1, ott 1, nov 1"
   },
   "pochiDati": true,
   "boschi": [
@@ -2775,7 +2800,8 @@
     0.03,
     0
    ],
-   "testo": "agosto e settembre"
+   "testo": "agosto e settembre",
+   "elenco": "gen 2, apr 4, mag 11, giu 6, lug 12, ago 35, set 39, ott 13, nov 1"
   },
   "pochiDati": false,
   "boschi": [
@@ -2890,7 +2916,8 @@
     0,
     0
    ],
-   "testo": "settembre e ottobre"
+   "testo": "settembre e ottobre",
+   "elenco": "set 3, ott 5"
   },
   "pochiDati": false,
   "boschi": [
@@ -2981,7 +3008,8 @@
     0.02,
     0
    ],
-   "testo": "settembre"
+   "testo": "settembre",
+   "elenco": "lug 1, ago 8, set 54, ott 23, nov 1"
   },
   "pochiDati": false,
   "boschi": [
@@ -3068,7 +3096,8 @@
     0.5,
     0
    ],
-   "testo": "ottobre e novembre"
+   "testo": "ottobre e novembre",
+   "elenco": "apr 2, set 2, ott 10, nov 5"
   },
   "pochiDati": false,
   "boschi": [
@@ -3147,7 +3176,8 @@
     1,
     1
    ],
-   "testo": "ottobre, novembre e dicembre"
+   "testo": "ottobre, novembre e dicembre",
+   "elenco": "gen 3, feb 3, mar 1, ott 5, nov 8, dic 8"
   },
   "pochiDati": false,
   "boschi": [
@@ -3266,7 +3296,8 @@
     0.75,
     0.02
    ],
-   "testo": "ottobre e novembre"
+   "testo": "ottobre e novembre",
+   "elenco": "mar 5, apr 8, mag 3, lug 1, ago 1, set 14, ott 64, nov 48, dic 1"
   },
   "pochiDati": false,
   "boschi": [
@@ -3341,7 +3372,8 @@
     1,
     0
    ],
-   "testo": "ottobre e novembre"
+   "testo": "ottobre e novembre",
+   "elenco": "apr 1, mag 4, giu 4, lug 1, ago 2, set 3, ott 6, nov 9"
   },
   "pochiDati": false,
   "boschi": [
@@ -3416,7 +3448,8 @@
     0.36,
     0.03
    ],
-   "testo": "settembre e ottobre"
+   "testo": "settembre e ottobre",
+   "elenco": "gen 1, apr 1, mag 17, giu 10, lug 6, ago 23, set 68, ott 109, nov 39, dic 3"
   },
   "pochiDati": false,
   "boschi": [
@@ -3551,7 +3584,8 @@
     0.25,
     0
    ],
-   "testo": "ottobre"
+   "testo": "ottobre",
+   "elenco": "mag 1, set 2, ott 8, nov 2"
   },
   "pochiDati": false,
   "boschi": [
@@ -3626,7 +3660,8 @@
     0,
     0
    ],
-   "testo": "aprile, maggio e giugno"
+   "testo": "aprile, maggio e giugno",
+   "elenco": "apr 1, mag 1, giu 1"
   },
   "pochiDati": true,
   "boschi": [
@@ -3725,7 +3760,8 @@
     1,
     0.17
    ],
-   "testo": "ottobre e novembre"
+   "testo": "ottobre e novembre",
+   "elenco": "feb 1, giu 1, set 1, ott 10, nov 12, dic 2"
   },
   "pochiDati": false,
   "boschi": [
@@ -3800,7 +3836,8 @@
     0,
     0
    ],
-   "testo": "aprile"
+   "testo": "aprile",
+   "elenco": "mar 4, apr 32, mag 12, giu 5, lug 2"
   },
   "pochiDati": false,
   "boschi": [
@@ -3915,7 +3952,8 @@
     0,
     0
    ],
-   "testo": "settembre"
+   "testo": "settembre",
+   "elenco": "set 1"
   },
   "pochiDati": true,
   "boschi": [
@@ -4018,7 +4056,8 @@
     0,
     0
    ],
-   "testo": "settembre"
+   "testo": "settembre",
+   "elenco": "giu 1, lug 3, ago 1, set 7, ott 3"
   },
   "pochiDati": false,
   "boschi": [
@@ -4101,7 +4140,8 @@
     0,
     0
    ],
-   "testo": "settembre e ottobre"
+   "testo": "settembre e ottobre",
+   "elenco": "set 7, ott 4"
   },
   "pochiDati": false,
   "boschi": [
@@ -4204,7 +4244,8 @@
     0,
     0
    ],
-   "testo": "ottobre"
+   "testo": "ottobre",
+   "elenco": "ott 1"
   },
   "pochiDati": true,
   "boschi": [
@@ -4279,7 +4320,8 @@
     0.25,
     0
    ],
-   "testo": "ottobre"
+   "testo": "ottobre",
+   "elenco": "apr 2, ott 12, nov 3"
   },
   "pochiDati": false,
   "boschi": [
@@ -4358,7 +4400,8 @@
     0,
     0
    ],
-   "testo": "luglio e ottobre"
+   "testo": "luglio e ottobre",
+   "elenco": "lug 1, ott 1"
   },
   "pochiDati": true,
   "boschi": [
@@ -4461,7 +4504,8 @@
     0.4,
     0
    ],
-   "testo": "ottobre"
+   "testo": "ottobre",
+   "elenco": "set 2, ott 5, nov 2"
   },
   "pochiDati": false,
   "boschi": [
@@ -4572,7 +4616,8 @@
     0.33,
     0
    ],
-   "testo": "ottobre"
+   "testo": "ottobre",
+   "elenco": "ago 1, set 2, ott 9, nov 3"
   },
   "pochiDati": false,
   "boschi": [
@@ -4675,7 +4720,8 @@
     0,
     0
    ],
-   "testo": "aprile"
+   "testo": "aprile",
+   "elenco": "apr 1"
   },
   "pochiDati": true,
   "boschi": [
@@ -4774,7 +4820,8 @@
     0.41,
     0
    ],
-   "testo": "ottobre"
+   "testo": "ottobre",
+   "elenco": "gen 1, mar 1, apr 2, mag 2, giu 2, set 9, ott 27, nov 11"
   },
   "pochiDati": false,
   "boschi": [
@@ -4945,7 +4992,8 @@
     0,
     0
    ],
-   "testo": "settembre e ottobre"
+   "testo": "settembre e ottobre",
+   "elenco": "giu 1, ago 2, set 18, ott 19"
   },
   "pochiDati": false,
   "boschi": [
@@ -5048,7 +5096,8 @@
     0.64,
     0.27
    ],
-   "testo": "ottobre e novembre"
+   "testo": "ottobre e novembre",
+   "elenco": "lug 1, ago 1, set 2, ott 22, nov 14, dic 6"
   },
   "pochiDati": false,
   "boschi": [
@@ -5203,7 +5252,8 @@
     0,
     0
    ],
-   "testo": "ottobre"
+   "testo": "ottobre",
+   "elenco": "ott 2"
   },
   "pochiDati": true,
   "boschi": [
@@ -5338,7 +5388,8 @@
     0,
     0
    ],
-   "testo": "ottobre"
+   "testo": "ottobre",
+   "elenco": "ott 1"
   },
   "pochiDati": true,
   "boschi": [
@@ -5445,7 +5496,8 @@
     0,
     0
    ],
-   "testo": "maggio, luglio e ottobre"
+   "testo": "maggio, luglio e ottobre",
+   "elenco": "mag 1, lug 1, ott 1"
   },
   "pochiDati": true,
   "boschi": [
@@ -5596,7 +5648,8 @@
     0,
     0
    ],
-   "testo": ""
+   "testo": "",
+   "elenco": ""
   },
   "pochiDati": true,
   "boschi": [
@@ -5699,7 +5752,8 @@
     0,
     0
    ],
-   "testo": "settembre e ottobre"
+   "testo": "settembre e ottobre",
+   "elenco": "set 6, ott 7"
   },
   "pochiDati": false,
   "boschi": [
@@ -5818,7 +5872,8 @@
     0,
     0
    ],
-   "testo": ""
+   "testo": "",
+   "elenco": ""
   },
   "pochiDati": true,
   "boschi": [
@@ -5893,7 +5948,8 @@
     0.5,
     0
    ],
-   "testo": "ottobre e novembre"
+   "testo": "ottobre e novembre",
+   "elenco": "ott 2, nov 1"
   },
   "pochiDati": true,
   "boschi": [
@@ -5972,7 +6028,8 @@
     0.33,
     0
    ],
-   "testo": "ottobre"
+   "testo": "ottobre",
+   "elenco": "ago 1, ott 6, nov 2"
   },
   "pochiDati": false,
   "boschi": [
@@ -6103,7 +6160,8 @@
     0,
     0
    ],
-   "testo": "ottobre"
+   "testo": "ottobre",
+   "elenco": "mag 1, ago 1, set 1, ott 4"
   },
   "pochiDati": false,
   "boschi": [
@@ -6234,7 +6292,8 @@
     0.23,
     0.01
    ],
-   "testo": "ottobre"
+   "testo": "ottobre",
+   "elenco": "apr 1, lug 2, ago 9, set 62, ott 139, nov 32, dic 2"
   },
   "pochiDati": false,
   "boschi": [
@@ -6365,7 +6424,8 @@
     0,
     0
    ],
-   "testo": ""
+   "testo": "",
+   "elenco": ""
   },
   "pochiDati": true,
   "boschi": [
@@ -6440,7 +6500,8 @@
     0,
     0
    ],
-   "testo": ""
+   "testo": "",
+   "elenco": ""
   },
   "pochiDati": true,
   "boschi": [
@@ -6515,7 +6576,8 @@
     0.08,
     0
    ],
-   "testo": "ottobre"
+   "testo": "ottobre",
+   "elenco": "ago 1, set 3, ott 12, nov 1"
   },
   "pochiDati": false,
   "boschi": [
@@ -6634,7 +6696,8 @@
     0,
     0
    ],
-   "testo": ""
+   "testo": "",
+   "elenco": ""
   },
   "pochiDati": true,
   "boschi": [
@@ -6725,7 +6788,8 @@
     0.2,
     0
    ],
-   "testo": "ottobre"
+   "testo": "ottobre",
+   "elenco": "set 1, ott 10, nov 2"
   },
   "pochiDati": false,
   "boschi": [
@@ -6816,7 +6880,8 @@
     0,
     0
    ],
-   "testo": ""
+   "testo": "",
+   "elenco": ""
   },
   "pochiDati": true,
   "boschi": [
@@ -6911,7 +6976,8 @@
     0.08,
     0.08
    ],
-   "testo": "settembre e ottobre"
+   "testo": "settembre e ottobre",
+   "elenco": "mar 1, lug 6, ago 6, set 13, ott 7, nov 1, dic 1"
   },
   "pochiDati": false,
   "boschi": [
@@ -7022,7 +7088,8 @@
     0,
     0
    ],
-   "testo": "maggio"
+   "testo": "maggio",
+   "elenco": "mag 1"
   },
   "pochiDati": true,
   "boschi": [
@@ -7097,7 +7164,8 @@
     0.54,
     0.08
    ],
-   "testo": "settembre, ottobre e novembre"
+   "testo": "settembre, ottobre e novembre",
+   "elenco": "mag 1, giu 1, lug 2, ago 3, set 10, ott 13, nov 7, dic 1"
   },
   "pochiDati": false,
   "boschi": [
@@ -7236,7 +7304,8 @@
     0.42,
     0.08
    ],
-   "testo": "ottobre"
+   "testo": "ottobre",
+   "elenco": "set 6, ott 26, nov 11, dic 2"
   },
   "pochiDati": false,
   "boschi": [
@@ -7359,7 +7428,8 @@
     0.33,
     0
    ],
-   "testo": "maggio e ottobre"
+   "testo": "maggio e ottobre",
+   "elenco": "mag 3, giu 1, ago 1, set 1, ott 2, nov 1"
   },
   "pochiDati": false,
   "boschi": [
@@ -7458,7 +7528,8 @@
     0.52,
     0
    ],
-   "testo": "settembre, ottobre e novembre"
+   "testo": "settembre, ottobre e novembre",
+   "elenco": "giu 1, ago 2, set 13, ott 23, nov 12"
   },
   "pochiDati": false,
   "boschi": [

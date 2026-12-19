@@ -8,11 +8,14 @@ Come Fungoscopio calcola l'indice di fruttificazione e con quali dati. I paramet
 ## In una riga
 
 ```
-indice(cella, giorno, specie) = habitat(cella, specie) × stagione(giorno, specie) × meteo(cella, giorno, specie)
+indice(cella, giorno, specie) =
+    habitat(cella, specie)
+  × stagione(giorno, specie)
+  × meteo(cella, giorno, specie)
 ```
 
 La mappa mostra, per ogni cella, il massimo sull'insieme delle specie scelte. L'indice va da 0 a 1 ed è diviso in
-classi di probabilità (bassa, media, alta e così via, `INDEX_CLASSES` in `lib/model.ts`). È un indice euristico:
+classi di probabilità: scarsa, bassa, media, alta e ottima. È un indice euristico:
 i parametri vengono dalla letteratura micologica e dall'esperienza dei cercatori, poi sono controllati sui dati
 (vedi [verifiche e limiti](VERIFICHE.md)), non stimati con una regressione.
 

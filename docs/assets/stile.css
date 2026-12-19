@@ -44,7 +44,8 @@ body {
 
 a { color: var(--bosco); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 a:hover { color: var(--castagno); }
-a:focus-visible, summary:focus-visible, button:focus-visible, .tabella:focus-visible {
+a:focus-visible, summary:focus-visible, button:focus-visible, .tabella:focus-visible, .tabella-specie:focus-visible,
+.testo pre:focus-visible {
   outline: 2px solid var(--castagno); outline-offset: 3px; border-radius: 3px;
 }
 
@@ -117,7 +118,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible, .tabella:focus-vis
 .domande .p { font: 600 1rem/1.3 var(--sans); color: var(--bosco); text-decoration: underline; text-underline-offset: 0.2em; }
 
 .guide { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0; padding: 0; list-style: none; font-family: var(--sans); }
-.guide a { font-weight: 600; }
+.guide a { display: inline-block; padding: 0.55rem 0; font-weight: 600; }
 .guide span { color: var(--tenue); }
 
 .attenzione {
@@ -162,7 +163,8 @@ a:focus-visible, summary:focus-visible, button:focus-visible, .tabella:focus-vis
 .testo h1 + p { font-size: 1.15rem; color: var(--tenue); }
 .testo h2 { font-size: 1.5rem; line-height: 1.25; font-weight: 600; margin: 2.6rem 0 0.6rem; scroll-margin-top: 1rem; text-wrap: balance; }
 .testo h3 { font-size: 1.18rem; margin: 1.8rem 0 0.4rem; scroll-margin-top: 1rem; }
-.testo p, .testo li { max-width: 68ch; }
+/* circa 70 caratteri per riga: in Literata 1ch è più largo della lettera media */
+.testo p, .testo li { max-width: 56ch; }
 .testo li { margin: 0.3rem 0; }
 .testo li::marker { color: var(--castagno); }
 .testo code { font: 0.86em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--bosco-velo); padding: 0.1em 0.35em; border-radius: 5px; overflow-wrap: anywhere; }
@@ -181,7 +183,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible, .tabella:focus-vis
 .filtri { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0 0.8rem; padding: 0; border: 0; font-family: var(--sans); }
 .filtri legend { width: 100%; font-weight: 700; margin-bottom: 0.4rem; }
 .filtri label {
-  display: inline-flex; align-items: center; min-height: 40px; padding: 0.3rem 0.9rem; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0.3rem 0.9rem; border-radius: 999px; cursor: pointer;
   background: var(--foglio); box-shadow: inset 0 0 0 1px var(--linea);
 }
 .filtri input { position: absolute; opacity: 0; pointer-events: none; }
@@ -212,6 +214,11 @@ table.specie td { padding: 0.7rem 0.8rem; }
 .pochi { display: block; font-size: 0.82rem; color: var(--castagno); }
 .boschi { font-size: 0.9rem; max-width: 16rem; }
 .num { white-space: nowrap; }
+.gbif-mesi { display: block; margin-top: 0.3rem; font-size: 0.8rem; color: var(--tenue); white-space: normal; max-width: 9rem; }
+@media (min-width: 1180px) {
+  .tabella-specie { overflow: visible; }
+  table.specie thead th { position: sticky; top: 0; z-index: 1; box-shadow: inset 0 -1px 0 var(--linea); }
+}
 
 @media (max-width: 760px) {
   table.specie, table.specie tbody, table.specie tr, table.specie td { display: block; width: 100%; }
@@ -225,7 +232,8 @@ table.specie td { padding: 0.7rem 0.8rem; }
 /* piede */
 .piede { border-top: 1px solid var(--linea); background: var(--foglio); padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 2rem; font: 0.95rem/1.55 var(--sans); color: var(--tenue); }
 .piede p { max-width: 72rem; margin: 0.5rem auto; }
-.piede p:last-child { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
+.piede p:last-child { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.piede p:last-child a { display: inline-block; padding: 0.65rem 0; }
 .piede .avviso { color: var(--inchiostro); }
 
 @media (max-width: 860px) {

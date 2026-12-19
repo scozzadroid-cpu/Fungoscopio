@@ -1,6 +1,6 @@
 # Zone di raccolta citate in rete (ricerca del 22/10/2026)
 
-Il report raccoglie le zone citate online che **non sono già** in `public/data/piemonte/zones.json` (30 zone). Ogni candidata è stata confrontata per nome e per distanza con le zone esistenti.
+Il report raccoglie le zone citate online che **non sono già** sulla mappa (le 30 zone già inserite). Ogni candidata è stata confrontata per nome e per distanza con le zone esistenti.
 
 > **Stato (22/10/2026).** Inserite in `zones.json`:
 > - le 27 zone del dettaglio (id 30–56) e le 2 aree con divieto (id 57–58);

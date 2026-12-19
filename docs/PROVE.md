@@ -90,6 +90,11 @@ Sigle usate:
   AUC media 0,723, +0,003 (bootstrap al 95% da +0,000 a +0,005; 21 specie migliorano, 13 peggiorano). Con la
   composizione completa la sola classificazione nuova, senza valori propri delle specie, non cambia nulla, come deve.
   Entrato. Il guadagno vero arriverà dai valori di ogni specie per nocciolo, tremolo, carpino, tiglio e cembro.
+- **19/12/2026 · Porcino rosso a maggio.** In Val di Susa i primordi formati l'anno prima crescono con i primi caldi,
+  e i cercatori trovano *B. pinophilus* più a maggio che a luglio e agosto. Peso della stagione: aprile 0 → 0,1,
+  maggio 0,15 → 0,55 (giugno 0,4, luglio 0,35, agosto 0,4 invariati); quota, pH e meteo decidono dove e quando.
+  In Piemonte GBIF ha solo 7 avvistamenti della specie, nessuno a maggio, quindi qui non si può verificare.
+  Entrato come dato di campo, da provare sui dati svizzeri.
 
 ## Specie e contenuti
 
@@ -144,6 +149,7 @@ Sigle usate:
 - Quota del finferlo fino a 1.850 m e pH della trombetta dei morti fino a 3,5: provati sui dati svizzeri, non ancora
   nel modello.
 - Celle più piccole (H3 risoluzione 9) per le specie del legno e dei prati.
+- Porcino rosso a maggio: provare la regola svizzera sui ritrovamenti di *B. pinophilus* di primavera.
 - Valori propri di ogni specie per noccioleti, pioppeti di tremolo, carpineti, tiglieti e cembrete, oggi in gran
   parte ereditati dalla categoria; e le varianti "con X" (X fra il 25 e il 50%) come bosco misto.
 - Coppie dei falsi amici ancora da fare: giallarella–cortinario orellano, porcino–boleti a pori rossi,

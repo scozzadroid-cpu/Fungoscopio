@@ -70,7 +70,14 @@ const rows = SPECIES.map((s) => {
     etichetta: EDIBILITY[s.edibility] ?? s.edibility,
     stagione: m.season.map(round),
     stagioneTesto: aParole(m.season, 0.7),
-    gbif: { totale: total, mesi: gbif, relativi: gbif.map((x) => round(x / top)), testo: total ? aParole(gbif.map((x) => x / top), 0.5) : "" },
+    gbif: {
+      totale: total,
+      mesi: gbif,
+      relativi: gbif.map((x) => round(x / top)),
+      testo: total ? aParole(gbif.map((x) => x / top), 0.5) : "",
+      // i mesi con almeno un avvistamento, scritti sotto il totale ("set 1, ott 2")
+      elenco: gbif.flatMap((x, i) => (x ? [`${NOMI_MESI[i].slice(0, 3)} ${x}`] : [])).join(", "),
+    },
     pochiDati: Boolean(s.fewSightings),
     boschi: hosts.map(([k, v]) => ({ nome: FOREST_INFO[k]?.label ?? k, valore: round(v) })),
     quota: m.elevation,

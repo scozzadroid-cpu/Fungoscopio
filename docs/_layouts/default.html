@@ -54,7 +54,11 @@
   <script>
     // su telefono il sommario parte chiuso, su schermo grande aperto
     const sommario = document.querySelector(".sommario details");
-    if (sommario && matchMedia("(max-width: 960px)").matches) sommario.open = false;
+    const largo = matchMedia("(min-width: 961px)");
+    if (sommario && !largo.matches) sommario.open = false;
+    // su schermo grande l'elenco resta sempre aperto, anche da tastiera
+    sommario?.querySelector("summary").addEventListener("click", (e) => { if (largo.matches) e.preventDefault(); });
+    largo.addEventListener("change", (m) => { if (sommario && m.matches) sommario.open = true; });
 
     const testo = document.querySelector(".testo");
     if (testo) {
@@ -69,10 +73,20 @@
       }
       // tabelle larghe: scorrono da sole senza allargare la pagina
       testo.querySelectorAll("table:not(.specie)").forEach((t) => {
-        const box = document.createElement("div"); box.className = "tabella"; box.tabIndex = 0;
-        box.setAttribute("role", "region"); box.setAttribute("aria-label", "Tabella");
+        const box = document.createElement("div"); box.className = "tabella";
         t.replaceWith(box); box.append(t);
       });
+      // un riquadro che scorre di lato si deve poter scorrere anche da tastiera; gli altri non sono fermate del Tab
+      const scorrevoli = () => testo.querySelectorAll(".tabella, .tabella-specie, pre").forEach((box) => {
+        if (box.scrollWidth > box.clientWidth + 1) {
+          box.tabIndex = 0; box.setAttribute("role", "region");
+          box.setAttribute("aria-label", box.dataset.nome ?? (box.matches("pre") ? "Riquadro di codice" : "Tabella"));
+        } else if (box.hasAttribute("tabindex")) {
+          box.removeAttribute("tabindex"); box.removeAttribute("role"); box.removeAttribute("aria-label");
+        }
+      });
+      scorrevoli();
+      addEventListener("resize", scorrevoli);
       if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
     }
   </script>

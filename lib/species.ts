@@ -301,7 +301,7 @@ const SPECIES_DATA: Species[] = [
     warning:
       "Crudo, in carpaccio o in grandi quantità può dare vomito e diarrea: in Piemonte i boleti buoni, insieme ai chiodini, sono la prima causa di intossicazione da funghi. Mangiane con moderazione e ben cotto.",
     summary:
-      "Il porcino dal cappello rosso-vinoso: sotto conifere, castagni e faggi di montagna su suoli acidi, il più resistente al freddo; qualche uscita a fine primavera, il grosso in autunno.",
+      "Il porcino dal cappello rosso-vinoso: sotto conifere, castagni e faggi di montagna su suoli acidi, il più resistente al freddo; una prima uscita a maggio, il grosso in autunno.",
     identification: [
       "Cappello 8–25 cm, rosso-bruno vinoso, a volte con riflessi porpora, cuticola un po' rugosa.",
       "Pori bianchi poi giallo-olivastri.",
@@ -314,7 +314,7 @@ const SPECIES_DATA: Species[] = [
     soil: "Suoli acidi almeno in superficie, pH 4–5,5, poveri e sciolti; raro sui suoli neutri o basici.",
     altitude: "400–1400 m, fino a 1800 m in pineta.",
     seasonText:
-      "Qualche uscita dalla tarda primavera se la stagione è fresca e umida; il periodo migliore è settembre–ottobre, a volte fino a novembre.",
+      "Una prima uscita a maggio, con i primi caldi: in Val di Susa i cercatori ne trovano più a maggio che a luglio e agosto. Il periodo migliore resta settembre–ottobre, a volte fino a novembre.",
     weather:
       "Come B. edulis: piogge abbondanti, 12–15 giorni di attesa, calo termico. Tollera il freddo meglio degli altri porcini e resiste fino alle prime gelate sotto un buono strato di foglie.",
     lookalikes: PORCINO_LOOKALIKES,
@@ -336,7 +336,8 @@ const SPECIES_DATA: Species[] = [
       },
       ph: [3.5, 4.0, 5.5, 6.5],
       elevation: [250, 400, 1400, 1900],
-      season: [0, 0, 0, 0, 0.15, 0.4, 0.35, 0.4, 0.9, 1, 0.4, 0.05],
+      // maggio sopra luglio e agosto: in Val di Susa i primordi dell'anno prima crescono con i primi caldi
+      season: [0, 0, 0, 0.1, 0.55, 0.4, 0.35, 0.4, 0.9, 1, 0.4, 0.05],
       temp: [4, 8, 15, 20],
       // 20 giorni come nello studio di Brejon Lamartinière & Hoffman (2025, preprint); sul Fungometro 2025 come i 14 di prima
       tempDays: 20,
