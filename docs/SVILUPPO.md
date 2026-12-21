@@ -75,10 +75,13 @@ Nel browser: `cells.json` → `prepareCells`; `/api/weather` → `interpolateWea
 ed esposizione) → worker → `speciesForecast` per specie (cache per meteo) → massimo sulle specie → `MapView`.
 
 Simulatore (`/api/weather?date=AAAA-MM-GG`, sezione "Simulatore e report" del pannello): il meteo osservato nei 60
-giorni prima di un giorno passato e fino a 7 dopo (non oltre ieri), dal 15/3/2022. Solo best_match e sulla griglia
-larga della lettura generica: l'archivio di ICON-2I rispondeva in 20–90 s per richiesta, e la griglia precisa
-costerebbe circa 400 chiamate Open-Meteo per giorno invece di 270. Al massimo 4 richieste insieme (oltre, 429
-"Too many concurrent requests"); blocchi chiusi in cache un mese. Il report (`lib/report.ts`) si genera nel browser:
+giorni prima di un giorno passato e fino a 7 dopo (non oltre ieri), dal 15/3/2022. Viene dall'archivio storico di
+Open-Meteo (rianalisi ERA5 ed ERA5-Land, `archive-api`), sulla griglia larga della lettura generica: risponde in
+1–4 s per 20 nodi e 68 giorni e arriva fino a ieri. L'archivio delle previsioni, usato fino al 21/12/2026, impiegava
+fino a 70–100 s per richiesta anche col solo best_match, e i giorni non ancora in cache risultavano "non
+disponibili". Un giorno costa circa 270 delle 600 chiamate al minuto gratuite: al massimo 2 richieste insieme, e se
+il limite al minuto è finito si aspetta un minuto. Blocchi chiusi in cache un mese. Finché il giorno simulato non
+arriva, la mappa e la linea del tempo restano su oggi. Il report (`lib/report.ts`) si genera nel browser:
 una pagina HTML da stampare o salvare in PDF (superficie favorevole per classe e per giorno, pioggia, zone note) e un
 CSV con l'indice di ogni cella per ogni giorno della linea del tempo.
 

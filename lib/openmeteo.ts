@@ -49,6 +49,12 @@ const HISTORY_RETRY_DELAYS_MS = [15000];
  */
 const RATE_LIMIT_WAIT_MS = 20000;
 const QUICK_RETRY_DELAYS_MS = [1000];
+/**
+ * Simulatore: un giorno non in cache vale circa 270 delle 600 chiamate al minuto gratuite (54 nodi per 5 blocchi di
+ * 14 giorni). Se il limite al minuto è finito, Open-Meteo dice di riprovare fra un minuto: si aspetta proprio quello.
+ */
+const PAST_RETRY_DELAYS_MS = [3000];
+const PAST_RATE_LIMIT_WAIT_MS = 61000;
 /** Una richiesta bloccata non deve tenere ferma la mappa: oltre questo tempo si passa al tentativo successivo. */
 const TIMEOUT_MS = 15000;
 const HISTORY_TIMEOUT_MS = 30000;
@@ -71,7 +77,7 @@ interface OpenMeteoLocation {
   daily: Record<string, (number | null)[] | string[]>;
 }
 
-type Host = "archive" | "forecast";
+type Host = "archive" | "forecast" | "era5";
 type Span = { start: string; end: string } | { forecastDays: number };
 
 const DAY_MS = 86400000;
@@ -105,15 +111,18 @@ async function fetchNodes(
   const lats = flat.map((f) => (grid.lat0 + Math.floor(f / grid.nlon) * grid.step).toFixed(4));
   const lons = flat.map((f) => (grid.lon0 + (f % grid.nlon) * grid.step).toFixed(4));
   const key = process.env.OPEN_METEO_API_KEY;
-  const name = host === "archive" ? "historical-forecast-api.open-meteo.com" : "api.open-meteo.com";
-  const base = `https://${key ? "customer-" : ""}${name}/v1/forecast`;
+  const name =
+    host === "era5" ? "archive-api.open-meteo.com/v1/archive"
+    : host === "archive" ? "historical-forecast-api.open-meteo.com/v1/forecast"
+    : "api.open-meteo.com/v1/forecast";
+  const base = `https://${key ? "customer-" : ""}${name}`;
   const params = new URLSearchParams({
     latitude: lats.join(","),
     longitude: lons.join(","),
     daily: DAILY.join(","),
-    models: models.join(","),
     timezone: "Europe/Rome",
   });
+  if (models.length) params.set("models", models.join(","));
   if ("forecastDays" in span) params.set("forecast_days", String(span.forecastDays));
   else {
     params.set("start_date", span.start);
@@ -125,8 +134,8 @@ async function fetchNodes(
     `${base}?${params}`,
     revalidate,
     archive ? HISTORY_TIMEOUT_MS : TIMEOUT_MS,
-    quick ? QUICK_RETRY_DELAYS_MS : archive ? HISTORY_RETRY_DELAYS_MS : RETRY_DELAYS_MS,
-    quick ? 0 : RATE_LIMIT_WAIT_MS,
+    quick ? QUICK_RETRY_DELAYS_MS : archive ? HISTORY_RETRY_DELAYS_MS : host === "era5" ? PAST_RETRY_DELAYS_MS : RETRY_DELAYS_MS,
+    quick ? 0 : host === "era5" ? PAST_RATE_LIMIT_WAIT_MS : RATE_LIMIT_WAIT_MS,
   );
   const out = Array.isArray(json) ? json : [json];
   if (out.length !== flat.length) throw new Error(`Open-Meteo: ${out.length} nodi invece di ${flat.length}`);
@@ -360,22 +369,27 @@ function coarseGrid(grid: WeatherGrid, nodes: number[]) {
 }
 
 /**
- * Primo giorno che il simulatore accetta: l'archivio delle previsioni di Open-Meteo parte dal 2022 e servono i 60
- * giorni prima. ICON-2I c'è dal 14/4/2025; prima, valore per valore, resta best_match.
+ * Primo giorno che il simulatore accetta. L'archivio storico andrebbe molto più indietro; si resta sugli anni in cui
+ * il modello è stato confrontato con i ritrovamenti (servono anche i 60 giorni prima).
  */
 export const PAST_FIRST_DAY = "2022-03-15";
 /** I blocchi del simulatore sono tutti chiusi (giorni passati): restano in cache un mese. */
 const PAST_REVALIDATE_SECONDS = 2592000;
-/** Più di 4 richieste insieme e Open-Meteo risponde 429 "Too many concurrent requests" (provato il 19/12/2026). */
-const PAST_PARALLEL = 4;
+/**
+ * Più di 4 richieste insieme e Open-Meteo risponde 429 "Too many concurrent requests" (provato il 19/12/2026); il
+ * 21/12/2026 il 429 arrivava già con 4, perché la stessa uscita di rete serve anche il meteo di oggi: 2.
+ */
+const PAST_PARALLEL = 2;
 
 /**
  * Meteo di un giorno passato per il simulatore: i 60 giorni prima e fino a 7 dopo (non oltre ieri), tutti
  * dall'archivio delle previsioni, sulla griglia larga della lettura generica. Con la griglia precisa un giorno
  * non in cache costerebbe circa 400 delle 600 chiamate al minuto gratuite di Open-Meteo, con quella larga 270;
  * i blocchi di 14 giorni sono fissi sul calendario, così due giorni vicini ne condividono quasi tutti.
- * Solo best_match: il 19/12/2026 l'archivio di ICON-2I rispondeva in 20–90 s per 5–20 nodi e 14 giorni (best_match
- * in 2 s), e un giorno simulato con ICON-2I richiedeva circa 4 minuti.
+ * Dall'archivio storico (rianalisi ERA5/ERA5-Land, archive-api), non dall'archivio delle previsioni: il 21/12/2026
+ * quest'ultimo, anche col solo best_match, impiegava fino a 70–100 s per 20 nodi (i giorni vecchi più dei recenti),
+ * oltre il timeout, e i giorni non ancora in cache davano "non disponibile". L'archivio storico risponde in 1–4 s per
+ * 20 nodi e 68 giorni e arriva fino a ieri. Per un giorno passato è anche il dato più vicino al meteo osservato.
  */
 export async function loadPastWeather(region: string, grid: WeatherGrid, nodes: number[], day: string): Promise<WeatherPayload> {
   const { coarse, quickNodes } = coarseGrid(grid, nodes);
@@ -389,7 +403,7 @@ export async function loadPastWeather(region: string, grid: WeatherGrid, nodes: 
   const history = async (batch: number[], block: { start: number; end: number }) => {
     const span = { start: isoOf(block.start), end: isoOf(block.end) };
     const revalidate = block.end < yesterday ? PAST_REVALIDATE_SECONDS : HISTORY_REVALIDATE_SECONDS;
-    return fetchNodes("archive", coarse, batch, FALLBACK_MODELS, span, revalidate);
+    return fetchNodes("era5", coarse, batch, [], span, revalidate);
   };
   const batches = chunks(quickNodes, HISTORY_BATCH);
   const past = await pooled(
@@ -404,6 +418,6 @@ export async function loadPastWeather(region: string, grid: WeatherGrid, nodes: 
   const elev = batches.flatMap((batch, bi) => batch.map((_, k) => past[bi * blocks.length][k].elevation));
   return payloadOf(region, coarse, quickNodes, series, elev, day, [], {
     past: day,
-    source: "Open-Meteo, archivio delle previsioni: best_match (senza ICON-2I), griglia di circa 35 km; CC BY 4.0",
+    source: "Open-Meteo, archivio storico (rianalisi ERA5 e ERA5-Land di Copernicus), griglia di circa 35 km; CC BY 4.0",
   });
 }

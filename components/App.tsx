@@ -295,7 +295,9 @@ export default function App() {
   useEffect(() => {
     if (cells && !notice && !tourSeen() && !fromLink.current) setTour("ask");
   }, [cells, notice]);
-  const activeLoad = simDay ? simLoad : weatherLoad;
+  // finché il giorno simulato non è arrivato (o se non arriva) resta la mappa di oggi con la sua barra del meteo:
+  // l'avanzamento e l'eventuale errore si leggono nel pannello del simulatore
+  const activeLoad = simDay && simLoad.status === "ok" ? simLoad : weatherLoad;
   const weather = activeLoad.status === "ok" ? activeLoad.data : null;
 
   const baseCw = useMemo(() => (cells && weather ? interpolateWeather(cells, weather) : null), [cells, weather]);

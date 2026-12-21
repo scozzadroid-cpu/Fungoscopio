@@ -325,6 +325,7 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   "Da capo": { en: "Start over" },
   "Scorri i giorni": { en: "Go through the days" },
   oggi: { en: "today" },
+  simulato: { en: "simulated" },
   "tra {n} gg · previsione": { en: "in {n} d · forecast" },
   "{n} gg fa": { en: "{n} d ago" },
   "km² favorevoli": { en: "km² favourable" },
