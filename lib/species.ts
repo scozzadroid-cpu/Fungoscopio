@@ -3276,7 +3276,7 @@ const SPECIES_DATA: Species[] = [
     scientific: "Inosperma erubescens",
     aliases: ["Inocybe erubescens", "Inocybe patouillardii", "inocibe di Patouillard"],
     color: "#c96a4e",
-    edibility: "tossico",
+    edibility: "mortale",
     syndrome: "muscarinica",
     warning:
       "Ha tra le dosi di muscarina più alte: in passato ha causato morti, oggi si cura con l'atropina se si arriva in tempo al pronto soccorso. Cresce in primavera negli stessi parchi del prugnolo.",

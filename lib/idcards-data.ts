@@ -105,7 +105,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Pori che diventano rosa", "Reticolo bruno scuro a maglie larghe sul gambo", "Sapore amarissimo"],
   },
   "rubroboletus-satanas": {
-    key: { under: ["pori"], grows: ["bosco"], color: ["rosso", "arancio", "giallo"], base: ["bulbo"], ring: ["no"], cut: ["blu"], smell: ["sgradevole", "nessuno"], spores: ["oliva"], cluster: [false] },
+    key: { under: ["pori"], grows: ["bosco"], color: ["rosso", "arancio", "giallo"], base: ["bulbo"], ring: ["no"], cut: ["blu", "nessuno"], smell: ["sgradevole", "nessuno"], spores: ["oliva"], cluster: [false] },
     text: {
       sotto: "Pori gialli nei giovanissimi, poi da arancio a rosso sangue; premuti diventano blu",
       sporata: "Bruno oliva",
@@ -227,7 +227,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Lamelle sottili e fitte, più accese del cappello", "Carne molle, non fibrosa", "Spesso sul legno marcio o tra gli aghi"],
   },
   "omphalotus-olearius": {
-    key: { under: ["lamelle"], grows: ["legno", "bosco"], color: ["arancio", "giallo"], base: ["niente"], ring: ["no"], cut: ["nessuno"], smell: ["nessuno", "sgradevole"], spores: ["bianca"], cluster: [true] },
+    key: { under: ["lamelle", "pieghe"], grows: ["legno", "bosco"], color: ["arancio", "giallo"], base: ["niente"], ring: ["no"], cut: ["nessuno"], smell: ["nessuno", "sgradevole"], spores: ["bianca"], cluster: [true] },
     text: {
       sotto: "Lamelle vere, fitte, arancio intenso, che scendono sul gambo",
       sporata: "Bianca o crema",
@@ -292,7 +292,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Coppa con l'orlo dentellato", "Su legno caduto", "Marzo–maggio"],
   },
   "cortinarius-rubellus": {
-    key: { under: ["lamelle"], grows: ["bosco"], color: ["arancio", "bruno", "giallo"], base: ["niente"], ring: ["fibre"], cut: ["nessuno"], smell: ["nessuno", "ravanello"], spores: ["ruggine"], cluster: [false] },
+    key: { under: ["lamelle", "pieghe"], grows: ["bosco"], color: ["arancio", "bruno", "giallo"], base: ["niente"], ring: ["fibre", "no"], cut: ["nessuno"], smell: ["nessuno", "ravanello"], spores: ["ruggine", "ocra"], cluster: [false] },
     text: {
       sotto: "Lamelle vere, spaziate, giallo-cannella poi ruggine",
       sporata: "Bruno ruggine",
@@ -307,7 +307,7 @@ export const CARDS: Record<string, IdCard> = {
 
   // --- altri funghi del bosco
   "amanita-caesarea": {
-    key: { under: ["lamelle"], grows: ["bosco"], color: ["giallo"], base: ["sacco"], ring: ["si"], cut: ["nessuno"], smell: ["nessuno"], spores: ["bianca"], cluster: [false] },
+    key: { under: ["lamelle", "uovo"], grows: ["bosco"], color: ["giallo"], base: ["sacco"], ring: ["si"], cut: ["nessuno"], smell: ["nessuno"], spores: ["bianca"], cluster: [false] },
     text: {
       sotto: "Lamelle gialle, fitte, libere dal gambo",
       sporata: "Bianca",
@@ -320,7 +320,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Lamelle, gambo e anello gialli, mai bianchi", "Cappello arancio vivo con l'orlo striato", "Uovo tagliato: dentro la pellicola arancio, lamelle e gambo gialli"],
   },
   "amanita-phalloides": {
-    key: { under: ["lamelle"], grows: ["bosco"], color: ["bianco"], base: ["sacco"], ring: ["si", "no"], cut: ["nessuno"], smell: ["nessuno", "sgradevole"], spores: ["bianca"], cluster: [false] },
+    key: { under: ["lamelle", "uovo"], grows: ["bosco", "prato"], color: ["bianco", "giallo"], base: ["sacco", "orlo", "bulbo", "niente"], ring: ["si", "no"], cut: ["nessuno"], smell: ["nessuno", "sgradevole", "fruttato"], spores: ["bianca"], cluster: [false] },
     text: {
       sotto: "Lamelle bianche, fitte, libere; crema nei vecchi, mai rosa vivo né brune come nei prataioli",
       sporata: "Bianca",
@@ -334,7 +334,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Lamelle bianche, anello e volva a sacco: tutti e tre", "Cappello verde oliva o giallo-verde con fibrille radiali, mai a placche", "Gambo con fasce verdastre a zig-zag"],
   },
   "amanita-verna": {
-    key: { under: ["lamelle"], grows: ["bosco", "prato"], color: ["bianco"], base: ["sacco"], ring: ["si", "no"], cut: ["nessuno"], smell: ["nessuno", "sgradevole"], spores: ["bianca"], cluster: [false] },
+    key: { under: ["lamelle", "uovo"], grows: ["bosco", "prato"], color: ["bianco"], base: ["sacco", "orlo", "bulbo", "niente"], ring: ["si", "no"], cut: ["nessuno"], smell: ["nessuno", "sgradevole", "fruttato"], spores: ["bianca"], cluster: [false] },
     text: {
       sotto: "Lamelle bianche, fitte, libere: mai rosa",
       sporata: "Bianca",
@@ -348,7 +348,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Tutta bianca, lamelle bianche", "Volva a sacco alla base: scava sempre", "Anello bianco sul gambo"],
   },
   "amanita-muscaria": {
-    key: { under: ["lamelle"], grows: ["bosco"], color: ["bianco", "giallo"], base: ["orlo"], ring: ["si", "no"], cut: ["nessuno"], smell: ["nessuno"], spores: ["bianca"], cluster: [false] },
+    key: { under: ["lamelle", "uovo"], grows: ["bosco"], color: ["bianco", "giallo"], base: ["orlo", "bulbo", "niente"], ring: ["si", "no"], cut: ["nessuno"], smell: ["nessuno"], spores: ["bianca"], cluster: [false] },
     text: {
       sotto: "Lamelle bianche o giallo pallidissimo, fitte, libere",
       sporata: "Bianca",
@@ -361,7 +361,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Cappello rosso con verruche bianche, che la pioggia può lavare via", "Lamelle e gambo bianchi", "Bulbo con cercini di verruche"],
   },
   "amanita-pantherina": {
-    key: { under: ["lamelle"], grows: ["bosco"], color: ["bianco"], base: ["orlo"], ring: ["si", "no"], cut: ["nessuno"], smell: ["nessuno", "ravanello"], spores: ["bianca"], cluster: [false] },
+    key: { under: ["lamelle", "uovo"], grows: ["bosco"], color: ["bianco"], base: ["orlo", "bulbo", "niente"], ring: ["si", "no"], cut: ["nessuno"], smell: ["nessuno", "ravanello"], spores: ["bianca"], cluster: [false] },
     text: {
       sotto: "Lamelle bianche, fitte, libere",
       sporata: "Bianca",
@@ -543,7 +543,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Robusto: cappello 4–10 cm, gambo spesso circa 1 cm", "Anello membranoso ampio", "Su pioppo o salice"],
   },
   "galerina-marginata": {
-    key: { under: ["lamelle"], grows: ["legno"], color: ["giallo", "bruno"], base: ["niente"], ring: ["si", "fibre", "no"], latex: ["no"], cut: ["nessuno"], smell: ["farina", "nessuno"], spores: ["ruggine"], cluster: [true, false] },
+    key: { under: ["lamelle"], grows: ["legno", "bosco"], color: ["giallo", "bruno"], base: ["niente"], ring: ["si", "fibre", "no"], latex: ["no"], cut: ["nessuno"], smell: ["farina", "nessuno"], spores: ["ruggine", "ocra", "cioccolato"], cluster: [true, false] },
     text: {
       sotto: "Lamelle giallo-ocra, poi bruno ruggine",
       sporata: "Bruno ruggine",
@@ -613,7 +613,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Grande: cappello 10–30 cm", "Gambo alto con bande brune a pelle di serpente", "Anello doppio che scorre"],
   },
   "lepiota-brunneoincarnata": {
-    key: { under: ["lamelle"], grows: ["prato", "bosco"], color: ["bianco"], base: ["niente", "bulbo"], ring: ["fibre", "no"], latex: ["no"], cut: ["nessuno", "rosso"], smell: ["fruttato", "nessuno"], spores: ["bianca"], cluster: [false] },
+    key: { under: ["lamelle"], grows: ["prato", "bosco"], color: ["bianco"], base: ["niente", "bulbo"], ring: ["fibre", "no", "si"], latex: ["no"], cut: ["nessuno", "rosso"], smell: ["fruttato", "nessuno"], spores: ["bianca"], cluster: [false] },
     text: {
       sotto: "Lamelle bianche e libere",
       sporata: "Bianca",
@@ -720,7 +720,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Cappello conico e fibroso, screpolato all'orlo", "Arrossa al tocco", "Sporata bruna"],
   },
   "entoloma-sinuatum": {
-    key: { under: ["lamelle"], grows: ["bosco"], color: ["giallo", "rosa"], base: ["niente"], ring: ["no"], latex: ["no"], cut: ["nessuno"], smell: ["farina"], spores: ["rosa"], cluster: [false] },
+    key: { under: ["lamelle"], grows: ["bosco"], color: ["giallo", "rosa", "bianco"], base: ["niente", "bulbo"], ring: ["no"], latex: ["no"], cut: ["nessuno"], smell: ["farina", "nessuno"], spores: ["rosa"], cluster: [false] },
     text: {
       sotto: "Lamelle giallastre nei giovani, poi rosa salmone",
       sporata: "Rosa salmone",
@@ -746,7 +746,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Cappello conico con un capezzolo sottile", "Pellicina che si stacca come una membrana elastica", "Gambo ondulato"],
   },
   "pholiotina-rugosa": {
-    key: { under: ["lamelle"], grows: ["prato", "legno"], color: ["giallo", "bruno"], base: ["niente"], ring: ["si"], latex: ["no"], cut: ["nessuno"], smell: ["nessuno"], spores: ["ruggine"], cluster: [false] },
+    key: { under: ["lamelle"], grows: ["prato", "legno"], color: ["giallo", "bruno"], base: ["niente"], ring: ["si", "fibre", "no"], latex: ["no"], cut: ["nessuno"], smell: ["nessuno"], spores: ["ruggine", "ocra"], cluster: [false] },
     text: {
       sotto: "Lamelle ocra, poi bruno ruggine",
       sporata: "Bruno ruggine",
@@ -811,7 +811,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Odore di ravanello", "Gambo cavo e fragile", "Lamelle chiare, non viola"],
   },
   "paxillus-involutus": {
-    key: { under: ["lamelle"], grows: ["bosco", "prato"], color: ["giallo", "bruno"], base: ["niente"], ring: ["no"], latex: ["no"], cut: ["altro"], smell: ["nessuno", "fruttato"], spores: ["ocra", "ruggine"], cluster: [false] },
+    key: { under: ["lamelle", "pieghe"], grows: ["bosco", "prato"], color: ["giallo", "bruno"], base: ["niente"], ring: ["no"], latex: ["no"], cut: ["altro", "nessuno"], smell: ["nessuno", "fruttato"], spores: ["ocra", "ruggine"], cluster: [false] },
     text: {
       sotto: "Lamelle giallo-ocra, decorrenti, che si staccano facilmente dalla carne e imbruniscono al tocco",
       sporata: "Bruno ocra",
@@ -1010,7 +1010,7 @@ export const CARDS: Record<string, IdCard> = {
   },
   // --- aggiunte il 2026-11-12
   "scleroderma-citrinum": {
-    key: { under: ["liscio"], grows: ["bosco"], color: ["giallo", "bruno"], cut: ["altro"], smell: ["sgradevole"], cluster: [false] },
+    key: { under: ["liscio", "uovo"], grows: ["bosco"], color: ["giallo", "bruno"], cut: ["altro"], smell: ["sgradevole"], cluster: [false] },
     text: {
       sotto: "Nessun cappello: una palla senza gambo, con un piede di radichette",
       sporata: "Bruno scura, come polvere che esce da una crepa negli esemplari vecchi",
@@ -1024,7 +1024,7 @@ export const CARDS: Record<string, IdCard> = {
   },
   "lycoperdon-perlatum": {
     as: { name: "Vescia gemmata", scientific: "Lycoperdon perlatum", edibility: "commestibile" },
-    key: { under: ["liscio"], grows: ["bosco", "prato"], color: ["bianco", "bruno"], cut: ["nessuno"], smell: ["nessuno"], cluster: [false] },
+    key: { under: ["liscio", "uovo"], grows: ["bosco", "prato"], color: ["bianco", "bruno"], cut: ["nessuno"], smell: ["nessuno"], cluster: [false] },
     text: {
       sotto: "Nessun cappello: una pera bianca coperta di aculei che si staccano",
       sporata: "Bruno oliva, come polvere da un foro in cima negli esemplari maturi",
@@ -1077,7 +1077,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Verruche brune appuntite e piramidali sul cappello", "Lamelle bianche fittissime e anello membranoso", "Nessuna volva e carne che non arrossa"],
   },
   "amanita-gemmata": {
-    key: { under: ["lamelle"], grows: ["bosco"], color: ["bianco"], base: ["orlo", "sacco"], ring: ["si", "no"], cut: ["nessuno"], smell: ["nessuno"], spores: ["bianca"], cluster: [false] },
+    key: { under: ["lamelle", "uovo"], grows: ["bosco"], color: ["bianco", "giallo"], base: ["orlo", "sacco", "bulbo", "niente"], ring: ["si", "no"], cut: ["nessuno"], smell: ["nessuno"], spores: ["bianca"], cluster: [false] },
     text: {
       sotto: "Lamelle bianche, libere",
       sporata: "Bianca",

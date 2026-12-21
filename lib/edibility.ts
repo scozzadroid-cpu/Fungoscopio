@@ -15,7 +15,7 @@ export const SYNDROMES = {
   giromitrica: {
     name: "Sindrome giromitrica",
     symptoms:
-      "Giromitrina, che nel corpo diventa monometilidrazina: vomito dopo 6–12 ore, poi danni a fegato, sangue e sistema nervoso. Resta tossica anche cotta, e intossicano persino i vapori di cottura.",
+      "Giromitrina, che nel corpo diventa monometilidrazina: vomito dopo 6–12 ore, a volte anche due giorni, poi danni a fegato, sangue e sistema nervoso. Resta tossica anche cotta, e intossicano persino i vapori di cottura.",
   },
   encefalopatica: {
     name: "Encefalopatia acuta",

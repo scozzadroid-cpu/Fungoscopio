@@ -63,7 +63,7 @@ export const TOXINS: Record<ToxinId, Toxin> = {
     how:
       "Nello stomaco diventa monometilidrazina, la stessa sostanza dei propellenti per razzi. Blocca la vitamina B6 e quindi il GABA, il freno del cervello: arrivano vertigini e convulsioni. Danneggia anche fegato e globuli rossi ed è sospettata di essere cancerogena.",
     cooking: "È volatile: bollitura ed essiccazione ne tolgono una parte, ma non tutta, e intossicano anche i vapori di cottura. Non c'è un modo sicuro di mangiarla.",
-    onset: "Dopo 6–12 ore: vomito, diarrea, mal di testa, stanchezza; poi, nei casi gravi, convulsioni, ittero e coma.",
+    onset: "Dopo 6–12 ore, a volte fino a 48: vomito, diarrea, mal di testa, stanchezza; poi, nei casi gravi, convulsioni, ittero e coma.",
     care: "Ospedale: vitamina B6 (piridossina) in vena contro le convulsioni, protezione del fegato.",
   },
   muscarina: {

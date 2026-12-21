@@ -128,7 +128,7 @@ export const TOXIC: ToxicMushroom[] = [
     slug: "inosperma-erubescens",
     name: "Inocibe di Patouillard",
     scientific: "Inosperma erubescens",
-    edibility: "tossico",
+    edibility: "mortale",
     syndrome: "muscarinica",
     summary:
       "Ha la muscarina in dosi tra le più alte conosciute: in passato ha causato morti, oggi si cura con l'atropina se si arriva in tempo al pronto soccorso. Spunta in primavera e a inizio estate, quando si cercano prugnoli e prataioli. Non è ancora stata segnalata in Piemonte.",

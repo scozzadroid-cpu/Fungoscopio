@@ -15,7 +15,7 @@ un pasto di funghi: **112** o Centro antiveleni, portando gli avanzi.
 - **Mappa dell'indice di fruttificazione** su esagoni di circa 0,7 km² (griglia H3, risoluzione 8; 25.451 celle),
   con linea del tempo dai 14 giorni passati ai 7 prossimi, filtri e meteo di dettaglio della zona.
 - **71 specie**: 30 commestibili, 7 da mangiare solo ben cotte, 2 non commestibili e 32 da riconoscere e lasciare
-  nel bosco (7 mortali, 19 tossiche, 6 allucinogene). Icone: teschio per le mortali, cappello da mago per le specie
+  nel bosco (8 mortali, 18 tossiche, 6 allucinogene). Icone: teschio per le mortali, cappello da mago per le specie
   con sostanze psicoattive, triangolo per le altre tossiche.
 - **Falsi amici**: 62 coppie di sosia a confronto con foto, le prove sul campo in ordine di affidabilità e le
   insidie; carte d'identità di 87 funghi e una chiave passo passo prudente (un carattere che manca non esclude un

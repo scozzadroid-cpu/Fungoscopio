@@ -31,6 +31,7 @@ export const QUESTIONS: KeyQuestion[] = [
       { v: "aculei", label: "Aculei, come una barba" },
       { v: "alveoli", label: "Non ha un cappello a ombrello: celle, rughe o un cervello" },
       { v: "liscio", label: "Quasi liscio: un imbuto o una coppa" },
+      { v: "uovo", label: "Non si vede: è una palla o un uovo chiuso" },
     ],
   },
   {
@@ -74,7 +75,7 @@ export const QUESTIONS: KeyQuestion[] = [
   {
     id: "base",
     title: "Com'è la base del gambo?",
-    help: "Scava ed estrai il fungo intero: la volva sta spesso sotto terra.",
+    help: "Scava ed estrai il fungo intero: la volva sta spesso sotto terra. Se hai tagliato il gambo, o non sei sicuro di avere tutta la base, rispondi «Non lo so».",
     test: "base",
     options: [
       { v: "sacco", label: "Avvolta da un sacco bianco: la volva" },
@@ -160,19 +161,40 @@ export const ALERTS: { when: (a: Answers) => boolean; level: "deadly" | "toxic";
     text: "Lamelle e una volva o un bulbo con l'orlo alla base: è un'amanita. In questo gruppo ci sono i funghi che uccidono di più, la tignosa verdognola e le amanite bianche. Non raccoglierla se non sei esperto, e mai chiusa nell'uovo.",
   },
   {
-    when: (a) => a.under === "lamelle" && a.color === "bianco" && a.ring === "si" && a.base === undefined,
+    when: (a) =>
+      a.under === "lamelle" &&
+      a.color === "bianco" &&
+      (a.base === undefined ? a.ring === "si" : a.base !== "sacco" && a.base !== "orlo"),
     level: "deadly",
-    text: "Lamelle bianche e un anello: prima di tutto scava ed estrai la base del gambo. Amanite e lepiote mortali hanno questi caratteri.",
+    text: "Lamelle bianche: hai estratto tutta la base del gambo? Se è stata tagliata, la volva è rimasta sotto terra e la tignosa verdognola sembra un fungo qualunque; anche l'anello può cadere. Senza la base intera non si decide niente.",
   },
   {
-    when: (a) => a.under === "lamelle" && a.grows === "legno" && (a.color === "bruno" || a.spores === "ruggine" || a.spores === "ocra"),
+    when: (a) =>
+      a.under === "lamelle" &&
+      ((a.grows === "legno" && (a.color === "bruno" || a.color === "giallo" || a.spores === "ruggine" || a.spores === "ocra")) ||
+        (a.color === "bruno" && a.ring === "si")),
     level: "deadly",
-    text: "Funghi bruni con lamelle sul legno: la Galerina, mortale come la tignosa verdognola, cresce sui ceppi insieme ai chiodini e ai pioppini. Fai la sporata: ruggine vuol dire lasciarli lì.",
+    text: "Funghi bruni con lamelle sul legno, anche sepolto: la Galerina, mortale come la tignosa verdognola, cresce insieme ai chiodini e ai pioppini, e sul legno interrato sembra nata dalla terra. Fai la sporata: ruggine vuol dire lasciarli lì.",
   },
   {
     when: (a) => a.under === "lamelle" && a.grows === "prato" && (a.color === "bruno" || a.color === "grigio"),
     level: "deadly",
     text: "Funghetti bruni nei prati: tra loro ci sono Pholiotina e Conocybe con le stesse tossine della tignosa verdognola. Nessun funghetto bruno dei prati è sicuro.",
+  },
+  {
+    when: (a) => a.under === "uovo",
+    level: "deadly",
+    text: "Una palla o un uovo chiuso può essere una tignosa verdognola giovane. Taglialo a metà per il lungo: se dentro si vede la sagoma di un cappello con il gambo è un'amanita, lascialo lì. La vescia dentro è bianca, compatta e tutta uguale. Non raccogliere mai uova chiuse.",
+  },
+  {
+    when: (a) => a.under === "lamelle" && a.grows !== "legno" && a.grows !== "prato" && (a.color === "arancio" || a.color === "bruno"),
+    level: "deadly",
+    text: "Lamelle arancio, cannella o brune nel bosco: possono essere cortinari mortali, che distruggono i reni e danno i primi disturbi anche dopo due settimane. La ragnatela sul gambo si vede solo nei giovani. Fai la sporata: se è ruggine, lascialo.",
+  },
+  {
+    when: (a) => a.under === "pieghe" && (a.color === "arancio" || a.color === "giallo" || a.color === "bruno"),
+    level: "deadly",
+    text: "Sono davvero pieghe? Quelle della giallarella sono basse, forcate e non si staccano dalla carne. Se si staccano una per una sono lamelle, e allora può essere un cortinario mortale o il fungo dell'olivo.",
   },
   {
     when: (a) => a.under === "alveoli",
@@ -211,6 +233,18 @@ const fits = (slug: string, q: QuestionId, a: string) => values(slug, q)?.includ
 export function candidates(answers: Answers): string[] {
   return Object.keys(ID_CARDS).filter((slug) =>
     (Object.entries(answers) as [QuestionId, string][]).every(([q, a]) => a === "?" || fits(slug, q, a)),
+  );
+}
+
+/**
+ * I mortali esclusi da una risposta sola: basta un carattere letto male (la volva rimasta nel terreno, l'anello
+ * caduto) perché spariscano, quindi restano in vista come "da non escludere".
+ */
+export function suspects(answers: Answers): string[] {
+  const given = (Object.entries(answers) as [QuestionId, string][]).filter(([, a]) => a !== "?");
+  if (given.length < 2) return [];
+  return Object.keys(ID_CARDS).filter(
+    (slug) => cardMushroom(slug)?.edibility === "mortale" && given.filter(([q, a]) => !fits(slug, q, a)).length === 1,
   );
 }
 

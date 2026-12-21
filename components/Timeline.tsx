@@ -128,7 +128,7 @@ export default function Timeline(p: Props) {
           return (
             <button
               key={d}
-              className={`tday${d === sel ? " is-sel" : ""}${offset === 0 ? " is-today" : ""}${offset > 0 ? " is-forecast" : ""}`}
+              className={`tday${d === sel ? " is-sel" : ""}${offset === 0 && !p.simulated ? " is-today" : ""}${offset > 0 ? " is-forecast" : ""}`}
               onClick={() => p.onDayOffset(offset)}
               title={t("{date}: {rain} mm, {area} km² favorevoli", {
                 date: longDate(p.dates[d], loc),
@@ -169,6 +169,11 @@ export default function Timeline(p: Props) {
         <span>
           <i className="sw blue" /> {t("pioggia media regionale")}
         </span>
+        {!p.simulated && (
+          <span>
+            <i className="sw is-dash" /> {t("inizio previsione")}
+          </span>
+        )}
         {!p.active && <span className="muted">{t("il livello scelto non dipende dal giorno")}</span>}
       </div>
     </div>

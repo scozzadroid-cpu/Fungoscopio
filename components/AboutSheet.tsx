@@ -56,7 +56,7 @@ export default function AboutSheet({
         </p>
         <p className="lead">
           Le specie sono 71: 30 commestibili, 7 da mangiare solo ben cotte (tra cui chiodino, spugnola e boleto dal piede rosso), 2 non
-          commestibili e 32 da riconoscere per lasciarle nel bosco (7 mortali, 19 tossiche e 6 allucinogene), scelte tra quelle che in
+          commestibili e 32 da riconoscere per lasciarle nel bosco (8 mortali, 18 tossiche e 6 allucinogene), scelte tra quelle che in
           Piemonte causano più intossicazioni secondo i dati regionali o si confondono più spesso con le commestibili. Ogni scheda ha le
           foto, i sosia con la loro foto e i parametri del modello.
         </p>

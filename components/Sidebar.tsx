@@ -126,6 +126,9 @@ export const layerGradient = (l: LayerDef, fade?: number) => {
   return `linear-gradient(90deg, ${l.stops.map((s) => `${color(s)} ${((s.value - lo) / (hi - lo)) * 100}%`).join(", ")})`;
 };
 
+/** L'AUC in una parola: 0,5 è come il caso, 1 è perfetto. */
+const aucWord = (auc: number) => (auc >= 0.8 ? "buona" : auc >= 0.7 ? "discreta" : auc >= 0.6 ? "modesta" : "scarsa");
+
 export default function Sidebar(p: Props) {
   const { t, loc } = useI18n();
   const mobile = useIsMobile();
@@ -299,7 +302,9 @@ export default function Sidebar(p: Props) {
                 <span className="validation-auc">
                   AUC {p.validation.auc.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>
-                <span>{t("verifica dell'habitat su {n} celle con avvistamenti", { n: p.validation.presenceCells })}</span>
+                <span>
+                  {t("affidabilità {q}: verifica dell'habitat su {n} celle con avvistamenti", { q: t(aucWord(p.validation.auc)), n: p.validation.presenceCells })}
+                </span>
               </div>
             )}
             <WeatherStatus state={p.weatherState} error={p.weatherError} time={p.weatherTime} note={p.weatherNote} backup={p.weatherBackup} missingDays={p.weatherMissingDays} computing={p.forecastPending} refine={p.weatherRefine} />

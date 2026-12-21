@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { SYNDROMES, toxMark } from "@/lib/edibility";
 import type { TestId } from "@/lib/fieldtests";
-import { ALERTS, QUESTIONS, candidates, openOptions, ranked, useful, type Answers, type QuestionId } from "@/lib/idkey";
+import { ALERTS, QUESTIONS, candidates, openOptions, ranked, suspects, useful, type Answers, type QuestionId } from "@/lib/idkey";
 import { ID_CARDS } from "@/lib/idcards";
 import { LOOKALIKE_PAIRS, thumbOf } from "@/lib/lookalikes";
 import { EdibilityBadge, EdibilityIcon, SkullIcon } from "./Edibility";
@@ -38,6 +38,14 @@ export default function IdKeyView({
   const next = shown.find((q) => answers[q.id] === undefined);
   const list = ranked(left);
   const deadly = list.filter((m) => m.edibility === "mortale");
+  // un errore solo non deve far sparire un mortale
+  const doubtful = ranked(suspects(answers));
+  // sosia mortali delle coppie, quando dei funghi rimasti non ce n'è nessuno
+  const twins = [
+    ...new Map(
+      LOOKALIKE_PAIRS.filter((p) => p.lookalike.edibility === "mortale" && left.includes(p.edible.slug) && !left.includes(p.lookalike.slug)).map((p) => [p.id, p] as const),
+    ).values(),
+  ];
   const alerts = ALERTS.filter((a) => a.when(answers));
 
   const answer = (q: QuestionId, v: string | undefined) => {
@@ -71,6 +79,7 @@ export default function IdKeyView({
               · <SkullIcon size={12} /> {deadly.length} {deadly.length === 1 ? "mortale" : "mortali"}
             </span>
           )}
+          {doubtful.length > 0 && <span className="idkey-count-deadly"> · {doubtful.length} da non escludere</span>}
         </span>
         <button type="button" className="link-btn" onClick={() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
           Vedi quali ↓
@@ -133,7 +142,7 @@ export default function IdKeyView({
 
       <section ref={resultRef} className="idkey-result">
         <h3>
-          {left.length === 0 ? "Nessun fungo" : left.length === 1 ? "Resta un fungo" : `Restano ${left.length} funghi`}
+          {left.length === 0 ? "Nessun fungo" : left.length === 1 ? "Un solo fungo compatibile, non identificato" : `${left.length} funghi compatibili, non identificati`}
           <small> su {TOTAL}</small>
         </h3>
         {left.length === 0 && (
@@ -151,6 +160,44 @@ export default function IdKeyView({
             </span>
           </p>
         )}
+        {doubtful.length > 0 && (
+          <div className="idkey-alert is-deadly">
+            <SkullIcon size={15} />
+            <div>
+              <b>Mortali da non escludere: una sola risposta non torna.</b> Basta una volva rimasta nel terreno o un anello caduto. Ricontrolla prima di
+              andare avanti:
+              <ul className="idkey-doubt">
+                {doubtful.map((m) => {
+                  const open = sheetFor(m.slug);
+                  return (
+                    <li key={m.slug}>
+                      {open ? (
+                        <button type="button" className="link-btn" onClick={open}>
+                          {m.name}
+                        </button>
+                      ) : (
+                        m.name
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+        )}
+        {left.length > 0 && left.length <= 5 && Object.keys(answers).length > 1 && (
+          <div className="idkey-alert is-toxic">
+            <span>
+              <b>La chiave non dice che si può mangiare.</b> Porta tutto il raccolto, intero, all&apos;ispettorato micologico della ASL: il controllo è
+              gratuito.
+              {twins.map((p) => (
+                <button key={p.id} type="button" className="link-btn idkey-twin" onClick={() => onPair(p.id)}>
+                  {p.edible.name} o {p.lookalike.name}, mortale: le prove →
+                </button>
+              ))}
+            </span>
+          </div>
+        )}
         <ul className="idkey-list">
           {list.map((m) => {
             const th = thumbOf(m.slug);
@@ -158,7 +205,7 @@ export default function IdKeyView({
             const pairs = LOOKALIKE_PAIRS.filter((p) => p.edible.slug === m.slug || p.lookalike.slug === m.slug);
             const openSheet = sheetFor(m.slug);
             return (
-              <li key={m.slug} className={`idkey-item is-${toxMark(m.edibility, m.syndrome) ?? (m.edibility === "commestibile" ? "ok" : "warn")}${isOpen ? " is-open" : ""}`}>
+              <li key={m.slug} className={`idkey-item is-${toxMark(m.edibility, m.syndrome) ?? (m.edibility === "commestibile" ? "plain" : "warn")}${isOpen ? " is-open" : ""}`}>
                 <button type="button" className="idkey-item-head" onClick={() => setOpenSlug(isOpen ? null : m.slug)} aria-expanded={isOpen}>
                   {th ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -168,15 +215,16 @@ export default function IdKeyView({
                   )}
                   <span className="idkey-item-name">
                     <b>
-                      <EdibilityIcon edibility={m.edibility} syndrome={m.syndrome} size={13} /> {m.name}
+                      {/* niente spunta sui commestibili: qui il fungo non è identificato */}
+                      {m.edibility !== "commestibile" && <EdibilityIcon edibility={m.edibility} syndrome={m.syndrome} size={13} />} {m.name}
                     </b>
                     <i>{m.scientific}</i>
                   </span>
-                  <span className="idkey-item-tox">{m.syndrome ? SYNDROMES[m.syndrome].name.replace("Sindrome ", "") : m.edibility}</span>
+                  <span className="idkey-item-tox">{m.syndrome ? SYNDROMES[m.syndrome].name.replace("Sindrome ", "") : m.edibility === "commestibile" ? "da controllare" : m.edibility}</span>
                 </button>
                 {isOpen && (
                   <div className="idkey-item-body">
-                    <EdibilityBadge edibility={m.edibility} syndrome={m.syndrome} />
+                    {m.edibility !== "commestibile" && <EdibilityBadge edibility={m.edibility} syndrome={m.syndrome} />}
                     <IdCardView slug={m.slug} onGuide={onGuide} />
                     <div className="idkey-links">
                       {pairs.map((p) => (

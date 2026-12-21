@@ -309,7 +309,7 @@ export const MYTHS: { myth: string; truth: string; src?: Source }[] = [
   { myth: "Quelli bianchi sono buoni, i velenosi hanno colori vivaci", truth: "Le amanite mortali bianche sembrano prataioli, e la verdognola può essere quasi bianca.", src: MINISTERO },
   {
     myth: "Ne ho mangiato un pezzetto e sto bene, quindi il resto è sicuro",
-    truth: "Le tossine mortali danno i primi sintomi dopo 6–24 ore, quelle che colpiscono i reni anche dopo 2–17 giorni.",
+    truth: "Le tossine mortali danno i primi sintomi dopo 6–24 ore, quelle che colpiscono i reni anche dopo 2–20 giorni.",
     src: TOX_SUISSE,
   },
   {
@@ -335,6 +335,7 @@ export const MYTHS: { myth: string; truth: string; src?: Source }[] = [
 export const EMERGENCY: { steps: string[]; src?: Source[] } = {
   steps: [
     "Vomito, diarrea o mal di pancia dopo funghi non controllati: vai al pronto soccorso. Nei casi gravi chiama il 112.",
+    "Se dopo il pasto sospetti di aver mangiato un fungo mortale, vai al pronto soccorso anche se stai bene: quando arrivano i disturbi il fegato è già colpito.",
     "Chiama un Centro Antiveleni, attivo giorno e notte: Milano Niguarda 02 6610 1029, Pavia 0382 24444, Bergamo 800 883 300. In Piemonte non ce n'è uno, ma rispondono a tutta Italia.",
     "Avvisa tutti quelli che hanno mangiato gli stessi funghi, anche se stanno bene.",
     "Porta in ospedale tutti gli avanzi: funghi cotti e crudi, scarti di pulizia. Il micologo riconosce la specie anche dalle spore.",

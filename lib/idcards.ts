@@ -11,7 +11,7 @@ import { TOXIC } from "./toxic";
  */
 
 /** Cosa c'è sotto il cappello. */
-export type Under = "pori" | "lamelle" | "pieghe" | "aculei" | "alveoli" | "liscio";
+export type Under = "pori" | "lamelle" | "pieghe" | "aculei" | "alveoli" | "liscio" | "uovo";
 export type Grows = "bosco" | "prato" | "legno";
 /** Colore di lamelle, pori, pieghe o aculei, dal giovane all'adulto. */
 export type HymColor = "bianco" | "giallo" | "arancio" | "rosa" | "rosso" | "bruno" | "grigio" | "viola" | "verde";

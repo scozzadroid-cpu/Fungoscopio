@@ -119,7 +119,11 @@ const DICT: Record<string, { pi?: string; en: string }> = {
     {
       en: "How well the habitat index tells cells with GBIF sightings apart from other cells in the same environment, forest or meadow (0.5 = chance, 1 = perfect).",
     },
-  "verifica dell'habitat su {n} celle con avvistamenti": { en: "habitat check on {n} cells with sightings" },
+  buona: { en: "good" },
+  discreta: { en: "fair" },
+  modesta: { en: "modest" },
+  "affidabilità {q}: verifica dell'habitat su {n} celle con avvistamenti": { en: "{q} reliability: habitat check on {n} cells with sightings" },
+  "inizio previsione": { en: "forecast starts" },
   "Indice sperimentale su {n} celle di bosco e di prato: non garantisce i funghi. Fai controllare il raccolto all'ispettorato micologico ASL.":
     {
       en: "Experimental index on {n} forest and meadow cells: it does not guarantee mushrooms. Have your harvest checked by the ASL mycology inspectorate.",

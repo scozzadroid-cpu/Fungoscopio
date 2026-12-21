@@ -100,6 +100,13 @@ Sigle usate:
 
 ## Specie e contenuti
 
+- **22/12/2026 · Chiave passo passo più prudente**: simulate migliaia di identificazioni con gli errori tipici di chi
+  comincia (volva rimasta nel terreno, anello caduto, lamelle prese per pieghe, colori sbiaditi), 15% di domande
+  saltate e niente sporata. Con il 10% di risposte sbagliate un mortale restava in elenco nel 70% dei casi. Ora i valori
+  ammessi per i mortali sono più larghi e un mortale escluso da una sola risposta resta in vista come "da non
+  escludere": 98% dei casi. Nessuna prova sul campo; le probabilità d'errore sono ipotesi e i valori vanno rivisti da
+  un micologo.
+
 - **23/10/2026 · *Mycena pura*** tossica gastrointestinale incostante, non muscarinica (Guida della Regione
   Piemonte 2021; Stijve 1982: muscarina sotto lo 0,01% del peso secco).
 - **23/10/2026 · Tartufi** solo come calendario nella guida "Come cercarli", non sulla mappa: sono ipogei, dipendono

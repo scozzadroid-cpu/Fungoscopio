@@ -92,7 +92,7 @@ h3 {
   color: var(--muted);
 }
 .small {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .glass {
@@ -105,7 +105,7 @@ h3 {
 }
 
 .eyebrow {
-  font-size: 10.5px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--muted);
@@ -142,7 +142,7 @@ h3 {
   gap: 3px;
 }
 .icon-btn .cap {
-  font-size: 9px;
+  font-size: 11px;
 }
 
 /* --- layout ---------------------------------------------------------------- */
@@ -254,7 +254,7 @@ h3 {
   display: block;
   margin-bottom: 3px;
   color: var(--accent);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -288,7 +288,7 @@ h3 {
   border: 0;
   background: none;
   color: var(--text-2);
-  font-size: 11.5px;
+  font-size: 12px;
   text-decoration: underline;
   cursor: pointer;
 }
@@ -322,7 +322,7 @@ h3 {
     top: auto;
     bottom: calc(232px + env(safe-area-inset-bottom));
     left: var(--gap);
-    right: 50px;
+    right: 62px;
     width: auto;
   }
 }
@@ -413,7 +413,7 @@ h3 {
   color: var(--accent);
 }
 .brand-sub {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 2px;
 }
@@ -459,7 +459,7 @@ h3 {
   background: rgba(255, 255, 255, 0.04);
   color: var(--text);
   font: inherit;
-  font-size: 10.5px;
+  font-size: 12px;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -619,7 +619,7 @@ h3 {
 .legend-ticks {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 5px;
 }
@@ -696,7 +696,7 @@ h3 {
 .legend-forest small {
   display: block;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
 }
 .legend-forest .is-indent button {
@@ -705,7 +705,7 @@ h3 {
 .legend-forest-group button {
   margin-top: 4px;
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -725,7 +725,7 @@ h3 {
 }
 .legend-hint {
   grid-column: span 2;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 4px;
 }
@@ -787,7 +787,7 @@ h3 {
 }
 .toggle-note {
   margin-left: auto;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -893,7 +893,7 @@ h3 {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--text-2);
   line-height: 1.3;
 }
@@ -920,7 +920,7 @@ h3 {
   text-underline-offset: 3px;
 }
 .fineprint {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
   line-height: 1.45;
   margin: 0;
@@ -979,7 +979,7 @@ h3 {
   min-width: auto;
 }
 /* schermi molto stretti: la pioggia del giorno si legge dalle barre, i pulsanti restano dentro il pannello */
-@media (max-width: 359px) {
+@media (max-width: 379px) {
   .timeline-stats > div + div {
     display: none;
   }
@@ -1020,6 +1020,13 @@ h3 {
 }
 .play-btn svg {
   flex: none;
+}
+/* l'etichetta va su due righe, così il pulsante resta stretto */
+.play-label {
+  max-width: 4.4em;
+  line-height: 1.15;
+  text-align: left;
+  text-wrap: balance;
 }
 /* in riproduzione: pulsante pieno con la barra di avanzamento sul fondo */
 .play-btn.is-playing {
@@ -1073,7 +1080,7 @@ h3 {
   color: var(--text);
 }
 .stat-unit {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 .sw {
@@ -1086,6 +1093,12 @@ h3 {
 }
 .sw.accent {
   background: var(--accent);
+}
+.sw.is-dash {
+  width: 0;
+  height: 12px;
+  border-radius: 0;
+  border-left: 1px dashed var(--text-2);
 }
 .sw.blue {
   background: var(--blue);
@@ -1140,6 +1153,13 @@ h3 {
   background: var(--blue);
   border-radius: 0 0 3px 3px;
 }
+/* dopo oggi comincia la previsione: una riga tratteggiata la separa dai giorni misurati */
+.tday.is-today + .tday.is-forecast::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 14px -2px;
+  border-left: 1px dashed var(--muted);
+}
 .tday.is-forecast .tday-area,
 .tday.is-forecast .tday-rain {
   opacity: 0.55;
@@ -1147,7 +1167,7 @@ h3 {
 /* larghezza zero e flex centrato: su telefono "oggi" è più largo della colonna e deve sbordare
    da entrambi i lati, restando centrato sulla sua barra */
 .tday-label {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
   align-self: end;
   justify-self: center;
@@ -1184,7 +1204,7 @@ h3 {
 .timeline-legend {
   display: flex;
   gap: 16px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-2);
   flex-wrap: wrap;
 }
@@ -1268,7 +1288,7 @@ h3 {
   gap: 2px;
 }
 .fact span {
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 .fact b {
@@ -1318,7 +1338,7 @@ h3 {
   padding-top: 10px;
   border-top: 1px dashed var(--border);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1374,12 +1394,12 @@ h3 {
   background: linear-gradient(90deg, var(--accent-deep), var(--accent));
 }
 .meter-hint {
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 3px;
 }
 .chart-note {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   margin: 0 0 10px;
 }
@@ -1413,7 +1433,7 @@ h3 {
 }
 .chart-tick {
   fill: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
 .chart-forecast {
@@ -1464,7 +1484,7 @@ h3 {
 }
 .chart-tip-date {
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 12px;
 }
 .chart-tip-val {
   color: var(--text);
@@ -1641,7 +1661,7 @@ h3 {
 .range-labels {
   position: relative;
   height: 16px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-2);
   margin-top: 3px;
 }
@@ -1668,7 +1688,7 @@ h3 {
 }
 .month em {
   font-style: normal;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
 }
 .param-note {
@@ -1750,13 +1770,13 @@ h3 {
 }
 .lookalikes .photo-credit {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 .lookalikes .photo-credit a {
   color: inherit;
 }
 .badge {
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   padding: 2px 7px;
@@ -1813,7 +1833,7 @@ h3 {
   line-height: 1.5;
 }
 .tips .src {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 /* calendario dei tartufi: specie, periodi e se la raccolta è aperta oggi */
@@ -1907,7 +1927,7 @@ h3 {
   background: rgba(6, 4, 13, 0.45);
   backdrop-filter: blur(3px);
   color: var(--text-2);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.5;
   opacity: 0.85;
   pointer-events: none;
@@ -1922,7 +1942,7 @@ h3 {
   background: var(--surface-3);
   color: var(--text);
   font-family: var(--font-mono), monospace;
-  font-size: 10.5px;
+  font-size: 12px;
 }
 @media (max-width: 860px), (pointer: coarse) {
   .zoom-hint {
@@ -1998,8 +2018,8 @@ h3 {
   }
   /* su telefono solo l'icona, ma rotonda e ben toccabile */
   .play-btn {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     justify-content: center;
   }
@@ -2048,7 +2068,7 @@ h3 {
   min-width: 0;
 }
 .select-label {
-  font-size: 10.5px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--muted);
@@ -2107,7 +2127,7 @@ h3 {
   margin-left: 6px;
   padding: 1px 6px;
   border-radius: 999px;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.5;
   vertical-align: 1px;
@@ -2116,7 +2136,7 @@ h3 {
   border: 1px solid rgba(var(--good-rgb), 0.45);
 }
 .select-hint {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
@@ -2151,7 +2171,7 @@ h3 {
   scrollbar-color: var(--axis) transparent;
 }
 .select-group {
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--muted);
@@ -2284,7 +2304,7 @@ h3 {
   border: 0;
   background: none;
   padding: 12px 0 8px;
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--muted);
@@ -2484,9 +2504,8 @@ h3 {
   font-family: var(--font-mono), monospace;
   letter-spacing: -0.01em;
 }
-/* contorno al neon che gira attorno ai pannelli: un anello conico ritagliato con la maschera
-   (::before) e un alone interno sfocato (::after) che segue le stesse due scie. I colori delle
-   scie (--neon-a, --neon-b) passano lentissimamente da una coppia cyberpunk alla successiva. */
+/* filo di luce che gira piano attorno ai pannelli: un anello conico ritagliato con la maschera (::before) e un
+   alone sfocato (::after) che segue la stessa scia. Le tinte (--neon-a, --neon-b) cambiano lentamente. */
 @property --neon-angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -2507,33 +2526,20 @@ h3 {
     --neon-angle: 360deg;
   }
 }
-/* le due tinte scorrono sulla ruota dei colori nello stesso verso, restando quasi opposte:
-   verde acqua/indaco → viola/giallo acido → blu elettrico/arancio → corallo/azzurro → lime/porpora → arancio/acquamarina */
+/* poche tinte vicine tra loro, quelle dell'interfaccia: verde acqua, indaco, viola */
 @keyframes neon-shift {
   0%,
   100% {
     --neon-a: #19f0c3;
     --neon-b: #6f8dff;
   }
-  16.67% {
-    --neon-a: #9d5cff;
-    --neon-b: #f9f002;
-  }
   33.33% {
-    --neon-a: #3b82ff;
-    --neon-b: #ff6a1f;
-  }
-  50% {
-    --neon-a: #ff6a5a;
-    --neon-b: #1fb8ff;
+    --neon-a: #6f8dff;
+    --neon-b: #9d5cff;
   }
   66.67% {
-    --neon-a: #b4ff1f;
-    --neon-b: #b44dff;
-  }
-  83.33% {
-    --neon-a: #ff8a1f;
-    --neon-b: #00ffc6;
+    --neon-a: #9d5cff;
+    --neon-b: #19f0c3;
   }
 }
 .sidebar::before,
@@ -2546,30 +2552,22 @@ h3 {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  /* nucleo del tubo al neon: un filo quasi bianco al centro di ogni scia */
-  padding: 0.75px;
-  /* due scie lunghe circa 145° ciascuna (la seconda è la prima ruotata di 180° a tinte scambiate) */
+  /* un filo sottile: una scia sola, sfumata ai due capi; il resto del bordo resta quello del pannello */
+  padding: 1px;
   background: conic-gradient(
     from var(--neon-angle),
     transparent 0deg,
-    var(--neon-a) 25deg,
-    color-mix(in oklab, var(--neon-a) 18%, #fff) 70deg,
-    color-mix(in oklab, var(--neon-b) 45%, #fff) 115deg,
-    var(--neon-b) 150deg,
-    transparent 170deg 180deg,
-    var(--neon-b) 205deg,
-    color-mix(in oklab, var(--neon-b) 18%, #fff) 250deg,
-    color-mix(in oklab, var(--neon-a) 45%, #fff) 295deg,
-    var(--neon-a) 330deg,
-    transparent 350deg
+    color-mix(in oklab, var(--neon-a) 60%, transparent) 60deg,
+    color-mix(in oklab, var(--neon-b) 60%, transparent) 100deg,
+    transparent 160deg
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  /* un giro ogni 26 s; il giro completo dei colori dura 1 minuto */
+  /* un giro ogni 40 s; il giro completo dei colori dura 2 minuti */
   animation:
-    neon-spin 26s linear infinite,
-    neon-shift 60s linear infinite;
+    neon-spin 40s linear infinite,
+    neon-shift 120s linear infinite;
   pointer-events: none;
   z-index: 1;
 }
@@ -2581,23 +2579,12 @@ h3 {
     padding: 0.5px;
   }
 }
-/* alone colorato: stesse scie, sature, strette e sfocate */
+/* alone appena accennato sotto la scia */
 .sidebar::after,
 .cell-panel::after,
 .timeline::after {
-  padding: 1.5px;
-  background: conic-gradient(
-    from var(--neon-angle),
-    transparent 0deg,
-    var(--neon-a) 30deg,
-    var(--neon-b) 140deg,
-    transparent 170deg 180deg,
-    var(--neon-b) 210deg,
-    var(--neon-a) 320deg,
-    transparent 350deg
-  );
-  filter: blur(2.5px);
-  opacity: 0.5;
+  filter: blur(3px);
+  opacity: 0.25;
 }
 @media (prefers-reduced-motion: reduce) {
   .sidebar::before,
@@ -2631,7 +2618,7 @@ h3 {
 
 .tab-count {
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 .tab.is-on .tab-count {
@@ -2696,7 +2683,7 @@ h3 {
   display: grid;
   place-items: center;
   height: 100%;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 .pair-card-vs {
@@ -2746,7 +2733,7 @@ h3 {
 }
 .pair-card-risk {
   padding: 0 2px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
   text-align: right;
 }
@@ -2800,7 +2787,7 @@ h3 {
 }
 .pair-nav small {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 /* su telefono una riga compatta per coppia: due miniature quadrate e i nomi accanto */
@@ -2835,7 +2822,7 @@ h3 {
   .pair-card-vs {
     width: 22px;
     height: 22px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .pair-card-names {
     grid-template-columns: 1fr;
@@ -2935,7 +2922,7 @@ h3 {
   gap: 6px;
   padding: 16px 7px 5px;
   background: linear-gradient(transparent, rgba(4, 2, 10, 0.88));
-  font-size: 10.5px;
+  font-size: 12px;
   pointer-events: none;
 }
 .pair-photo figcaption > span:first-child {
@@ -2980,7 +2967,7 @@ h3 {
 .pair-quick b {
   display: block;
   font-family: var(--font-display), sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--indigo-soft);
@@ -3002,7 +2989,7 @@ h3 {
 .pair-table thead th {
   border-top: 0;
   font-family: var(--font-display), sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--muted);
@@ -3088,7 +3075,7 @@ h3 {
   color: var(--muted);
 }
 .zoom .credit {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 .zoom-close {
@@ -3223,7 +3210,7 @@ h3 {
   margin-bottom: 8px;
   color: var(--warning-soft);
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -3289,7 +3276,7 @@ h3 {
 }
 .twin-shot i {
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 12px;
 }
 .twin-pop-quick {
   margin: 9px 0 7px;
@@ -3298,7 +3285,7 @@ h3 {
 .twin-pop-credit {
   margin: 7px 0 0;
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 12px;
 }
 .twin-pop-credit a {
   color: inherit;
@@ -3427,7 +3414,7 @@ h3 {
   gap: 6px;
 }
 .pair-syndrome {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 .pair-risk .pair-syndrome {
@@ -3449,7 +3436,7 @@ h3 {
 
 @media (max-width: 860px) and (orientation: portrait), (max-width: 860px) and (min-height: 501px) {
   .sidebar {
-    right: 50px;
+    right: 62px;
     max-height: min(72%, calc(100% - 190px));
   }
   .sidebar.is-mobile .brand {
@@ -3468,7 +3455,7 @@ h3 {
     padding: 8px 10px 10px;
   }
   .sidebar.is-mobile .select-btn {
-    min-height: 40px;
+    min-height: 44px;
     padding: 5px 10px;
     gap: 8px;
   }
@@ -3476,8 +3463,8 @@ h3 {
     display: none;
   }
   .sidebar.is-mobile .info-btn {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
   .sidebar.is-mobile .panel-actions .icon-btn {
     width: 34px;
@@ -3485,11 +3472,11 @@ h3 {
   }
   .sidebar.is-mobile .panel-actions .icon-btn.has-cap {
     width: auto;
-    min-width: 38px;
-    height: 40px;
+    min-width: 46px;
+    height: 44px;
   }
   .icon-btn .cap {
-    font-size: 8px;
+    font-size: 11px;
   }
   .sidebar.is-mobile .select-list {
     max-height: min(420px, 62vh);
@@ -3497,7 +3484,7 @@ h3 {
   /* in testata la tendina si allarga a tutto il pannello, dal logo al pulsante i */
   .sidebar.is-mobile .brand .select-list {
     left: -38px;
-    right: -46px;
+    right: -50px;
   }
 }
 
@@ -3584,7 +3571,7 @@ h3 {
   border: 1px solid var(--border);
   border-radius: 6px;
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 .place-search:focus-within .place-search-kbd {
@@ -3631,7 +3618,7 @@ h3 {
   color: var(--text-2);
 }
 .place-opt-meta {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 .place-search-note {
@@ -3644,7 +3631,7 @@ h3 {
   display: block;
   padding: 6px 12px;
   border-top: 1px solid var(--border);
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--muted);
   text-decoration: none;
 }
@@ -3720,7 +3707,7 @@ h3 {
 }
 .place-zone-label {
   font-family: var(--font-display), sans-serif;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -3842,7 +3829,7 @@ h3 {
      col fuoco copre anche la colonna dei controlli della mappa */
   .place-search {
     left: var(--gap);
-    right: 50px;
+    right: 62px;
     width: auto;
     z-index: 6;
   }
@@ -3951,7 +3938,7 @@ h3 {
    cambiano pulsanti o testi). */
 .topbar-btn .cap {
   display: none;
-  font-size: 9px;
+  font-size: 10.5px;
 }
 @container topbar (max-width: 1004px) {
   .topbar-more {
@@ -4000,8 +3987,8 @@ h3 {
     display: block;
   }
 }
-/* con meno di 385 px (finestre di 860–1050 px) i nomi non entrano: solo icone, come prima */
-@container topbar (max-width: 384px) {
+/* con meno di 493 px (finestre fino a circa 1180 px) i nomi non entrano: solo icone, come prima */
+@container topbar (max-width: 492px) {
   .topbar-btn,
   .topbar-btn.is-view,
   .topbar-btn.is-view:not(.is-labelled) {
@@ -4031,34 +4018,34 @@ h3 {
   position: absolute;
   z-index: 6;
   right: 6px;
-  width: 38px;
-  height: 38px;
+  width: 50px;
+  height: 44px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: 4px;
   padding: 0;
   border-radius: 10px;
   color: var(--text-2);
 }
 .cap {
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
 }
 .focus-btn {
-  top: calc(146px + env(safe-area-inset-top));
+  top: calc(190px + env(safe-area-inset-top));
 }
 .side-btn.is-forest {
-  top: calc(234px + env(safe-area-inset-top));
+  top: calc(286px + env(safe-area-inset-top));
 }
 .side-btn.is-full {
-  top: calc(278px + env(safe-area-inset-top));
+  top: calc(334px + env(safe-area-inset-top));
 }
 .side-btn.is-lang {
-  top: calc(322px + env(safe-area-inset-top));
+  top: calc(382px + env(safe-area-inset-top));
 }
 .lang-code {
   font-size: 12px;
@@ -4140,7 +4127,7 @@ h3 {
 }
 /* telefono: le guide stanno in un menu sotto "solo mappa", nella colonna dei controlli */
 .guide-menu-btn {
-  top: calc(190px + env(safe-area-inset-top));
+  top: calc(238px + env(safe-area-inset-top));
 }
 /* richiamo gentile: un alone che si accende e si spegne ogni pochi secondi */
 .guide-menu-btn.is-calling,
@@ -4174,7 +4161,7 @@ h3 {
   position: absolute;
   z-index: 8;
   top: calc(190px + env(safe-area-inset-top));
-  right: 50px;
+  right: 62px;
   display: grid;
   min-width: 250px;
   padding: 6px;
@@ -4211,7 +4198,7 @@ h3 {
   border-radius: 99px;
   background: rgba(var(--accent-rgb), 0.16);
   color: var(--accent-soft);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: none;
 }
@@ -4230,7 +4217,7 @@ h3 {
 }
 .filter-note {
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-2);
   font-variant-numeric: tabular-nums;
 }
@@ -4276,7 +4263,7 @@ h3 {
 }
 .chip-hint {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 .filter-slider {
   width: 100%;
@@ -4393,7 +4380,7 @@ h3 {
   margin-top: 2px;
   padding-top: 10px;
   border-top: 1px solid var(--border);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -4468,7 +4455,7 @@ h3 {
   left: calc(var(--thumb, 16px) / 2 + (100% - var(--thumb, 16px)) * var(--m));
   transform: translateX(-50%);
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 14px;
   white-space: nowrap;
 }
@@ -4516,7 +4503,7 @@ h3 {
   justify-content: space-between;
   gap: 10px;
   padding: 6px 10px 4px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--text-2);
 }
 .species-list-head {
@@ -4530,7 +4517,7 @@ h3 {
 .species-count {
   margin-left: auto;
   font-family: var(--font-mono), monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0;
   color: var(--muted);
 }
@@ -4542,7 +4529,7 @@ h3 {
   border: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--text-2);
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0;
   text-transform: none;
   cursor: pointer;
@@ -4620,7 +4607,7 @@ h3 {
   margin: 6px 10px 4px;
   padding-top: 8px;
   border-top: 1px solid var(--border);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
   color: var(--muted);
 }
@@ -4714,7 +4701,7 @@ h3 {
 .species-photos figcaption {
   margin-top: 5px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.35;
 }
 .species-photos figcaption b {
@@ -4974,7 +4961,7 @@ h3 {
   margin: 12px 0 7px;
   padding-top: 10px;
   border-top: 1px solid var(--border);
-  font-size: 10.5px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--muted);
@@ -5002,7 +4989,7 @@ h3 {
   .map-legend {
     top: calc(max(var(--gap), env(safe-area-inset-top)) + 50px);
     left: var(--gap);
-    right: 50px;
+    right: 62px;
     width: auto;
     max-height: 55%;
     z-index: 7;
@@ -5177,7 +5164,7 @@ h3 {
 }
 .tox-card h5 {
   margin: 0 0 6px;
-  font-size: 11.5px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--muted);
@@ -5261,7 +5248,7 @@ h3 {
 }
 .car-access-note {
   margin: 0;
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.4;
   color: var(--muted);
 }
@@ -5317,7 +5304,7 @@ h3 {
 .sheet .pair-sub {
   margin: 18px 0 8px;
   font-family: var(--font-display), sans-serif;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -5381,7 +5368,7 @@ h3 {
   padding: 1px 7px;
   border-radius: 99px;
   border: 1px solid var(--border);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -5417,7 +5404,7 @@ h3 {
 .pair-test-res small {
   display: block;
   margin-bottom: 1px;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -5480,7 +5467,7 @@ h3 {
   padding: 0;
   border: 0;
   background: none;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -5513,7 +5500,7 @@ button.idcard-test:hover {
 .idcard-decisive > b {
   display: block;
   margin-bottom: 5px;
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--indigo-soft);
@@ -5640,7 +5627,7 @@ button.idcard-test:hover {
 .guide-meta b,
 .guide-caution b {
   margin-right: 4px;
-  font-size: 10.5px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
@@ -5654,7 +5641,7 @@ button.idcard-test:hover {
   margin: 8px 0 4px;
 }
 .guide-pairs > span {
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
@@ -5683,7 +5670,7 @@ button.idcard-test:hover {
   font-weight: 600;
 }
 .myth-src {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 .emergency .bullets {
@@ -5802,6 +5789,18 @@ button.idcard-test:hover {
   border: 1px solid rgba(var(--serious-rgb), 0.5);
   background: rgba(var(--serious-rgb), 0.08);
 }
+.idkey-doubt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.idkey-twin {
+  display: block;
+  margin-top: 6px;
+}
 .idkey-result h3 small {
   font-family: var(--font-ui), sans-serif;
   text-transform: none;
@@ -5826,7 +5825,7 @@ button.idcard-test:hover {
 .idkey-item {
   border-radius: 12px;
   border: 1px solid var(--border);
-  border-left: 3px solid rgba(var(--good-rgb), 0.5);
+  border-left: 3px solid var(--border-strong);
   background: var(--surface-2);
   overflow: hidden;
 }
@@ -5893,7 +5892,7 @@ button.idcard-test:hover {
 .idkey-item-tox {
   margin-left: auto;
   flex: none;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   text-align: right;
 }
@@ -5989,4 +5988,36 @@ button.idcard-test:hover {
 }
 .deep-dive .species-photos {
   margin-bottom: 4px;
+}
+
+/* telefono: ogni comando si tocca bene col dito (44 px) */
+@media (max-width: 860px) and (orientation: portrait), (max-width: 860px) and (min-height: 501px) {
+  .maplibregl-ctrl-top-right .maplibregl-ctrl-group button {
+    width: 48px;
+    height: 40px;
+  }
+  /* un numero sì e uno no: con le colonne così strette i giorni si toccavano */
+  .tday:nth-child(even):not(.is-sel) .tday-num {
+    visibility: hidden;
+  }
+  .timeline .stat-unit {
+    font-size: 11px;
+  }
+  .timeline .panel-actions .icon-btn {
+    width: 36px;
+    min-width: 36px;
+    height: 44px;
+  }
+  .timeline .panel-actions .icon-btn.has-cap {
+    width: auto;
+  }
+  .acc-head {
+    min-height: 44px;
+    padding: 6px 0;
+  }
+  .sidebar .install-btn,
+  .sidebar .link-btn,
+  .sidebar .toggle {
+    min-height: 44px;
+  }
 }
