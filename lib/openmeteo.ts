@@ -53,7 +53,7 @@ const RATE_LIMIT_WAIT_MS = 20000;
 const QUICK_RETRY_DELAYS_MS = [1000];
 /**
  * Simulatore: un giorno non in cache vale circa 270 delle 600 chiamate al minuto gratuite (54 nodi per 5 blocchi di
- * 14 giorni). Se il limite al minuto è finito, Open-Meteo dice di riprovare fra un minuto: si aspetta proprio quello.
+ * 14 giorni). Pause per gli errori passeggeri: troppe richieste insieme, rete, 5xx.
  */
 const PAST_RETRY_DELAYS_MS = [4000, 10000];
 /**
@@ -168,9 +168,15 @@ async function fetchRetrying(
     if (res && (last || (res.status !== 429 && res.status < 500))) {
       throw new Error(`Open-Meteo ${res.status}: ${(await res.text()).slice(0, 200)}`);
     }
-    // "Too many concurrent requests" passa in pochi secondi; il limite al minuto no
-    const concurrent = res?.status === 429 && (await res.text()).includes("concurrent");
-    const wait = res?.status === 429 && !concurrent ? Math.max(delays[attempt], rateLimitWaitMs) : delays[attempt];
+    // "Too many concurrent requests" passa in pochi secondi; il limite al minuto no: o si aspetta, o si rinuncia subito
+    let wait = delays[attempt];
+    if (res?.status === 429) {
+      const reason = await res.text();
+      if (!reason.includes("concurrent")) {
+        if (rateLimitWaitMs === 0) throw new Error(`Open-Meteo 429: ${reason.slice(0, 200)}`);
+        wait = Math.max(wait, rateLimitWaitMs);
+      }
+    }
     await new Promise((r) => setTimeout(r, wait));
   }
 }
@@ -369,7 +375,7 @@ export async function loadBackupWeather(region: string, grid: WeatherGrid, nodes
     loadPowerNodes(coarse, quickNodes, from, isoOf(dayNum(today) - 1), HISTORY_REVALIDATE_SECONDS),
     loadMetNoForecast(coarse, quickNodes, days, 3600),
   ]);
-  let missing = 0;
+  const missing = past[0].values.precipitation_sum.filter((v) => v === null).length;
   const series = past.map((p, n) => {
     const m = next[n];
     const shift = (p.elevation - m.elevation) * 0.0065;
@@ -384,17 +390,21 @@ export async function loadBackupWeather(region: string, grid: WeatherGrid, nodes
       },
       elevation: m.elevation,
     };
-    if (n === 0) missing = p.values.precipitation_sum.slice(-7).filter((v) => v === null).length;
     return joinSeries([fixed, { ...m, elevation: m.elevation }], from, days[days.length - 1]);
   });
   const notes = ["Meteo di riserva: Open-Meteo non risponde, passato da NASA POWER e previsione da MET Norway (griglia larga)"];
-  if (missing) notes.push(`pioggia degli ultimi ${missing} giorni non ancora disponibile`);
+  notes.push("di oggi la pioggia conta solo le ore che restano e le temperature sono quelle di domani");
+  if (missing) notes.push(missingRainNote(missing));
   return payloadOf(region, coarse, quickNodes, series, series.map((x) => Math.round(x.elevation)), today, [], {
     quick: true,
+    backup: true,
+    missingDays: missing || undefined,
     degraded: notes.join("; ") + ".",
     source: "NASA POWER (MERRA-2, GPM IMERG) e MET Norway Locationforecast (CC BY 4.0), griglia di circa 35 km",
   });
 }
+
+const missingRainNote = (n: number) => `manca ancora la pioggia di ${n} giorni, che vale zero`;
 
 /** La griglia larga della lettura generica (un nodo ogni tre) e i suoi nodi intorno ai nodi attivi. */
 function coarseGrid(grid: WeatherGrid, nodes: number[]) {
@@ -434,7 +444,7 @@ const PAST_PARALLEL = 1;
 
 /**
  * Meteo di un giorno passato per il simulatore: i 60 giorni prima e fino a 7 dopo (non oltre ieri), tutti
- * dall'archivio delle previsioni, sulla griglia larga della lettura generica. Con la griglia precisa un giorno
+ * dall'archivio storico, sulla griglia larga della lettura generica. Con la griglia precisa un giorno
  * non in cache costerebbe circa 400 delle 600 chiamate al minuto gratuite di Open-Meteo, con quella larga 270;
  * i blocchi di 14 giorni sono fissi sul calendario, così due giorni vicini ne condividono quasi tutti.
  * Dall'archivio storico (rianalisi ERA5/ERA5-Land, archive-api), non dall'archivio delle previsioni: il 21/12/2026
@@ -473,13 +483,20 @@ export async function loadPastWeather(region: string, grid: WeatherGrid, nodes: 
   };
 
   // Le fonti in ordine: se una non risponde (o ha finito le chiamate) si passa da sola alla successiva.
+  // POWER ha in ritardo gli ultimi giorni: una risposta recente non va tenuta un mese
+  const powerRevalidate = last > yesterday - 7 ? HISTORY_REVALIDATE_SECONDS : PAST_REVALIDATE_SECONDS;
+  let missing = 0;
   const sources: { load: () => Promise<NodeSeries[]>; source: string; degraded?: string }[] = [
     {
       load: () => openMeteo("era5", []),
       source: "Open-Meteo, archivio storico (rianalisi ERA5 e ERA5-Land di Copernicus), griglia di circa 35 km; CC BY 4.0",
     },
     {
-      load: () => loadPowerNodes(coarse, quickNodes, from, to, PAST_REVALIDATE_SECONDS),
+      load: async () => {
+        const series = await loadPowerNodes(coarse, quickNodes, from, to, powerRevalidate);
+        missing = series[0].values.precipitation_sum.filter((v) => v === null).length;
+        return series;
+      },
       source: "NASA POWER (rianalisi MERRA-2, pioggia GPM IMERG), griglia di circa 50 km; ET0 di Hargreaves, raffiche stimate",
       degraded: "Meteo di riserva: NASA POWER, griglia più larga, ET0 e raffiche stimate.",
     },
@@ -492,12 +509,14 @@ export async function loadPastWeather(region: string, grid: WeatherGrid, nodes: 
   const errors: unknown[] = [];
   for (const src of sources) {
     try {
+      missing = 0;
       const series = (await src.load()).map((s) => joinSeries([s], from, to));
       if (series.some((x) => x.time.length !== series[0].time.length || !x.time.length)) throw new Error("serie incomplete");
       return payloadOf(region, coarse, quickNodes, series, series.map((x) => Math.round(x.elevation)), day, [], {
         past: day,
         source: src.source,
-        degraded: src.degraded,
+        degraded: missing && src.degraded ? `${src.degraded.slice(0, -1)}; ${missingRainNote(missing)}.` : src.degraded,
+        missingDays: missing || undefined,
       });
     } catch (err) {
       console.error(`meteo del ${day}: ${src.source.split(",")[0]} non disponibile, passo alla fonte successiva:`, err);

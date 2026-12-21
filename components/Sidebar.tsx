@@ -51,18 +51,22 @@ interface Props {
   weatherTime?: string;
   /** Meteo vecchio o di riserva: il motivo, da mostrare al posto della fonte. */
   weatherNote?: string;
+  /** Meteo di NASA POWER e MET Norway perché Open-Meteo non risponde. */
+  weatherBackup?: boolean;
+  /** Giorni di cui la fonte di riserva non ha ancora la pioggia. */
+  weatherMissingDays?: number;
   /** Lettura generica sulla mappa: "busy" mentre arriva il meteo preciso, "failed" se non è arrivato. */
   weatherRefine?: "busy" | "failed" | null;
   /** Il worker sta ancora calcolando la previsione per la selezione attuale. */
   forecastPending: boolean;
-  /** Meteo di dettaglio della zona visualizzata: `mode` dice se la vista è troppo larga, se si può scaricare o se è già coperta. */
+  /** Meteo di dettaglio della zona visualizzata: `mode` dice se la vista è troppo larga, se si può scaricare o se è già coperta; null se qui il dettaglio non c'è. */
   detail: {
     mode: "far" | "ready" | "covered";
     state: "idle" | "loading" | "error";
     count: number;
     onRefine: () => void;
     onReset: () => void;
-  };
+  } | null;
   isolate: number | null;
   onIsolate: (i: number | null) => void;
   showSightings: boolean;
@@ -294,8 +298,8 @@ export default function Sidebar(p: Props) {
                 <span>{t("verifica dell'habitat su {n} celle con avvistamenti", { n: p.validation.presenceCells })}</span>
               </div>
             )}
-            <WeatherStatus state={p.weatherState} error={p.weatherError} time={p.weatherTime} note={p.weatherNote} computing={p.forecastPending} refine={p.weatherRefine} />
-            {p.weatherState === "ok" && <DetailWeather {...p.detail} />}
+            <WeatherStatus state={p.weatherState} error={p.weatherError} time={p.weatherTime} note={p.weatherNote} backup={p.weatherBackup} missingDays={p.weatherMissingDays} computing={p.forecastPending} refine={p.weatherRefine} />
+            {p.weatherState === "ok" && p.detail && <DetailWeather {...p.detail} />}
             <InstallButton />
             <p className="fineprint">
               {t(
@@ -378,6 +382,8 @@ function WeatherStatus({
   error,
   time,
   note,
+  backup,
+  missingDays,
   computing,
   refine,
 }: {
@@ -385,12 +391,24 @@ function WeatherStatus({
   error?: string;
   time?: string;
   note?: string;
+  backup?: boolean;
+  missingDays?: number;
   computing: boolean;
   refine?: Props["weatherRefine"];
 }) {
   const { t, loc } = useI18n();
   if (state === "loading") return <div className="status is-loading">{t("Scarico pioggia e temperature…")}</div>;
   if (state === "ok" && computing) return <div className="status is-loading">{t("Calcolo la previsione…")}</div>;
+  // fonti di riserva: il messaggio si compone qui per poterlo tradurre
+  const missing = missingDays ? ` ${t("Manca ancora la pioggia di {n} giorni: nella mappa vale zero.", { n: missingDays })}` : "";
+  if (state === "ok" && backup)
+    return (
+      <div className="status is-warn">
+        {t("Meteo di riserva: Open-Meteo non risponde. Giorni passati da NASA POWER, previsione da MET Norway, un punto ogni 35 km circa. Di oggi la pioggia conta solo le ore che restano e le temperature sono quelle di domani.")}
+        {missing}
+        {refine === "busy" && ` ${t("Intanto riprovo col meteo preciso…")}`}
+      </div>
+    );
   // lettura generica: discreta, la mappa si usa già; il meteo preciso la sostituisce da solo
   if (state === "ok" && refine === "busy")
     return (
@@ -400,11 +418,18 @@ function WeatherStatus({
     );
   if (state === "ok" && refine === "failed")
     return (
-      <div className="status is-warn" title={note}>
+      <div className="status is-warn">
         {t("Meteo generico: quello preciso non è arrivato, riprova più tardi.")}
+        {note && ` ${t(note)}`}
       </div>
     );
-  if (state === "ok" && note) return <div className="status is-warn">{note}</div>;
+  if (state === "ok" && note)
+    return (
+      <div className="status is-warn">
+        {missing ? t("Meteo di riserva: NASA POWER, griglia più larga, ET0 e raffiche stimate.") : t(note)}
+        {missing}
+      </div>
+    );
   if (state === "error")
     return (
       <div className="status is-error" title={error}>
@@ -424,7 +449,7 @@ function WeatherStatus({
  * Meteo di dettaglio nella zona visualizzata: un tasto, non un aggiornamento automatico a ogni spostamento. Ogni zona
  * costa chiamate a Open-Meteo e un nuovo calcolo della previsione, e la mappa non deve cambiare mentre si esplora.
  */
-function DetailWeather({ mode, state, count, onRefine, onReset }: Props["detail"]) {
+function DetailWeather({ mode, state, count, onRefine, onReset }: NonNullable<Props["detail"]>) {
   const { t } = useI18n();
   if (state === "loading") return <div className="status is-loading">{t("Scarico il meteo di dettaglio…")}</div>;
   if (state === "error")

@@ -3,7 +3,7 @@
 import { useEscape } from "./SpeciesSheet";
 
 const RUNTIME_SOURCES = [
-  { label: "Open-Meteo: pioggia, temperature, evapotraspirazione, raffiche di vento (storico e previsione)", url: "https://open-meteo.com/" },
+  { label: "Open-Meteo: pioggia, temperature, evapotraspirazione, raffiche di vento (storico, previsione e, per il simulatore, rianalisi ERA5 di Copernicus)", url: "https://open-meteo.com/" },
   { label: "ItaliaMeteo-ARPAE ICON-2I (2 km), via Open-Meteo: modello meteo principale", url: "https://open-meteo.com/en/docs/italia-meteo-arpae-api" },
   { label: "NASA POWER (MERRA-2, GPM IMERG): meteo passato di riserva", url: "https://power.larc.nasa.gov/" },
   { label: "MET Norway Locationforecast (CC BY 4.0): previsione di riserva", url: "https://api.met.no/" },
@@ -92,7 +92,8 @@ export default function AboutSheet({
               dal miglior modello disponibile su Open-Meteo. Si legge su una griglia di circa 10 km e viene interpolato su ogni esagono,
               correggendo la temperatura per la quota (−0,65 °C ogni 100 m) e per l&apos;esposizione (fino a ±2 °C tra versanti ripidi a sud e a
               nord). Dal pannello si può scaricare il meteo di dettaglio della zona che stai guardando, con una griglia di
-              circa 7 km.
+              circa 7 km. Il simulatore dei giorni passati usa la rianalisi ERA5, più grezza (circa 35 km). Se Open-Meteo non risponde
+              si usano NASA POWER e MET Norway, e il pannello lo segnala.
             </dd>
             <dt>Stagione</dt>
             <dd>Un calendario mensile per specie, interpolato giorno per giorno.</dd>

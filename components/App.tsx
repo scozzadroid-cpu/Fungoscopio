@@ -345,7 +345,9 @@ export default function App() {
   const from = cw ? Math.max(0, cw.todayIndex + TIMELINE_FROM) : 0;
   const to = cw ? Math.min(cw.nDays - 1, cw.todayIndex + TIMELINE_TO) : 0;
   const span = cw ? to - from + 1 : TIMELINE_TO - TIMELINE_FROM + 1;
-  const dayIdx = Math.max(0, Math.min(span - 1, dayOffset - TIMELINE_FROM));
+  // il giorno scelto resta dentro i dati: un giorno simulato recente ha meno di 7 giorni dopo di sé
+  const offset = cw ? Math.max(from - cw.todayIndex, Math.min(to - cw.todayIndex, dayOffset)) : dayOffset;
+  const dayIdx = cw ? cw.todayIndex + offset - from : Math.max(0, Math.min(span - 1, offset - TIMELINE_FROM));
   const dayIndexAbs = from + dayIdx;
 
   const species = useMemo(() => picked.map(speciesById), [picked]);
@@ -532,19 +534,19 @@ export default function App() {
   useEffect(() => {
     if (!playing) return;
     playRef.current = window.setInterval(() => {
-      setDayOffset((d) => Math.min(playMax, d + 1));
+      setDayOffset((d) => Math.max(playMin, Math.min(playMax, d + 1)));
     }, 700);
     return () => {
       if (playRef.current) window.clearInterval(playRef.current);
     };
-  }, [playing, playMax]);
+  }, [playing, playMin, playMax]);
   useEffect(() => {
     if (playing && dayOffset >= playMax) setPlaying(false);
   }, [playing, dayOffset, playMax]);
   const togglePlay = () => {
     if (playing) return setPlaying(false);
     // dall'ultimo giorno riparte dal primo
-    if (dayOffset >= playMax) setDayOffset(playMin);
+    if (offset >= playMax) setDayOffset(playMin);
     setPlaying(true);
   };
 
@@ -708,7 +710,9 @@ export default function App() {
         weatherError={activeLoad.status === "error" ? activeLoad.error : undefined}
         weatherTime={weather?.generatedAt}
         weatherNote={weather?.degraded}
-        weatherRefine={weather?.quick ? refine ?? "failed" : null}
+        weatherBackup={weather?.backup}
+        weatherMissingDays={weather?.missingDays}
+        weatherRefine={weather?.quick ? refine ?? (weather.backup ? null : "failed") : null}
         sim={{
           day: simDay,
           state: simDay ? simLoad.status : null,
@@ -726,7 +730,8 @@ export default function App() {
           },
         }}
         forecastPending={forecastPending}
-        detail={{ mode: detailMode, state: detailState, count: detail.length, onRefine: refineHere, onReset: resetDetail }}
+        // il dettaglio si scarica solo sopra il meteo preciso di oggi
+        detail={!weather || weather.quick || weather.past ? null : { mode: detailMode, state: detailState, count: detail.length, onRefine: refineHere, onReset: resetDetail }}
         isolate={isolate}
         onIsolate={setIsolate}
         showSightings={showSightings}
@@ -758,7 +763,7 @@ export default function App() {
 
       {cw && timelineStats && !ui.focus && ui.days === "hidden" && (
         <button className="timeline-pill glass" onClick={() => setUi({ days: "open" })}>
-          <span className="timeline-pill-date">{longDate(cw.dates[cw.todayIndex + dayOffset], loc)}</span>
+          <span className="timeline-pill-date">{longDate(cw.dates[cw.todayIndex + offset], loc)}</span>
           <span className="muted">{t("mostra la linea del tempo")}</span>
         </button>
       )}
@@ -772,7 +777,7 @@ export default function App() {
           todayIndex={cw.todayIndex}
           from={from}
           to={to}
-          dayOffset={dayOffset}
+          dayOffset={offset}
           onDayOffset={(d) => {
             setPlaying(false);
             setDayOffset(d);

@@ -57,6 +57,11 @@ Dati giornalieri dal modello ItaliaMeteo-ARPAE ICON-2I (2 km) tramite Open-Meteo
 fusi valore per valore. Variabili: pioggia, temperatura minima, media e massima, evapotraspirazione di riferimento,
 raffica massima.
 
+Il simulatore dei giorni passati usa la rianalisi ERA5 ed ERA5-Land, su una griglia più larga (circa 35 km): le sue
+mappe sono meno dettagliate di quella di oggi. Se Open-Meteo non risponde, i giorni passati vengono da NASA POWER e la
+previsione da MET Norway, con evapotraspirazione e raffiche stimate; il pannello lo segnala. I particolari sono in
+[Come è fatto il codice](SVILUPPO.md).
+
 - **Griglia e correzioni**: nodi ogni 0,125°, interpolazione bilineare sulle celle; temperatura corretta per la quota
   (−0,65 °C ogni 100 m) e per l'esposizione (fino a ±2 °C tra versanti ripidi a sud e a nord). Un meteo di dettaglio
   a passo dimezzato (~7 km) si può chiedere per la zona visualizzata.

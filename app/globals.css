@@ -854,13 +854,17 @@ h3 {
   gap: 10px;
   margin-bottom: 8px;
 }
-/* su computer la timeline è stretta (520 px): con "Scorri i giorni" la data non deve andare a capo, si accorciano le statistiche */
-@media (min-width: 861px) and (min-height: 501px) {
-  .timeline-date strong {
-    white-space: nowrap;
-  }
-  .timeline-date {
-    min-width: auto;
+/* la timeline è stretta (520 px su computer, meno su telefono): la data non va a capo, si accorciano le statistiche */
+.timeline-head .timeline-date strong {
+  white-space: nowrap;
+}
+.timeline-head .timeline-date {
+  min-width: auto;
+}
+/* schermi molto stretti: la pioggia del giorno si legge dalle barre, i pulsanti restano dentro il pannello */
+@media (max-width: 359px) {
+  .timeline-stats > div + div {
+    display: none;
   }
 }
 .play-btn {
@@ -1887,6 +1891,12 @@ h3 {
   }
   .timeline-legend {
     display: none;
+  }
+  .timeline-head {
+    gap: 6px;
+  }
+  .timeline-stats {
+    gap: 8px;
   }
   .cell-panel {
     left: var(--gap);

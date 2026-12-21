@@ -23,6 +23,8 @@ un pasto di funghi: **112** o Centro antiveleni, portando gli avanzi.
 - **Funghi tossici**: sindromi e sostanze spiegate (cosa fanno, tempi, effetto della cottura, cure).
 - **Carta dei boschi**: la Carta forestale del Piemonte 2025 (21 tipi di bosco) con sopra le zone favorevoli del
   giorno.
+- **Simulatore e report**: la mappa com'era in un giorno passato (dal 15/3/2022) e un report da stampare, con i dati
+  delle celle in CSV.
 - **Scheda della zona**: specie possibili nella cella, meteo, parcheggio pubblico o bordo strada più vicino e
   percorso a piedi.
 - Interfaccia in italiano, piemontese e inglese (traduzioni in corso).
@@ -46,7 +48,7 @@ indice(giorno) = habitat × stagione × meteo
   evapotraspirazione), temperatura media nella fascia della specie, gelo, caldo e raffiche di vento forti.
 
 Il meteo viene dal modello ItaliaMeteo-ARPAE ICON-2I (2 km) tramite Open-Meteo, su una griglia di 0,125° interpolata
-su ogni esagono e corretta per quota ed esposizione.
+su ogni esagono e corretta per quota ed esposizione. NASA POWER e MET Norway fanno da riserva.
 
 Per chi fa ricerca (le stesse pagine si leggono più comodamente su
 [scozzadroid-cpu.github.io/Fungoscopio](https://scozzadroid-cpu.github.io/Fungoscopio/)):
@@ -81,7 +83,7 @@ Tecnologie: Next.js 16 (App Router), React 19, TypeScript, MapLibre GL 5, h3-js.
 ## Fonti dei dati
 
 Boschi e suolo dalla Regione Piemonte e IPLA (Carta forestale 2025, Carta dei suoli 1:50.000), meteo da Open-Meteo con
-il modello ItaliaMeteo-ARPAE ICON-2I, avvistamenti da GBIF, foto da Wikimedia Commons. L'elenco completo, con le
+il modello ItaliaMeteo-ARPAE ICON-2I (di riserva NASA POWER e MET Norway), avvistamenti da GBIF, foto da Wikimedia Commons. L'elenco completo, con le
 licenze, è in [docs/FONTI.md](docs/FONTI.md).
 
 ## Avvertenze

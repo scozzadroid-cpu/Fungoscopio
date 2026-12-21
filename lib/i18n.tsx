@@ -134,6 +134,17 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   "Meteo generico: quello preciso non è arrivato, riprova più tardi.": {
     en: "Rough weather: the precise one did not arrive, try again later.",
   },
+  "Meteo di riserva: Open-Meteo non risponde. Giorni passati da NASA POWER, previsione da MET Norway, un punto ogni 35 km circa. Di oggi la pioggia conta solo le ore che restano e le temperature sono quelle di domani.": {
+    en: "Backup weather: Open-Meteo is not responding. Past days from NASA POWER, forecast from MET Norway, one point every 35 km or so. Today's rain counts only the remaining hours and today's temperatures are tomorrow's.",
+  },
+  "Manca ancora la pioggia di {n} giorni: nella mappa vale zero.": {
+    en: "Rain for {n} days is not available yet: the map counts it as zero.",
+  },
+  "Intanto riprovo col meteo preciso…": { en: "Still trying to get the precise weather…" },
+  "Meteo di riserva: NASA POWER, griglia più larga, ET0 e raffiche stimate.": {
+    en: "Backup weather: NASA POWER, wider grid, estimated ET0 and gusts.",
+  },
+  "Meteo di riserva: archivio delle previsioni di Open-Meteo.": { en: "Backup weather: Open-Meteo forecast archive." },
   "Scarico il meteo di dettaglio…": { en: "Downloading detailed weather…" },
   "Meteo di dettaglio non disponibile.": { en: "Detailed weather unavailable." },
   Riprova: { pi: "Pròva torna", en: "Retry" },

@@ -79,6 +79,13 @@ export async function loadMetNoForecast(grid: WeatherGrid, flat: number[], days:
         day.rainSeen = true;
       }
       const v = days.map((d) => acc.get(d)!);
+      // La serie parte dall'ora in corso: di oggi restano solo alcune ore, e minima, media e massima di quelle sole
+      // ingannano. Temperature e vento di oggi si prendono da domani; la pioggia resta quella delle ore che mancano.
+      const first = steps.length ? Date.parse(steps[0].time) : NaN;
+      if (v.length > 1 && v[1].temps.length && romeDay.format(new Date(first)) === days[0] && romeDay.format(new Date(first - 3600000)) === days[0]) {
+        v[0].temps = v[1].temps;
+        v[0].wind = Math.max(v[0].wind, v[1].wind);
+      }
       const tmean = v.map((x) => (x.temps.length ? x.temps.reduce((a, b) => a + b, 0) / x.temps.length : null));
       const tmin = v.map((x) => (x.temps.length ? Math.min(...x.temps) : null));
       const tmax = v.map((x) => (x.temps.length ? Math.max(...x.temps) : null));

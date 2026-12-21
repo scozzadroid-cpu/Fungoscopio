@@ -90,6 +90,10 @@ export interface WeatherPayload {
   gust?: number[][];
   /** Presente se il meteo è una copia vecchia o viene da una fonte di riserva: lo spiega all'utente. */
   degraded?: string;
+  /** Meteo di NASA POWER e MET Norway perché Open-Meteo non risponde (ha anche `quick`: griglia larga). */
+  backup?: boolean;
+  /** Giorni di cui NASA POWER non ha ancora la pioggia (nella serie valgono 0). */
+  missingDays?: number;
   /** Lettura generica (griglia larga), mostrata subito mentre arriva quella precisa: mai salvata come copia buona. */
   quick?: boolean;
   /** Simulatore: il giorno passato che fa da "oggi" (AAAA-MM-GG); il meteo è quello osservato allora. */

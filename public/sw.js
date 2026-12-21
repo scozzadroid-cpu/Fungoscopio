@@ -87,12 +87,26 @@ async function staleWhileRevalidate(request, cacheName, event) {
   return network;
 }
 
+// meteo: una lettura generica o di riserva non prende il posto di una copia buona ancora usabile
+async function worseWeather(cache, request, res) {
+  const hit = await cache.match(request);
+  if (!hit) return false;
+  try {
+    const [next, kept] = await Promise.all([res.clone().json(), hit.json()]);
+    const usable = !kept.degraded && Date.now() - Date.parse(kept.generatedAt) < 5 * 86400000;
+    return usable && Boolean(next.degraded || (next.quick && !kept.quick));
+  } catch {
+    return false;
+  }
+}
+
 async function networkFirst(request, cacheName) {
   const cache = await caches.open(cacheName);
   try {
     const res = await fetch(request);
     if (res.ok) {
-      cache.put(request, res.clone());
+      const isWeather = new URL(request.url).pathname.startsWith("/api/weather");
+      if (!isWeather || !(await worseWeather(cache, request, res))) cache.put(request, res.clone());
       return res;
     }
     // errore del server (per esempio meteo non disponibile): meglio l'ultima copia buona, se c'è

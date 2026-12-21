@@ -3,9 +3,8 @@
 Struttura del codice, pipeline dei dati e come estendere Fungoscopio. Il modello è descritto nel
 [metodo](METODO.md).
 
-Next.js 16 (App Router, Turbopack), React 19, TypeScript, MapLibre GL 5, h3-js. Questa versione di Next.js cambia
-diverse API rispetto alle precedenti: prima di scrivere codice Next conviene leggere la guida in
-`node_modules/next/dist/docs/`.
+Next.js 16 (App Router, Turbopack), React 19, TypeScript, MapLibre GL 5, h3-js. La guida di questa versione di Next.js
+è in `node_modules/next/dist/docs/`.
 
 ## Lingue
 
@@ -80,7 +79,8 @@ Open-Meteo (rianalisi ERA5 ed ERA5-Land, `archive-api`), sulla griglia larga del
 1–4 s per 20 nodi e 68 giorni e arriva fino a ieri. L'archivio delle previsioni, usato fino al 21/12/2026, impiegava
 fino a 70–100 s per richiesta anche col solo best_match, e i giorni non ancora in cache risultavano "non
 disponibili". Un giorno costa circa 270 delle 600 chiamate al minuto gratuite: una richiesta alla volta, e se
-il limite al minuto è finito si aspetta un minuto. Blocchi chiusi in cache un mese. Finché il giorno simulato non
+il limite al minuto è finito si passa alla riserva. Blocchi chiusi in cache un mese; la risposta di un giorno che non ha
+ancora tutti i 7 giorni successivi resta in cache un'ora. Finché il giorno simulato non
 arriva, la mappa e la linea del tempo restano su oggi.
 
 Fonti meteo di riserva, che si alternano da sole. Simulatore: archivio storico di Open-Meteo (ERA5), poi NASA POWER
@@ -88,7 +88,10 @@ Fonti meteo di riserva, che si alternano da sole. Simulatore: archivio storico d
 delle previsioni di Open-Meteo. Sul limite al minuto di Open-Meteo non si aspetta: si passa subito a POWER, che è un
 altro servizio. Mappa di oggi: se Open-Meteo non risponde e il server non ha un meteo recente in memoria, i giorni
 passati vengono da NASA POWER e oggi e la previsione da MET Norway Locationforecast (`lib/metno.ts`, un punto per
-richiesta, User-Agent dell'app come chiedono le condizioni d'uso), sulla griglia larga. POWER non dà le raffiche né
+richiesta, User-Agent dell'app come chiedono le condizioni d'uso), sulla griglia larga. La riserva parte anche dalla
+lettura generica, e non si aspettano i tentativi su Open-Meteo oltre 12 s (generica) o 150 s (precisa). La serie di
+MET parte dall'ora in corso: di oggi la pioggia conta solo le ore che restano, temperature e vento sono quelli di
+domani. Il service worker non sostituisce una copia buona del meteo con una generica o di riserva. POWER non dà le raffiche né
 l'ET0 di Penman-Monteith: le raffiche si stimano dal vento massimo a 10 m (fattore 2,5, tarato su ERA5 per ottobre–
 dicembre 2025), l'ET0 con Hargreaves. Confronto con ERA5 sui 54 nodi per 68 giorni intorno al 15/10/2025: pioggia
 media regionale giorno per giorno r = 0,92 (nodo per nodo 0,66), temperatura media r = 0,85, ET0 0,83. POWER di
@@ -129,7 +132,7 @@ mappa e si tolgono con "Torna al meteo di base"; la previsione di prima resta vi
    libera, autore e pagina del file), file in `public/img/sosia/`, poi `node scripts/make-thumbs.mjs`.
 5. Se è tossica e c'è già una scheda in `lib/toxic.ts`, tenerle coerenti. Sindromi nuove in `lib/edibility.ts`.
 6. Controllare l'AUC e la mappa (estensione per quota) prima di pubblicare.
-7. Aggiornare la tabella delle specie della documentazione: `npm run docs:data` (riscrive `docs/_data/specie.json` e
+7. Aggiornare la tabella delle specie della documentazione (serve Node.js 22.18 o più recente): `npm run docs:data` (riscrive `docs/_data/specie.json` e
    `docs/dati/specie.csv`).
 
 Una coppia nuova dei falsi amici vuole foto e carta d'identità per tutti e due i funghi, almeno una prova `decisiva` e
