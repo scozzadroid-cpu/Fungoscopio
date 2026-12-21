@@ -317,8 +317,10 @@ h3 {
   }
 }
 @media (max-width: 860px) and (orientation: portrait), (max-width: 860px) and (min-height: 501px) {
-  /* su telefono la ricerca è una barra in cima larga quasi tutto lo schermo: il suggerimento le sta sotto */
+  /* su telefono il suggerimento sta sopra la linea del tempo: in alto coprirebbe "Dove andare" */
   .tip-toast {
+    top: auto;
+    bottom: calc(232px + env(safe-area-inset-bottom));
     left: var(--gap);
     right: 50px;
     width: auto;
@@ -482,6 +484,121 @@ h3 {
   scrollbar-color: var(--axis) transparent;
 }
 
+
+/* "Dove andare": le zone migliori del giorno, numerate come sulla mappa */
+.best {
+  margin: 12px 0 4px;
+}
+.best-title {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.best-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+.best-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.best-list li + li {
+  border-top: 1px solid var(--border);
+}
+.best-list button {
+  width: 100%;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 4px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  text-align: left;
+}
+.best-list button:hover {
+  background: var(--surface-3);
+}
+.best-rank {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 600;
+}
+.best-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.25;
+}
+.best-name small {
+  display: block;
+  font-size: 12px;
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sidebar.is-mobile .best-name small {
+  display: none;
+}
+.best-class {
+  flex: none;
+  font-size: 13px;
+  color: var(--accent-soft);
+}
+.best-class.is-ottima {
+  color: var(--accent);
+  font-weight: 600;
+}
+.best-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.best-actions button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 13px;
+}
+.best-actions button:hover {
+  background: var(--surface-3);
+}
+/* telefono: una riga sola da scorrere di lato, la mappa resta libera */
+.sidebar.is-mobile .best {
+  margin: 0 0 8px;
+}
+.sidebar.is-mobile .best-list {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sidebar.is-mobile .best-list li + li {
+  border-top: 0;
+}
+.sidebar.is-mobile .best-list button {
+  min-height: 44px;
+  padding: 4px 12px 4px 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  white-space: nowrap;
+}
+.sidebar.is-mobile .best-actions button {
+  min-height: 44px;
+}
 
 .layer-desc {
   color: var(--text-2);

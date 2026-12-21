@@ -80,9 +80,11 @@ Sigle usate:
   - cembreta: cembreta xero-acidofila e larici-cembreto a cembro.
 
   La boscaglia rupestre a betulla passa al betuleto. Le classi nuove prendono il valore della classe da cui vengono,
-  salvo dieci valori dove l'albero non ospita la specie (porcinello con nocciolo, tremolo e tiglio; laricino con
+  salvo otto valori dove l'albero non ospita la specie (porcinello con tiglio; laricino con
   cembro; porcino nero, ovolo buono, porcino estivo, griffone e lingua di bue con carpino; porcino estivo con tiglio).
-  Cambia la classe principale di circa 360 celle su 25.451.
+  Cambia la classe principale di circa 360 celle su 25.451. Correzione del 22/12/2026: noccioleti e pioppeti di
+  tremolo tornano a 0,7 per il porcinello, che qui riunisce più specie di *Leccinum*, alcune legate proprio a quegli
+  alberi. Cambiano classe di habitat 253 celle; l'AUC passa da 0,688 a 0,684 su 24 celle, troppo poche per decidere.
 
   Sugli avvistamenti GBIF (36 specie con almeno 10 celle) l'AUC media dell'habitat scende da 0,720 a 0,719. Il modello
   guardava solo le prime due classi di ogni cella, e dividere una categoria cambia quali due restano. Così ogni cella

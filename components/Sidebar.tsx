@@ -16,6 +16,7 @@ import type { Basemap } from "./MapView";
 import SpeciesPicker from "./SpeciesPicker";
 import { useIsMobile } from "./useIsMobile";
 import FiltersPanel from "./FiltersPanel";
+import BestZones, { type BestZonesProps } from "./BestZones";
 
 export interface SidebarUi {
   collapsed: boolean;
@@ -44,6 +45,8 @@ interface Props {
   /** Commestibili di stagione oggi, e la data di oggi (AAAA-MM-GG). */
   seasonal: string[];
   today: string;
+  /** Le zone migliori del giorno; null senza meteo. */
+  best: BestZonesProps | null;
   layerId: LayerId;
   onLayer: (id: LayerId) => void;
   weatherState: "loading" | "ok" | "error";
@@ -207,6 +210,7 @@ export default function Sidebar(p: Props) {
 
       <div className="sidebar-body">
         {!mobile && speciesPicker}
+        {p.best && <BestZones {...p.best} />}
 
         <Select
           label={mobile ? undefined : t("Mappa")}
@@ -340,7 +344,8 @@ function SimPanel({ day, state, today, onDay, canReport, onReport }: SimProps) {
   return (
     <div className="sim">
       <p className="fineprint">
-        {t("Scegli un giorno passato: la mappa mostra la previsione come sarebbe stata quel giorno, con il meteo osservato allora.")}
+        {t("Scegli un giorno passato: la mappa mostra la previsione ricalcolata con il meteo di allora.")}{" "}
+        {t("Il meteo dei giorni passati è più grezzo di quello di oggi (un punto ogni 35 km circa): guarda le zone, non la singola cella.")}
       </p>
       <label className="sim-day">
         <span>{t("Giorno")}</span>
@@ -404,7 +409,7 @@ function WeatherStatus({
   if (state === "ok" && backup)
     return (
       <div className="status is-warn">
-        {t("Meteo di riserva: Open-Meteo non risponde. Giorni passati da NASA POWER, previsione da MET Norway, un punto ogni 35 km circa. Di oggi la pioggia conta solo le ore che restano e le temperature sono quelle di domani.")}
+        {t("Meteo di riserva: Open-Meteo non risponde. Giorni passati da NASA POWER, previsione da MET Norway, un punto ogni 35 km circa. Tende a mostrare meno zone favorevoli. Di oggi la pioggia conta solo le ore che restano e le temperature sono quelle di domani.")}
         {missing}
         {refine === "busy" && ` ${t("Intanto riprovo col meteo preciso…")}`}
       </div>
@@ -426,7 +431,7 @@ function WeatherStatus({
   if (state === "ok" && note)
     return (
       <div className="status is-warn">
-        {missing ? t("Meteo di riserva: NASA POWER, griglia più larga, ET0 e raffiche stimate.") : t(note)}
+        {missing ? t("Meteo di riserva: NASA POWER, più grezzo; tende a mostrare meno zone favorevoli.") : t(note)}
         {missing}
       </div>
     );

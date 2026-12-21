@@ -498,7 +498,7 @@ export async function loadPastWeather(region: string, grid: WeatherGrid, nodes: 
         return series;
       },
       source: "NASA POWER (rianalisi MERRA-2, pioggia GPM IMERG), griglia di circa 50 km; ET0 di Hargreaves, raffiche stimate",
-      degraded: "Meteo di riserva: NASA POWER, griglia più larga, ET0 e raffiche stimate.",
+      degraded: "Meteo di riserva: NASA POWER, più grezzo; tende a mostrare meno zone favorevoli.",
     },
     {
       load: () => openMeteo("archive", FALLBACK_MODELS),

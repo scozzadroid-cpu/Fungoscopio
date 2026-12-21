@@ -98,6 +98,8 @@ interface Props {
   sightings: SightingPoint[];
   showSightings: boolean;
   zones: Zone[];
+  /** Zone migliori del giorno, dalla prima: accese e numerate, le altre restano tenui. */
+  bestZones: number[];
   showZones: boolean;
   onZone: (id: number) => void;
   terrain3d: boolean;
@@ -183,7 +185,7 @@ function maskGeometry(boundary: GeoJSON.Geometry): GeoJSON.Feature {
 export default function MapView(props: Props) {
   const {
     region, cells, boundary, layer, values, span, dayIdx, isolate,
-    sightings, showSightings, zones, showZones, onZone, terrain3d, columns, basemap, opacity, selected, onSelect, onHover,
+    sightings, showSightings, zones, showZones, bestZones, onZone, terrain3d, columns, basemap, opacity, selected, onSelect, onHover,
     place, onPlaceClick, view, onViewport, detailBoxes,
   } = props;
   const containerRef = useRef<HTMLDivElement>(null);
@@ -376,7 +378,7 @@ export default function MapView(props: Props) {
           "circle-color": "rgba(0,0,0,0)",
           "circle-stroke-color": "#06040d",
           "circle-stroke-width": ["case", ["get", "r"], 4.2, ["match", ["get", "a"], "alta", 5, "media", 4.2, 3.7]],
-          "circle-stroke-opacity": ["case", ["get", "r"], 0.85, ["match", ["get", "a"], "bassa", 0.5, 0.85]],
+          "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 8.5, 0.25, 10.5, ["case", ["get", "r"], 0.85, ["match", ["get", "a"], "bassa", 0.5, 0.85]]],
         },
       });
       map.addLayer({
@@ -389,7 +391,12 @@ export default function MapView(props: Props) {
           "circle-stroke-color": ["case", ["get", "r"], "#ff3355", "#f9f002"],
           // affidabilità delle fonti: anello più spesso e acceso se alta, tenue se bassa; le aree vietate restano sempre ben visibili
           "circle-stroke-width": ["case", ["get", "r"], 1.6, ["match", ["get", "a"], "alta", 2.4, "media", 1.6, 1.1]],
-          "circle-stroke-opacity": ["case", ["get", "r"], 0.9, ["match", ["get", "a"], "alta", 1, "media", 0.85, 0.5]],
+          // da lontano restano tenui, per non coprire la previsione; avvicinandosi si accendono
+          "circle-stroke-opacity": [
+            "interpolate", ["linear"], ["zoom"],
+            8.5, ["case", ["get", "r"], 0.45, ["match", ["get", "a"], "alta", 0.45, "media", 0.35, 0.22]],
+            10.5, ["case", ["get", "r"], 0.9, ["match", ["get", "a"], "alta", 1, "media", 0.85, 0.5]],
+          ],
         },
       });
       map.addLayer({
@@ -399,7 +406,7 @@ export default function MapView(props: Props) {
         paint: {
           "circle-radius": 2,
           "circle-color": ["case", ["get", "r"], "#ff3355", "#f9f002"],
-          "circle-opacity": ["case", ["get", "r"], 1, ["match", ["get", "a"], "bassa", 0.5, 1]],
+          "circle-opacity": ["interpolate", ["linear"], ["zoom"], 8.5, 0.35, 10.5, ["case", ["get", "r"], 1, ["match", ["get", "a"], "bassa", 0.5, 1]]],
         },
       });
       map.addLayer({
@@ -417,6 +424,22 @@ export default function MapView(props: Props) {
           "text-optional": true,
         },
         paint: { "text-color": "#f9f37a", "text-halo-color": "#06040d", "text-halo-width": 1.4 },
+      });
+      // le zone migliori del giorno, con lo stesso numero dell'elenco "Dove andare"
+      map.addLayer({
+        id: "zones-best",
+        type: "circle",
+        source: "zones",
+        filter: [">", ["get", "k"], 0],
+        paint: { "circle-radius": 11, "circle-color": "#06040d", "circle-stroke-color": "#19f0c3", "circle-stroke-width": 2.4 },
+      });
+      map.addLayer({
+        id: "zones-best-num",
+        type: "symbol",
+        source: "zones",
+        filter: [">", ["get", "k"], 0],
+        layout: { "text-field": ["to-string", ["get", "k"]], "text-font": font, "text-size": 13, "text-allow-overlap": true, "text-ignore-placement": true },
+        paint: { "text-color": "#ffffff" },
       });
 
       map.addSource("selected", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
@@ -602,12 +625,12 @@ export default function MapView(props: Props) {
       type: "FeatureCollection",
       features: zones.map((z) => ({
         type: "Feature",
-        properties: { id: z.id, r: z.restricted, a: z.reliability, label: z.name.split(" (")[0].split(" / ")[0] },
+        properties: { id: z.id, k: bestZones.indexOf(z.id) + 1, r: z.restricted, a: z.reliability, label: z.name.split(" (")[0].split(" / ")[0] },
         geometry: { type: "Point", coordinates: [z.lon, z.lat] },
       })),
     });
-    for (const id of ["zones-halo", "zones-ring", "zones-dot", "zones-label"]) map.setLayoutProperty(id, "visibility", showZones ? "visible" : "none");
-  }, [ready, zones, showZones]);
+    for (const id of ["zones-halo", "zones-ring", "zones-dot", "zones-label", "zones-best", "zones-best-num"]) map.setLayoutProperty(id, "visibility", showZones ? "visible" : "none");
+  }, [ready, zones, showZones, bestZones]);
 
   // --- selezione --------------------------------------------------------------
   useEffect(() => {

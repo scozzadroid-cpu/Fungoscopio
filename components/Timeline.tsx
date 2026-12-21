@@ -144,7 +144,7 @@ export default function Timeline(p: Props) {
                 <span className="tday-rain" style={{ height: `${Math.min(1, p.rain[d] / rainMax) * 100}%` }} />
               </span>
               <span className="tday-label">
-                {offset === 0 && <span className="tday-today">{p.simulated ? t("simulato") : t("oggi")}</span>}
+                {offset === 0 && !p.simulated && <span className="tday-today">{t("oggi")}</span>}
                 <span className="tday-num">{new Date(p.dates[d] + "T12:00:00Z").getUTCDate()}</span>
               </span>
             </button>

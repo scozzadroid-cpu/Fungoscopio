@@ -161,7 +161,7 @@ export function reportHtml(r: ReportInput): string {
 <h1>${esc(title)}</h1>
 <p class="tenue">${
     r.simulated
-      ? "La mappa come sarebbe stata quel giorno, calcolata con il meteo osservato nei 60 giorni prima e nei giorni dopo."
+      ? "Previsione ricalcolata per quel giorno con il meteo dei 60 giorni prima e dei giorni dopo, più grezzo di quello della mappa di oggi."
       : "La previsione della mappa con il meteo di oggi e dei prossimi giorni."
   } Report creato il ${esc(new Date().toLocaleString("it-IT", { dateStyle: "long", timeStyle: "short" }))}.</p>
 

@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { DEFAULT_REGION, REGIONS, TIMELINE_FROM, TIMELINE_TO } from "@/lib/regions";
 import { SPECIES, speciesById, type SpeciesGroupId } from "@/lib/species";
-import { AUTO_PICK_IDS, localIsoDate, seasonalSelection, selectionName } from "@/lib/selection";
+import { AUTO_PICK_IDS, inSeason, localIsoDate, seasonalSelection, selectionName } from "@/lib/selection";
+import { bestZones, zoneCells, type BestZone } from "@/lib/bestZones";
 import { layerById, type LayerId } from "@/lib/layers";
 import { forestGroupIndex } from "@/lib/forest";
 import {
@@ -24,7 +25,7 @@ import Sidebar from "./Sidebar";
 import Logo from "./Logo";
 import { useI18n } from "@/lib/i18n";
 import { usePersistentState } from "./usePersistentState";
-import { MOBILE_QUERY, useIsCompact, useIsMobile } from "./useIsMobile";
+import { MOBILE_QUERY, useIsMobile } from "./useIsMobile";
 import { longDate } from "./Timeline";
 import Timeline from "./Timeline";
 import CellPanel from "./CellPanel";
@@ -62,6 +63,8 @@ const MapView = dynamic(() => import("./MapView"), { ssr: false });
 /** Superficie media di una cella H3 di risoluzione 8, in km². */
 export const CELL_AREA_KM2 = 0.737;
 export const FAVORABLE = 0.55;
+/** Zone elencate in "Dove andare". */
+const BEST_ZONES = 5;
 
 type Load<T> = { status: "loading" } | { status: "ok"; data: T } | { status: "error"; error: string };
 
@@ -127,13 +130,12 @@ export default function App() {
   const [view, setView] = useState<MapTarget | null>(null);
   const [tour, setTour] = useState<"ask" | "steps" | null>(null);
   const isMobile = useIsMobile();
-  const isCompact = useIsCompact();
   const [ui, setUi] = usePersistentState(
     "fungoscopio-ui",
     {
       sidebarHidden: false,
       collapsed: false,
-      overlaysOpen: true,
+      overlaysOpen: false,
       viewOpen: false,
       filtersOpen: false,
       simOpen: false,
@@ -141,11 +143,11 @@ export default function App() {
       focus: false,
       basemap: "dark" as Basemap,
       opacity: 0.9,
-      // null finché non la si apre o chiude: visibile su computer, nascosta su telefono
+      // null finché non la si apre: all'inizio la mappa resta libera
       legend: null as boolean | null,
     },
     // al primo avvio su telefono la mappa deve restare libera: pannello ridotto (giorni e meteo restano visibili)
-    () => (window.matchMedia(MOBILE_QUERY).matches ? { collapsed: true, overlaysOpen: false } : {}),
+    () => (window.matchMedia(MOBILE_QUERY).matches ? { collapsed: true } : {}),
   );
 
   // H nasconde/mostra tutti i pannelli
@@ -199,6 +201,12 @@ export default function App() {
     let precise = false;
     let shown = false;
     setRefine(null);
+    // al posto delle fonti di riserva, una copia precisa salvata da meno di due giorni è migliore
+    const orSaved = (w: WeatherPayload) => {
+      const kept = w.backup ? savedWeather(region.id) : null;
+      const recent = kept && Date.now() - Date.parse(kept.generatedAt) < 2 * 86400000;
+      return (recent && rebaseToday(kept, "Open-Meteo non risponde")) || w;
+    };
     const loadQuick = () =>
       getJson<WeatherPayload>(`/api/weather?region=${region.id}&quick=1`)
         .then((data) => {
@@ -206,7 +214,7 @@ export default function App() {
           if (!alive || precise || !w) return;
           shown = true;
           setRefine("busy");
-          setWeatherLoad({ status: "ok", data: w });
+          setWeatherLoad({ status: "ok", data: orSaved(w) });
         })
         .catch(() => {});
     const quickTimer = setTimeout(loadQuick, QUICK_AFTER_MS);
@@ -217,6 +225,15 @@ export default function App() {
           // una copia arrivata dalla cache (CDN o service worker) può essere di ieri: "oggi" va riallineato
           const w = rebaseToday(data);
           if (!w) throw new Error("Meteo scaduto");
+          // la riserva si mostra, ma il meteo preciso si richiede ancora
+          if (w.backup) {
+            if (!shown) {
+              shown = true;
+              setRefine("busy");
+              setWeatherLoad({ status: "ok", data: orSaved(w) });
+            }
+            throw new Error("Meteo di riserva");
+          }
           precise = true;
           clearTimeout(quickTimer);
           saveWeather(region.id, w);
@@ -394,8 +411,7 @@ export default function App() {
     setIsolate(null);
   };
   const effectiveLayer = layer.needsWeather && !cw ? layerById("habitat") : layer;
-  // la legenda dei simboli parte aperta solo dove c'è spazio (non su telefono, nemmeno in orizzontale)
-  const legendOpen = ui.legend ?? (!isMobile && !isCompact);
+  const legendOpen = ui.legend ?? false;
 
   const values = useMemo<Float32Array | null>(() => {
     if (!cells) return null;
@@ -486,6 +502,24 @@ export default function App() {
     }
     return { rain, area };
   }, [cells, cw, forecast, span, mask]);
+
+  // "dove andare": le zone note migliori del giorno scelto, senza quelle con raccolta vietata; se non ce ne sono,
+  // il giorno migliore dei prossimi
+  const around = useMemo(() => (cells && zonesFile ? zoneCells(cells, zonesFile.zones) : null), [cells, zonesFile]);
+  const best = useMemo<BestZone[] | null>(
+    () => (around && forecast ? bestZones(around, (i) => forecast[i * span + dayIdx], FAVORABLE, BEST_ZONES) : null),
+    [around, forecast, span, dayIdx],
+  );
+  const betterDay = useMemo(() => {
+    if (!around || !forecast || !cw || !best || best.length) return null;
+    let top: { k: number; v: number } | null = null;
+    for (let k = Math.max(0, cw.todayIndex - from); k < span; k++) {
+      const v = bestZones(around, (i) => forecast[i * span + k], FAVORABLE, 1)[0]?.value;
+      if (v !== undefined && (!top || v > top.v)) top = { k, v };
+    }
+    return top && { offset: from + top.k - cw.todayIndex, date: cw.dates[from + top.k] };
+  }, [around, forecast, cw, best, from, span]);
+  const bestIds = useMemo(() => (best ?? []).map((b) => b.zone.id), [best]);
 
   // dati del report: quello che mostra la mappa nel giorno scelto
   const report = useMemo<ReportInput | null>(() => {
@@ -597,6 +631,7 @@ export default function App() {
           showSightings={showSightings}
           zones={zonesFile?.zones ?? []}
           showZones={showZones}
+          bestZones={bestIds}
           onZone={(id) => setSheet({ kind: "zone", id })}
           terrain3d={terrain3d}
           columns={columns}
@@ -701,6 +736,27 @@ export default function App() {
         onSelected={setPicked}
         seasonal={seasonal}
         today={today ?? ""}
+        best={
+          weatherLoad.status === "error" && !cw
+            ? null
+            : {
+                zones: best,
+                date: cw?.dates[dayIndexAbs] ?? "",
+                isToday: !weather?.past && offset === 0,
+                better: betterDay,
+                species,
+                alternatives: today ? AUTO_PICK_IDS.filter((id) => !picked.includes(id) && inSeason(speciesById(id), today)).slice(0, 2) : [],
+                onZone: (b) => {
+                  onSelect(b.cell);
+                  setView({ lon: cells!.lon[b.cell], lat: cells!.lat[b.cell], cover: "panel" });
+                },
+                onDay: (d) => {
+                  setPlaying(false);
+                  setDayOffset(d);
+                },
+                onSpecies: (id) => setPicked([id]),
+              }
+        }
         layerId={effectiveLayer.id}
         onLayer={(id) => {
           setLayerId(id);

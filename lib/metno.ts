@@ -9,7 +9,10 @@ const BASE = "https://api.met.no/weatherapi/locationforecast/2.0/compact";
 const USER_AGENT = "Fungoscopio/1.0 github.com/scozzadroid-cpu/Fungoscopio";
 const TIMEOUT_MS = 10000;
 const PARALLEL = 6;
-/** Come per NASA POWER: dal vento a 10 m alla raffica massima con un fattore fisso. */
+/**
+ * Dal vento a 10 m alla raffica massima con lo stesso fattore di NASA POWER. Non è tarato su MET, che dà il vento a
+ * passi di 1 e poi 6 ore: le raffiche forti risultano quasi sempre sottostimate.
+ */
 const GUST_FACTOR = 2.5;
 
 interface MetStep {

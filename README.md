@@ -13,7 +13,7 @@ un pasto di funghi: **112** o Centro antiveleni, portando gli avanzi.
 ## Cosa fa
 
 - **Mappa dell'indice di fruttificazione** su esagoni di circa 0,7 km² (griglia H3, risoluzione 8; 25.451 celle),
-  dai 60 giorni passati ai 7 prossimi, con linea del tempo, filtri e meteo di dettaglio della zona.
+  con linea del tempo dai 14 giorni passati ai 7 prossimi, filtri e meteo di dettaglio della zona.
 - **71 specie**: 30 commestibili, 7 da mangiare solo ben cotte, 2 non commestibili e 32 da riconoscere e lasciare
   nel bosco (7 mortali, 19 tossiche, 6 allucinogene). Icone: teschio per le mortali, cappello da mago per le specie
   con sostanze psicoattive, triangolo per le altre tossiche.

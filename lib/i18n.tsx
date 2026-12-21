@@ -20,8 +20,11 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   // simulatore dei giorni passati e report
   "Simulatore e report": { en: "Simulator and reports" },
   "giorno passato": { en: "past day" },
-  "Scegli un giorno passato: la mappa mostra la previsione come sarebbe stata quel giorno, con il meteo osservato allora.": {
-    en: "Pick a past day: the map shows the forecast as it would have been that day, with the weather observed at the time.",
+  "Il meteo dei giorni passati è più grezzo di quello di oggi (un punto ogni 35 km circa): guarda le zone, non la singola cella.": {
+    en: "Weather for past days is coarser than today's (one point every 35 km or so): look at areas, not at a single cell.",
+  },
+  "Scegli un giorno passato: la mappa mostra la previsione ricalcolata con il meteo di allora.": {
+    en: "Pick a past day: the map shows the forecast recomputed with the weather of that time.",
   },
   "Scarico il meteo del {d}…": { en: "Downloading the weather for {d}…" },
   "Meteo di quel giorno non disponibile: riprova tra un minuto.": { en: "Weather for that day is not available: try again in a minute." },
@@ -125,6 +128,13 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   // stato del meteo e meteo di dettaglio
   "Scarico pioggia e temperature…": { en: "Downloading rain and temperatures…" },
   "Calcolo la previsione…": { en: "Computing the forecast…" },
+  "Dove andare oggi": { en: "Where to go today" },
+  "Dove andare: {d}": { en: "Where to go: {d}" },
+  "Condizioni scarse in tutte le zone note.": { en: "Poor conditions in all the known areas." },
+  "Condizioni scarse ovunque, anche nei prossimi giorni.": { en: "Poor conditions everywhere, in the coming days too." },
+  "Periodo migliore: {m}.": { en: "Best period: {m}." },
+  "Meglio {d}": { en: "Better on {d}" },
+  "Prova: {s}": { en: "Try: {s}" },
   "Meteo non disponibile: mostro solo l'habitat.": { en: "Weather unavailable: showing habitat only." },
   "Meteo Open-Meteo": { en: "Open-Meteo weather" },
   "Meteo generico, sto affinando…": { en: "Rough weather, refining…" },
@@ -134,15 +144,15 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   "Meteo generico: quello preciso non è arrivato, riprova più tardi.": {
     en: "Rough weather: the precise one did not arrive, try again later.",
   },
-  "Meteo di riserva: Open-Meteo non risponde. Giorni passati da NASA POWER, previsione da MET Norway, un punto ogni 35 km circa. Di oggi la pioggia conta solo le ore che restano e le temperature sono quelle di domani.": {
-    en: "Backup weather: Open-Meteo is not responding. Past days from NASA POWER, forecast from MET Norway, one point every 35 km or so. Today's rain counts only the remaining hours and today's temperatures are tomorrow's.",
+  "Meteo di riserva: Open-Meteo non risponde. Giorni passati da NASA POWER, previsione da MET Norway, un punto ogni 35 km circa. Tende a mostrare meno zone favorevoli. Di oggi la pioggia conta solo le ore che restano e le temperature sono quelle di domani.": {
+    en: "Backup weather: Open-Meteo is not responding. Past days from NASA POWER, forecast from MET Norway, one point every 35 km or so. It tends to show fewer favourable areas. Today's rain counts only the remaining hours and today's temperatures are tomorrow's.",
   },
   "Manca ancora la pioggia di {n} giorni: nella mappa vale zero.": {
     en: "Rain for {n} days is not available yet: the map counts it as zero.",
   },
   "Intanto riprovo col meteo preciso…": { en: "Still trying to get the precise weather…" },
-  "Meteo di riserva: NASA POWER, griglia più larga, ET0 e raffiche stimate.": {
-    en: "Backup weather: NASA POWER, wider grid, estimated ET0 and gusts.",
+  "Meteo di riserva: NASA POWER, più grezzo; tende a mostrare meno zone favorevoli.": {
+    en: "Backup weather: NASA POWER, coarser; it tends to show fewer favourable areas.",
   },
   "Meteo di riserva: archivio delle previsioni di Open-Meteo.": { en: "Backup weather: Open-Meteo forecast archive." },
   "Scarico il meteo di dettaglio…": { en: "Downloading detailed weather…" },
@@ -336,7 +346,6 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   "Da capo": { en: "Start over" },
   "Scorri i giorni": { en: "Go through the days" },
   oggi: { en: "today" },
-  simulato: { en: "simulated" },
   "tra {n} gg · previsione": { en: "in {n} d · forecast" },
   "{n} gg fa": { en: "{n} d ago" },
   "km² favorevoli": { en: "km² favourable" },

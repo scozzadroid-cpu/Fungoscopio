@@ -100,6 +100,10 @@ cache poco, così appena la fonte principale torna si riprende quella. Il report
 una pagina HTML da stampare o salvare in PDF (superficie favorevole per classe e per giorno, pioggia, zone note) e un
 CSV con l'indice di ogni cella per ogni giorno della linea del tempo.
 
+"Dove andare" (`lib/bestZones.ts`, `components/BestZones.tsx`): le 5 zone note con l'indice più alto nel giorno scelto,
+prendendo la cella migliore entro 2 anelli (circa 2 km) dal punto della zona e solo da 0,55 in su; escluse le zone con
+raccolta limitata o vietata. Sulla mappa hanno lo stesso numero dell'elenco.
+
 Meteo (`/api/weather`): storico di 60 giorni dalla Historical Forecast API, previsione di 8 giorni dalla Forecast API
 (cache 6 ore); `models=italia_meteo_arpae_icon_2i,best_match` fusi valore per valore. Lo storico va a gruppi di 20
 nodi (4 richieste alla volta) e a blocchi di 14 giorni fissi sul calendario: i blocchi chiusi restano in cache una
