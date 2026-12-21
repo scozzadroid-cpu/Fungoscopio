@@ -53,7 +53,7 @@ const QUICK_RETRY_DELAYS_MS = [1000];
  * Simulatore: un giorno non in cache vale circa 270 delle 600 chiamate al minuto gratuite (54 nodi per 5 blocchi di
  * 14 giorni). Se il limite al minuto è finito, Open-Meteo dice di riprovare fra un minuto: si aspetta proprio quello.
  */
-const PAST_RETRY_DELAYS_MS = [3000];
+const PAST_RETRY_DELAYS_MS = [4000, 10000];
 const PAST_RATE_LIMIT_WAIT_MS = 61000;
 /** Una richiesta bloccata non deve tenere ferma la mappa: oltre questo tempo si passa al tentativo successivo. */
 const TIMEOUT_MS = 15000;
@@ -162,7 +162,9 @@ async function fetchRetrying(
     if (res && (last || (res.status !== 429 && res.status < 500))) {
       throw new Error(`Open-Meteo ${res.status}: ${(await res.text()).slice(0, 200)}`);
     }
-    const wait = res?.status === 429 ? Math.max(delays[attempt], rateLimitWaitMs) : delays[attempt];
+    // "Too many concurrent requests" passa in pochi secondi; il limite al minuto no
+    const concurrent = res?.status === 429 && (await res.text()).includes("concurrent");
+    const wait = res?.status === 429 && !concurrent ? Math.max(delays[attempt], rateLimitWaitMs) : delays[attempt];
     await new Promise((r) => setTimeout(r, wait));
   }
 }
@@ -377,9 +379,10 @@ export const PAST_FIRST_DAY = "2022-03-15";
 const PAST_REVALIDATE_SECONDS = 2592000;
 /**
  * Più di 4 richieste insieme e Open-Meteo risponde 429 "Too many concurrent requests" (provato il 19/12/2026); il
- * 21/12/2026 il 429 arrivava già con 4, perché la stessa uscita di rete serve anche il meteo di oggi: 2.
+ * 21/12/2026 su Vercel il 429 arrivava già con 2, perché l'uscita di rete è condivisa (anche col meteo di oggi): una
+ * richiesta alla volta, ognuna risponde in 1–2 s.
  */
-const PAST_PARALLEL = 2;
+const PAST_PARALLEL = 1;
 
 /**
  * Meteo di un giorno passato per il simulatore: i 60 giorni prima e fino a 7 dopo (non oltre ieri), tutti
