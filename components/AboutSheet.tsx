@@ -5,6 +5,8 @@ import { useEscape } from "./SpeciesSheet";
 const RUNTIME_SOURCES = [
   { label: "Open-Meteo: pioggia, temperature, evapotraspirazione, raffiche di vento (storico e previsione)", url: "https://open-meteo.com/" },
   { label: "ItaliaMeteo-ARPAE ICON-2I (2 km), via Open-Meteo: modello meteo principale", url: "https://open-meteo.com/en/docs/italia-meteo-arpae-api" },
+  { label: "NASA POWER (MERRA-2, GPM IMERG): meteo passato di riserva", url: "https://power.larc.nasa.gov/" },
+  { label: "MET Norway Locationforecast (CC BY 4.0): previsione di riserva", url: "https://api.met.no/" },
   { label: "GBIF: osservazioni delle specie", url: "https://www.gbif.org/" },
   { label: "CARTO Dark Matter + OpenStreetMap: mappa di base", url: "https://carto.com/attributions" },
   { label: "Terrain Tiles (AWS Open Data): rilievo", url: "https://registry.opendata.aws/terrain-tiles/" },

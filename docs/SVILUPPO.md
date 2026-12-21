@@ -81,7 +81,19 @@ Open-Meteo (rianalisi ERA5 ed ERA5-Land, `archive-api`), sulla griglia larga del
 fino a 70–100 s per richiesta anche col solo best_match, e i giorni non ancora in cache risultavano "non
 disponibili". Un giorno costa circa 270 delle 600 chiamate al minuto gratuite: una richiesta alla volta, e se
 il limite al minuto è finito si aspetta un minuto. Blocchi chiusi in cache un mese. Finché il giorno simulato non
-arriva, la mappa e la linea del tempo restano su oggi. Il report (`lib/report.ts`) si genera nel browser:
+arriva, la mappa e la linea del tempo restano su oggi.
+
+Fonti meteo di riserva, che si alternano da sole. Simulatore: archivio storico di Open-Meteo (ERA5), poi NASA POWER
+(rianalisi MERRA-2 e pioggia GPM IMERG, griglia di 0,5° × 0,625°, senza chiave; `lib/nasapower.ts`), poi l'archivio
+delle previsioni di Open-Meteo. Sul limite al minuto di Open-Meteo non si aspetta: si passa subito a POWER, che è un
+altro servizio. Mappa di oggi: se Open-Meteo non risponde e il server non ha un meteo recente in memoria, i giorni
+passati vengono da NASA POWER e oggi e la previsione da MET Norway Locationforecast (`lib/metno.ts`, un punto per
+richiesta, User-Agent dell'app come chiedono le condizioni d'uso), sulla griglia larga. POWER non dà le raffiche né
+l'ET0 di Penman-Monteith: le raffiche si stimano dal vento massimo a 10 m (fattore 2,5, tarato su ERA5 per ottobre–
+dicembre 2025), l'ET0 con Hargreaves. Confronto con ERA5 sui 54 nodi per 68 giorni intorno al 15/10/2025: pioggia
+media regionale giorno per giorno r = 0,92 (nodo per nodo 0,66), temperatura media r = 0,85, ET0 0,83. POWER di
+solito non ha ancora gli ultimi 2–4 giorni, e l'avviso del meteo di riserva lo dice. Un meteo di riserva resta in
+cache poco, così appena la fonte principale torna si riprende quella. Il report (`lib/report.ts`) si genera nel browser:
 una pagina HTML da stampare o salvare in PDF (superficie favorevole per classe e per giorno, pioggia, zone note) e un
 CSV con l'indice di ogni cella per ogni giorno della linea del tempo.
 

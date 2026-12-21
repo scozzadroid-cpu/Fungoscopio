@@ -1,5 +1,7 @@
 import { WEATHER_FORECAST_DAYS, WEATHER_PAST_DAYS, type WeatherGrid } from "./regions";
 import type { WeatherPayload } from "./types";
+import { loadMetNoForecast } from "./metno";
+import { loadPowerNodes } from "./nasapower";
 import { todayInRome } from "./weatherFallback";
 
 // Scarico del meteo da Open-Meteo per un insieme di nodi di una griglia: lo usano /api/weather (tutta la regione,
@@ -54,7 +56,11 @@ const QUICK_RETRY_DELAYS_MS = [1000];
  * 14 giorni). Se il limite al minuto è finito, Open-Meteo dice di riprovare fra un minuto: si aspetta proprio quello.
  */
 const PAST_RETRY_DELAYS_MS = [4000, 10000];
-const PAST_RATE_LIMIT_WAIT_MS = 61000;
+/**
+ * Sul limite al minuto non si aspetta: lo stesso limite vale per tutti gli indirizzi di Open-Meteo, quindi conviene
+ * passare subito a NASA POWER, che è un altro servizio.
+ */
+const PAST_RATE_LIMIT_WAIT_MS = 0;
 /** Una richiesta bloccata non deve tenere ferma la mappa: oltre questo tempo si passa al tentativo successivo. */
 const TIMEOUT_MS = 15000;
 const HISTORY_TIMEOUT_MS = 30000;
@@ -89,8 +95,8 @@ function clean(values: (number | null)[], kind: "precip" | "temp" | "et0" | "gus
   let last = values.find((v) => v !== null) ?? 10;
   return values.map((v) => {
     if (v === null || Number.isNaN(v)) return kind === "precip" ? 0 : kind === "et0" ? 2 : last;
-    last = v;
-    return Math.round(v * 10) / 10;
+    last = Math.round(v * 10) / 10;
+    return last;
   });
 }
 
@@ -348,6 +354,48 @@ export async function loadQuickWeather(region: string, grid: WeatherGrid, nodes:
   return payloadOf(region, coarse, quickNodes, series, locs.map((l) => l.elevation), today, notes, { quick: true });
 }
 
+/**
+ * Meteo di riserva quando Open-Meteo non risponde del tutto: i giorni passati da NASA POWER, oggi e la previsione da
+ * MET Norway, sulla griglia larga. Le temperature di POWER (riferite alla quota media delle sue celle da ~50 km) si
+ * portano alla quota dei punti MET con il gradiente standard, così ogni nodo ha una quota sola. POWER di solito non ha
+ * ancora gli ultimi 2–4 giorni: lì la pioggia manca (vale 0) e il messaggio lo dice.
+ */
+export async function loadBackupWeather(region: string, grid: WeatherGrid, nodes: number[]): Promise<WeatherPayload> {
+  const today = todayInRome();
+  const { coarse, quickNodes } = coarseGrid(grid, nodes);
+  const from = isoOf(dayNum(today) - WEATHER_PAST_DAYS);
+  const days = Array.from({ length: WEATHER_FORECAST_DAYS }, (_, k) => isoOf(dayNum(today) + k));
+  const [past, next] = await Promise.all([
+    loadPowerNodes(coarse, quickNodes, from, isoOf(dayNum(today) - 1), HISTORY_REVALIDATE_SECONDS),
+    loadMetNoForecast(coarse, quickNodes, days, 3600),
+  ]);
+  let missing = 0;
+  const series = past.map((p, n) => {
+    const m = next[n];
+    const shift = (p.elevation - m.elevation) * 0.0065;
+    const temp = (v: (number | null)[]) => v.map((x) => (x === null ? null : x + shift));
+    const fixed: NodeSeries = {
+      time: p.time,
+      values: {
+        ...p.values,
+        temperature_2m_mean: temp(p.values.temperature_2m_mean),
+        temperature_2m_min: temp(p.values.temperature_2m_min),
+        temperature_2m_max: temp(p.values.temperature_2m_max),
+      },
+      elevation: m.elevation,
+    };
+    if (n === 0) missing = p.values.precipitation_sum.slice(-7).filter((v) => v === null).length;
+    return joinSeries([fixed, { ...m, elevation: m.elevation }], from, days[days.length - 1]);
+  });
+  const notes = ["Meteo di riserva: Open-Meteo non risponde, passato da NASA POWER e previsione da MET Norway (griglia larga)"];
+  if (missing) notes.push(`pioggia degli ultimi ${missing} giorni non ancora disponibile`);
+  return payloadOf(region, coarse, quickNodes, series, series.map((x) => Math.round(x.elevation)), today, [], {
+    quick: true,
+    degraded: notes.join("; ") + ".",
+    source: "NASA POWER (MERRA-2, GPM IMERG) e MET Norway Locationforecast (CC BY 4.0), griglia di circa 35 km",
+  });
+}
+
 /** La griglia larga della lettura generica (un nodo ogni tre) e i suoi nodi intorno ai nodi attivi. */
 function coarseGrid(grid: WeatherGrid, nodes: number[]) {
   const s = QUICK_STRIDE;
@@ -403,24 +451,58 @@ export async function loadPastWeather(region: string, grid: WeatherGrid, nodes: 
   for (let b = Math.floor(first / BLOCK_DAYS); b <= Math.floor(last / BLOCK_DAYS); b++) {
     blocks.push({ start: b * BLOCK_DAYS, end: Math.min(b * BLOCK_DAYS + BLOCK_DAYS - 1, yesterday) });
   }
-  const history = async (batch: number[], block: { start: number; end: number }) => {
-    const span = { start: isoOf(block.start), end: isoOf(block.end) };
-    const revalidate = block.end < yesterday ? PAST_REVALIDATE_SECONDS : HISTORY_REVALIDATE_SECONDS;
-    return fetchNodes("era5", coarse, batch, [], span, revalidate);
-  };
+  const from = isoOf(first);
+  const to = isoOf(last);
   const batches = chunks(quickNodes, HISTORY_BATCH);
-  const past = await pooled(
-    batches.flatMap((batch) => blocks.map((block) => () => history(batch, block))),
-    PAST_PARALLEL,
-  );
-  const series: NodeSeries[] = [];
-  batches.forEach((batch, bi) => {
-    const perBlock = past.slice(bi * blocks.length, (bi + 1) * blocks.length);
-    batch.forEach((_, k) => series.push(joinSeries(perBlock.map((r) => seriesOf(r[k])), isoOf(first), isoOf(last))));
-  });
-  const elev = batches.flatMap((batch, bi) => batch.map((_, k) => past[bi * blocks.length][k].elevation));
-  return payloadOf(region, coarse, quickNodes, series, elev, day, [], {
-    past: day,
-    source: "Open-Meteo, archivio storico (rianalisi ERA5 e ERA5-Land di Copernicus), griglia di circa 35 km; CC BY 4.0",
-  });
+
+  // Open-Meteo a blocchi fissi di 14 giorni (restano in cache e due giorni vicini li condividono)
+  const openMeteo = async (host: Host, models: Models) => {
+    const past = await pooled(
+      batches.flatMap((batch) =>
+        blocks.map((block) => () => {
+          const span = { start: isoOf(block.start), end: isoOf(block.end) };
+          const revalidate = block.end < yesterday ? PAST_REVALIDATE_SECONDS : HISTORY_REVALIDATE_SECONDS;
+          return fetchNodes(host, coarse, batch, models, span, revalidate);
+        }),
+      ),
+      PAST_PARALLEL,
+    );
+    return batches.flatMap((batch, bi) =>
+      batch.map((_, k) => joinSeries(past.slice(bi * blocks.length, (bi + 1) * blocks.length).map((r) => seriesOf(r[k])), from, to)),
+    );
+  };
+
+  // Le fonti in ordine: se una non risponde (o ha finito le chiamate) si passa da sola alla successiva.
+  const sources: { load: () => Promise<NodeSeries[]>; source: string; degraded?: string }[] = [
+    {
+      load: () => openMeteo("era5", []),
+      source: "Open-Meteo, archivio storico (rianalisi ERA5 e ERA5-Land di Copernicus), griglia di circa 35 km; CC BY 4.0",
+    },
+    {
+      load: () => loadPowerNodes(coarse, quickNodes, from, to, PAST_REVALIDATE_SECONDS),
+      source: "NASA POWER (rianalisi MERRA-2, pioggia GPM IMERG), griglia di circa 50 km; ET0 di Hargreaves, raffiche stimate",
+      degraded: "Meteo di riserva: NASA POWER, griglia più larga, ET0 e raffiche stimate.",
+    },
+    {
+      load: () => openMeteo("archive", FALLBACK_MODELS),
+      source: "Open-Meteo, archivio delle previsioni (best_match), griglia di circa 35 km; CC BY 4.0",
+      degraded: "Meteo di riserva: archivio delle previsioni di Open-Meteo.",
+    },
+  ];
+  const errors: unknown[] = [];
+  for (const src of sources) {
+    try {
+      const series = (await src.load()).map((s) => joinSeries([s], from, to));
+      if (series.some((x) => x.time.length !== series[0].time.length || !x.time.length)) throw new Error("serie incomplete");
+      return payloadOf(region, coarse, quickNodes, series, series.map((x) => Math.round(x.elevation)), day, [], {
+        past: day,
+        source: src.source,
+        degraded: src.degraded,
+      });
+    } catch (err) {
+      console.error(`meteo del ${day}: ${src.source.split(",")[0]} non disponibile, passo alla fonte successiva:`, err);
+      errors.push(err);
+    }
+  }
+  throw new AggregateError(errors, `Nessuna fonte meteo per il ${day}`);
 }

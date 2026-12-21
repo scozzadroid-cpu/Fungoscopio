@@ -15,7 +15,10 @@ usati per tarare il modello sono nel [metodo](METODO.md#studi-di-riferimento).
 - Rilievo: [Terrain Tiles su AWS Open Data](https://registry.opendata.aws/terrain-tiles/)
 - Meteo: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) con il modello
   [ItaliaMeteo-ARPAE ICON-2I](https://open-meteo.com/en/docs/italia-meteo-arpae-api); i giorni passati dalla
-  Historical Forecast API
+  Historical Forecast API; il simulatore dall'archivio storico (ERA5, ERA5-Land)
+- Meteo di riserva, quando Open-Meteo non risponde: [NASA POWER](https://power.larc.nasa.gov/) (MERRA-2, GPM IMERG;
+  dati pubblici della NASA) per i giorni passati e [MET Norway Locationforecast](https://api.met.no/) (CC BY 4.0) per
+  la previsione
 - Avvistamenti: [GBIF](https://www.gbif.org/) (licenze dei singoli dataset)
 - Confini: [openpolis/geojson-italy](https://github.com/openpolis/geojson-italy) (CC BY 4.0)
 - Commestibilità e tossicità: Regione Piemonte, *Guida ragionata alla commestibilità dei funghi* (Sitta et al.,

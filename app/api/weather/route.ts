@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { REGIONS, type WeatherGrid } from "@/lib/regions";
 import type { WeatherPayload } from "@/lib/types";
-import { PAST_FIRST_DAY, loadPastWeather, loadQuickWeather, loadWeather } from "@/lib/openmeteo";
+import { PAST_FIRST_DAY, loadBackupWeather, loadPastWeather, loadQuickWeather, loadWeather } from "@/lib/openmeteo";
 import { rebaseToday, todayInRome } from "@/lib/weatherFallback";
 import piemonteNodes from "@/data/piemonte/weather-nodes.json";
 
@@ -72,6 +72,13 @@ export async function GET(request: Request) {
     const kept = lastGood.get(region);
     const stale = kept && rebaseToday(kept, "Open-Meteo non risponde");
     if (stale) return NextResponse.json(stale, { headers: { "Cache-Control": "public, s-maxage=300" } });
+    // altre fonti, indipendenti da Open-Meteo
+    try {
+      const backup = await loadBackupWeather(region, wn.grid, wn.nodes);
+      return NextResponse.json(backup, { headers: { "Cache-Control": "public, s-maxage=600" } });
+    } catch (backupErr) {
+      console.error("meteo di riserva (NASA POWER e MET Norway) non disponibile:", backupErr);
+    }
     return NextResponse.json(
       { error: "Dati meteo non disponibili", detail: String(err) },
       { status: 502, headers: { "Cache-Control": "no-store" } },
