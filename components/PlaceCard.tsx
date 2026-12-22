@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { FOREST_INFO } from "@/lib/forest";
-import { colorAt, layerById } from "@/lib/layers";
+import { colorAt, layerById, scoreInk } from "@/lib/layers";
 import { indexClass, type Cells } from "@/lib/model";
 import { elevationAt, googleMapsUrl, surroundings, type NearbyCell, type Place } from "@/lib/places";
 import { useI18n } from "@/lib/i18n";
@@ -57,7 +57,9 @@ export default function PlaceCard({ place, cells, score, scoreLabel, targetLabel
       <div>
         <div className="place-zone-label">{label}</div>
         <div className="place-zone-val">
-          <b>{layer.format(c.score)}</b> {t(indexClass(c.score).toLowerCase())}
+          <b style={{ color: scoreInk(c.score) }}>
+            {layer.format(c.score)} {t(indexClass(c.score).toLowerCase())}
+          </b>
           <span className="muted"> · {where}</span>
         </div>
         <div className="muted small">

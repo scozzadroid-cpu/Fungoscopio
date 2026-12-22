@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, type Dispatch, type ReactNode, type SetStateAction } from "react";
-import { LAYERS, layerById, type LayerDef, type LayerId, type Stop } from "@/lib/layers";
+import { LAYERS, colorAt, layerById, type LayerDef, type LayerId, type Stop } from "@/lib/layers";
 import { FOREST_CLASSES, FOREST_GROUPS, FOREST_INFO } from "@/lib/forest";
 import { isolateKeyOfClass } from "./forestTiles";
 import { GROUPS, SPECIES, speciesById } from "@/lib/species";
@@ -134,7 +134,9 @@ export const layerGradient = (l: LayerDef, fade?: number) => {
   const fading = fade !== undefined && Array.isArray(l.opacity) ? l.opacity : null;
   const alpha = (v: number) => Math.round(Math.min(1, Math.max(0, opacityAt(fading!, v) * fade!)) * 255);
   const color = (s: Stop) => (fading ? `${s.color}${alpha(s.value).toString(16).padStart(2, "0")}` : s.color);
-  return `linear-gradient(90deg, ${l.stops.map((s) => `${color(s)} ${((s.value - lo) / (hi - lo)) * 100}%`).join(", ")})`;
+  // con l'opacità servono anche i suoi gradini, che cadono sui limiti delle classi
+  const stops = fading ? [...new Set([...l.stops, ...fading].map((s) => s.value))].sort((a, b) => a - b).map((value) => ({ value, color: colorAt(l.stops, value) })) : l.stops;
+  return `linear-gradient(90deg, ${stops.map((s) => `${color(s)} ${((s.value - lo) / (hi - lo)) * 100}%`).join(", ")})`;
 };
 
 /** L'AUC in una parola: 0,5 è come il caso, 1 è perfetto. */

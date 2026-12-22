@@ -23,24 +23,47 @@ export interface LayerDef {
   opacity?: Stop[] | number;
 }
 
-// Indice: rampa verde acqua a tinta unica, dal verde acqua scuro dei valori bassi, sfumati
-// dall'opacità, al verde acqua quasi bianco dei valori alti.
+// Indice: dal blu spento al verde acqua fino al giallo. Il giallo resta solo alle celle ottime: un giorno mediocre deve
+// vedersi mediocre anche quando i filtri nascondono il resto. La luminosità cresce sempre, quindi si legge anche senza
+// distinguere bene i colori.
 export const INDEX_STOPS: Stop[] = [
-  { value: 0, color: "#00574a" },
-  { value: 0.15, color: "#00806b" },
-  { value: 0.35, color: "#00b393" },
-  { value: 0.55, color: "#2ee8c1" },
-  { value: 0.75, color: "#94f7dd" },
-  { value: 1, color: "#ddfff4" },
+  { value: 0, color: "#2c2f5e" },
+  { value: 0.15, color: "#34508a" },
+  { value: 0.35, color: "#2b7f97" },
+  { value: 0.55, color: "#1fae93" },
+  { value: 0.65, color: "#3fcf86" },
+  { value: 0.75, color: "#a8e355" },
+  { value: 0.88, color: "#ffe14a" },
+  { value: 1, color: "#fff3a8" },
 ];
 
+/** L'opacità sale con l'indice e fa un gradino a ogni classe, così le classi si contano anche a colpo d'occhio. */
 const INDEX_OPACITY: Stop[] = [
   { value: 0, color: "0" },
-  { value: 0.04, color: "0.12" },
-  { value: 0.2, color: "0.5" },
-  { value: 0.5, color: "0.82" },
-  { value: 1, color: "0.95" },
+  { value: 0.04, color: "0.08" },
+  { value: 0.149, color: "0.14" },
+  { value: 0.15, color: "0.22" },
+  { value: 0.349, color: "0.3" },
+  { value: 0.35, color: "0.38" },
+  { value: 0.549, color: "0.46" },
+  { value: 0.55, color: "0.62" },
+  { value: 0.749, color: "0.78" },
+  { value: 0.75, color: "0.94" },
+  { value: 1, color: "1" },
 ];
+
+/** Il colore del numero dell'indice: segue la scala, ma schiarito dove sul fondo scuro non si leggerebbe. */
+const SCORE_INK: Stop[] = [
+  { value: 0, color: "#a19db8" },
+  { value: 0.15, color: "#93b0e6" },
+  { value: 0.35, color: "#69c3d6" },
+  { value: 0.55, color: "#36d6b2" },
+  { value: 0.65, color: "#54dd95" },
+  { value: 0.75, color: "#b4ea66" },
+  { value: 0.88, color: "#ffe14a" },
+  { value: 1, color: "#fff3a8" },
+];
+export const scoreInk = (v: number): string => colorAt(SCORE_INK, v);
 
 const pct = (v: number) => `${Math.round(v * 100)}`;
 
