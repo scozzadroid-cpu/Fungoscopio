@@ -405,14 +405,17 @@ export default function Sidebar(p: Props) {
 function Section({ title, hint, note, open, onToggle, children }: { title: string; /** Cosa c'è dentro: si legge senza aprire. */ hint: string; note?: string; open: boolean; onToggle: () => void; children: ReactNode }) {
   return (
     <section className={`acc${open ? " is-open" : ""}`}>
-      <button className="acc-head" onClick={onToggle} aria-expanded={open}>
-        <span>
-          {title}
-          {note && <b className="acc-note">{note}</b>}
-          {!open && <small className="acc-hint">{hint}</small>}
-        </span>
-        <Chevron up={open} />
-      </button>
+      {/* un titolo vero: chi usa un lettore di schermo salta da una sezione all'altra */}
+      <div role="heading" aria-level={2}>
+        <button className="acc-head" onClick={onToggle} aria-expanded={open}>
+          <span>
+            {title}
+            {note && <b className="acc-note">{note}</b>}
+            {!open && <small className="acc-hint">{hint}</small>}
+          </span>
+          <Chevron up={open} />
+        </button>
+      </div>
       {open && <div className="acc-body">{children}</div>}
     </section>
   );
@@ -576,7 +579,7 @@ function DetailWeather({ mode, state, count, onRefine, onReset }: NonNullable<Pr
 function Toggle({ checked, onChange, label, note, icon }: { checked: boolean; onChange: (v: boolean) => void; label: string; note?: string; icon?: ReactNode }) {
   return (
     <label className="toggle">
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <input type="checkbox" role="switch" checked={checked} onChange={(e) => onChange(e.target.checked)} />
       <span className="toggle-track" aria-hidden />
       <span className="toggle-label">
         {icon}

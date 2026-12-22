@@ -29,7 +29,7 @@ export function useTimelineTop(key: unknown): number {
 export default function LegendPill({ layer, bottom, onOpen }: { layer: LayerDef; bottom: number; onOpen: () => void }) {
   const { t } = useI18n();
   return (
-    <button className="legend-pill glass" style={{ bottom: Math.max(bottom, 26) + 8 }} onClick={onOpen} aria-label={t("Mostra la legenda di colori e simboli")}>
+    <button data-legend-btn aria-expanded={false} className="legend-pill glass" style={{ bottom: Math.max(bottom, 26) + 8 }} onClick={onOpen} aria-label={t("Mostra la legenda di colori e simboli")}>
       <i style={{ background: layerGradient(layer) }} aria-hidden />
       {t("Legenda")}
     </button>

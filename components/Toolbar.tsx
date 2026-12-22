@@ -124,9 +124,10 @@ export default function Toolbar({ focus, onFocus, onGuide, legend, onLegend, for
             ))}
             <i className="topbar-sep" aria-hidden />
             <button
+              data-legend-btn
               className={`topbar-btn is-view${legend ? " is-on" : ""}`}
               onClick={onLegend}
-              aria-pressed={legend}
+              aria-expanded={legend}
               title={legend ? t("Nascondi la legenda") : t("Mostra la legenda di colori e simboli")}
               aria-label={t("Legenda di colori e simboli")}
             >
@@ -186,9 +187,20 @@ function GuideMenu({ onGuide }: { onGuide: (g: Guide) => void }) {
     const onDown = (e: PointerEvent) => {
       if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
     };
+    const items = () => [...(rootRef.current?.querySelectorAll<HTMLElement>("[role=menuitem]") ?? [])];
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      const list = items();
+      const at = list.indexOf(document.activeElement as HTMLElement);
+      const to = { ArrowDown: (at + 1) % list.length, ArrowUp: (at - 1 + list.length) % list.length, Home: 0, End: list.length - 1 }[e.key];
+      if (to !== undefined) {
+        e.preventDefault();
+        list[to]?.focus();
+      } else if (e.key === "Escape") {
+        setOpen(false);
+        rootRef.current?.querySelector<HTMLElement>(".guide-menu-btn")?.focus();
+      } else if (e.key === "Tab") setOpen(false);
     };
+    items()[0]?.focus({ preventScroll: true });
     document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
     return () => {

@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import type { LayerDef } from "@/lib/layers";
 import { useI18n } from "@/lib/i18n";
 import { SkullIcon, TwinsIcon, WarningIcon, WizardHatIcon } from "./Edibility";
@@ -23,6 +23,16 @@ const HEX = "9,1.5 15.5,5.25 15.5,12.75 9,16.5 2.5,12.75 2.5,5.25";
 /** Legenda dei colori e dei simboli della mappa, poi delle icone di tossicità; si nasconde con la ×. */
 export default function MapLegend({ layer, opacity, bottom, showSightings, showZones, onClose }: Props) {
   const { t } = useI18n();
+  // Esc la chiude, se sopra non c'è una scheda o un menu aperto che deve chiudersi prima
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented || document.querySelector(".sheet-backdrop, .tour-backdrop, .select.is-open, .guide-menu-list")) return;
+      onClose();
+      requestAnimationFrame(() => document.querySelector<HTMLElement>("[data-legend-btn]")?.focus({ preventScroll: true }));
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose]);
   return (
     <aside className="map-legend glass" style={bottom === null ? undefined : { bottom: bottom + 8 }} aria-label={t("Legenda di colori e simboli")}>
       <header className="map-legend-head">

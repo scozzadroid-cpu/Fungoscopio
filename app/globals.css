@@ -6465,3 +6465,32 @@ button.idcard-test:hover {
   margin: 0;
   padding: 0 4px 0 10px;
 }
+
+/* telefono: ogni comando si tocca in 44 px. Dove il disegno resta più piccolo si allarga solo l'area sensibile. */
+@media (max-width: 860px) and (orientation: portrait), (max-width: 860px) and (min-height: 501px) {
+  .sidebar .chips {
+    gap: 8px 6px;
+  }
+  .sidebar .chip {
+    position: relative;
+    min-height: 36px;
+  }
+  .sidebar .chip::after,
+  .timeline .panel-actions .icon-btn::after {
+    content: "";
+    position: absolute;
+    inset: -4px 0;
+  }
+  .timeline .panel-actions .icon-btn {
+    position: relative;
+  }
+  .map-legend-head .icon-btn {
+    width: 44px;
+    height: 44px;
+    margin: -8px -10px -6px 0;
+    background: transparent;
+  }
+  .sidebar .slider input[type="range"] {
+    height: 44px;
+  }
+}

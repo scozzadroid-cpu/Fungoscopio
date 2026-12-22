@@ -33,6 +33,8 @@ export default function Select<T extends string>({ label, ariaLabel, value, opti
   const listRef = useRef<HTMLUListElement>(null);
   const id = useId();
   const current = options[selectedIndex];
+  // lettere battute di fila: si cerca la voce che comincia così, come nelle tendine del browser
+  const typed = useRef({ text: "", at: 0 });
   useMenuRoom(rootRef, open);
 
   useEffect(() => {
@@ -54,6 +56,21 @@ export default function Select<T extends string>({ label, ariaLabel, value, opti
   };
 
   const onKey = (e: KeyboardEvent) => {
+    if (e.key.length === 1 && e.key !== " " && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const now = Date.now();
+      typed.current = { text: (now - typed.current.at > 700 ? "" : typed.current.text) + e.key.toLowerCase(), at: now };
+      const text = typed.current.text;
+      // la stessa lettera ripetuta passa alla voce dopo
+      const same = [...text].every((c) => c === text[0]);
+      const from = open ? active : selectedIndex;
+      const order = options.map((_, k) => (from + (same ? 1 : 0) + k) % options.length);
+      const hit = order.find((k) => options[k].label.toLowerCase().startsWith(same ? text[0] : text));
+      if (hit !== undefined) {
+        setActive(hit);
+        setOpen(true);
+      }
+      return;
+    }
     if (!open) {
       if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
         e.preventDefault();
@@ -68,6 +85,9 @@ export default function Select<T extends string>({ label, ariaLabel, value, opti
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setActive((a) => Math.max(0, a - 1));
+    } else if (e.key === "Home" || e.key === "End") {
+      e.preventDefault();
+      setActive(e.key === "Home" ? 0 : options.length - 1);
     } else if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       choose(active);
@@ -93,6 +113,7 @@ export default function Select<T extends string>({ label, ariaLabel, value, opti
         className="select-btn"
         aria-haspopup="listbox"
         aria-expanded={open}
+        aria-controls={open ? `${id}-list` : undefined}
         aria-labelledby={label ? `${id}-label ${id}-btn` : undefined}
         aria-label={!label && ariaLabel ? `${ariaLabel}: ${current?.label}` : undefined}
         aria-activedescendant={open ? `${id}-${active}` : undefined}
@@ -118,6 +139,7 @@ export default function Select<T extends string>({ label, ariaLabel, value, opti
       {open && (
         <ul
           className="select-list"
+          id={`${id}-list`}
           role="listbox"
           ref={listRef}
           aria-labelledby={label ? `${id}-label` : undefined}
