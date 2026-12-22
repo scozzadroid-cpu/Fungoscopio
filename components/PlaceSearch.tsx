@@ -165,7 +165,7 @@ export default function PlaceSearch({ bbox, region, place, onPick, onClear }: Pr
         enterKeyHint="search"
         autoComplete="off"
         spellCheck={false}
-        placeholder={t("Cerca paese, vetta, valle o coordinate…")}
+        placeholder={t("Cerca un paese o una valle")}
         aria-label={t("Cerca un luogo sulla mappa")}
         role="combobox"
         aria-autocomplete="list"

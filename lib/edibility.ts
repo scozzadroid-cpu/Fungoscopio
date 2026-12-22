@@ -47,6 +47,11 @@ export const SYNDROMES = {
     symptoms:
       "Una reazione del sistema immunitario: chi ha già mangiato il paxillo, anche ben cotto e senza disturbi, può sensibilizzarsi, e a un pasto successivo gli anticorpi distruggono i globuli rossi (anemia emolitica). Vomito, diarrea e crampi entro poche ore, poi urine scure, ittero e reni bloccati: può uccidere e serve subito l'ospedale.",
   },
+  rabdomiolitica: {
+    name: "Sindrome rabdomiolitica",
+    symptoms:
+      "I muscoli si danneggiano: da 1 a 3 giorni dopo il pasto stanchezza, dolori e rigidità, febbre, nausea e urine scure. Nei casi gravi si bloccano i reni e soffre il cuore: può uccidere. Descritta dopo più pasti abbondanti e ravvicinati.",
+  },
   coprinica: {
     name: "Sindrome coprinica",
     symptoms:

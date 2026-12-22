@@ -17,8 +17,8 @@ un pasto di funghi: **112** o Centro antiveleni, portando gli avanzi.
 - **71 specie**: 30 commestibili, 7 da mangiare solo ben cotte, 2 non commestibili e 32 da riconoscere e lasciare
   nel bosco (8 mortali, 18 tossiche, 6 allucinogene). Icone: teschio per le mortali, cappello da mago per le specie
   con sostanze psicoattive, triangolo per le altre tossiche.
-- **Falsi amici**: 62 coppie di sosia a confronto con foto, le prove sul campo in ordine di affidabilità e le
-  insidie; carte d'identità di 87 funghi e una chiave passo passo prudente (un carattere che manca non esclude un
+- **Falsi amici**: 70 coppie di sosia a confronto con foto, le prove sul campo in ordine di affidabilità e le
+  insidie; carte d'identità di 98 funghi e una chiave passo passo prudente (un carattere che manca non esclude un
   fungo).
 - **Funghi tossici**: sindromi e sostanze spiegate (cosa fanno, tempi, effetto della cottura, cure).
 - **Carta dei boschi**: la Carta forestale del Piemonte 2025 (21 tipi di bosco) con sopra le zone favorevoli del

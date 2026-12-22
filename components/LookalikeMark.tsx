@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
-import { LOOKALIKE_PAIRS, deadlyLookalikes, photosOf, type LookalikePair, type Mushroom } from "@/lib/lookalikes";
+import { LOOKALIKE_PAIRS, deadlyLookalikes, pairPhotosOf, type LookalikePair, type Mushroom } from "@/lib/lookalikes";
 import type { Species } from "@/lib/species";
 import { toxMark } from "@/lib/edibility";
 import { EdibilityIcon, TwinsIcon } from "./Edibility";
@@ -163,7 +163,7 @@ export default function LookalikeMark({ species, size = 14, interactive = true }
 }
 
 const photoOf = (m: Mushroom) => {
-  const all = photosOf(m.slug);
+  const all = pairPhotosOf(m);
   return all.find((p) => p.view === "insieme") ?? all[0] ?? null;
 };
 

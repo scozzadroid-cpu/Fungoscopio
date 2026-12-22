@@ -145,7 +145,6 @@ export default function CellPanel(p: Props) {
     <aside className={`cell-panel glass${p.open ? "" : " is-collapsed"}`} aria-label={t("Dettaglio della zona")}>
       <header className="cell-head">
         <div>
-          <div className="eyebrow">{t("Zona selezionata")}</div>
           <h2>{FOREST_INFO[f1] ? t(FOREST_INFO[f1].label) : f1}</h2>
           <div className="cell-sub">
             {f2 && f2 !== f1 && FOREST_INFO[f2] ? `${t("con {bosco} · ", { bosco: t(FOREST_INFO[f2].label).toLowerCase() })}` : ""}

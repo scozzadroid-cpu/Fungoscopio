@@ -22,6 +22,7 @@ guide, falsi amici e carte d'identità. Le voci piemontesi vanno ancora controll
 | `components/MapView.tsx` | mappa MapLibre: celle H3 colorate via feature-state `v`, Carta dei boschi (raster), zone, avvistamenti, selezione |
 | `components/Sidebar.tsx` | pannello unico, senza modalità: in vista specie, "Dove andare", mappa e legenda; il resto in quattro sezioni chiuse che dicono cosa contengono e restano come le si lascia (`SidebarUi`, nel browser). `#completo` le apre tutte. A pannello ridotto sul telefono la scelta della mappa compare solo se non è quella della previsione. Contiene: specie, livello, legende (anche `ForestLegend` e `ForestStrip` a pannello ridotto), filtri, opzioni |
 | `components/Toolbar.tsx` | barra in alto e pulsanti laterali su telefono (Solo mappa, guide, Boschi, schermo intero), questi con il nome piccolissimo sotto l'icona (`.cap`, 8 px). Su computer la barra ha l'etichetta intera e, dove non entra, lo stesso nome piccolo (9 px) a gradini con i container query di `globals.css` (soglie = larghezze misurate: 998, 918, 724, 683 px; sotto 385 px solo icone): da rimisurare se cambiano pulsanti o testi |
+| `components/Timeline.tsx` | pannello del meteo e dei giorni: sopra il livello del terreno la superficie favorevole (piena per i giorni misurati, solo contorno per la previsione), sotto la pioggia; si trascina il grafico, il cursore vero resta per la tastiera |
 | `components/Tour.tsx` | tour guidato (8 passi, `STEPS`): al primo avvio dopo l'avviso del micologo, rivedibile da "Come funziona". Da aggiornare quando cambiano pulsanti o funzioni, anche la frase "In otto passi" e le voci in `lib/i18n.tsx` |
 | `components/Tips.tsx` | suggerimenti a scomparsa ("Lo sapevi?", lista `TIPS`): il primo 45 s dopo che la mappa è libera, poi ogni 4 minuti, al massimo 3 a visita, 12 s ciascuno; mai sopra avviso, tour, schede o ricerca. Ricorda in `localStorage["fungoscopio-tips"]` il prossimo da mostrare, o `off` |
 | `components/forestTiles.ts` | protocollo `boschi://`: decodifica le tessere della Carta dei boschi e le colora con `FOREST_INFO` |
@@ -36,9 +37,9 @@ guide, falsi amici e carte d'identità. Le voci piemontesi vanno ancora controll
 | `lib/edibility.ts` | commestibilità, sindromi, contrassegni (teschio, cappello da mago, triangolo) |
 | `lib/toxins.ts` + `components/ToxinView.tsx` | le sostanze tossiche e psicoattive spiegate (cosa fanno, cottura, tempi, cure); `toxinsOf()` le ricava da sindrome, slug e "tossico da crudo". Mostrate nella scheda specie (`ToxicityPanel` con `slug`), in ogni scheda dei tossici e nella sezione "Le sostanze" |
 | `lib/toxic.ts` | schede della pagina dei velenosi (prevalgono sulla scheda della specie con lo stesso slug) |
-| `lib/lookalikes.ts` + `lib/lookalike-photos.json` | 62 coppie dei falsi amici, ognuna con le prove in ordine (`tests`, la prima è la più decisiva) e le insidie (`traps`); foto con autore e licenza, `lookalikePhoto()` per i sosia delle schede |
+| `lib/lookalikes.ts` + `lib/lookalike-photos.json` | 70 coppie dei falsi amici, ognuna con le prove in ordine (`tests`, la prima è la più decisiva) e le insidie (`traps`); foto con autore e licenza (`photo` se la coppia mostra uno stadio o una specie particolare, come l'uovo chiuso della tignosa verdognola), `lookalikePhoto()` per i sosia delle schede |
 | `lib/fieldtests.ts` | le prove sul campo: come si fanno, con le fonti; prove popolari che non funzionano; cosa fare se si sta male |
-| `lib/idcards.ts` + `lib/idcards-data.ts` | carte d'identità di 87 funghi (specie della mappa e sosia): caratteri in parole (`text`) e valori per la chiave (`key`) |
+| `lib/idcards.ts` + `lib/idcards-data.ts` | carte d'identità di 98 funghi (specie della mappa e sosia): caratteri in parole (`text`) e valori per la chiave (`key`) |
 | `lib/idkey.ts` | chiave passo passo: domande, filtro prudente (un carattere che manca non esclude il fungo), avvisi che scattano con certe risposte |
 | `lib/compare.ts` | confronto tra due specie: classi per cella (`TIE` 10 punti, `MIN_BEST` 15) e coppia di partenza; gli indici separati arrivano dal worker solo quando le specie sono due (`each` in `useForecast`) |
 | `lib/filters.ts`, `lib/selection.ts` | filtri della mappa (con `autoLower`: se la probabilità minima è ancora su Alta e quel giorno passano meno di `MIN_SHOWN_CELLS` celle, `App.tsx` usa Media senza toccare lo stato, e il pannello lo dice); specie spuntate in automatico (commestibili di stagione senza sosia mortali) |
@@ -141,7 +142,8 @@ mappa e si tolgono con "Torna al meteo di base"; la previsione di prima resta vi
    `docs/dati/specie.csv`).
 
 Una coppia nuova dei falsi amici vuole foto e carta d'identità per tutti e due i funghi, almeno una prova `decisiva` e
-le insidie. Un sosia mortale in una coppia toglie la specie buona da quelle spuntate da sole (`deadlyLookalikes`).
+le insidie. Un sosia mortale in una coppia toglie la specie buona da quelle spuntate da sole
+(`deadlyLookalikes`), tranne giallarelle e pleuroto (`PICK_DESPITE_TWIN` in `lib/selection.ts`), che tengono il simbolo del sosia.
 
 ## Aggiungere una regione
 
@@ -163,3 +165,10 @@ delle specie (`docs/specie.html`) legge `docs/_data/specie.json`, generato da `s
 - Controllo giornaliero del sito pubblicato: `.github/workflows/controllo.yml` alle 6:30 UTC verifica pagina, meteo di
   oggi e dati; si lancia anche a mano da "Actions".
 - Il lavoro programmato in `vercel.json` (5:00 UTC) richiama la route del meteo ogni mattina per riempire le cache.
+
+## Aspetto
+
+- I pannelli si distinguono per tono di fondo e spazio: niente contorni, barre colorate su un lato, aloni o vetri sfocati.
+- Etichette in minuscolo normale; niente scritte piccole sopra i titoli.
+- Nessun testo tagliato con i puntini: i nomi vanno a capo. Va controllato a 360 e 390 px, anche nelle liste aperte.
+- L'unico effetto è il filo di colore che gira intorno ai pannelli principali.

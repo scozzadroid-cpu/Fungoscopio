@@ -41,7 +41,6 @@ export default function AboutSheet({
       <article className="sheet glass" onClick={(e) => e.stopPropagation()} aria-label="Come funziona">
         <header className="sheet-head">
           <div>
-            <div className="eyebrow">Fungoscopio</div>
             <h2>Come funziona</h2>
           </div>
           <button className="icon-btn" onClick={onClose} aria-label="Chiudi">

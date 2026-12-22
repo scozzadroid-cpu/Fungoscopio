@@ -544,6 +544,12 @@ const SPECIES_DATA: Species[] = [
       "Vogliono caldo e piogge abbondanti: spuntano 5–10 giorni dopo, poi i carpofori crescono lentamente e restano in buono stato anche oltre 15 giorni se il suolo resta umido. Siccità e vento forte le bloccano.",
     lookalikes: [
       {
+        name: "Cortinarius orellanus (cortinario orellano)",
+        note: "Lamelle vere, larghe e distanziate, che diventano color ruggine; cappello bruno-arancio a fibre e squamette. Cresce negli stessi boschi di querce e castagni e distrugge i reni.",
+        edibility: "mortale",
+        syndrome: "orellanica",
+      },
+      {
         name: "Hygrophoropsis aurantiaca (falso gallinaccio)",
         note: "Lamelle vere, fitte e arancioni, carne molle; spesso tra gli aghi di conifera o sul legno.",
         edibility: "non commestibile",

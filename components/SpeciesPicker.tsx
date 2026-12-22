@@ -107,7 +107,7 @@ export default function SpeciesPicker({ label, selected, onChange, seasonal, dat
         </span>
         <span className="select-text">
           <span className="select-main">{selectionName(selected, seasonal)}</span>
-          <span className="select-hint">{selected.length === 1 ? SPECIES.find((s) => s.id === selected[0])!.scientific : names.join(", ")}</span>
+          <span className="select-hint">{selected.length === 1 ? SPECIES.find((s) => s.id === selected[0])!.scientific : names.length > 2 ? t("{n} specie", { n: names.length }) : names.join(", ")}</span>
         </span>
         <span className="select-caret" aria-hidden>
           <svg width="12" height="12" viewBox="0 0 12 12">
@@ -175,17 +175,14 @@ export default function SpeciesPicker({ label, selected, onChange, seasonal, dat
                       <input type="checkbox" className="sr-only" checked={on} disabled={on && selected.length === 1} onChange={() => toggle(s.id)} />
                       {onInfo ? <SpeciesThumb s={s} onInfo={onInfo} /> : <i className="swatch-dot" style={{ background: s.color }} />}
                       <span className="select-text">
-                        <span className="select-main has-tag">
-                          <span className="select-name">{s.name}</span>
-                          {seasonOk && !autoPick(s) && <span className="season-tag">{t("di stagione")}</span>}
-                        </span>
-                        <span className="select-hint">
-                          {s.scientific}
-                          {!seasonOk && ` · ${t("fuori stagione")}`}
+                        <span className="select-main">{s.name}</span>
+                        <span className="select-hint">{s.scientific}</span>
+                        <span className="species-flags">
+                          {(!seasonOk || !autoPick(s)) && <span className={seasonOk ? "season-tag" : "season-off"}>{seasonOk ? t("di stagione") : t("fuori stagione")}</span>}
+                          <ToxTrail edibility={s.edibility} syndrome={s.syndrome} size={14} />
+                          <LookalikeMark species={s} />
                         </span>
                       </span>
-                      <ToxTrail edibility={s.edibility} syndrome={s.syndrome} size={14} />
-                      <LookalikeMark species={s} />
                       {!(on && selected.length === 1) && <Only label={s.name} onClick={() => onChange([s.id])} />}
                     </label>
                   );
@@ -194,7 +191,7 @@ export default function SpeciesPicker({ label, selected, onChange, seasonal, dat
             );
           })}
           <p className="species-list-foot">
-            {t("Non si spuntano da soli tossici, allucinogeni, spugnole, chiodini (tossici da crudi) e i funghi con un sosia mortale")}{" "}
+            {t("Non si spuntano da soli tossici, allucinogeni, spugnole, chiodini (tossici da crudi) e, tranne giallarelle e pleuroto, i funghi con un sosia mortale")}{" "}
             <span className="tox-twin">
               <TwinsIcon size={13} />
             </span>

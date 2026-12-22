@@ -531,10 +531,16 @@ export default function App() {
   const timelineStats = useMemo(() => {
     if (!cells || !cw || !forecast) return null;
     const rain: number[] = [];
+    const temp: number[] = [];
     for (let d = 0; d < cw.nDays; d++) {
       let s = 0;
-      for (let i = 0; i < cells.n; i++) s += cw.precip[i * cw.nDays + d];
+      let q = 0;
+      for (let i = 0; i < cells.n; i++) {
+        s += cw.precip[i * cw.nDays + d];
+        q += cw.tmean[i * cw.nDays + d];
+      }
       rain.push(s / cells.n);
+      temp.push(q / cells.n);
     }
     const area: number[] = [];
     for (let k = 0; k < span; k++) {
@@ -542,7 +548,7 @@ export default function App() {
       for (let i = 0; i < cells.n; i++) if (forecast[i * span + k] >= FAVORABLE && (!mask || mask[i * span + k])) c++;
       area.push(c * CELL_AREA_KM2);
     }
-    return { rain, area };
+    return { rain, temp, area };
   }, [cells, cw, forecast, span, mask]);
 
   // "dove andare": le zone note migliori del giorno scelto, senza quelle con raccolta vietata; se non ce ne sono,
@@ -895,6 +901,7 @@ export default function App() {
           playing={playing}
           onPlay={togglePlay}
           rain={timelineStats.rain}
+          temp={timelineStats.temp}
           area={timelineStats.area}
           active={effectiveLayer.daily || effectiveLayer.id === "forest"}
           simulated={!!weather?.past}

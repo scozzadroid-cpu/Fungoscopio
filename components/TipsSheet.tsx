@@ -145,8 +145,8 @@ export default function TipsSheet({ onClose }: { onClose: () => void }) {
       <article className="sheet glass" onClick={(e) => e.stopPropagation()} aria-label="Come cercarli">
         <header className="sheet-head">
           <div>
-            <div className="eyebrow">Dai cercatori e dalle riviste di settore</div>
             <h2>Come cercarli</h2>
+            <div className="cell-sub">Dai cercatori e dalle riviste di settore</div>
           </div>
           <button className="icon-btn" onClick={onClose} aria-label="Chiudi">
             ×

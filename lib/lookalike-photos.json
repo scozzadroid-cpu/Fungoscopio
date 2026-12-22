@@ -1589,6 +1589,17 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Pappel-Sch%C3%BCppling_(Hemipholiota_populnea)-20201204-RM-155551.jpg"
+    },
+    {
+      "src": "/img/sosia/pholiota-populnea-sotto.jpg",
+      "view": "sotto",
+      "alt": "Foliota del pioppo: fiocchi bianchi cotonosi su cappello e gambo, lamelle bruno ruggine",
+      "width": 1000,
+      "height": 868,
+      "author": "Svencapoeira",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Haavamampel1.jpg"
     }
   ],
   "pholiota-squarrosa": [
@@ -1780,6 +1791,17 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Clitopilus_prunulus_cropped.jpg"
+    },
+    {
+      "src": "/img/sosia/clitopilus-prunulus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Clitopilus prunulus: lamelle crema-rosate che scendono lungo il gambo",
+      "width": 1000,
+      "height": 750,
+      "author": "Adrien BENOIT à la GUILLAUME",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Clitopilus_prunulus_(Haute-Loire,_France)_02.jpg"
     }
   ],
   "agaricus-arvensis": [
@@ -1843,6 +1865,17 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Cortinarius_orellanus.jpg"
+    },
+    {
+      "src": "/img/sosia/cortinarius-orellanus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Cortinarius orellanus da sotto: lamelle vere, larghe e spaziate, color ruggine",
+      "width": 1000,
+      "height": 720,
+      "author": "Andreas Kunze",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2013-10-16_Cortinarius_orellanus_1b.jpg"
     }
   ],
   "tapinella-atrotomentosa": [
@@ -2612,6 +2645,102 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "source": "https://commons.wikimedia.org/wiki/File:2005-09-25_Entoloma_sinuatum_cropped.jpg",
       "label": "Sosia tossico: entoloma livido, lamelle che diventano rosa"
+    }
+  ],
+  "amanita-phalloides-uovo": [
+    {
+      "src": "/img/sosia/amanita-phalloides-uovo-insieme.jpg",
+      "view": "insieme",
+      "alt": "Tignosa verdognola ancora quasi chiusa nel velo bianco, che spunta dalle foglie come una palla bianca",
+      "width": 1000,
+      "height": 666,
+      "author": "Stu's Images",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Amanita_phalloides_-just_emerging.JPG"
+    },
+    {
+      "src": "/img/sosia/amanita-phalloides-uovo-sotto.jpg",
+      "view": "sotto",
+      "alt": "Uovo di tignosa verdognola tagliato a metà: dentro si intravede la sagoma chiara di un cappello con le lamelle e il gambo",
+      "width": 840,
+      "height": 630,
+      "author": "Archenzo (ritaglio)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Phalloide-Caesarea_1.JPG"
+    }
+  ],
+  "kuehneromyces-mutabilis": [
+    {
+      "src": "/img/sosia/kuehneromyces-mutabilis-insieme.jpg",
+      "view": "insieme",
+      "alt": "Kuehneromyces mutabilis sul legno morto: cappelli bruno miele più chiari al centro, un anello e squamette brune sul gambo sotto l'anello",
+      "width": 1000,
+      "height": 800,
+      "author": "Achim Lammerts (Syntaxys)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2025-10-11_D500-920_Achim-Lammerts_Kuehneromyces-mutabilis.jpg"
+    },
+    {
+      "src": "/img/sosia/kuehneromyces-mutabilis-sotto.jpg",
+      "view": "sotto",
+      "alt": "Kuehneromyces mutabilis: gambo chiaro sopra l'anello, bruno e coperto di squamette sotto",
+      "width": 1000,
+      "height": 666,
+      "author": "Björn S... (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kuehneromyces_mutabilis_(30035846734).jpg"
+    }
+  ],
+  "tricholoma-equestre": [
+    {
+      "src": "/img/sosia/tricholoma-equestre-insieme.jpg",
+      "view": "insieme",
+      "alt": "Agarico equestre tra gli aghi di pino: cappello giallo-olivastro, gambo giallo senza anello",
+      "width": 1000,
+      "height": 750,
+      "author": "Aorg1961",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:G%C4%85ska_zielonka_4166927083.jpg"
+    },
+    {
+      "src": "/img/sosia/tricholoma-equestre-sotto.jpg",
+      "view": "sotto",
+      "alt": "Agarico equestre da sotto: lamelle gialle e fitte, gambo giallo pallido senza volva",
+      "width": 1000,
+      "height": 755,
+      "author": "Aorg1961",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:G%C4%85ska_zielonka_3147266151.jpg"
+    }
+  ],
+  "rubroboletus-rhodoxanthus": [
+    {
+      "src": "/img/sosia/rubroboletus-rhodoxanthus-insieme.jpg",
+      "view": "insieme",
+      "alt": "Boletus rhodoxanthus: cappello grigio-rosato, pori rosso-arancio e gambo giallo in alto con un reticolo rosso",
+      "width": 1000,
+      "height": 872,
+      "author": "Dimitǎr Boevski (ritaglio)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rubroboletus_rhodoxanthus_5.jpg"
+    },
+    {
+      "src": "/img/sosia/rubroboletus-rhodoxanthus-sotto.jpg",
+      "view": "sotto",
+      "alt": "Boletus rhodoxanthus tagliato: carne gialla che diventa azzurra solo nel cappello",
+      "width": 1000,
+      "height": 611,
+      "author": "exonie",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rubroboletus_rhodoxanthus_11_cropped.jpg"
     }
   ]
 }

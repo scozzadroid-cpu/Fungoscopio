@@ -19,8 +19,10 @@ export interface Photo {
 }
 
 export interface Mushroom {
-  /** chiave delle foto in lookalike-photos.json */
+  /** chiave della carta d'identità, della scheda e, se non c'è `photo`, delle foto in lookalike-photos.json */
   slug: string;
+  /** chiave delle foto quando si confonde uno stadio o una specie particolare (l'uovo chiuso della tignosa verdognola) */
+  photo?: string;
   name: string;
   scientific: string;
   edibility: Edibility;
@@ -44,6 +46,9 @@ export interface LookalikePair {
 }
 
 export const photosOf = (slug: string): Photo[] => (PHOTOS as Record<string, Photo[]>)[slug] ?? [];
+
+/** Le foto di un fungo in una coppia. */
+export const pairPhotosOf = (m: Mushroom): Photo[] => photosOf(m.photo ?? m.slug);
 
 /**
  * Foto di un sosia della scheda di una specie: la chiave indicata o il nome scientifico (prima della parentesi)
@@ -91,6 +96,8 @@ const FALSO_GALLINACCIO: Mushroom = { slug: "hygrophoropsis-aurantiaca", name: "
 const OLIVO: Mushroom = { slug: "omphalotus-olearius", name: "Fungo dell'olivo", scientific: "Omphalotus olearius", edibility: "tossico", syndrome: "gastrointestinale" };
 const SEMILANCEATA: Mushroom = { slug: "psilocybe-semilanceata", name: "Semilanceata", scientific: "Psilocybe semilanceata", edibility: "allucinogeno", syndrome: "psilocibinica" };
 const CORTINARIO: Mushroom = { slug: "cortinarius-rubellus", name: "Cortinario rossiccio", scientific: "Cortinarius rubellus", edibility: "mortale", syndrome: "orellanica" };
+
+const PRUGNOLO_BASTARDO: Mushroom = { slug: "clitopilus-prunulus", name: "Prugnolo bastardo", scientific: "Clitopilus prunulus", edibility: "commestibile" };
 
 const PORI_PORCINO = "Bianchi, poi gialli e infine verde oliva";
 
@@ -366,6 +373,114 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
     risk: "Il boleto satana provoca vomito e diarrea violenti poche ore dopo il pasto, anche cotto.",
   },
   {
+    id: "estivo-lurido",
+    group: "porcini",
+    edible: { slug: "boletus-reticulatus", name: "Porcino estivo", scientific: "Boletus reticulatus", edibility: "commestibile" },
+    lookalike: { slug: "suillellus-luridus", name: "Boleto lurido", scientific: "Suillellus luridus", edibility: "tossico da crudo", syndrome: "gastrointestinale" },
+    quick:
+      "Gira il fungo e taglialo: il boleto lurido ha i pori arancio-rossi, una rete rossa sul gambo e la carne che al taglio diventa subito blu. Nel porcino estivo pori, gambo e carne non sono mai né rossi né blu.",
+    tests: [
+      {
+        test: "sotto",
+        do: "Gira il fungo e guarda i pori, i forellini della spugna sotto il cappello.",
+        edible: "Bianchi, poi gialli e verdastri; premuti non cambiano.",
+        lookalike: "Arancio o rossi, gialli solo nei giovanissimi; premuti diventano blu.",
+        weight: "decisiva",
+      },
+      {
+        test: "taglio",
+        do: "Taglia il fungo a metà per il lungo e guarda subito la carne.",
+        edible: "Bianca, non cambia.",
+        lookalike: "Gialla, diventa blu in pochi istanti; rosso vino alla base del gambo.",
+        weight: "decisiva",
+      },
+      {
+        test: "gambo",
+        do: "Guarda il reticolo, la rete di linee in rilievo sul gambo.",
+        edible: "Fine, bianco o brunastro, su tutto il gambo.",
+        lookalike: "Rosso o rosso-arancio, su fondo giallo.",
+        weight: "conferma",
+      },
+      {
+        test: "cappello",
+        do: "Guarda il colore del cappello e premilo.",
+        edible: "Bruno chiaro, asciutto, spesso screpolato; non cambia colore.",
+        lookalike: "Da giallo oliva a ocra o rossiccio; premuto diventa blu.",
+        weight: "indizio",
+      },
+    ],
+    traps: [
+      "Nei giovanissimi i pori del boleto lurido sono ancora gialli: guarda anche la rete rossa del gambo e taglia il fungo.",
+      "Il colore del cappello del boleto lurido cambia moltissimo, dal giallo al rosso: non basarti su quello.",
+      "Riconosciuto un boleto a pori rossi, resta il dubbio su quale sia: il boleto satana, per esempio, può far male anche cotto.",
+    ],
+    traits: [
+      { label: "Cappello", edible: "Bruno chiaro, asciutto, spesso screpolato", lookalike: "Giallo oliva, ocra o rossiccio, vellutato da giovane" },
+      { label: "Pori", edible: "Bianchi, poi gialli e verdastri; non virano", lookalike: "Arancio-rossi; al tocco virano al blu" },
+      { label: "Gambo", edible: "Biancastro o nocciola, con un reticolo fine", lookalike: "Giallo con una rete rossa" },
+      { label: "Carne", edible: "Bianca, immutabile", lookalike: "Gialla, subito blu; rosso vino alla base del gambo" },
+      { label: "Habitat", edible: "Querce, faggi, castagni, noccioli", lookalike: "Latifoglie, soprattutto su suolo calcareo; anche parchi e giardini" },
+    ],
+    risk: "Crudo o poco cotto dà vomito e diarrea. In Piemonte è tra le specie trovate nelle intossicazioni del 2018–2020. La cottura non risolve lo scambio: chi non distingue bene i boleti a pori rossi li lasci tutti nel bosco.",
+  },
+  {
+    id: "porcino-nero-rhodoxanthus",
+    group: "porcini",
+    edible: PORCINO_NERO,
+    lookalike: {
+      slug: "rubroboletus-rhodoxanthus",
+      name: "Boletus rhodoxanthus",
+      scientific: "Rubroboletus rhodoxanthus",
+      edibility: "tossico",
+      syndrome: "gastrointestinale",
+    },
+    quick:
+      "Gira il fungo: il Boletus rhodoxanthus ha i pori rossi e una rete rossa sul gambo. Tagliato, la carne è gialla e diventa azzurra solo nel cappello. Nel porcino nero i pori sono bianchi, poi giallastri, e la carne resta bianca.",
+    tests: [
+      {
+        test: "sotto",
+        do: "Gira il fungo e guarda i pori, poi premili.",
+        edible: "Bianchi a lungo, poi giallo-verdastri; premuti non cambiano.",
+        lookalike: "Rossi o arancio; premuti diventano blu.",
+        weight: "decisiva",
+      },
+      {
+        test: "gambo",
+        do: "Guarda il colore del gambo e della sua rete.",
+        edible: "Bruno chiaro o castano, con un reticolo fine dello stesso tono.",
+        lookalike: "Giallo in alto, rosso in basso, con una fitta rete rossa.",
+        weight: "decisiva",
+      },
+      {
+        test: "taglio",
+        do: "Taglia a metà per il lungo e aspetta un minuto.",
+        edible: "Bianca, non cambia.",
+        lookalike: "Gialla: diventa azzurra nel cappello e resta gialla nel gambo.",
+        weight: "conferma",
+      },
+      {
+        test: "cappello",
+        do: "Guarda il colore del cappello.",
+        edible: "Bruno molto scuro, da giovane asciutto e vellutato.",
+        lookalike: "Biancastro o grigio, con sfumature rosa verso l'orlo.",
+        weight: "indizio",
+      },
+    ],
+    traps: [
+      "Somiglia molto al boleto satana, che però ha la carne biancastra che vira dappertutto: tutti e due vanno lasciati.",
+      "Il porcino nero vecchio schiarisce a chiazze: guarda i pori e il gambo, non il cappello.",
+      "Crescono negli stessi boschi caldi di querce, castagni e faggi: il posto non aiuta.",
+    ],
+    traits: [
+      { label: "Cappello", edible: "Bruno molto scuro, vellutato", lookalike: "Biancastro o grigio, sfumato di rosa verso l'orlo" },
+      { label: "Pori", edible: "Bianchi, poi giallo-verdastri", lookalike: "Rossi o arancio; al tocco virano al blu" },
+      { label: "Gambo", edible: "Bruno chiaro, reticolo fine dello stesso tono", lookalike: "Giallo in alto e rosso in basso, con una fitta rete rossa" },
+      { label: "Carne al taglio", edible: "Bianca, non cambia", lookalike: "Gialla, azzurra solo nel cappello" },
+      { label: "Habitat", edible: "Querce, castagni e faggi, in zone calde", lookalike: "Querce, faggi e castagni, più comune al sud" },
+    ],
+    risk: "Dà disturbi allo stomaco e all'intestino. La Regione Piemonte lo esclude dal consumo insieme a quasi tutti i boleti a pori rossi, e nel 2018–2020 è comparso tra le intossicazioni registrate.",
+  },
+  {
     id: "rosso-fiele",
     group: "porcini",
     edible: { slug: "boletus-pinophilus", name: "Porcino rosso", scientific: "Boletus pinophilus", edibility: "commestibile" },
@@ -584,6 +699,73 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       { label: "Taglia", edible: "Cappello 3–10 cm", lookalike: "Fino a 15 cm, gambi lunghi e saldati alla base" },
     ],
     risk: "Provoca una gastroenterite violenta, di solito poche ore dopo il pasto, a volte dopo più di 6. In Piemonte è la confusione tossica più frequente: 21 intossicazioni dal 2019 al 2025, 11 solo nel 2023.",
+  },
+  {
+    id: "giallarella-orellano",
+    group: "giallarelle",
+    edible: GIALLARELLA,
+    lookalike: {
+      slug: "cortinarius-rubellus",
+      photo: "cortinarius-orellanus",
+      name: "Cortinario orellano",
+      scientific: "Cortinarius orellanus",
+      edibility: "mortale",
+      syndrome: "orellanica",
+    },
+    quick:
+      "Gira ogni fungo: la giallarella ha pieghe basse e forcate, che scendono sul gambo. Il cortinario orellano ha lamelle vere, larghe e distanziate, che con l'età diventano color ruggine. Un fungo arancione con le lamelle non è una giallarella: lascialo.",
+    tests: [
+      {
+        test: "sotto",
+        do: "Guarda sotto il cappello, da vicino e fino al gambo.",
+        edible: "Pieghe spesse e basse, forcate, che scendono lungo il gambo.",
+        lookalike: "Lamelle vere, larghe e distanziate, giallastre poi color ruggine.",
+        weight: "decisiva",
+      },
+      {
+        test: "sporata",
+        do: "Lascia il cappello su un foglio bianco e nero per qualche ora.",
+        edible: "Crema o giallo pallido.",
+        lookalike: "Color ruggine.",
+        weight: "conferma",
+      },
+      {
+        test: "cappello",
+        do: "Guarda la forma e la superficie del cappello.",
+        edible: "Giallo uovo, a imbuto da adulto, con l'orlo ondulato.",
+        lookalike: "Bruno-arancio, convesso poi piano con una piccola gobba al centro; asciutto, a fibre e squamette.",
+        weight: "conferma",
+      },
+      {
+        test: "anello",
+        do: "Nei funghi giovani guarda tra l'orlo del cappello e il gambo.",
+        edible: "Nessun velo.",
+        lookalike: "Una ragnatela sottile, la cortina; poi restano poche fibre sul gambo.",
+        weight: "indizio",
+      },
+      {
+        test: "odore",
+        do: "Taglia la carne e annusa.",
+        edible: "Di albicocca.",
+        lookalike: "Debole, di ravanello.",
+        weight: "indizio",
+      },
+    ],
+    traps: [
+      "Visto dall'alto è solo un cappello arancio tra le foglie: girali tutti, uno per uno, prima di metterli nel cestino.",
+      "Nei giovani le lamelle sono ancora giallastre: conta che siano lamelle, non il colore.",
+      "La cortina si vede solo nei giovani ed è debole: se manca non vuol dire niente.",
+      "Tutti e due crescono sotto querce e castagni; sotto le conifere c'è il cortinario rossiccio, con lo stesso veleno.",
+      "Non assaggiarlo mai, nemmeno un pezzetto.",
+    ],
+    traits: [
+      { label: "Sotto il cappello", edible: "Pieghe basse, spesse e forcate", lookalike: "Lamelle vere, larghe e distanziate, poi color ruggine" },
+      { label: "Cappello", edible: "Giallo uovo, a imbuto, orlo ondulato", lookalike: "Bruno-arancio, convesso poi piano, a fibre e squamette" },
+      { label: "Gambo", edible: "Corto, pieno, dello stesso colore del cappello", lookalike: "Più lungo, fibroso, fulvo o bruno-rossiccio" },
+      { label: "Sporata", edible: "Crema o giallo pallido", lookalike: "Color ruggine" },
+      { label: "Odore", edible: "Di albicocca", lookalike: "Debole, di ravanello" },
+    ],
+    risk: "Contiene orellanina, che distrugge i reni e resiste alla cottura: i sintomi arrivano giorni dopo il pasto, a volte dopo più di due settimane. Possono servire la dialisi o un trapianto. In Italia oggi i casi sono pochi, ma lo scambio con le giallarelle è documentato.",
   },
   {
     id: "tubiforme-cortinario",
@@ -1410,6 +1592,117 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
     risk: "Provoca vomito e diarrea, anche violenti, poche ore dopo il pasto.",
   },
   {
+    id: "prugnolo-bastardo-entoloma",
+    group: "bosco",
+    edible: PRUGNOLO_BASTARDO,
+    lookalike: { slug: "entoloma-sinuatum", name: "Entoloma livido", scientific: "Entoloma sinuatum", edibility: "tossico", syndrome: "gastrointestinale" },
+    quick:
+      "Guarda dove finiscono le lamelle: nel prugnolo bastardo scendono lungo il gambo, nell'entoloma livido si fermano prima, con una piccola tacca. L'odore di farina e le spore rosa li hanno tutti e due: non servono a distinguerli.",
+    tests: [
+      {
+        test: "sotto",
+        do: "Taglia il fungo a metà e guarda come le lamelle arrivano al gambo.",
+        edible: "Scendono lungo il gambo (decorrenti).",
+        lookalike: "Si fermano al gambo con una tacca (smarginate).",
+        weight: "decisiva",
+      },
+      {
+        test: "sotto",
+        do: "Guarda il colore delle lamelle in un esemplare giovane.",
+        edible: "Bianche, poi rosa.",
+        lookalike: "Bianco-giallastre, poi rosa salmone.",
+        weight: "conferma",
+      },
+      {
+        test: "cappello",
+        do: "Passa un dito sul cappello asciutto.",
+        edible: "Bianco o grigio chiaro, opaco, come pelle scamosciata.",
+        lookalike: "Avorio o grigiastro, liscio.",
+        weight: "indizio",
+      },
+      {
+        test: "taglia",
+        do: "Misura cappello e gambo di un esemplare adulto.",
+        edible: "Cappello 3–12 cm, gambo corto, 2–8 cm.",
+        lookalike: "Cappello 6–20 cm, gambo robusto, fino a 20 cm.",
+        weight: "indizio",
+      },
+    ],
+    traps: [
+      "Qualche entoloma ha le lamelle che scendono un poco sul gambo: non fermarti a questa prova sola.",
+      "La sporata è rosa in tutti e due: non li distingue.",
+      "L'odore di farina è forte nel prugnolo bastardo, ma può averlo anche l'entoloma.",
+      "Un entoloma giovane è piccolo e chiaro come un prugnolo bastardo, e ne esiste una forma senza giallo nelle lamelle.",
+      "Il prugnolo bastardo si confonde ancora più facilmente con le clitocibi bianche, velenose: guarda anche quella coppia.",
+    ],
+    traits: [
+      { label: "Lamelle", edible: "Scendono lungo il gambo; bianche, poi rosa", lookalike: "Smarginate vicino al gambo; giallastre, poi rosa salmone" },
+      { label: "Cappello", edible: "Bianco o grigio chiaro, scamosciato", lookalike: "Avorio o grigiastro, liscio" },
+      { label: "Taglia", edible: "Cappello 3–12 cm, gambo corto", lookalike: "Cappello 6–20 cm, gambo robusto" },
+      { label: "Sporata", edible: "Rosa", lookalike: "Rosa: non distingue" },
+      { label: "Odore", edible: "Forte, di farina fresca", lookalike: "Di farina o sgradevole: non distingue" },
+    ],
+    risk: "L'entoloma livido dà vomito, diarrea e dolori forti, che possono durare a lungo. In Francia lo scambio con il prugnolo bastardo è una causa nota di avvelenamento.",
+  },
+  {
+    id: "prugnolo-bastardo-clitocibe",
+    group: "bosco",
+    edible: PRUGNOLO_BASTARDO,
+    lookalike: { slug: "clitocybe-rivulosa", name: "Clitocibe biancastra", scientific: "Collybia rivulosa", edibility: "tossico", syndrome: "muscarinica" },
+    quick:
+      "Fai la sporata: rosa nel prugnolo bastardo, bianca nella clitocibe. Tutti e due sono bianchi, con le lamelle che scendono sul gambo, e a occhio si confondono facilmente: senza la sporata non decidere.",
+    tests: [
+      {
+        test: "sporata",
+        do: "Lascia un cappello, lamelle in giù, su un foglio metà bianco e metà nero per qualche ora.",
+        edible: "Rosa.",
+        lookalike: "Bianca.",
+        weight: "decisiva",
+      },
+      {
+        test: "sotto",
+        do: "Guarda le lamelle di un esemplare adulto e prova a staccarle con un dito.",
+        edible: "Rosate, si staccano facilmente dal cappello.",
+        lookalike: "Biancastre e fitte, più attaccate alla carne.",
+        weight: "conferma",
+      },
+      {
+        test: "odore",
+        do: "Stropiccia un pezzo di cappello e annusa.",
+        edible: "Forte, di farina fresca.",
+        lookalike: "Debole, poco caratteristico.",
+        weight: "indizio",
+      },
+      {
+        test: "taglia",
+        do: "Misura il cappello.",
+        edible: "3–12 cm, carnoso.",
+        lookalike: "1–6 cm.",
+        weight: "indizio",
+      },
+      {
+        test: "crescita",
+        do: "Guarda dove cresce.",
+        edible: "Soprattutto nei boschi, spesso vicino ai porcini.",
+        lookalike: "Prati, bordi delle strade, parchi.",
+        weight: "indizio",
+      },
+    ],
+    traps: [
+      "Nei giovani le lamelle del prugnolo bastardo sono ancora bianche, e quelle vecchie della clitocibe possono avere un riflesso rosato: guarda la polvere delle spore.",
+      "Ci sono anche clitocibi bianche di bosco, velenose allo stesso modo: il posto non basta.",
+      "Controlla ogni esemplare: una sola clitocibe nel mucchio può bastare a star male.",
+    ],
+    traits: [
+      { label: "Sporata", edible: "Rosa", lookalike: "Bianca" },
+      { label: "Lamelle", edible: "Bianche poi rosa, facili da staccare", lookalike: "Biancastre e fitte" },
+      { label: "Cappello", edible: "3–12 cm, carnoso, scamosciato", lookalike: "1–6 cm, come infarinato" },
+      { label: "Odore", edible: "Forte, di farina fresca", lookalike: "Debole" },
+      { label: "Habitat", edible: "Boschi e margini", lookalike: "Prati, bordi delle strade, parchi" },
+    ],
+    risk: "La muscarina dà sudore, saliva abbondante, vomito, vista annebbiata e respiro difficile, spesso entro mezz'ora. C'è un antidoto, l'atropina: serve il pronto soccorso.",
+  },
+  {
     id: "pioppino-galerina",
     group: "legno",
     edible: { slug: "cyclocybe-cylindracea", name: "Pioppino", scientific: "Cyclocybe cylindracea", edibility: "commestibile" },
@@ -1458,6 +1751,57 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       { label: "Legno", edible: "Pioppo e salice, vivi o morti, in pianura", lookalike: "Ceppi e legno marcio di conifere e latifoglie, dalla pianura alla montagna" },
     ],
     risk: "La Galerina contiene le stesse amatossine dell'Amanita phalloides: i sintomi arrivano dopo 6–24 ore, quando il fegato è già colpito. Pochi esemplari possono uccidere.",
+  },
+  {
+    id: "pioppino-foliota",
+    group: "legno",
+    edible: { slug: "cyclocybe-cylindracea", name: "Pioppino", scientific: "Cyclocybe cylindracea", edibility: "commestibile" },
+    lookalike: { slug: "pholiota-populnea", name: "Foliota del pioppo", scientific: "Hemipholiota populnea", edibility: "non commestibile" },
+    quick:
+      "Guarda cappello e gambo: la foliota del pioppo è coperta di fiocchi bianchi, come di cotone, e ha il gambo tozzo e grosso. Il pioppino non ha fiocchi e ha il gambo slanciato. Il pioppo e la polvere bruna delle spore li hanno in comune.",
+    tests: [
+      {
+        test: "gambo",
+        do: "Guarda la superficie e lo spessore del gambo sotto l'anello.",
+        edible: "Slanciato, senza fiocchi, 1–1,5 cm, bianco-crema.",
+        lookalike: "Coperto di fiocchi bianchi, grosso 2–6 cm, gonfio alla base.",
+        weight: "decisiva",
+      },
+      {
+        test: "cappello",
+        do: "Guarda la superficie e l'orlo del cappello.",
+        edible: "Senza fiocchi, 4–10 cm; col secco si screpola.",
+        lookalike: "6–20 cm, con larghi fiocchi bianchi e brandelli di velo all'orlo.",
+        weight: "conferma",
+      },
+      {
+        test: "crescita",
+        do: "Guarda come cresce sul pioppo.",
+        edible: "A cespi, con molti gambi uniti.",
+        lookalike: "Isolata, a gruppi o a cespi, spesso sui tagli dei tronchi.",
+        weight: "indizio",
+      },
+      {
+        test: "odore",
+        do: "Annusa la carne tagliata.",
+        edible: "Gradevole.",
+        lookalike: "Debole o sgradevole.",
+        weight: "indizio",
+      },
+    ],
+    traps: [
+      "Crescono sullo stesso legno, il pioppo: l'albero non aiuta.",
+      "La sporata è bruna in tutti e due: non li distingue.",
+      "Sotto i fiocchi il cappello è liscio e bruno: se ne restano pochi, guarda il gambo.",
+      "Non assaggiare funghi bruni del legno: potrebbe esserci una Galerina, mortale.",
+    ],
+    traits: [
+      { label: "Cappello", edible: "Senza fiocchi, bruno al centro e chiaro all'orlo, 4–10 cm", lookalike: "Bruno giallastro con fiocchi bianchi, 6–20 cm" },
+      { label: "Gambo", edible: "Slanciato, senza fiocchi, 1–1,5 cm", lookalike: "Tozzo, fioccoso, 2–6 cm" },
+      { label: "Lamelle", edible: "Crema, poi bruno tabacco", lookalike: "Biancastre, poi bruno cannella" },
+      { label: "Crescita", edible: "Cespi fitti", lookalike: "Isolata, a gruppi o a cespi" },
+    ],
+    risk: "Non si mangia: ha un sapore amaro e sgradevole. Il rischio più serio è un altro: chi raccoglie funghi bruni dal legno senza controllarli uno per uno può prendere anche una Galerina, che è mortale.",
   },
   {
     id: "pleuroto-pleurocybella",
@@ -1692,6 +2036,58 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       { label: "Sporata", edible: "Bianca", lookalike: "Bruno ruggine" },
     ],
     risk: "Non è mortale, ma non si mangia: è amarognola e in qualcuno ha dato disturbi gastrointestinali. Lo stesso vale per l'ifoloma laterizio, rosso mattone e amaro.",
+  },
+  {
+    id: "kuehneromyces-galerina",
+    group: "legno",
+    edible: { slug: "kuehneromyces-mutabilis", name: "Kuehneromyces", scientific: "Kuehneromyces mutabilis", edibility: "commestibile" },
+    lookalike: { slug: "galerina-marginata", name: "Galerina", scientific: "Galerina marginata", edibility: "mortale", syndrome: "falloidea" },
+    quick:
+      "Lascia nel bosco tutti e due: nessuna prova sul campo li separa con certezza. Di solito il Kuehneromyces ha squamette brune sotto l'anello, la Galerina un gambo liscio con fibre argentee, ma anche la Galerina può avere squame. Per esserne sicuri serve il microscopio.",
+    tests: [
+      {
+        test: "microscopio",
+        do: "Porta tutto il raccolto, con i funghi interi, all'ispettorato micologico.",
+        edible: "Spore piccole e lisce.",
+        lookalike: "Spore più grandi e verrucose.",
+        weight: "decisiva",
+      },
+      {
+        test: "gambo",
+        do: "Guarda il gambo sotto l'anello, meglio con una lente.",
+        edible: "Bruno e coperto di piccole squame, chiaro e liscio sopra l'anello.",
+        lookalike: "Quasi liscio, con fibre argentee; a volte però ha delle squame.",
+        weight: "conferma",
+      },
+      {
+        test: "cappello",
+        do: "Guarda i cappelli che si stanno asciugando.",
+        edible: "Schiarisce dal centro: disco chiaro e orlo scuro.",
+        lookalike: "Schiarisce dall'orlo verso il centro.",
+        weight: "indizio",
+      },
+      {
+        test: "odore",
+        do: "Schiaccia un pezzetto di carne tra le dita e annusa. Non assaggiare.",
+        edible: "Gradevole, di fungo.",
+        lookalike: "Di farina, ma a volte non si sente.",
+        weight: "indizio",
+      },
+    ],
+    traps: [
+      "La sporata è bruna in tutti e due: qui non aiuta.",
+      "La Galerina può crescere in mezzo ai cespi di Kuehneromyces: averne riconosciuto uno non dice niente degli altri.",
+      "Il disegno chiaro e scuro del cappello si vede solo mentre si asciuga, e nei due funghi può ingannare.",
+      "La Galerina preferisce le conifere ma vive anche sulle latifoglie: il legno non decide.",
+    ],
+    traits: [
+      { label: "Gambo sotto l'anello", edible: "Con squamette brune", lookalike: "Quasi liscio, a fibre argentee; a volte con squame" },
+      { label: "Cappello", edible: "3–8 cm; asciugando, chiaro al centro", lookalike: "1,5–5 cm; asciugando, chiaro all'orlo" },
+      { label: "Crescita", edible: "Cespi fitti, soprattutto su latifoglie", lookalike: "Gruppi o piccoli cespi, su conifere e latifoglie" },
+      { label: "Odore", edible: "Di fungo", lookalike: "Di farina, incostante" },
+      { label: "Spore al microscopio", edible: "Lisce, 6–8 µm", lookalike: "Verrucose, 7–11 µm" },
+    ],
+    risk: "La Galerina contiene le amatossine della tignosa verdognola: può uccidere. Il Kuehneromyces è nell'elenco dei funghi vendibili, ma la guida della Regione Piemonte dice che sarebbe più corretto sconsigliarlo proprio per questo scambio, e in Svizzera e Polonia si può vendere solo coltivato.",
   },
   {
     id: "mazza-lepiota",
@@ -2864,6 +3260,58 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       { label: "Odore", edible: "Debole", lookalike: "Forte, metallico o di gomma" },
     ],
     risk: "Vomito, diarrea e crampi da mezz'ora a qualche ora dopo il pasto; con dosi grandi malessere, sudori e calo della pressione.",
+  },
+  {
+    id: "vescia-uovo-amanita",
+    group: "bosco",
+    edible: { slug: "lycoperdon-perlatum", name: "Vescia gemmata", scientific: "Lycoperdon perlatum e altre vesce", edibility: "commestibile" },
+    lookalike: {
+      slug: "amanita-phalloides",
+      photo: "amanita-phalloides-uovo",
+      name: "Uovo di tignosa verdognola",
+      scientific: "Amanita phalloides, ancora chiusa",
+      edibility: "mortale",
+      syndrome: "falloidea",
+    },
+    quick:
+      "Taglia ogni vescia a metà, dalla cima alla base. Dentro deve essere tutta bianca, soda e uguale, senza nessun disegno. Se si intravede la sagoma di un cappello, delle lamelle o di un gambo è un'amanita ancora chiusa, che può essere mortale. Nel dubbio lasciala.",
+    tests: [
+      {
+        test: "sezione",
+        do: "Taglia il fungo a metà per il lungo, dalla cima alla base, e guarda bene tutte e due le facce.",
+        edible: "Tutta bianca e soda, senza linee né sagome.",
+        lookalike: "Sotto la pelle bianca si vede un piccolo fungo: cappello, lamelle e gambo.",
+        weight: "decisiva",
+      },
+      {
+        test: "cappello",
+        do: "Guarda la superficie da vicino.",
+        edible: "Nella vescia gemmata, coperta di piccoli aculei a punta che si staccano e lasciano un segno.",
+        lookalike: "Una pelle bianca e liscia: il velo che avvolge il fungo giovane.",
+        weight: "indizio",
+      },
+      {
+        test: "crescita",
+        do: "Guarda intorno, soprattutto sotto querce, castagni, faggi e noccioli.",
+        edible: "Altre vesce, spesso a gruppetti, nel bosco o nell'erba.",
+        lookalike: "A volte lì vicino ci sono tignose già aperte.",
+        weight: "indizio",
+      },
+    ],
+    traps: [
+      "In un uovo molto giovane la sagoma è appena accennata, bianca su bianco: basta una linea, un'ombra o una piccola cavità per lasciarlo lì.",
+      "Le vesce piccole e tonde senza aculei, come le Bovista, sono quelle che somigliano di più a un uovo di amanita.",
+      "Vanno tagliate tutte, una per una: tra tante vesce può esserci un uovo solo.",
+      "Anche l'ovolo malefico da giovane è una palla bianca con le verruche, e sembra una vescia con gli aculei.",
+      "Una vescia gialla, verdastra o bruna dentro è troppo matura e non si mangia comunque.",
+    ],
+    traits: [
+      { label: "Dentro", edible: "Bianca, soda, tutta uguale", lookalike: "La sagoma di un fungo: cappello, lamelle e gambo" },
+      { label: "Superficie", edible: "Piccoli aculei che si staccano; altre vesce sono lisce", lookalike: "Pelle bianca e liscia, a volte già rotta in cima" },
+      { label: "Forma", edible: "A pera, con un piede; altre vesce sono tonde", lookalike: "A uovo, in parte sepolta nel terreno" },
+      { label: "Crescendo", edible: "Resta chiusa e si riempie di polvere bruna", lookalike: "Il velo si rompe ed esce un fungo con cappello, gambo e volva" },
+    ],
+    risk: "L'uovo contiene le stesse amatossine del fungo adulto, che la cottura non distrugge: i sintomi arrivano dopo 6–24 ore, quando il fegato è già colpito. In Canada, nel 2003, un uomo è finito a lungo in ospedale dopo aver raccolto in giardino, come vesce, delle tignose verdognole ancora chiuse.",
   },
   {
     id: "mazza-lepiota-aspra",

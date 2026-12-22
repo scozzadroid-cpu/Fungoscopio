@@ -122,7 +122,7 @@ export default function MapLegend({ layer, showSightings, showZones, onClose }: 
         </Row>
         <Row symbol={<span className="tox-toxic"><WarningIcon size={15} /></span>}>{t("Tossico")}</Row>
         <Row symbol={<span className="tox-twin"><TwinsIcon size={16} /></span>}>
-          {t("Ha un sosia mortale: non si spunta da solo, passa o tocca il simbolo per il confronto")}
+          {t("Ha un sosia mortale: passa o tocca il simbolo per il confronto")}
         </Row>
       </ul>
     </aside>

@@ -100,6 +100,23 @@ Sigle usate:
 
 ## Specie e contenuti
 
+- **22/12/2026 · Otto coppie nuove nei falsi amici e una scheda tossica.** Vescia e uovo chiuso di tignosa verdognola;
+  giallarella e *Cortinarius orellanus*; *Kuehneromyces mutabilis* e galerina; prugnolo bastardo (*Clitopilus
+  prunulus*) con l'entoloma livido e con le clitocibi bianche, che per la Guida ragionata sono il vero rischio; porcino
+  estivo e boleto lurido; porcino nero e *Rubroboletus rhodoxanthus*; pioppino e foliota del pioppo.
+  - Giallarella e *C. orellanus* il 25/10 era rimasta fuori perché in Piemonte non risultano intossicazioni. Entra
+    adesso perché lo scambio è documentato all'estero e può costare i reni. Di conseguenza le giallarelle hanno un sosia
+    mortale e non si spuntano più da sole.
+  - *Kuehneromyces* e galerina: nessuna prova sul campo è segnata come decisiva, solo il microscopio. Le squamette sul
+    gambo possono esserci anche nella galerina (VAPKO chiede la conferma microscopica).
+  - *Tricholoma equestre* ha una scheda tra i tossici e non una coppia: la raccolta è vietata in Italia dal 2002, quindi
+    non c'è un fungo buono da distinguere. Le fonti non concordano sulla tossicità (Guida ragionata 2021: "sconsigliato";
+    Klimaszyk e Rzymski 2018 lo difendono) e la scheda lo dice.
+  - Chiave passo passo con 98 carte: con il 10% di risposte sbagliate un mortale resta in vista nel 98,3% dei casi (98,4%
+    con le 94 di prima, 12.000 prove per specie). I valori del *Kuehneromyces* sono tutti compresi in quelli della
+    galerina: finché resta in elenco lui, c'è anche lei.
+  - Da rivedere con un micologo: i pesi delle prove del *Kuehneromyces* e la frequenza reale dello scambio tra pioppino e
+    foliota del pioppo, per cui non risultano casi.
 - **22/12/2026 · Chiave passo passo più prudente**: simulate migliaia di identificazioni con gli errori tipici di chi
   comincia (volva rimasta nel terreno, anello caduto, lamelle prese per pieghe, colori sbiaditi), 15% di domande
   saltate e niente sporata. Con il 10% di risposte sbagliate un mortale restava in elenco nel 70% dei casi. Ora i valori
@@ -118,7 +135,8 @@ Sigle usate:
   Info Suisse. In Piemonte le confusioni più frequenti sono il fungo dell'olivo preso per giallarella (21 episodi nel
   2019–2025) e la falsa mazza per la mazza di tamburo (13); le più gravi le amatossine prese per prataioli, mazze e
   colombine; la prima causa in assoluto non è una confusione ma il chiodino non prebollito e i boleti buoni crudi o in
-  eccesso. Undici coppie nuove. Non aggiunta la coppia giallarella–*Cortinarius orellanus*: nessun caso in Piemonte.
+  eccesso. Undici coppie nuove. Non aggiunta la coppia giallarella–*Cortinarius orellanus*: nessun caso in Piemonte
+  (aggiunta poi il 22/12/2026).
   La Guida ragionata è meno severa del sito su *Verpa* (commestibile dopo cottura) e più severa su *Leccinum* (dopo
   trattamento): punto aperto.
 - **11/11/2026 · Giallarelle unite in una voce** (*Cantharellus cibarius* con *C. amethysteus* e *C. pallens*): le tre
@@ -161,6 +179,6 @@ Sigle usate:
 - Porcino rosso a maggio: provare la regola svizzera sui ritrovamenti di *B. pinophilus* di primavera.
 - Valori propri di ogni specie per noccioleti, pioppeti di tremolo, carpineti, tiglieti e cembrete, oggi in gran
   parte ereditati dalla categoria; e le varianti "con X" (X fra il 25 e il 50%) come bosco misto.
-- Coppie dei falsi amici ancora da fare: giallarella–cortinario orellano, porcino–boleti a pori rossi,
-  pioppino–*Pholiota populnea*; commestibilità di *Verpa* e *Leccinum*.
+- Boleti a pori rossi ancora senza una coppia loro, come *Rubroboletus legaliae* e *Imperator rhodopurpureus*;
+  commestibilità di *Verpa* e *Leccinum*.
 - Umidità del suolo da satellite al posto del bilancio idrico stimato (Olano et al. 2020).

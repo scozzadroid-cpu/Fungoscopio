@@ -62,7 +62,6 @@ export default function ToxicSheet({
       <article className="sheet glass" onClick={(e) => e.stopPropagation()} aria-label="Funghi tossici">
         <header className="sheet-head">
           <div>
-            <div className="eyebrow">Da lasciare nel bosco</div>
             <h2>Funghi tossici</h2>
           </div>
           <button className="icon-btn" onClick={onClose} aria-label="Chiudi">

@@ -8,12 +8,15 @@ export const IN_SEASON = 0.3;
 /** Commestibili da raccogliere: niente tossici, spugnole e funghi tossici da crudi (il chiodino). */
 export const edible = (s: Species) => s.group !== "tossici" && s.group !== "spugnole" && s.edibility === "commestibile";
 
+/** Hanno un sosia mortale, ma sono tra le specie più cercate: restano spuntate da sole, con il simbolo del sosia accanto. */
+export const PICK_DESPITE_TWIN = ["cantharellus-cibarius", "pleurotus-ostreatus"];
+
 /**
- * Si spuntano da sole solo le commestibili senza sosia mortali. Tossici, allucinogeni, spugnole, chiodini
+ * Si spuntano da sole solo le commestibili senza sosia mortali, più PICK_DESPITE_TWIN. Tossici, allucinogeni, spugnole, chiodini
  * e le specie che si confondono con un fungo mortale (l'ovolo buono con la tignosa verdognola) vanno
  * scelti apposta. Anche quelle con pochi avvistamenti (fewSightings) restano da spuntare a mano.
  */
-export const autoPick = (s: Species) => edible(s) && !s.fewSightings && !s.manualPick && deadlyLookalikes(s).length === 0;
+export const autoPick = (s: Species) => edible(s) && !s.fewSightings && !s.manualPick && (PICK_DESPITE_TWIN.includes(s.id) || deadlyLookalikes(s).length === 0);
 
 export const AUTO_PICK_IDS = SPECIES.filter(autoPick).map((s) => s.id);
 export const EDIBLE_IDS = SPECIES.filter(edible).map((s) => s.id);

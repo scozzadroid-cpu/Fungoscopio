@@ -465,6 +465,7 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   "Dati e affidabilità": { en: "Data and reliability" },
   "verifica del modello, meteo di dettaglio": { en: "model check, detailed weather" },
   "Il meteo di dettaglio c'è solo con il meteo preciso di oggi.": { en: "Detailed weather is only available with today's precise weather." },
+  "{n} specie": { en: "{n} species" },
   "Altri filtri": { en: "More filters" },
   "pH del suolo, esposizione, pioggia, temperatura": { en: "soil pH, aspect, rain, temperature" },
   "Confronto tra due specie": { en: "Compare two species" },
@@ -478,6 +479,11 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   "Vuota dove tutte e due hanno un indice scarso (sotto 15) o fuori dai filtri. Dice dove le condizioni sono migliori, non quale fungo hai trovato.": {
     en: "Empty where both have a poor index (below 15) or outside the filters. It tells where conditions are better, not which mushroom you have found.",
   },
+  favorevoli: { en: "favourable" },
+  "(indice ≥ 55)": { en: "(index ≥ 55)" },
+  "di pioggia": { en: "of rain" },
+  "di media": { en: "on average" },
+  previsione: { en: "forecast" },
   "Mostra valori e grafici": { en: "Show values and charts" },
   "Nascondi valori e grafici": { en: "Hide values and charts" },
   "Leggi la mappa": { en: "Read the map" },
@@ -646,8 +652,8 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   Mortale: { en: "Deadly" },
   "Allucinogeno: psilocibina, psilocina, muscimolo": { en: "Hallucinogenic: psilocybin, psilocin, muscimol" },
   Tossico: { en: "Toxic" },
-  "Ha un sosia mortale: non si spunta da solo, passa o tocca il simbolo per il confronto": {
-    en: "Has a deadly lookalike: not picked on its own; hover over or tap the symbol to compare",
+  "Ha un sosia mortale: passa o tocca il simbolo per il confronto": {
+    en: "Has a deadly lookalike: hover over or tap the symbol to compare",
   },
   nascosti: { en: "hidden" },
 
@@ -665,7 +671,7 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   "fuori dai filtri": { en: "outside the filters" },
 
   // ricerca dei luoghi e scheda del luogo
-  "Cerca paese, vetta, valle o coordinate…": { en: "Search town, peak, valley or coordinates…" },
+  "Cerca un paese o una valle": { en: "Search a town or a valley" },
   "Cerca un luogo sulla mappa": { en: "Search for a place on the map" },
   "Cancella la ricerca": { en: "Clear search" },
   "Apro il link di Google Maps…": { en: "Opening the Google Maps link…" },
@@ -720,8 +726,8 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   "di stagione": { en: "in season" },
   "Solo {nome}": { en: "Only {nome}" },
   solo: { en: "only" },
-  "Non si spuntano da soli tossici, allucinogeni, spugnole, chiodini (tossici da crudi) e i funghi con un sosia mortale": {
-    en: "Toxic and hallucinogenic mushrooms, morels, honey fungi (toxic raw) and mushrooms with a deadly lookalike are not picked on their own",
+  "Non si spuntano da soli tossici, allucinogeni, spugnole, chiodini (tossici da crudi) e, tranne giallarelle e pleuroto, i funghi con un sosia mortale": {
+    en: "Toxic and hallucinogenic mushrooms, morels, honey fungi (toxic raw) and, except chanterelles and oyster mushrooms, those with a deadly lookalike are not picked on their own",
   },
   ": sceglili apposta, dopo aver guardato i Falsi amici. Sulla mappa vale la specie più probabile tra quelle spuntate.": {
     en: ": choose them on purpose, after looking at the Lookalikes. On the map, the most likely of the selected species counts.",

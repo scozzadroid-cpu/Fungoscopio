@@ -14,6 +14,7 @@ export type ToxinId =
   | "psilocibina"
   | "coprina"
   | "paxillo"
+  | "equestre"
   | "pleurocybella"
   | "illudine"
   | "bolesatina"
@@ -118,6 +119,16 @@ export const TOXINS: Record<ToxinId, Toxin> = {
     onset: "Entro 1–2 ore: vomito, diarrea, dolori; poi urine scure, ittero, poca urina.",
     care: "Ospedale subito: trasfusioni, dialisi, a volte plasmaferesi. Può uccidere.",
   },
+  equestre: {
+    id: "equestre",
+    name: "Sconosciuta (agarico equestre)",
+    where: "Agarico equestre (Tricholoma equestre e affini).",
+    how:
+      "Non si sa ancora quale sia. In Francia e in Polonia alcune persone che avevano mangiato molto agarico equestre, in più pasti ravvicinati, hanno avuto una rabdomiolisi: le fibre dei muscoli si rompono e quello che contengono finisce nel sangue e intasa i reni. Gli studiosi non sono d'accordo: per alcuni è il fungo, per altri contano soprattutto la quantità e la sensibilità di chi lo mangia.",
+    cooking: "La sostanza non è nota, quindi nessun modo di cucinarlo può dirsi sicuro.",
+    onset: "Da 24 a 72 ore dopo il pasto: debolezza, dolori e rigidità dei muscoli, febbre, nausea; poi urine scure.",
+    care: "Ospedale: liquidi in vena per proteggere i reni e controllo del cuore. Non c'è un antidoto.",
+  },
   pleurocybella: {
     id: "pleurocybella",
     name: "Tossine della Pleurocybella",
@@ -178,6 +189,7 @@ const BY_SYNDROME: Partial<Record<SyndromeId, ToxinId>> = {
   psilocibinica: "psilocibina",
   coprinica: "coprina",
   paxillica: "paxillo",
+  rabdomiolitica: "equestre",
   encefalopatica: "pleurocybella",
 };
 
@@ -202,6 +214,7 @@ export const TOXIN_ORDER: ToxinId[] = [
   "orellanina",
   "giromitrina",
   "paxillo",
+  "equestre",
   "pleurocybella",
   "muscarina",
   "ibotenico",

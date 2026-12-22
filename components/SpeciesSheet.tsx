@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { SYNDROMES } from "@/lib/edibility";
 import { FOREST_INFO, type ForestClass } from "@/lib/forest";
 import { GROUPS, SPECIES, type Species, type SpeciesGroupId, type Trapezoid } from "@/lib/species";
+import { autoPick } from "@/lib/selection";
 import { deadlyLookalikes, LOOKALIKE_PAIRS, lookalikePhoto, photosOf, thumbOf } from "@/lib/lookalikes";
 import { ID_CARDS } from "@/lib/idcards";
 import { EdibilityBadge, EdibilityIcon, ToxicityPanel, ToxTrail, TwinsIcon } from "./Edibility";
@@ -106,7 +107,6 @@ export default function SpeciesSheet({
       <article className="sheet glass" onClick={(e) => e.stopPropagation()} aria-label={`Scheda ${sp.name}`}>
         <header className="sheet-head">
           <div>
-            <div className="eyebrow">Scheda specie</div>
             <h2>
               <i className="species-dot" style={{ background: sp.color }} />
               {sp.name}
@@ -230,7 +230,7 @@ export default function SpeciesSheet({
                 <TwinsIcon size={15} />
               </span>
               <span>
-                Ha un sosia mortale ({deadlyLookalikes(sp).join(", ")}): non si spunta da sola tra le specie da cercare. Confrontali con le foto qui sotto.
+                Ha un sosia mortale ({deadlyLookalikes(sp).join(", ")}){autoPick(sp) ? "" : ": non si spunta da sola tra le specie da cercare"}. Confrontali con le foto qui sotto.
               </span>
             </p>
           )}

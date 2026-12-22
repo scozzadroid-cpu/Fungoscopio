@@ -117,6 +117,19 @@ export const CARDS: Record<string, IdCard> = {
     },
     decisive: ["Cappello biancastro o grigio gesso", "Pori rossi e gambo rosso con reticolo rosso", "Carne che vira lentamente all'azzurro"],
   },
+  "rubroboletus-rhodoxanthus": {
+    key: { under: ["pori"], grows: ["bosco"], color: ["rosso", "arancio", "giallo"], base: ["bulbo", "niente"], ring: ["no"], cut: ["blu"], smell: ["nessuno"], spores: ["oliva"], cluster: [false] },
+    text: {
+      sotto: "Pori rossi o arancio; premuti diventano blu",
+      sporata: "Bruno oliva",
+      anello: "Assente",
+      base: "Gambo a clava, giallo in alto e rosso in basso, con una fitta rete rossa",
+      taglio: "Carne gialla che diventa azzurra solo nel cappello",
+      odore: "Poco caratteristico",
+      crescita: "Sul terreno di boschi di querce, faggi e castagni, più comune al sud",
+    },
+    decisive: ["Pori rossi e una fitta rete rossa sul gambo", "Carne gialla, azzurra solo nel cappello", "Cappello biancastro o grigio, sfumato di rosa verso l'orlo"],
+  },
   "caloboletus-calopus": {
     key: { under: ["pori"], grows: ["bosco"], color: ["giallo"], base: ["bulbo", "niente"], ring: ["no"], cut: ["blu"], smell: ["nessuno"], spores: ["oliva"], cluster: [false] },
     text: {
@@ -555,6 +568,20 @@ export const CARDS: Record<string, IdCard> = {
     },
     decisive: ["Piccola: cappello 1,5–5 cm, gambo di pochi millimetri", "Sporata bruno ruggine", "Gambo con fibrille argentee che annerisce in basso"],
   },
+  "kuehneromyces-mutabilis": {
+    // ogni valore è anche della Galerina: finché questo fungo resta in elenco, c'è anche lei
+    key: { under: ["lamelle"], grows: ["legno", "bosco"], color: ["giallo", "bruno"], base: ["niente"], ring: ["si", "fibre", "no"], latex: ["no"], cut: ["nessuno"], smell: ["nessuno"], spores: ["ruggine", "ocra", "cioccolato"], cluster: [true, false] },
+    text: {
+      sotto: "Lamelle ocra chiaro, poi bruno cannella",
+      sporata: "Bruno cannella o bruno rossastra",
+      anello: "Membranoso, piccolo; con l'età può ridursi a una traccia",
+      base: "Gambo sottile, bruno e coperto di squamette sotto l'anello, più scuro in basso",
+      taglio: "Carne chiara, immutabile",
+      odore: "Gradevole, di fungo; mai di farina",
+      crescita: "A cespi fitti su ceppi e tronchi, soprattutto di latifoglie, anche su legno sepolto",
+    },
+    decisive: ["Squamette brune sul gambo sotto l'anello, ma a volte le ha anche la Galerina", "Cappello che asciugando schiarisce dal centro", "Dalla Galerina mortale lo separa con certezza solo il microscopio"],
+  },
   "armillaria-mellea": {
     key: { under: ["lamelle"], grows: ["legno", "bosco"], color: ["bianco", "giallo"], base: ["niente", "bulbo"], ring: ["si", "fibre"], latex: ["no"], cut: ["nessuno"], smell: ["nessuno", "sgradevole"], spores: ["bianca"], cluster: [true, false] },
     text: {
@@ -731,6 +758,19 @@ export const CARDS: Record<string, IdCard> = {
       crescita: "Sul terreno di boschi di latifoglie, querce e faggi, in autunno",
     },
     decisive: ["Sporata rosa", "Lamelle giallastre, poi rosa", "Cappello grigio-bianco, lucido, con l'orlo sinuoso"],
+  },
+  "tricholoma-equestre": {
+    key: { under: ["lamelle"], grows: ["bosco"], color: ["giallo"], base: ["niente", "bulbo"], ring: ["no"], latex: ["no"], cut: ["nessuno"], smell: ["farina", "nessuno"], spores: ["bianca"], cluster: [false] },
+    text: {
+      sotto: "Lamelle gialle, fitte, con una tacca vicino al gambo",
+      sporata: "Bianca",
+      anello: "Assente",
+      base: "Gambo giallo, a volte ingrossato in basso, senza volva",
+      taglio: "Carne bianca o giallo pallido, immutabile",
+      odore: "Di farina, spesso appena percettibile",
+      crescita: "Sul terreno sabbioso delle pinete; più raro sotto latifoglie",
+    },
+    decisive: ["Lamelle e gambo gialli, senza anello né volva", "Cappello giallo, bruno-olivastro al centro", "Sporata bianca"],
   },
   "psilocybe-semilanceata": {
     key: { under: ["lamelle"], grows: ["prato"], color: ["grigio", "bruno", "viola"], base: ["niente"], ring: ["no"], latex: ["no"], cut: ["nessuno", "blu"], smell: ["nessuno", "farina", "ravanello"], spores: ["nera"], cluster: [false] },
@@ -909,6 +949,19 @@ export const CARDS: Record<string, IdCard> = {
       crescita: "A cespi alla base di latifoglie vive",
     },
     decisive: ["Squame grosse, rialzate e ricurve su cappello e gambo", "Sporata bruno ruggine", "Cappello sempre asciutto"],
+  },
+  "pholiota-populnea": {
+    key: { under: ["lamelle"], grows: ["legno"], color: ["bianco", "bruno", "grigio"], base: ["bulbo", "niente"], ring: ["si", "fibre", "no"], latex: ["no"], cut: ["nessuno"], smell: ["nessuno", "sgradevole"], spores: ["ruggine", "cioccolato", "ocra"], cluster: [true, false] },
+    text: {
+      sotto: "Lamelle biancastre, poi bruno cannella, coperte da un velo bianco nei giovani",
+      sporata: "Bruno cannella",
+      anello: "Bianco e fioccoso, vicino al cappello; può mancare",
+      base: "Gambo tozzo, gonfio alla base, coperto di fiocchi bianchi",
+      taglio: "Carne bianca, immutabile",
+      odore: "Debole o sgradevole",
+      crescita: "Su legno di pioppo, a volte di salice, spesso sui tagli dei tronchi",
+    },
+    decisive: ["Fiocchi bianchi, come di cotone, su cappello e gambo", "Gambo grosso 2–6 cm", "Su pioppo, di solito tagliato o caduto"],
   },
   "hypholoma-lateritium": {
     as: { name: "Ifoloma laterizio", scientific: "Hypholoma lateritium", edibility: "non commestibile" },

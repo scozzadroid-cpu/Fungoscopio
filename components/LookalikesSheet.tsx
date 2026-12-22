@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { SYNDROMES } from "@/lib/edibility";
 import { TEST_GUIDES, WEIGHT_LABEL, type TestId } from "@/lib/fieldtests";
 import type { Answers } from "@/lib/idkey";
-import { GOLDEN_RULES, LOOKALIKE_PAIRS, photosOf, type LookalikePair, type Mushroom, type Photo } from "@/lib/lookalikes";
+import { GOLDEN_RULES, LOOKALIKE_PAIRS, pairPhotosOf, type LookalikePair, type Mushroom, type Photo } from "@/lib/lookalikes";
 import { GROUPS, SPECIES, speciesOf, type SpeciesGroupId } from "@/lib/species";
 import { toxicMushrooms } from "@/lib/toxic";
 import { EdibilityBadge, EdibilityIcon, ToxicityLegend, TwinsIcon, WarningIcon } from "./Edibility";
@@ -103,7 +103,6 @@ export default function LookalikesSheet({
       <article ref={sheetRef} className="sheet glass" onClick={(e) => e.stopPropagation()} aria-label="Falsi amici">
         <header className="sheet-head">
           <div>
-            <div className="eyebrow">Sosia a confronto</div>
             <h2>Falsi amici</h2>
           </div>
           <button className="icon-btn" onClick={onClose} aria-label="Chiudi">
@@ -171,7 +170,7 @@ export default function LookalikesSheet({
               ordine.
             </p>
 
-            <SearchBox value={query} onChange={setQuery} placeholder="Cerca un fungo: chiodino, prataiolo, Amanita…" />
+            <SearchBox value={query} onChange={setQuery} placeholder="Cerca un fungo, per esempio chiodino" />
 
             {!query && (
               <nav className="tabs pair-tabs" aria-label="Gruppo">
@@ -306,7 +305,7 @@ function PairCard({ pair: p, onOpen }: { pair: LookalikePair; onOpen: () => void
 }
 
 function Thumb({ mushroom: m }: { mushroom: Mushroom }) {
-  const photos = photosOf(m.slug);
+  const photos = pairPhotosOf(m);
   const ph = photos.find((x) => x.view === "insieme") ?? photos[0];
   return (
     <span className={`pair-thumb ${m.edibility === "commestibile" ? "is-ok" : "is-bad"}`}>
@@ -416,7 +415,7 @@ function PairDetail({
 }
 
 function Column({ mushroom: m, onZoom }: { mushroom: Mushroom; onZoom: (z: Zoom) => void }) {
-  const photos = photosOf(m.slug);
+  const photos = pairPhotosOf(m);
   return (
     <div className={`pair-col ${m.edibility === "commestibile" ? "is-ok" : "is-bad"}`}>
       <div className="pair-name">

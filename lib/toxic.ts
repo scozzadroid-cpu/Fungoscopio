@@ -277,6 +277,23 @@ export const TOXIC: ToxicMushroom[] = [
     season: "Da fine agosto a novembre, con il picco in ottobre.",
   },
   {
+    slug: "tricholoma-equestre",
+    name: "Agarico equestre",
+    scientific: "Tricholoma equestre",
+    edibility: "tossico",
+    syndrome: "rabdomiolitica",
+    summary:
+      "In Italia è vietato raccoglierlo, venderlo e conservarlo dal 2002, dopo 12 avvelenamenti in Francia, tre dei quali mortali: distruzione dei muscoli dopo più pasti abbondanti. In Italia non sono noti casi e gli studiosi discutono ancora su quanto sia pericoloso, ma il divieto resta e la Regione Piemonte lo esclude dal consumo.",
+    id: [
+      "Cappello 5–12 cm, giallo o giallo-verdastro, bruno-olivastro o rossiccio al centro.",
+      "Lamelle gialle e fitte, con una tacca vicino al gambo; le spore sono bianche.",
+      "Gambo giallo o giallo pallido, senza anello e senza volva.",
+      "Odore di farina, spesso appena percettibile.",
+    ],
+    habitat: "Soprattutto pinete, su terreni sabbiosi e sciolti; più raro sotto latifoglie.",
+    season: "In autunno.",
+  },
+  {
     slug: "omphalotus-olearius",
     name: "Fungo dell'olivo",
     scientific: "Omphalotus olearius",

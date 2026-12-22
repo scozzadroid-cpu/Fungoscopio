@@ -22,7 +22,14 @@ usati per tarare il modello sono nel [metodo](METODO.md#studi-di-riferimento).
 - Avvistamenti: [GBIF](https://www.gbif.org/) (licenze dei singoli dataset)
 - Confini: [openpolis/geojson-italy](https://github.com/openpolis/geojson-italy) (CC BY 4.0)
 - Commestibilità e tossicità: Regione Piemonte, *Guida ragionata alla commestibilità dei funghi* (Sitta et al.,
-  2021), dati regionali sulle intossicazioni e sull'attività degli ispettorati micologici
+  2021), dati regionali sulle intossicazioni e sull'attività degli ispettorati micologici; per l'agarico equestre
+  l'[ordinanza del Ministero della Salute del 20 agosto 2002](https://faolex.fao.org/docs/pdf/ita33078.pdf)
+- Caratteri dei sosia aggiunti il 22/12/2026: [boletales.com](https://boletales.com/),
+  [MushroomExpert](https://www.mushroomexpert.com/), [First Nature](https://www.first-nature.com/fungi/),
+  [Beaty Biodiversity Museum](https://explore.beatymuseum.ubc.ca/mushroomsup/A_phalloides.html) per l'uovo di
+  tignosa verdognola scambiato per vescia, consulenti micologici della
+  [Sassonia sud-occidentale](https://landkreis-zwickau.de/uploads/formulare/ZA4Stubbenpilze_1691.pdf) e
+  [VAPKO](https://www.vapko.ch/phocadownload/public/FR/A-Z/confusions.pdf) per i funghi a cespi del legno
 - Foto: [Wikimedia Commons](https://commons.wikimedia.org/), con autore e licenza accanto a ogni foto
   (`lib/lookalike-photos.json`)
 - Mappa di base: © [CARTO](https://carto.com/attributions), © contributori

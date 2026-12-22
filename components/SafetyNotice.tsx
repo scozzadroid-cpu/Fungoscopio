@@ -17,7 +17,6 @@ export default function SafetyNotice({ onClose }: { onClose: () => void }) {
   return (
     <div className="tour-backdrop" onClick={onClose}>
       <div className="tour-card notice glass" role="dialog" aria-modal="true" aria-labelledby="notice-title" onClick={(e) => e.stopPropagation()}>
-        <div className="eyebrow">{t("Prima di raccogliere")}</div>
         <h2 id="notice-title">{t("Fatti seguire da un micologo")}</h2>
         <p>{t("Fungoscopio stima dove i funghi possono crescere: non riconosce i funghi e non dice se si possono mangiare.")}</p>
         <p>
