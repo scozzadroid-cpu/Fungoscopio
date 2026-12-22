@@ -100,6 +100,16 @@ Sigle usate:
 
 ## Specie e contenuti
 
+- **22/12/2026 · Il pleuroto d'inverno.** Ritrovamenti GBIF con data 2012–2026 tra 44 e 47,9° N e 6,5 e 14° E, quasi tutti
+  svizzeri (87 in Italia), con il meteo ERA5 dei giorni prima.
+  - Pleuroto: 645 ritrovamenti; divisi per tutti i funghi segnalati nello stesso mese il massimo è a dicembre, poi
+    gennaio (0,68) e febbraio (0,53). Per 105 tra dicembre e febbraio la media dei 10 giorni prima è 3,4 °C (metà tra 1,5 e
+    4,8). Rispetto ai giorni disponibili nello stesso posto è trovato di più tra 2 e 8 °C (circa 1,2) e di meno sotto
+    zero (circa 0,7). La fascia del modello (piena da 2 a 11 °C) resta com'è.
+  - Pé bleu: 908 ritrovamenti, picco a novembre; dicembre vale 0,43 e gennaio 0,07. Peso della stagione: dicembre 0,6 →
+    0,45, gennaio 0,15 → 0,08, ottobre 0,85 → 0,8.
+  - Limite: la data è quella del ritrovamento, non della nascita. Con il freddo un pleuroto resta sul tronco per
+    settimane, quindi parte di quelli trovati col gelo era nata prima.
 - **22/12/2026 · Quali specie si spuntano da sole.** Riviste tutte le commestibili, sosia per sosia.
   - Il pé bleu aveva tra i sosia mortali il *Cortinarius rubellus*, che è arancio-bruno: al suo posto i cortinari viola
     (*C. traganus*). Di stagione ora si spunta da solo, con il simbolo del tossico da crudo. Con 12 avvistamenti

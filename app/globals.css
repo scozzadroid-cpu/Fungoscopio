@@ -4333,10 +4333,10 @@ h3 {
   color: var(--muted);
 }
 @media (min-width: 861px), (orientation: landscape) and (max-height: 500px) {
-  /* più largo del pulsante: miniatura, nomi, note di stagione e icone di tossicità stanno su una riga */
+  /* più largo del pulsante, copre anche quello accanto, ma resta dentro il pannello che scorre */
   .species-list {
     right: auto;
-    width: 340px;
+    width: calc(var(--sidebar-w) - 32px);
   }
 }
 /* miniatura della specie nel menu: apre la scheda */
