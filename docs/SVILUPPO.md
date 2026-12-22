@@ -175,4 +175,5 @@ delle specie (`docs/specie.html`) legge `docs/_data/specie.json`, generato da `s
 - I pannelli si distinguono per tono di fondo e spazio: niente contorni, barre colorate su un lato, aloni o vetri sfocati.
 - Etichette in minuscolo normale; niente scritte piccole sopra i titoli.
 - Nessun testo tagliato con i puntini: i nomi vanno a capo. Va controllato a 360 e 390 px, anche nelle liste aperte.
-- L'unico effetto è il filo di colore che gira intorno ai pannelli principali.
+- Gli unici effetti: il filo di colore che gira intorno ai pannelli principali, il bagliore viola del pulsante 3D e quello sui
+  pulsanti mai usati (Guide, Espandi).

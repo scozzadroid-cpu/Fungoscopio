@@ -138,7 +138,7 @@ export default function Toolbar({ focus, onFocus, onGuide, legend, onLegend, for
               <span className="topbar-label">{t("Boschi")}</span>
               <span className="cap">{t("Boschi")}</span>
             </button>
-            <button className={`topbar-btn is-view is-labelled${columns ? " is-on" : ""}`} {...columnsProps}>
+            <button className={`topbar-btn is-view is-labelled is-columns${columns ? " is-on" : ""}`} {...columnsProps}>
               <ColumnsIcon />
               <span className="topbar-label">{t("Colonne 3D")}</span>
               <span className="cap">3D</span>
