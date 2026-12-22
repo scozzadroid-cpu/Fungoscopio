@@ -23,6 +23,9 @@ import CarAccess from "./CarAccess";
 
 interface Props {
   open: boolean;
+  /** Valori e grafici aperti: la scelta vale per tutte le zone e si ricorda. */
+  details: boolean;
+  onDetails: (v: boolean) => void;
   onToggle: () => void;
   onClose: () => void;
   cells: Cells;
@@ -113,6 +116,7 @@ export default function CellPanel(p: Props) {
 
   const [kind, setKind] = useState<"tutte" | "commestibili" | "evitare">("tutte");
   const [showAll, setShowAll] = useState(false);
+  const full = p.details;
   const wanted = others.filter((r) => kind === "tutte" || (r.sp.edibility === "commestibile") === (kind === "commestibili"));
   const shownOthers = showAll ? wanted : wanted.filter((r) => scoreOf(r) >= 0.005).slice(0, OTHERS_SHOWN);
 
@@ -198,7 +202,10 @@ export default function CellPanel(p: Props) {
             {t("Perché:")} <span className="accent">{best.sp.name}</span>
           </h3>
           <Narrative sp={best.sp} diag={best.diag} cw={cw} i={i} />
-          <div className="meters">
+          <button type="button" className="link-btn" aria-expanded={full} onClick={() => p.onDetails(!full)}>
+            {full ? t("Nascondi valori e grafici") : t("Mostra valori e grafici")}
+          </button>
+          {full && <div className="meters">
             <Meter label={t("Alberi adatti (simbionti)")} value={best.hab.host} hint={FOREST_INFO[f1] ? t(FOREST_INFO[f1].label) : undefined} />
             <Meter
               label={t("pH del suolo")}
@@ -247,7 +254,7 @@ export default function CellPanel(p: Props) {
                 <Meter label={t("Stagione")} value={best.diag.season} />
               </>
             )}
-          </div>
+          </div>}
         </section>
 
         {others.length > 0 && (
@@ -281,7 +288,7 @@ export default function CellPanel(p: Props) {
           </section>
         )}
 
-        {weatherCtx && (
+        {full && weatherCtx && (
           <section>
             <h3>{t("Pioggia giornaliera")}</h3>
             <RainChart

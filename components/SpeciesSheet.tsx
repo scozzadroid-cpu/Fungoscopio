@@ -76,12 +76,15 @@ function SpeciesPhotos({ species: sp, photoKey, onZoom }: { species: Species; ph
 
 export default function SpeciesSheet({
   species: sp,
+  details,
   onSelect,
   onLookalikes,
   onPair,
   onClose,
 }: {
   species: Species;
+  /** Parametri del modello già aperti, se si sono aperti valori e grafici delle zone. */
+  details: boolean;
   onSelect: (id: string) => void;
   onLookalikes: (group: SpeciesGroupId) => void;
   /** apre il confronto di una coppia dei falsi amici */
@@ -185,6 +188,8 @@ export default function SpeciesSheet({
 
         <section>
           <h3>Parametri del modello</h3>
+          <details className="toxin-details" open={details || undefined}>
+            <summary>Suolo, quota, temperatura, pioggia e stagione usati per calcolare l&apos;indice</summary>
           <div className="param-grid">
             <RangeBar label="pH del suolo" t={sp.model.ph} min={3} max={8.5} fmt={(v) => v.toFixed(1)} />
             <RangeBar label="Quota (m)" t={sp.model.elevation} min={0} max={2500} fmt={(v) => `${v}`} />
@@ -214,6 +219,7 @@ export default function SpeciesSheet({
               </span>
             ))}
           </div>
+          </details>
         </section>
 
         <section>

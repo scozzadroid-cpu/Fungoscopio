@@ -23,6 +23,8 @@ un pasto di funghi: **112** o Centro antiveleni, portando gli avanzi.
 - **Funghi tossici**: sindromi e sostanze spiegate (cosa fanno, tempi, effetto della cottura, cure).
 - **Carta dei boschi**: la Carta forestale del Piemonte 2025 (21 tipi di bosco) con sopra le zone favorevoli del
   giorno.
+- **Pannello essenziale**: specie, zone migliori e legenda in vista, il resto in sezioni da aprire. Il link
+  [#completo](https://fungoscopio.vercel.app/#completo) le apre tutte.
 - **Simulatore e report**: la mappa com'era in un giorno passato (dal 15/3/2022) e un report da stampare, con i dati
   delle celle in CSV.
 - **Scheda della zona**: specie possibili nella cella, meteo, parcheggio pubblico o bordo strada più vicino e

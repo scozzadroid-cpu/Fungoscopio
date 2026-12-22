@@ -3,7 +3,8 @@
 import type { CSSProperties } from "react";
 import { TIMELINE_FROM, TIMELINE_TO } from "@/lib/regions";
 import { useI18n } from "@/lib/i18n";
-import { Chevron, EyeOff } from "./Sidebar";
+import Chevron from "./Chevron";
+import { EyeOff } from "./Sidebar";
 
 interface Props {
   dates: string[];

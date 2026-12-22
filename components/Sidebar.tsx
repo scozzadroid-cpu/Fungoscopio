@@ -13,6 +13,7 @@ import { useI18n } from "@/lib/i18n";
 import Logo from "./Logo";
 import { useCallout } from "./useCallout";
 import Select, { type SelectOption } from "./Select";
+import Chevron from "./Chevron";
 import InstallButton from "./InstallButton";
 import type { Basemap } from "./MapView";
 import SpeciesPicker from "./SpeciesPicker";
@@ -22,7 +23,8 @@ import BestZones, { type BestZonesProps } from "./BestZones";
 
 export interface SidebarUi {
   collapsed: boolean;
-  overlaysOpen: boolean;
+  dataOpen: boolean;
+  moreFilters: boolean;
   viewOpen: boolean;
   filtersOpen: boolean;
   simOpen: boolean;
@@ -178,6 +180,9 @@ export default function Sidebar(p: Props) {
   const none = p.filterStats?.shown === 0;
   const parts = filterParts(p.filters, t, loc);
 
+  // a pannello ridotto su telefono la scelta della mappa serve solo a dire che non è quella dell'indice
+  const showLayerSelect = !(mobile && p.ui.collapsed && layer.id === "forecast");
+
   // su telefono la specie sale nella testata al posto del nome: da chiuso il pannello è alto due righe
   return (
     <aside className={`sidebar glass${p.ui.collapsed ? " is-collapsed" : ""}${mobile ? " is-mobile" : ""}`} aria-label={t("Controlli della mappa")}>
@@ -239,7 +244,7 @@ export default function Sidebar(p: Props) {
           )
         )}
 
-        <Select
+        {showLayerSelect && <Select
           label={mobile ? undefined : t("Mappa")}
           ariaLabel={t("Mappa")}
           value={p.layerId}
@@ -248,33 +253,24 @@ export default function Sidebar(p: Props) {
             if (layerById(id).needsWeather && p.weatherState !== "ok") return;
             p.onLayer(id);
           }}
-        />
+        />}
         {p.ui.collapsed && layer.id === "forest" && <ForestStrip isolate={p.isolate} onIsolate={p.onIsolate} />}
 
         <div className="detail">
           <p className="layer-desc">{t(layer.description)}</p>
           <Legend layer={layer} isolate={p.isolate} onIsolate={p.onIsolate} opacity={p.opacity} />
-          <label className="slider">
-            <span>{t("Opacità")}</span>
-            <input
-              type="range"
-              min={0.2}
-              max={1}
-              step={0.05}
-              value={p.opacity}
-              onChange={(e) => p.onOpacity(Number(e.target.value))}
-              aria-label={t("Opacità del livello")}
-            />
-            <span className="slider-val">{Math.round(p.opacity * 100)}%</span>
-          </label>
 
+          <div className="acc-list">
           <Section
             title={t("Filtri")}
+            hint={t("indice, bosco, quota, suolo, meteo")}
             note={activeCount ? `${activeCount} ${t(activeCount === 1 ? "attivo" : "attivi")}` : undefined}
             open={p.ui.filtersOpen}
             onToggle={() => p.onUi({ filtersOpen: !p.ui.filtersOpen })}
           >
             <FiltersPanel
+              more={p.ui.moreFilters}
+              onMore={(moreFilters) => p.onUi({ moreFilters })}
               filters={p.filters}
               onChange={p.onFilters}
               indexSource={p.filterIndexSource}
@@ -286,7 +282,8 @@ export default function Sidebar(p: Props) {
           </Section>
 
           <Section
-            title={t("Simulatore e report")}
+            title={t("Giorni passati e report")}
+            hint={t("la mappa di una data, dati da scaricare")}
             note={p.sim.day ? t("giorno passato") : undefined}
             open={p.ui.simOpen}
             onToggle={() => p.onUi({ simOpen: !p.ui.simOpen })}
@@ -294,14 +291,13 @@ export default function Sidebar(p: Props) {
             <SimPanel {...p.sim} />
           </Section>
 
-          <Section title={t("Sovrapposizioni")} open={p.ui.overlaysOpen} onToggle={() => p.onUi({ overlaysOpen: !p.ui.overlaysOpen })}>
-            <Toggle
-              checked={p.showSightings}
-              onChange={p.onShowSightings}
-              label={t("Avvistamenti GBIF")}
-              note={`${p.sightingsCount}`}
-              icon={<i className="sighting-dot" />}
-            />
+          <Section
+            title={t("Aspetto della mappa")}
+            hint={t("sfondo, simboli, opacità, 3D")}
+            open={p.ui.viewOpen}
+            onToggle={() => p.onUi({ viewOpen: !p.ui.viewOpen })}
+          >
+            <Select label={t("Sfondo")} value={p.basemap} options={basemapOptions} onChange={p.onBasemap} />
             <Toggle
               checked={p.showZones}
               onChange={p.onShowZones}
@@ -309,15 +305,36 @@ export default function Sidebar(p: Props) {
               note={`${p.zonesCount}`}
               icon={<i className="zone-ring" />}
             />
-          </Section>
-
-          <Section title={t("Vista")} open={p.ui.viewOpen} onToggle={() => p.onUi({ viewOpen: !p.ui.viewOpen })}>
-            <Select label={t("Sfondo")} value={p.basemap} options={basemapOptions} onChange={p.onBasemap} />
+            <Toggle
+              checked={p.showSightings}
+              onChange={p.onShowSightings}
+              label={t("Avvistamenti GBIF")}
+              note={`${p.sightingsCount}`}
+              icon={<i className="sighting-dot" />}
+            />
             <Toggle checked={p.terrain3d} onChange={p.onTerrain3d} label={t("Rilievo 3D")} />
             <Toggle checked={p.columns} onChange={p.onColumns} label={t("Colonne 3D")} />
+            <label className="slider">
+              <span>{t("Opacità")}</span>
+              <input
+                type="range"
+                min={0.2}
+                max={1}
+                step={0.05}
+                value={p.opacity}
+                onChange={(e) => p.onOpacity(Number(e.target.value))}
+                aria-label={t("Opacità del livello")}
+              />
+              <span className="slider-val">{Math.round(p.opacity * 100)}%</span>
+            </label>
           </Section>
 
-          <footer className="sidebar-foot">
+          <Section
+            title={t("Dati e affidabilità")}
+            hint={t("verifica del modello, meteo di dettaglio")}
+            open={p.ui.dataOpen}
+            onToggle={() => p.onUi({ dataOpen: !p.ui.dataOpen })}
+          >
             {p.validation && (
               <div
                 className="validation"
@@ -331,8 +348,12 @@ export default function Sidebar(p: Props) {
                 </span>
               </div>
             )}
+            {p.weatherState === "ok" && p.detail ? <DetailWeather {...p.detail} /> : <p className="fineprint">{t("Il meteo di dettaglio c'è solo con il meteo preciso di oggi.")}</p>}
+          </Section>
+          </div>
+
+          <footer className="sidebar-foot">
             <WeatherStatus state={p.weatherState} error={p.weatherError} time={p.weatherTime} note={p.weatherNote} backup={p.weatherBackup} missingDays={p.weatherMissingDays} computing={p.forecastPending} refine={p.weatherRefine} />
-            {p.weatherState === "ok" && p.detail && <DetailWeather {...p.detail} />}
             <InstallButton />
             <p className="fineprint">
               {t(
@@ -347,13 +368,14 @@ export default function Sidebar(p: Props) {
   );
 }
 
-function Section({ title, note, open, onToggle, children }: { title: string; note?: string; open: boolean; onToggle: () => void; children: ReactNode }) {
+function Section({ title, hint, note, open, onToggle, children }: { title: string; /** Cosa c'è dentro: si legge senza aprire. */ hint: string; note?: string; open: boolean; onToggle: () => void; children: ReactNode }) {
   return (
     <section className={`acc${open ? " is-open" : ""}`}>
       <button className="acc-head" onClick={onToggle} aria-expanded={open}>
         <span>
           {title}
           {note && <b className="acc-note">{note}</b>}
+          {!open && <small className="acc-hint">{hint}</small>}
         </span>
         <Chevron up={open} />
       </button>
@@ -682,14 +704,6 @@ function Legend({
         ))}
       </div>
     </div>
-  );
-}
-
-export function Chevron({ up }: { up: boolean }) {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden style={{ transform: up ? "rotate(180deg)" : undefined }}>
-      <path d="M3 5.5 7 9.5l4-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
   );
 }
 

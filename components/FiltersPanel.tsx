@@ -17,12 +17,18 @@ import {
   activeFilters,
   isDefaultFilters,
   matchesHabitat,
+  phActive,
+  tempActive,
   speciesHabitat,
   type Filters,
 } from "@/lib/filters";
 import { useI18n } from "@/lib/i18n";
+import Chevron from "./Chevron";
 
 interface Props {
+  /** "Altri filtri" aperto: suolo, esposizione e meteo. */
+  more: boolean;
+  onMore: (v: boolean) => void;
   filters: Filters;
   onChange: Dispatch<SetStateAction<Filters>>;
   /** Su cosa si misura la probabilità minima: previsione del giorno o habitat. */
@@ -45,10 +51,12 @@ const PH_MARKS_AT = PH_CLASSES.map((p) => ({
 }));
 
 /** Filtri sulle celle: bosco, suolo, rilievo e meteo, tutti in AND con la probabilità della specie scelta. */
-export default function FiltersPanel({ filters: f, onChange, indexSource, weatherReady, stats, species, lowered }: Props) {
+export default function FiltersPanel({ more, onMore, filters: f, onChange, indexSource, weatherReady, stats, species, lowered }: Props) {
   const { t, loc } = useI18n();
   const shownMin = lowered ? AUTO_LOWER_INDEX : f.minIndex;
   // aggiornamenti sullo stato più recente: due clic ravvicinati non si sovrascrivono
+  /** Filtri attivi dentro "Altri filtri": si contano anche da chiuso. */
+  const hidden = [phActive(f), f.aspect.length > 0, f.rainMin > 0, tempActive(f)].filter(Boolean).length;
   const set = (patch: (prev: Filters) => Partial<Filters>) => onChange((prev) => ({ ...prev, ...patch(prev) }));
   const meteoNote = weatherReady ? undefined : t("in attesa del meteo");
   const habitat = speciesHabitat(species.map(speciesById));
@@ -150,6 +158,15 @@ export default function FiltersPanel({ filters: f, onChange, indexSource, weathe
         suited={habitat.elev}
       />
 
+      <button type="button" className="more-btn" aria-expanded={more} onClick={() => onMore(!more)}>
+        <span>
+          {t("Altri filtri")}
+          {hidden > 0 && <b className="acc-note">{hidden} {t(hidden === 1 ? "attivo" : "attivi")}</b>}
+          {!more && <small className="acc-hint">{t("pH del suolo, esposizione, pioggia, temperatura")}</small>}
+        </span>
+        <Chevron up={more} />
+      </button>
+      {more && <>
       <RangeField
         label={t("pH del suolo")}
         min={PH_RANGE[0]}
@@ -211,6 +228,7 @@ export default function FiltersPanel({ filters: f, onChange, indexSource, weathe
         disabled={!weatherReady}
         note={meteoNote}
       />
+      </>}
 
       <div className="filters-foot">
         <span className="filters-stats">

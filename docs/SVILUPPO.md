@@ -20,9 +20,9 @@ guide, falsi amici e carte d'identità. Le voci piemontesi vanno ancora controll
 |---|---|
 | `components/App.tsx` | stato dell'app: specie scelte, livello, giorno, filtri, caricamento di celle e meteo, Carta dei boschi, schede aperte |
 | `components/MapView.tsx` | mappa MapLibre: celle H3 colorate via feature-state `v`, Carta dei boschi (raster), zone, avvistamenti, selezione |
-| `components/Sidebar.tsx` | pannello: specie, livello, legende (anche `ForestLegend` e `ForestStrip` a pannello ridotto), filtri, opzioni |
+| `components/Sidebar.tsx` | pannello unico, senza modalità: in vista specie, "Dove andare", mappa e legenda; il resto in quattro sezioni chiuse che dicono cosa contengono e restano come le si lascia (`SidebarUi`, nel browser). `#completo` le apre tutte. A pannello ridotto sul telefono la scelta della mappa compare solo se non è quella della previsione. Contiene: specie, livello, legende (anche `ForestLegend` e `ForestStrip` a pannello ridotto), filtri, opzioni |
 | `components/Toolbar.tsx` | barra in alto e pulsanti laterali su telefono (Solo mappa, guide, Boschi, schermo intero), questi con il nome piccolissimo sotto l'icona (`.cap`, 8 px). Su computer la barra ha l'etichetta intera e, dove non entra, lo stesso nome piccolo (9 px) a gradini con i container query di `globals.css` (soglie = larghezze misurate: 998, 918, 724, 683 px; sotto 385 px solo icone): da rimisurare se cambiano pulsanti o testi |
-| `components/Tour.tsx` | tour guidato (6 passi, `STEPS`): al primo avvio dopo l'avviso del micologo, rivedibile da "Come funziona". Da aggiornare quando cambiano pulsanti o funzioni, anche la frase "In sei passi" e le voci in `lib/i18n.tsx` |
+| `components/Tour.tsx` | tour guidato (8 passi, `STEPS`): al primo avvio dopo l'avviso del micologo, rivedibile da "Come funziona". Da aggiornare quando cambiano pulsanti o funzioni, anche la frase "In otto passi" e le voci in `lib/i18n.tsx` |
 | `components/Tips.tsx` | suggerimenti a scomparsa ("Lo sapevi?", lista `TIPS`): il primo 45 s dopo che la mappa è libera, poi ogni 4 minuti, al massimo 3 a visita, 12 s ciascuno; mai sopra avviso, tour, schede o ricerca. Ricorda in `localStorage["fungoscopio-tips"]` il prossimo da mostrare, o `off` |
 | `components/forestTiles.ts` | protocollo `boschi://`: decodifica le tessere della Carta dei boschi e le colora con `FOREST_INFO` |
 | `components/*Sheet.tsx` | pagine a schermo: specie, falsi amici, funghi tossici, come cercarli (con i tartufi), come funziona, zona |
@@ -73,7 +73,7 @@ Generati in locale e versionati (il deploy non li rigenera):
 Nel browser: `cells.json` → `prepareCells`; `/api/weather` → `interpolateWeather` (bilineare, correzione per quota
 ed esposizione) → worker → `speciesForecast` per specie (cache per meteo) → massimo sulle specie → `MapView`.
 
-Simulatore (`/api/weather?date=AAAA-MM-GG`, sezione "Simulatore e report" del pannello): il meteo osservato nei 60
+Simulatore (`/api/weather?date=AAAA-MM-GG`, sezione "Giorni passati e report" del pannello): il meteo osservato nei 60
 giorni prima di un giorno passato e fino a 7 dopo (non oltre ieri), dal 15/3/2022. Viene dall'archivio storico di
 Open-Meteo (rianalisi ERA5 ed ERA5-Land, `archive-api`), sulla griglia larga della lettura generica: risponde in
 1–4 s per 20 nodi e 68 giorni e arriva fino a ieri. L'archivio delle previsioni, usato fino al 21/12/2026, impiegava

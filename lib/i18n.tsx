@@ -443,14 +443,36 @@ const DICT: Record<string, { pi?: string; en: string }> = {
       en: "Type a town, a mountain or a valley, or paste a Google Maps link: the place card gives you its elevation, the most promising area nearby, and opens Google Maps.",
     },
   "Scegli cosa cercare": { en: "Choose what to look for" },
-  "Qui scegli le specie (all'inizio quelle di stagione) e cosa mostra la mappa: previsione, habitat, pioggia, temperature, pH, quota o boschi. Tocca la foto di una specie per la sua scheda completa. Sotto trovi filtri e opzioni di vista.":
+  "Qui scegli le specie: all'inizio sono quelle di stagione. La «i» apre la scheda della specie, con foto, dove cresce e sosia. Nel pannello aperto trovi anche i filtri per bosco e quota.":
     {
-      en: "Here you choose the species (at first, the ones in season) and what the map shows: forecast, habitat, rain, temperatures, pH, elevation or forests. Tap a species' photo for its full card. Below you will find filters and view options.",
+      en: "Choose the species here: at first they are the ones in season. The \"i\" opens the species card, with photos, where it grows and its lookalikes. The open panel also has filters for forest and elevation.",
     },
-  "Leggi la mappa": { en: "Read the map" },
-  "Ogni esagono è circa 0,7 km². Più è acceso il colore, più è probabile che i funghi buttino. Tocca un esagono per la scheda della zona: perché è colorato (bosco, suolo, piogge), le specie possibili e dove lasciare l'auto.":
+  "Dove andare": { en: "Where to go" },
+  "Le zone conosciute con le condizioni migliori nel giorno scelto. Toccane una per vederla sulla mappa. Se le condizioni sono scarse, ti dice quale giorno o quale specie provare.":
     {
-      en: "Each hexagon is about 0.7 km². The brighter the colour, the likelier mushrooms are to fruit. Tap a hexagon for the area card: why it is coloured (forest, soil, rain), the possible species and where to leave the car.",
+      en: "The known spots with the best conditions on the chosen day. Tap one to see it on the map. If conditions are poor, it tells you which day or which species to try.",
+    },
+  "Se vuoi approfondire": { en: "If you want to go deeper" },
+  "Le mappe di pioggia, temperatura, suolo e boschi, gli altri filtri, i giorni passati e i report sono nel pannello, chiusi finché non li apri. Sotto ogni titolo c'è scritto cosa contiene, e le sezioni restano come le lasci.":
+    {
+      en: "The rain, temperature, soil and forest maps, the other filters, past days and reports are in the panel, closed until you open them. Under each title you can read what it holds, and sections stay the way you leave them.",
+    },
+  "Giorni passati e report": { en: "Past days and reports" },
+  "la mappa di una data, dati da scaricare": { en: "the map on a given date, data to download" },
+  "indice, bosco, quota, suolo, meteo": { en: "index, forest, elevation, soil, weather" },
+  "Aspetto della mappa": { en: "Map appearance" },
+  "sfondo, simboli, opacità, 3D": { en: "background, symbols, opacity, 3D" },
+  "Dati e affidabilità": { en: "Data and reliability" },
+  "verifica del modello, meteo di dettaglio": { en: "model check, detailed weather" },
+  "Il meteo di dettaglio c'è solo con il meteo preciso di oggi.": { en: "Detailed weather is only available with today's precise weather." },
+  "Altri filtri": { en: "More filters" },
+  "pH del suolo, esposizione, pioggia, temperatura": { en: "soil pH, aspect, rain, temperature" },
+  "Mostra valori e grafici": { en: "Show values and charts" },
+  "Nascondi valori e grafici": { en: "Hide values and charts" },
+  "Leggi la mappa": { en: "Read the map" },
+  "Ogni esagono è circa 0,7 km². Il colore è un indice da 0 a 100: più è acceso, più le condizioni sono favorevoli, ma non è una garanzia. Tocca un esagono per sapere perché è colorato, quali specie ci possono essere e dove lasciare l'auto.":
+    {
+      en: "Each hexagon is about 0.7 km². The colour is an index from 0 to 100: the brighter it is, the more favourable the conditions, but it is no guarantee. Tap a hexagon to learn why it is coloured, which species may be there and where to leave the car.",
     },
   "La previsione cambia giorno per giorno: guarda i giorni passati e i prossimi, con la pioggia caduta e l'area favorevole. Il tasto \"Scorri i giorni\" li fa scorrere da soli.":
     {
@@ -467,8 +489,8 @@ const DICT: Record<string, { pi?: string; en: string }> = {
     },
   "Benvenuto su Fungoscopio": { en: "Welcome to Fungoscopio" },
   "Vuoi un giro veloce?": { en: "Want a quick tour?" },
-  "In sei passi ti mostro come cercare un posto, scegliere le specie e leggere la previsione. Meno di un minuto.": {
-    en: "In six steps I will show you how to look for a place, choose species and read the forecast. Under a minute.",
+  "In otto passi ti mostro come cercare un posto, scegliere le specie e leggere la previsione. Meno di un minuto.": {
+    en: "In eight steps I will show you how to look for a place, choose species and read the forecast. Under a minute.",
   },
   "No grazie": { en: "No thanks" },
   Mostrami: { en: "Show me" },

@@ -38,11 +38,21 @@ const STEPS: Step[] = [
   {
     target: [".sidebar", ".reopen-btn"],
     title: "Scegli cosa cercare",
-    text: "Qui scegli le specie (all'inizio quelle di stagione) e cosa mostra la mappa: previsione, habitat, pioggia, temperature, pH, quota o boschi. Tocca la foto di una specie per la sua scheda completa. Sotto trovi filtri e opzioni di vista.",
+    text: "Qui scegli le specie: all'inizio sono quelle di stagione. La «i» apre la scheda della specie, con foto, dove cresce e sosia. Nel pannello aperto trovi anche i filtri per bosco e quota.",
+  },
+  {
+    target: [".best"],
+    title: "Dove andare",
+    text: "Le zone conosciute con le condizioni migliori nel giorno scelto. Toccane una per vederla sulla mappa. Se le condizioni sono scarse, ti dice quale giorno o quale specie provare.",
+  },
+  {
+    target: [".acc-list", ".sidebar .panel-actions .has-cap"],
+    title: "Se vuoi approfondire",
+    text: "Le mappe di pioggia, temperatura, suolo e boschi, gli altri filtri, i giorni passati e i report sono nel pannello, chiusi finché non li apri. Sotto ogni titolo c'è scritto cosa contiene, e le sezioni restano come le lasci.",
   },
   {
     title: "Leggi la mappa",
-    text: "Ogni esagono è circa 0,7 km². Più è acceso il colore, più è probabile che i funghi buttino. Tocca un esagono per la scheda della zona: perché è colorato (bosco, suolo, piogge), le specie possibili e dove lasciare l'auto.",
+    text: "Ogni esagono è circa 0,7 km². Il colore è un indice da 0 a 100: più è acceso, più le condizioni sono favorevoli, ma non è una garanzia. Tocca un esagono per sapere perché è colorato, quali specie ci possono essere e dove lasciare l'auto.",
   },
   {
     target: [".timeline", ".timeline-pill"],
@@ -144,7 +154,7 @@ export default function Tour({ start, onPrepare, onClose }: { start: "ask" | "st
           </div>
           <div className="eyebrow">{t("Benvenuto su Fungoscopio")}</div>
           <h2 id="tour-ask-title">{t("Vuoi un giro veloce?")}</h2>
-          <p>{t("In sei passi ti mostro come cercare un posto, scegliere le specie e leggere la previsione. Meno di un minuto.")}</p>
+          <p>{t("In otto passi ti mostro come cercare un posto, scegliere le specie e leggere la previsione. Meno di un minuto.")}</p>
           <div className="tour-actions">
             <button className="tour-btn" onClick={close}>
               {t("No grazie")}

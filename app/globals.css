@@ -6118,3 +6118,42 @@ button.idcard-test:hover {
 .others-kind {
   margin: 8px 0 10px;
 }
+
+/* --- sezioni del pannello: sotto il titolo, cosa contengono ----------------------------- */
+.acc-hint {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-ui), sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-2);
+}
+.more-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: none;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.acc-head {
+  text-align: left;
+}
+.acc-list .acc {
+  margin-top: 0;
+}
+.acc-list .acc-head {
+  min-height: 52px;
+  padding: 8px 0;
+}

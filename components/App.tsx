@@ -143,7 +143,10 @@ export default function App() {
     {
       sidebarHidden: false,
       collapsed: false,
-      overlaysOpen: false,
+      // sezioni del pannello e dettagli: chiusi alla prima visita, poi restano come li si lascia
+      dataOpen: false,
+      moreFilters: false,
+      details: false,
       viewOpen: false,
       filtersOpen: false,
       simOpen: false,
@@ -157,6 +160,12 @@ export default function App() {
     // al primo avvio su telefono la mappa deve restare libera: pannello ridotto (giorni e meteo restano visibili)
     () => (window.matchMedia(MOBILE_QUERY).matches ? { collapsed: true } : {}),
   );
+
+  // link diretto con tutte le sezioni aperte, per esempio per chi fa ricerca: #completo
+  useEffect(() => {
+    if (window.location.hash === "#completo")
+      setUi({ collapsed: false, filtersOpen: true, moreFilters: true, simOpen: true, viewOpen: true, dataOpen: true, details: true });
+  }, [setUi]);
 
   // H nasconde/mostra tutti i pannelli
   useEffect(() => {
@@ -416,6 +425,14 @@ export default function App() {
       setLayerId("forest");
     }
     setIsolate(null);
+  };
+  const changeSimDay = (d: string | null) => {
+    setPlaying(false);
+    setDayOffset(0);
+    // chi ha lasciato le specie "di stagione" vede quelle del giorno scelto
+    const day = d ?? today;
+    if (day && sameSelection(picked, seasonal)) setPicked(seasonalSelection(day));
+    setSimDay(d);
   };
   const effectiveLayer = layer.needsWeather && !cw ? layerById("habitat") : layer;
   const legendOpen = ui.legend ?? false;
@@ -796,14 +813,7 @@ export default function App() {
           day: simDay,
           state: simDay ? simLoad.status : null,
           today: today ?? "",
-          onDay: (d) => {
-            setPlaying(false);
-            setDayOffset(0);
-            // chi ha lasciato le specie "di stagione" vede quelle del giorno scelto
-            const day = d ?? today;
-            if (day && sameSelection(picked, seasonal)) setPicked(seasonalSelection(day));
-            setSimDay(d);
-          },
+          onDay: changeSimDay,
           canReport: !!report,
           onReport: (kind) => {
             if (!report) return;
@@ -831,7 +841,7 @@ export default function App() {
         onBasemap={(basemap) => setUi({ basemap })}
         opacity={ui.opacity}
         onOpacity={(opacity) => setUi({ opacity })}
-        ui={{ collapsed: ui.collapsed, overlaysOpen: ui.overlaysOpen, viewOpen: ui.viewOpen, filtersOpen: ui.filtersOpen, simOpen: ui.simOpen }}
+        ui={{ collapsed: ui.collapsed, dataOpen: ui.dataOpen, moreFilters: ui.moreFilters, viewOpen: ui.viewOpen, filtersOpen: ui.filtersOpen, simOpen: ui.simOpen }}
         onUi={setUi}
         onHide={() => setUi({ sidebarHidden: true })}
         onSpeciesInfo={(id) => setSheet({ kind: "species", id })}
@@ -876,6 +886,8 @@ export default function App() {
       {cells && selected !== null && !ui.focus && (
         <CellPanel
           open={panelOpen}
+          details={ui.details}
+          onDetails={(details) => setUi({ details })}
           onToggle={() => setPanelOpen((o) => !o)}
           onClose={() => setSelected(null)}
           cells={cells}
@@ -908,6 +920,7 @@ export default function App() {
       {sheet?.kind === "species" && (
         <SpeciesSheet
           species={SPECIES.find((s) => s.id === sheet.id)!}
+          details={ui.details}
           onSelect={(id) => setSheet({ kind: "species", id, back: sheet.back })}
           onLookalikes={(group) => setSheet({ kind: "lookalikes", group })}
           onPair={(pair) => setSheet({ kind: "lookalikes", group: targetGroup, pair, back: { ...sheet, back: undefined } })}
