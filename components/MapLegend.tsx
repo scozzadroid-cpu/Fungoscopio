@@ -68,10 +68,10 @@ export default function MapLegend({ layer, showSightings, showZones, onClose }: 
           off={!showZones}
           symbol={
             <svg width="30" height="18" viewBox="0 0 30 18" aria-hidden>
-              <circle cx="8" cy="9" r="6" fill="none" stroke="#f9f002" strokeWidth="2.4" />
-              <circle cx="8" cy="9" r="1.6" fill="#f9f002" />
-              <circle cx="23" cy="9" r="6" fill="none" stroke="#f9f002" strokeWidth="1.1" opacity="0.5" />
-              <circle cx="23" cy="9" r="1.6" fill="#f9f002" opacity="0.5" />
+              <circle cx="8" cy="9" r="6" fill="none" stroke="#f4f0ff" strokeWidth="2.4" />
+              <circle cx="8" cy="9" r="1.6" fill="#f4f0ff" />
+              <circle cx="23" cy="9" r="6" fill="none" stroke="#f4f0ff" strokeWidth="1.1" opacity="0.5" />
+              <circle cx="23" cy="9" r="1.6" fill="#f4f0ff" opacity="0.5" />
             </svg>
           }
         >

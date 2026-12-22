@@ -369,7 +369,7 @@ export default function MapView(props: Props) {
       map.addSource("zones", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       // senza mappa di base (ultimo ripiego) i caratteri vengono da OpenFreeMap, che ha Noto Sans
       const font = uprightFont ?? ["Noto Sans Regular"];
-      // alone scuro sotto gli anelli: senza, il rosso e il giallo sparivano sulle celle chiare della previsione
+      // alone scuro sotto gli anelli: senza, il rosso e il bianco sparivano sulle celle chiare della previsione
       map.addLayer({
         id: "zones-halo",
         type: "circle",
@@ -389,7 +389,7 @@ export default function MapView(props: Props) {
         paint: {
           "circle-radius": ["interpolate", ["linear"], ["zoom"], 6, 6, 11, 11],
           "circle-color": "rgba(0,0,0,0)",
-          "circle-stroke-color": ["case", ["get", "r"], "#ff3355", "#f9f002"],
+          "circle-stroke-color": ["case", ["get", "r"], "#ff3355", "#f4f0ff"],
           // affidabilità delle fonti: anello più spesso e acceso se alta, tenue se bassa; le aree vietate restano sempre ben visibili
           "circle-stroke-width": ["case", ["get", "r"], 1.6, ["match", ["get", "a"], "alta", 2.4, "media", 1.6, 1.1]],
           // da lontano restano tenui, per non coprire la previsione; avvicinandosi si accendono
@@ -406,7 +406,7 @@ export default function MapView(props: Props) {
         source: "zones",
         paint: {
           "circle-radius": 2,
-          "circle-color": ["case", ["get", "r"], "#ff3355", "#f9f002"],
+          "circle-color": ["case", ["get", "r"], "#ff3355", "#f4f0ff"],
           "circle-opacity": ["interpolate", ["linear"], ["zoom"], 8.5, 0.35, 10.5, ["case", ["get", "r"], 1, ["match", ["get", "a"], "bassa", 0.5, 1]]],
         },
       });
@@ -424,7 +424,7 @@ export default function MapView(props: Props) {
           "text-max-width": 9,
           "text-optional": true,
         },
-        paint: { "text-color": "#f9f37a", "text-halo-color": "#06040d", "text-halo-width": 1.4 },
+        paint: { "text-color": "#ece8fb", "text-halo-color": "#06040d", "text-halo-width": 1.4 },
       });
       // zone conosciute con buone condizioni: anello acceso, senza graduatoria
       map.addLayer({

@@ -176,9 +176,9 @@ delle specie (`docs/specie.html`) legge `docs/_data/specie.json`, generato da `s
 
 - I pannelli si distinguono per tono di fondo e spazio: niente contorni, barre colorate su un lato, aloni o vetri sfocati.
 - Etichette in minuscolo normale; niente scritte piccole sopra i titoli.
-- Scala dell'indice (`INDEX_STOPS`, `INDEX_OPACITY` in `lib/layers.ts`): dal blu spento al verde acqua al giallo, con un gradino
-  di opacità a ogni classe. Il giallo è solo delle celle ottime, così un giorno mediocre si riconosce anche con i filtri
-  accesi. I numeri dell'indice hanno lo stesso colore, schiarito dove non si leggerebbe (`scoreInk`).
+- Scala dell'indice (`INDEX_STOPS`, `INDEX_OPACITY` in `lib/layers.ts`): come un semaforo, rosso spento, giallo, verde, con un gradino
+  di opacità a ogni classe. Il verde vivo è solo delle celle ottime, così un giorno mediocre si riconosce anche con i
+  filtri accesi. I numeri dell'indice hanno lo stesso colore, schiarito dove non si leggerebbe (`scoreInk`).
 - Nessun testo tagliato con i puntini: i nomi vanno a capo. Va controllato a 360 e 390 px, anche nelle liste aperte.
 - Gli unici effetti: il filo di colore che gira intorno ai pannelli principali, il bagliore viola del pulsante 3D e quello sui
   pulsanti mai usati (Guide, Espandi).
