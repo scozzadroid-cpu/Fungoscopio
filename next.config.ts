@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // identifica la versione pubblicata: la usa useFreshVersion per accorgersi di una pagina vecchia
+  env: { NEXT_PUBLIC_BUILD: process.env.BUILD_TAG ?? process.env.VERCEL_DEPLOYMENT_ID ?? "dev" },
   // per provare il dev server dal telefono sulla rete di casa (http://192.168.x.y:3000)
   allowedDevOrigins: ["192.168.*.*"],
   async headers() {

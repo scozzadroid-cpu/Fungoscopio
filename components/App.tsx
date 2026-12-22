@@ -53,6 +53,7 @@ import SafetyNotice from "./SafetyNotice";
 import SlowNotice, { useSlow } from "./SlowNotice";
 import Tips from "./Tips";
 import { useForecast } from "./useForecast";
+import { useFreshVersion } from "./useFreshVersion";
 import { downloadText, reportCsv, reportHtml, reportName, type ReportInput } from "@/lib/report";
 
 /** Se il meteo preciso non arriva entro questo tempo, si chiede anche la lettura generica. */
@@ -98,6 +99,7 @@ const fillIt = (s: string, v?: Record<string, string | number>) => s.replace(/\{
 
 export default function App() {
   const { t, loc } = useI18n();
+  useFreshVersion();
   const region = REGIONS[DEFAULT_REGION];
   const [cellsLoad, setCellsLoad] = useState<Load<{ cells: Cells; boundary: GeoJSON.Geometry }>>({ status: "loading" });
   const [weatherLoad, setWeatherLoad] = useState<Load<WeatherPayload>>({ status: "loading" });
