@@ -4,6 +4,7 @@ import { Fragment, type Dispatch, type ReactNode, type SetStateAction } from "re
 import { LAYERS, layerById, type LayerDef, type LayerId, type Stop } from "@/lib/layers";
 import { FOREST_CLASSES, FOREST_GROUPS, FOREST_INFO } from "@/lib/forest";
 import { isolateKeyOfClass } from "./forestTiles";
+import { GROUPS, SPECIES, speciesById } from "@/lib/species";
 import type { RegionConfig } from "@/lib/regions";
 import type { Validation } from "@/lib/validation";
 import { NO_FILTERS, activeFilters, canAutoLower, isDefaultFilters, type Filters } from "@/lib/filters";
@@ -74,6 +75,8 @@ interface Props {
     onRefine: () => void;
     onReset: () => void;
   } | null;
+  /** Confronto tra due specie acceso: i km² di prima, simili e seconda. */
+  compare: { km2: number[] | null; onPick: (ids: string[]) => void } | null;
   isolate: number | null;
   onIsolate: (i: number | null) => void;
   showSightings: boolean;
@@ -147,7 +150,7 @@ export default function Sidebar(p: Props) {
     label: t(l.label),
     hint: l.needsWeather && p.weatherState !== "ok" ? t("in attesa del meteo") : l.daily ? t("cambia col giorno") : t("dato fisso"),
     swatch: <i className="swatch-bar" style={{ background: layerGradient(l) }} />,
-    group: l.id === "forecast" || l.id === "habitat" ? t("Funghi") : l.needsWeather ? t("Meteo") : t("Territorio"),
+    group: l.id === "forecast" || l.id === "compare" || l.id === "habitat" ? t("Funghi") : l.needsWeather ? t("Meteo") : t("Territorio"),
   }));
 
   const speciesPicker = (
@@ -254,11 +257,21 @@ export default function Sidebar(p: Props) {
             p.onLayer(id);
           }}
         />}
+        {p.ui.collapsed && p.compare && (
+          <ul className="compare-key">
+            {[t(speciesById(p.selected[0]).name), t("simili"), t(speciesById(p.selected[1]).name)].map((name, k) => (
+              <li key={k}>
+                <i style={{ background: layer.stops[k].color }} />
+                {name}
+              </li>
+            ))}
+          </ul>
+        )}
         {p.ui.collapsed && layer.id === "forest" && <ForestStrip isolate={p.isolate} onIsolate={p.onIsolate} />}
 
         <div className="detail">
           <p className="layer-desc">{t(layer.description)}</p>
-          <Legend layer={layer} isolate={p.isolate} onIsolate={p.onIsolate} opacity={p.opacity} />
+          {p.compare ? <CompareLegend layer={layer} ids={p.selected} {...p.compare} /> : <Legend layer={layer} isolate={p.isolate} onIsolate={p.onIsolate} opacity={p.opacity} />}
 
           <div className="acc-list">
           <Section
@@ -703,6 +716,33 @@ function Legend({
           </span>
         ))}
       </div>
+    </div>
+  );
+}
+
+/** Le due specie da confrontare e cosa vuol dire ogni colore, con i km² del giorno. */
+function CompareLegend({ layer, ids, km2, onPick }: { layer: LayerDef; ids: string[]; km2: number[] | null; onPick: (ids: string[]) => void }) {
+  const { t, loc } = useI18n();
+  const options = (other: string): SelectOption<string>[] =>
+    GROUPS.flatMap((g) => SPECIES.filter((s) => s.group === g.id && s.id !== other).map((s) => ({ value: s.id, label: t(s.name), hint: s.scientific, group: g.label })));
+  const names = ids.map((id) => t(speciesById(id).name));
+  const rows = [t("Meglio: {s}", { s: names[0] }), t("Simili: meno di 10 punti di differenza"), t("Meglio: {s}", { s: names[1] })];
+  return (
+    <div className="compare">
+      <Select label={t("Prima specie")} value={ids[0]} options={options(ids[1])} onChange={(id) => onPick([id, ids[1]])} />
+      <Select label={t("Seconda specie")} value={ids[1]} options={options(ids[0])} onChange={(id) => onPick([ids[0], id])} />
+      <ul className="compare-rows">
+        {rows.map((r, k) => (
+          <li key={k}>
+            <i style={{ background: layer.stops[k].color }} />
+            <span>{r}</span>
+            <b>{km2 ? `${Math.round(km2[k]).toLocaleString(loc)} km²` : "…"}</b>
+          </li>
+        ))}
+      </ul>
+      <p className="fineprint">
+        {t("Vuota dove tutte e due hanno un indice scarso (sotto 15) o fuori dai filtri. Dice dove le condizioni sono migliori, non quale fungo hai trovato.")}
+      </p>
     </div>
   );
 }

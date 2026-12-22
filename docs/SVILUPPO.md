@@ -40,6 +40,7 @@ guide, falsi amici e carte d'identità. Le voci piemontesi vanno ancora controll
 | `lib/fieldtests.ts` | le prove sul campo: come si fanno, con le fonti; prove popolari che non funzionano; cosa fare se si sta male |
 | `lib/idcards.ts` + `lib/idcards-data.ts` | carte d'identità di 87 funghi (specie della mappa e sosia): caratteri in parole (`text`) e valori per la chiave (`key`) |
 | `lib/idkey.ts` | chiave passo passo: domande, filtro prudente (un carattere che manca non esclude il fungo), avvisi che scattano con certe risposte |
+| `lib/compare.ts` | confronto tra due specie: classi per cella (`TIE` 10 punti, `MIN_BEST` 15) e coppia di partenza; gli indici separati arrivano dal worker solo quando le specie sono due (`each` in `useForecast`) |
 | `lib/filters.ts`, `lib/selection.ts` | filtri della mappa (con `autoLower`: se la probabilità minima è ancora su Alta e quel giorno passano meno di `MIN_SHOWN_CELLS` celle, `App.tsx` usa Media senza toccare lo stato, e il pannello lo dice); specie spuntate in automatico (commestibili di stagione senza sosia mortali) |
 | `lib/weatherFallback.ts` | copie di riserva del meteo (server e browser) riallineate a oggi |
 | `lib/validation.ts` | AUC presenza/sfondo dell'habitat sugli avvistamenti GBIF |

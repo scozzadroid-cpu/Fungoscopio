@@ -25,6 +25,8 @@ un pasto di funghi: **112** o Centro antiveleni, portando gli avanzi.
   giorno.
 - **Pannello essenziale**: specie, zone migliori e legenda in vista, il resto in sezioni da aprire. Il link
   [#completo](https://fungoscopio.vercel.app/#completo) le apre tutte.
+- **Confronto tra due specie**: scelta come mappa, dice cella per cella quale delle due ha condizioni migliori nel giorno
+  scelto, o se sono simili (meno di 10 punti di differenza), con i km² di ognuna.
 - **Simulatore e report**: la mappa com'era in un giorno passato (dal 15/3/2022) e un report da stampare, con i dati
   delle celle in CSV.
 - **Scheda della zona**: specie possibili nella cella, meteo, parcheggio pubblico o bordo strada più vicino e

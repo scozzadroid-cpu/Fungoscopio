@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { forecastScores, type CellWeather, type Cells } from "@/lib/model";
+import { forecastScores, speciesForecast, type CellWeather, type Cells } from "@/lib/model";
 import { speciesById, type Species } from "@/lib/species";
 import type { ForecastReply, ForecastRequest } from "@/lib/forecast.worker";
 
@@ -14,6 +14,7 @@ interface Result {
   from: number;
   to: number;
   data: Float32Array;
+  each?: Float32Array[];
   done: boolean;
 }
 
@@ -63,12 +64,12 @@ export function useForecast(species: Species[], cells: Cells | null, cw: CellWea
     const w = workerRef.current;
     if (!w) {
       // senza worker si calcola qui, e la pagina si ferma per un attimo
-      setResult({ ids, cw, family, from, to, data: forecastScores(list.map(speciesById), cells, cw, from, to), done: true });
+      setResult({ ids, cw, family, from, to, data: forecastScores(list.map(speciesById), cells, cw, from, to), each: list.length === 2 ? list.map((id) => speciesForecast(speciesById(id), cells, cw, from, to)) : undefined, done: true });
       return;
     }
     const id = ++seq;
     const onMessage = (e: MessageEvent<ForecastReply>) => {
-      if (e.data.id === id) setResult({ ids, cw, family, from, to, data: e.data.out, done: e.data.done });
+      if (e.data.id === id) setResult({ ids, cw, family, from, to, data: e.data.out, each: e.data.each, done: e.data.done });
     };
     w.addEventListener("message", onMessage);
     // a pezzi solo se la mappa non ha ancora niente da mostrare
@@ -78,6 +79,8 @@ export function useForecast(species: Species[], cells: Cells | null, cw: CellWea
 
   return {
     forecast: usable ? result!.data : null,
+    /** Gli indici separati quando le specie sono due, nell'ordine in cui sono scelte. */
+    each: usable && result!.ids === ids ? (result!.each ?? null) : null,
     pending: !usable || result!.cw !== cw || result!.ids !== ids || !result!.done,
     /** Si ricalcola solo perché è cambiato il meteo (stessa famiglia, stesse specie): la mappa mostra il calcolo di prima. */
     refreshing: usable && result!.ids === ids && result!.cw !== cw,

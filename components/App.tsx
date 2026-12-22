@@ -6,6 +6,7 @@ import { DEFAULT_REGION, REGIONS, TIMELINE_FROM, TIMELINE_TO } from "@/lib/regio
 import { SPECIES, speciesById, type SpeciesGroupId } from "@/lib/species";
 import { AUTO_PICK_IDS, inSeason, localIsoDate, sameSelection, seasonalSelection, selectionName } from "@/lib/selection";
 import { bestZones, zoneCells, type BestZone } from "@/lib/bestZones";
+import { compareClasses, comparePair } from "@/lib/compare";
 import { layerById, type LayerId } from "@/lib/layers";
 import { forestGroupIndex } from "@/lib/forest";
 import {
@@ -385,7 +386,7 @@ export default function App() {
 
   const species = useMemo(() => picked.map(speciesById), [picked]);
   const targetGroup: SpeciesGroupId = species[0].group;
-  const { forecast, pending: forecastPending, refreshing: forecastRefreshing } = useForecast(species, cells, cw, from, to, cells && baseCw ? weatherFamily : null);
+  const { forecast, each, pending: forecastPending, refreshing: forecastRefreshing } = useForecast(species, cells, cw, from, to, cells && baseCw ? weatherFamily : null);
   const habitat = useMemo(() => (cells ? habitatIndex(species, cells) : null), [cells, species]);
 
   // attesa in corso: dati dei boschi, poi meteo, poi previsione (che senza meteo non parte); le fasi si susseguono
@@ -434,7 +435,10 @@ export default function App() {
     if (day && sameSelection(picked, seasonal)) setPicked(seasonalSelection(day));
     setSimDay(d);
   };
-  const effectiveLayer = layer.needsWeather && !cw ? layerById("habitat") : layer;
+  // il confronto vale per due specie: se poi se ne scelgono di più o di meno si torna alla previsione
+  const asked = layerId === "compare" && picked.length !== 2 ? layerById("forecast") : layer;
+  const effectiveLayer = asked.needsWeather && !cw ? layerById("habitat") : asked;
+  const compared = useMemo(() => (effectiveLayer.id === "compare" && each ? compareClasses(each[0], each[1]) : null), [effectiveLayer.id, each]);
   const legendOpen = ui.legend ?? false;
 
   const values = useMemo<Float32Array | null>(() => {
@@ -442,6 +446,8 @@ export default function App() {
     switch (effectiveLayer.id) {
       case "forecast":
         return forecast;
+      case "compare":
+        return compared;
       case "habitat":
         return habitat;
       case "rain":
@@ -455,7 +461,7 @@ export default function App() {
       case "forest":
         return Float32Array.from(cells.f1, (c) => forestGroupIndex(c));
     }
-  }, [cells, effectiveLayer.id, forecast, habitat, weatherLayers]);
+  }, [cells, effectiveLayer.id, forecast, compared, habitat, weatherLayers]);
 
   // filtri: la probabilità minima si misura sull'habitat se è il livello mostrato o se manca il meteo
   const filterIndexSource = effectiveLayer.id === "habitat" || !forecast ? "habitat" : "forecast";
@@ -495,6 +501,16 @@ export default function App() {
     for (let i = 0; i < cells.n; i++) k += mask[i * span + dayIdx];
     return { shown: k * CELL_AREA_KM2, total: cells.n * CELL_AREA_KM2 };
   }, [cells, mask, span, dayIdx]);
+  // superficie di ogni classe del confronto nel giorno scelto, dentro i filtri
+  const compareStats = useMemo(() => {
+    if (!cells || !compared) return null;
+    const km2 = [0, 0, 0];
+    for (let i = 0; i < cells.n; i++) {
+      const v = compared[i * span + dayIdx];
+      if (Number.isFinite(v) && (!mask || mask[i * span + dayIdx])) km2[v] += CELL_AREA_KM2;
+    }
+    return km2;
+  }, [cells, compared, mask, span, dayIdx]);
   const mapValues = shownValues ?? values;
   const mapSpan = shownValues ? 1 : span;
   const mapDayIdx = shownValues ? 0 : dayIdx;
@@ -798,7 +814,9 @@ export default function App() {
               }
         }
         layerId={effectiveLayer.id}
+        compare={effectiveLayer.id === "compare" ? { km2: compareStats, onPick: setPicked } : null}
         onLayer={(id) => {
+          if (id === "compare" && picked.length !== 2) setPicked(comparePair(picked));
           setLayerId(id);
           setIsolate(null);
         }}
@@ -908,6 +926,7 @@ export default function App() {
           hover={hover}
           cells={cells}
           layer={effectiveLayer}
+          pair={each && effectiveLayer.id === "compare" ? species.map((s, k) => ({ name: s.name, values: each[k] })) : null}
           values={values}
           span={span}
           dayIdx={dayIdx}

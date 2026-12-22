@@ -1,6 +1,6 @@
 import { FOREST_GROUPS } from "./forest";
 
-export type LayerId = "forecast" | "habitat" | "rain" | "temp" | "ph" | "forest" | "elev";
+export type LayerId = "forecast" | "compare" | "habitat" | "rain" | "temp" | "ph" | "forest" | "elev";
 
 export interface Stop {
   value: number;
@@ -56,6 +56,23 @@ export const LAYERS: LayerDef[] = [
     stops: INDEX_STOPS,
     opacity: INDEX_OPACITY,
     format: pct,
+  },
+  {
+    id: "compare",
+    label: "Confronto tra due specie",
+    short: "Confronto",
+    description: "Dove una delle due ha condizioni migliori nel giorno selezionato, cella per cella.",
+    daily: true,
+    needsWeather: true,
+    kind: "categorical",
+    // viola, chiaro e arancio: si distinguono anche per chi vede male rosso e verde, e il blu è degli avvistamenti
+    stops: [
+      { value: 0, color: "#a57bff" },
+      { value: 1, color: "#e8e6f0" },
+      { value: 2, color: "#ff9f43" },
+    ],
+    opacity: 0.82,
+    format: (v) => ["prima specie", "simili", "seconda specie"][v] ?? "—",
   },
   {
     id: "habitat",

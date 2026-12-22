@@ -13,6 +13,8 @@ interface Props {
   cells: Cells;
   layer: LayerDef;
   values: Float32Array | null;
+  /** Le due specie a confronto con i loro indici. */
+  pair: { name: string; values: Float32Array }[] | null;
   span: number;
   dayIdx: number;
   sightingSpecies: string[];
@@ -21,7 +23,7 @@ interface Props {
   hidden?: boolean;
 }
 
-export default function HoverCard({ hover, cells, layer, values, span, dayIdx, sightingSpecies, zones, hidden }: Props) {
+export default function HoverCard({ hover, cells, layer, values, pair, span, dayIdx, sightingSpecies, zones, hidden }: Props) {
   const { t, loc } = useI18n();
   const style = { left: hover.x + 16, top: hover.y + 16 };
   const monthName = (m: number) => new Date(2000, m - 1, 1).toLocaleString(loc, { month: "short" });
@@ -89,7 +91,18 @@ export default function HoverCard({ hover, cells, layer, values, span, dayIdx, s
   return (
     <div className="hover-card glass" style={style}>
       <div className="eyebrow">{hidden ? `${t(layer.short)} · ${t("fuori dai filtri")}` : t(layer.short)}</div>
-      {Number.isFinite(v) && (
+      {pair &&
+        pair.map((s, k) => {
+          const x = s.values[i * span + dayIdx];
+          return (
+            <div key={s.name} className="hover-value">
+              <i style={{ background: layer.stops[k * 2].color }} />
+              <span>{t(s.name)}</span> <b>{Math.round(x * 100)}</b>
+              <span className="muted">/100 · {t(indexClass(x).toLowerCase())}</span>
+            </div>
+          );
+        })}
+      {!pair && Number.isFinite(v) && (
         <div className="hover-value">
           <i style={{ background: layer.kind === "categorical" ? layer.stops[v]?.color : colorAt(layer.stops, v) }} />
           <b>{layer.format(v)}</b>

@@ -14,6 +14,8 @@ export type ForecastRequest =
 export interface ForecastReply {
   id: number;
   out: Float32Array;
+  /** Con due specie, i loro indici separati, per il confronto sulla mappa. */
+  each?: Float32Array[];
   done: boolean;
 }
 
@@ -37,17 +39,20 @@ scope.onmessage = (e) => {
   }
   if (!cells || !cw) return;
   const out = new Float32Array(cells.n * (m.to - m.from + 1));
+  const each: Float32Array[] = [];
   let lastPost = 0;
   m.species.forEach((id, s) => {
     const t0 = performance.now();
     const v = speciesForecast(speciesById(id), cells!, cw!, m.from, m.to);
+    if (m.species.length === 2) each.push(v.slice());
     for (let o = 0; o < out.length; o++) if (v[o] > out[o]) out[o] = v[o];
     const done = s === m.species.length - 1;
     // le specie già in memoria non valgono un aggiornamento intermedio della mappa
     const now = performance.now();
     if (done || (m.partial && now - t0 > 40 && (lastPost === 0 || now - lastPost > PARTIAL_EVERY_MS))) {
       const copy = done ? out : out.slice();
-      scope.postMessage({ id: m.id, out: copy, done }, [copy.buffer]);
+      if (done && each.length === 2) scope.postMessage({ id: m.id, out: copy, each, done }, [copy.buffer, each[0].buffer, each[1].buffer]);
+      else scope.postMessage({ id: m.id, out: copy, done }, [copy.buffer]);
       lastPost = now;
     }
   });
