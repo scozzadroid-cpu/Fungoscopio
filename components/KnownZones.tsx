@@ -61,7 +61,7 @@ export default function KnownZones(p: KnownZonesProps) {
           ))}
         </ul>
       )}
-      {p.good.length > SHOWN && <p className="best-note">{t("Le altre {n} hanno l'anello verde sulla mappa.", { n: p.good.length - SHOWN })}</p>}
+      {p.good.length > SHOWN && <p className="best-note">{t("Le altre {n} hanno il cerchio bianco pieno sulla mappa.", { n: p.good.length - SHOWN })}</p>}
     </>
   );
 }

@@ -379,7 +379,7 @@ export default function MapView(props: Props) {
           "circle-color": "rgba(0,0,0,0)",
           "circle-stroke-color": "#06040d",
           "circle-stroke-width": ["case", ["get", "r"], 4.2, ["match", ["get", "a"], "alta", 5, "media", 4.2, 3.7]],
-          "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 8.5, 0.25, 10.5, ["case", ["get", "r"], 0.85, ["match", ["get", "a"], "bassa", 0.5, 0.85]]],
+          "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 8.5, ["match", ["get", "a"], "bassa", 0.45, 0.7], 10.5, ["case", ["get", "r"], 0.9, ["match", ["get", "a"], "bassa", 0.6, 0.9]]],
         },
       });
       map.addLayer({
@@ -392,10 +392,10 @@ export default function MapView(props: Props) {
           "circle-stroke-color": ["case", ["get", "r"], "#ff3355", "#f4f0ff"],
           // affidabilità delle fonti: anello più spesso e acceso se alta, tenue se bassa; le aree vietate restano sempre ben visibili
           "circle-stroke-width": ["case", ["get", "r"], 1.6, ["match", ["get", "a"], "alta", 2.4, "media", 1.6, 1.1]],
-          // da lontano restano tenui, per non coprire la previsione; avvicinandosi si accendono
+          // da lontano un poco più tenui, per non coprire la previsione; avvicinandosi si accendono
           "circle-stroke-opacity": [
             "interpolate", ["linear"], ["zoom"],
-            8.5, ["case", ["get", "r"], 0.45, ["match", ["get", "a"], "alta", 0.45, "media", 0.35, 0.22]],
+            8.5, ["case", ["get", "r"], 0.8, ["match", ["get", "a"], "alta", 0.85, "media", 0.65, 0.4]],
             10.5, ["case", ["get", "r"], 0.9, ["match", ["get", "a"], "alta", 1, "media", 0.85, 0.5]],
           ],
         },
@@ -407,7 +407,7 @@ export default function MapView(props: Props) {
         paint: {
           "circle-radius": 2,
           "circle-color": ["case", ["get", "r"], "#ff3355", "#f4f0ff"],
-          "circle-opacity": ["interpolate", ["linear"], ["zoom"], 8.5, 0.35, 10.5, ["case", ["get", "r"], 1, ["match", ["get", "a"], "bassa", 0.5, 1]]],
+          "circle-opacity": ["interpolate", ["linear"], ["zoom"], 8.5, 0.6, 10.5, ["case", ["get", "r"], 1, ["match", ["get", "a"], "bassa", 0.5, 1]]],
         },
       });
       map.addLayer({
@@ -426,13 +426,13 @@ export default function MapView(props: Props) {
         },
         paint: { "text-color": "#ece8fb", "text-halo-color": "#06040d", "text-halo-width": 1.4 },
       });
-      // zone conosciute con buone condizioni: anello acceso, senza graduatoria
+      // zone conosciute con buone condizioni: cerchio bianco pieno, senza graduatoria (il verde è della previsione)
       map.addLayer({
         id: "zones-best",
         type: "circle",
         source: "zones",
         filter: ["get", "k"],
-        paint: { "circle-radius": 8, "circle-color": "rgba(6, 4, 13, 0.6)", "circle-stroke-color": "#19f0c3", "circle-stroke-width": 3 },
+        paint: { "circle-radius": 6.5, "circle-color": "#f4f0ff", "circle-stroke-color": "#06040d", "circle-stroke-width": 3 },
       });
 
       map.addSource("selected", { type: "geojson", data: { type: "FeatureCollection", features: [] } });

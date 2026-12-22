@@ -487,7 +487,7 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   "indice medio {v}, buono nel {p}% della zona": { en: "average index {v}, good in {p}% of the area" },
   "più fonti": { en: "several sources" },
   "una fonte": { en: "one source" },
-  "Le altre {n} hanno l'anello verde sulla mappa.": { en: "The other {n} have a green ring on the map." },
+  "Le altre {n} hanno il cerchio bianco pieno sulla mappa.": { en: "The other {n} have a solid white dot on the map." },
   "Cresce sul legno: la mappa vede il tipo di bosco, non i tronchi e i ceppi.": { en: "It grows on wood: the map sees the forest type, not the logs and stumps." },
   "Crescono sul legno: la mappa vede il tipo di bosco, non i tronchi e i ceppi.": { en: "They grow on wood: the map sees the forest type, not the logs and stumps." },
   "È una stima delle condizioni: non dice dove ci sono funghi.": { en: "It is an estimate of the conditions: it does not tell where mushrooms are." },

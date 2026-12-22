@@ -92,7 +92,7 @@ export default function MapLegend({ layer, showSightings, showZones, onClose }: 
           off={!showZones}
           symbol={
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden>
-              <circle cx="9" cy="9" r="6" fill="#06040d" stroke="#19f0c3" strokeWidth="2.6" />
+              <circle cx="9" cy="9" r="6" fill="#f4f0ff" stroke="#06040d" strokeWidth="2" />
             </svg>
           }
         >
