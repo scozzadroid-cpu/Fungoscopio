@@ -185,6 +185,8 @@ export default function Sidebar(p: Props) {
   const custom = !isDefaultFilters(p.filters);
   const activeCount = activeFilters(p.filters) - (canAutoLower(p.filters) ? 1 : 0);
   const none = p.filterStats?.shown === 0;
+  /** Telefono a pannello ridotto: una riga al massimo. */
+  const short = mobile && p.ui.collapsed;
   const parts = filterParts(p.filters, t, loc);
 
   // a pannello ridotto su telefono la scelta della mappa serve solo a dire che non è quella dell'indice
@@ -231,20 +233,27 @@ export default function Sidebar(p: Props) {
 
       <div className="sidebar-body">
         {!mobile && speciesPicker}
-        {p.note && <DayNote {...p.note} />}
+        {/* sul telefono, a pannello ridotto, lo spazio è della mappa: i km² del giorno sono già nel pannello in basso */}
+        {p.note && !short && <DayNote {...p.note} />}
         {/* sempre in vista, anche a pannello ridotto: perché la mappa mostra solo quelle celle */}
         {custom && parts.length > 0 ? (
           <div className={`filter-line${none ? " is-empty" : ""}`} role="status">
             <span>
-              <b>{none ? t("Nessuna zona passa i filtri:") : t("Mostro solo:")}</b> {parts.join(" · ")}
-              {p.filterLowered && !none && ` (${t("sceso a Media: poche zone in Alta")})`}
+              {short ? (
+                <b>{none ? t("Nessuna zona passa i filtri") : activeCount === 1 ? t("1 filtro attivo") : t("{n} filtri attivi", { n: activeCount })}</b>
+              ) : (
+                <>
+                  <b>{none ? t("Nessuna zona passa i filtri:") : t("Mostro solo:")}</b> {parts.join(" · ")}
+                  {p.filterLowered && !none && ` (${t("sceso a Media: poche zone in Alta")})`}
+                </>
+              )}
             </span>
             <button className="link-btn" onClick={() => p.onFilters(NO_FILTERS)}>
               {t("Togli i filtri")}
             </button>
           </div>
         ) : (
-          p.filterLowered && !none && (
+          p.filterLowered && !none && !short && (
             <div className="filter-line" role="status">
               <span>{t("Mostro da Media in su: in Alta ci sono meno di 75 km².")}</span>
             </div>

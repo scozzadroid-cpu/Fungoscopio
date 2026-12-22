@@ -108,7 +108,7 @@ circa 2 km è almeno 0,55 e lo è almeno metà delle celle. Vale l'indice delle 
 graduatoria: si ordina per fasce di 10 punti, poi per solidità delle fonti. Gli indici arrivano dal worker (`zones`).
 
 "Le condizioni in breve" (`components/DayNote.tsx`): la parte di territorio favorevole e i limiti della mappa per le specie
-scelte. "Ho capito" lascia solo la prima riga; in `localStorage["fungoscopio-note-read"]` restano i limiti già letti.
+scelte. "Ho capito" lascia solo la prima riga; sul telefono si vede solo a pannello aperto, per lasciare spazio alla mappa; in `localStorage["fungoscopio-note-read"]` restano i limiti già letti.
 
 Meteo (`/api/weather`): storico di 60 giorni dalla Historical Forecast API, previsione di 8 giorni dalla Forecast API
 (cache 6 ore); `models=italia_meteo_arpae_icon_2i,best_match` fusi valore per valore. Lo storico va a gruppi di 20

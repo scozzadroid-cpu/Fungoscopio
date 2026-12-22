@@ -41,7 +41,7 @@ const STEPS: Step[] = [
     text: "Qui scegli le specie: all'inizio sono quelle di stagione. La «i» apre la scheda della specie, con foto, dove cresce e sosia. Nel pannello aperto trovi anche i filtri per bosco e quota.",
   },
   {
-    target: [".day-note"],
+    target: [".day-note", ".sidebar .panel-actions .has-cap"],
     title: "Le condizioni in breve",
     text: "Quanta parte di boschi e prati è favorevole nel giorno scelto, e che cosa la mappa non può sapere. Letta la spiegazione, tocca «Ho capito»: resta solo la prima riga. Il «?» la riapre.",
   },

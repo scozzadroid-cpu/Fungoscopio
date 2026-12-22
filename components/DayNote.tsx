@@ -9,8 +9,8 @@ export interface DayNoteProps {
   species: Species[];
   date: string;
   isToday: boolean;
-  /** Parte di boschi e prati con indice favorevole, da 0 a 1. */
-  share: number;
+  /** Parte di boschi e prati con indice favorevole, da 0 a 1; null mentre si calcola per specie appena scelte. */
+  share: number | null;
   /** Sotto questa parte le condizioni si dicono scarse. */
   scarce: number;
   /** Celle con avvistamenti su cui è verificato l'habitat delle specie scelte. */
@@ -33,11 +33,12 @@ function bestMonths(s: Species, loc: string): string {
   const good = s.model.season.map((v) => v >= GOOD_MONTH);
   const name = (m: number) => new Intl.DateTimeFormat(loc, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, m, 15)));
   const runs: string[] = [];
+  // l'anno è un giro: novembre, dicembre e gennaio sono un periodo solo
   for (let m = 0; m < 12; m++) {
-    if (!good[m] || (m > 0 && good[m - 1])) continue;
-    let end = m;
-    while (end < 11 && good[end + 1]) end++;
-    runs.push(end > m ? `${name(m)}–${name(end)}` : name(m));
+    if (!good[m] || good[(m + 11) % 12]) continue;
+    let len = 1;
+    while (len < 12 && good[(m + len) % 12]) len++;
+    runs.push(len > 1 ? `${name(m)}–${name((m + len - 1) % 12)}` : name(m));
   }
   return runs.join(", ");
 }
@@ -87,8 +88,8 @@ export default function DayNote(p: DayNoteProps) {
 
   const who = one ? t(one.name) : t("{n} specie", { n: p.species.length });
   const when = p.isToday ? t("oggi") : longDate(p.date, loc);
-  const low = p.share < p.scarce;
-  const percent = Math.max(1, Math.round(p.share * 100));
+  const low = p.share !== null && p.share < p.scarce;
+  const percent = Math.max(1, Math.round((p.share ?? 0) * 100));
   const months = low && one ? bestMonths(one, loc) : "";
   return (
     <section className="day-note" aria-label={t("Le condizioni in breve")}>
@@ -96,7 +97,9 @@ export default function DayNote(p: DayNoteProps) {
         <p>
           <b>{who}</b>
           {": "}
-          {low
+          {p.share === null
+            ? t("calcolo la previsione…")
+            : low
             ? t("{d} condizioni scarse quasi ovunque.", { d: when })
             : t("{d} condizioni buone {su}{p}% di boschi e prati.", { d: when, p: percent, su: /^(1|8|11|8\d)$/.test(String(percent)) ? "sull'" : "sul " })}
           {months && ` ${t("Periodo migliore: {m}.", { m: months })}`}

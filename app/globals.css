@@ -6416,3 +6416,11 @@ button.idcard-test:hover {
     font-size: 14px;
   }
 }
+/* telefono, pannello ridotto: resta solo la testata, se non c'è altro da dire */
+.sidebar.is-mobile.is-collapsed .sidebar-body:not(:has(> :not(.detail))) {
+  display: none;
+}
+.sidebar.is-mobile.is-collapsed .filter-line {
+  margin: 0;
+  padding: 0 4px 0 10px;
+}

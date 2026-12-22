@@ -20,6 +20,8 @@ interface Props {
   temp: number[];
   /** Superficie con indice ≥ "alta" per ogni giorno della finestra (km²). */
   area: number[];
+  /** I km² sono ancora delle specie scelte prima. */
+  stale: boolean;
   active: boolean;
   compact: boolean;
   onCompact: () => void;
@@ -88,7 +90,8 @@ function useTween(value: number, ms = 320): number {
     }
     const t0 = performance.now();
     let raf = requestAnimationFrame(function step(now) {
-      const k = Math.min(1, (now - t0) / ms);
+      // il primo fotogramma può avere un orario di poco precedente a t0
+      const k = Math.max(0, Math.min(1, (now - t0) / ms));
       from.current = k === 1 ? value : start + (value - start) * (1 - (1 - k) ** 3);
       setShown(from.current);
       if (k < 1) raf = requestAnimationFrame(step);
@@ -186,7 +189,7 @@ export default function Timeline(p: Props) {
       <p className="wx-now">
         <span>
           <i className="key-area" aria-hidden />
-          <b>{num(Math.round(area))} km²</b> {t("favorevoli")} <span className="wx-def">{t("(indice ≥ 55)")}</span>
+          <b>{p.stale ? "…" : num(Math.round(area))} km²</b> {t("favorevoli")} <span className="wx-def">{t("(indice ≥ 55)")}</span>
         </span>
         <span>
           <i className="key-rain" aria-hidden />

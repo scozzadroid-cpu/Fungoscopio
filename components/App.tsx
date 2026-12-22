@@ -388,7 +388,7 @@ export default function App() {
   const species = useMemo(() => picked.map(speciesById), [picked]);
   const targetGroup: SpeciesGroupId = species[0].group;
   const watched = useMemo(() => (cells && zonesFile ? watchedZones(cells, zonesFile.zones) : []), [cells, zonesFile]);
-  const { forecast, each, zoneScores, pending: forecastPending, refreshing: forecastRefreshing } = useForecast(species, cells, cw, from, to, cells && baseCw ? weatherFamily : null, watched);
+  const { forecast, each, zoneScores, current, pending: forecastPending, refreshing: forecastRefreshing } = useForecast(species, cells, cw, from, to, cells && baseCw ? weatherFamily : null, watched);
   const habitat = useMemo(() => (cells ? habitatIndex(species, cells) : null), [cells, species]);
 
   // attesa in corso: dati dei boschi, poi meteo, poi previsione (che senza meteo non parte); le fasi si susseguono
@@ -813,11 +813,12 @@ export default function App() {
                 species,
                 date: shownDate,
                 isToday: !weather?.past && offset === 0,
-                share: goodShare[dayIdx],
+                // finché si calcola, i numeri sulla mappa sono ancora delle specie di prima
+                share: current ? goodShare[dayIdx] : null,
                 scarce: SCARCE,
                 checkedCells: validation?.presenceCells ?? 0,
                 othersInSeason: seasonal.filter((id) => !picked.includes(id) && inSeason(speciesById(id), shownDate)).length,
-                better: betterDay,
+                better: current ? betterDay : null,
                 alternatives: AUTO_PICK_IDS.filter((id) => !picked.includes(id) && inSeason(speciesById(id), shownDate)).slice(0, 2),
                 onDay: (d) => {
                   setPlaying(false);
@@ -923,6 +924,7 @@ export default function App() {
           rain={timelineStats.rain}
           temp={timelineStats.temp}
           area={timelineStats.area}
+          stale={!current}
           active={effectiveLayer.daily || effectiveLayer.id === "forest"}
           simulated={!!weather?.past}
         />

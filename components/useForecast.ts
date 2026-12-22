@@ -86,6 +86,8 @@ export function useForecast(species: Species[], cells: Cells | null, cw: CellWea
     forecast: usable ? result!.data : null,
     /** Gli indici separati quando le specie sono due, nell'ordine in cui sono scelte. */
     each: usable && result!.ids === ids ? (result!.each ?? null) : null,
+    /** La previsione è delle specie scelte adesso: mentre si calcola resta sulla mappa quella di prima. */
+    current: usable && result!.ids === ids && result!.done,
     /** Indici nelle zone conosciute, nell'ordine di `watched`. */
     zoneScores: usable && result!.ids === ids && result!.zones?.length === zoneSize(watched, to - from + 1) ? result!.zones : null,
     pending: !usable || result!.cw !== cw || result!.ids !== ids || !result!.done,
