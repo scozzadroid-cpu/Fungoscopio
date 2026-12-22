@@ -96,6 +96,13 @@ export default function AboutSheet({
             </dd>
             <dt>Stagione</dt>
             <dd>Un calendario mensile per specie, interpolato giorno per giorno.</dd>
+            <dt>Colori e simboli</dt>
+            <dd>
+              L&apos;indice si legge come un semaforo: rosso spento dove è scarso, giallo dove è medio, verde dove è alto e verde vivo
+              dove è ottimo; più è alto, più la cella è piena. Gli anelli bianchi sono le zone note dei cercatori, con un cerchio pieno
+              dove quel giorno le condizioni sono buone; gli anelli rossi le aree a raccolta limitata o vietata; i punti blu gli
+              avvistamenti. La Legenda li spiega tutti.
+            </dd>
             <dt>Carta dei boschi</dt>
             <dd>
               Il pulsante Boschi mostra il bosco reale della Carta forestale del Piemonte 2025 (21 tipi, ognuno con gli alberi che lo formano)

@@ -517,9 +517,9 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   "Mostra valori e grafici": { en: "Show values and charts" },
   "Nascondi valori e grafici": { en: "Hide values and charts" },
   "Leggi la mappa": { en: "Read the map" },
-  "Ogni esagono è circa 0,7 km². Il colore è un indice da 0 a 100: più è acceso, più le condizioni sono favorevoli, ma non è una garanzia. Tocca un esagono per sapere perché è colorato, quali specie ci possono essere e dove lasciare l'auto.":
+  "Ogni esagono è circa 0,7 km². Il colore è un indice da 0 a 100 e si legge come un semaforo: rosso spento scarso, giallo medio, verde alto. Non è una garanzia. Tocca un esagono per sapere perché è colorato, quali specie ci possono essere e dove lasciare l'auto.":
     {
-      en: "Each hexagon is about 0.7 km². The colour is an index from 0 to 100: the brighter it is, the more favourable the conditions, but it is no guarantee. Tap a hexagon to learn why it is coloured, which species may be there and where to leave the car.",
+      en: "Each hexagon is about 0.7 km². The colour is an index from 0 to 100 and reads like a traffic light: dull red poor, yellow medium, green high. It is no guarantee. Tap a hexagon to learn why it is coloured, which species may be there and where to leave the car.",
     },
   "La previsione cambia giorno per giorno: guarda i giorni passati e i prossimi, con la pioggia caduta e l'area favorevole. Il tasto \"Scorri i giorni\" li fa scorrere da soli.":
     {

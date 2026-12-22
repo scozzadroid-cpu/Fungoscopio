@@ -52,7 +52,7 @@ const STEPS: Step[] = [
   },
   {
     title: "Leggi la mappa",
-    text: "Ogni esagono è circa 0,7 km². Il colore è un indice da 0 a 100: più è acceso, più le condizioni sono favorevoli, ma non è una garanzia. Tocca un esagono per sapere perché è colorato, quali specie ci possono essere e dove lasciare l'auto.",
+    text: "Ogni esagono è circa 0,7 km². Il colore è un indice da 0 a 100 e si legge come un semaforo: rosso spento scarso, giallo medio, verde alto. Non è una garanzia. Tocca un esagono per sapere perché è colorato, quali specie ci possono essere e dove lasciare l'auto.",
   },
   {
     target: [".timeline", ".timeline-pill"],

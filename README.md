@@ -13,7 +13,12 @@ un pasto di funghi: **112** o Centro antiveleni, portando gli avanzi.
 ## Cosa fa
 
 - **Mappa dell'indice di fruttificazione** su esagoni di circa 0,7 km² (griglia H3, risoluzione 8; 25.451 celle),
-  con linea del tempo dai 14 giorni passati ai 7 prossimi, filtri e meteo di dettaglio della zona.
+  con linea del tempo dai 14 giorni passati ai 7 prossimi, filtri e meteo di dettaglio della zona. I colori sono quelli
+  di un semaforo: rosso spento dove l'indice è scarso, giallo dove è medio, verde dove è alto, verde vivo dove è ottimo.
+- **Legenda** di colori e simboli sempre a portata: nella barra in alto su computer, in un pulsante sopra la linea del
+  tempo su telefono.
+- **Filtri**: indice minimo, habitat delle specie scelte, quota; poi pH, esposizione, pioggia e temperatura. Chi cerca un
+  albero preciso sceglie il tipo di bosco tra 27 classi, scrivendo il nome dell'albero, anche dove quel bosco non prevale.
 - **71 specie**: 30 commestibili, 7 da mangiare solo ben cotte, 2 non commestibili e 32 da riconoscere e lasciare
   nel bosco (8 mortali, 18 tossiche, 6 allucinogene). Icone: teschio per le mortali, cappello da mago per le specie
   con sostanze psicoattive, triangolo per le altre tossiche.

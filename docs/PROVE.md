@@ -186,6 +186,28 @@ Sigle usate:
   Fulmini, scariche e suoni forti fanno fruttificare lo shiitake coltivato sui tronchi (Iwate University); le
   vibrazioni aiutano il micelio in laboratorio (Kobayashi et al. 2023, *Ecology*). Non entra nel modello.
 
+## Interfaccia
+
+- **22/12/2026 · Colori dell'indice.** La scala a tinta unica, verde acqua, dava lo stesso verde acceso a una cella a 56
+  e a una a 90: quel giorno quasi tutte le celle favorevoli stavano tra 55 e 70 e sembravano ottime. Provata una scala
+  dal blu al giallo: scartata, perché il giallo si legge come «così così». Tenuta quella a semaforo (rosso spento,
+  giallo, verde), con un gradino di opacità a ogni classe e il verde vivo solo sopra 75. Gli anelli gialli delle zone
+  note si confondevano con il giallo della mappa: ora sono bianchi.
+- **22/12/2026 · Legenda su telefono.** Era l'ultima voce del menu Guide, a due tocchi e senza la scala dei colori.
+  Ora è un pulsante sempre in vista sopra la linea del tempo, e spiega prima i colori e poi i simboli.
+- **22/12/2026 · Filtro sui boschi.** Sceglieva tra otto gruppi e guardava solo il bosco che prevale nella cella.
+  - Ora sceglie tra 27 classi, cercando per nome dell'albero, con le classi staccate (noccioleto, carpineto, tiglieto,
+    cembreta, pioppeto di tremolo) sotto quella da cui vengono.
+  - Può contare anche le celle dove il bosco scelto copre almeno un quarto: il pioppeto di tremolo non prevale in
+    nessuna cella ed è presente in 8, la cembreta passa da 20 a 25, il noccioleto da 95 a 165.
+  - «Habitat delle specie» ora propone le classi adatte e non i gruppi interi: per il porcino 8.667 celle invece di
+    17.891, per le giallarelle 11.107, per il pleuroto 9.225 invece di 12.777. Prima un bosco adatto portava con sé
+    tutto il suo gruppo (un betuleto adatto accendeva anche robinieti e saliceti).
+  - Resta chiuso in fondo ai filtri: è una scelta per chi conosce gli alberi.
+- **22/12/2026 · Controllo con Open UI e oh-my-design.** Su telefono molti comandi dei filtri erano alti 28 px: ora ogni
+  comando si tocca in 44 px. Menu Guide, tendine e legenda si usano da tastiera (frecce, Inizio, Fine, lettere, Esc);
+  gli interruttori si dichiarano come tali ai lettori di schermo e le sezioni del pannello sono titoli.
+
 ## Domande aperte
 
 - Fulmini e scosse sismiche contro i ritrovamenti svizzeri (densità giornaliera dei fulmini, catalogo del Servizio
