@@ -18,6 +18,7 @@ import Chevron from "./Chevron";
 import InstallButton from "./InstallButton";
 import type { Basemap } from "./MapView";
 import SpeciesPicker from "./SpeciesPicker";
+import type { ForestArea } from "./ForestPicker";
 import { useIsMobile } from "./useIsMobile";
 import FiltersPanel from "./FiltersPanel";
 import KnownZones, { zonesHint, type KnownZonesProps } from "./KnownZones";
@@ -94,6 +95,8 @@ interface Props {
   onTerrain3d: (v: boolean) => void;
   columns: boolean;
   onColumns: (v: boolean) => void;
+  /** Superficie di ogni bosco, per la scelta degli alberi nei filtri. */
+  forestArea: ForestArea | null;
   basemap: Basemap;
   onBasemap: (b: Basemap) => void;
   opacity: number;
@@ -312,6 +315,7 @@ export default function Sidebar(p: Props) {
               stats={p.filterStats}
               species={p.selected}
               lowered={p.filterLowered}
+              forestArea={p.forestArea}
             />
           </Section>
 

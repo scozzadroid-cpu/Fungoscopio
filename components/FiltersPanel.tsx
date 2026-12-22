@@ -1,7 +1,9 @@
 "use client";
 
-import type { CSSProperties, Dispatch, ReactNode, SetStateAction } from "react";
-import { FOREST_GROUPS } from "@/lib/forest";
+import { useState, type CSSProperties, Dispatch, ReactNode, SetStateAction } from "react";
+import { FOREST_GROUPS, classesOfKeys } from "@/lib/forest";
+import { forestNames } from "@/lib/filterText";
+import ForestPicker, { type ForestArea } from "./ForestPicker";
 import { speciesById } from "@/lib/species";
 import {
   AUTO_LOWER_INDEX,
@@ -40,7 +42,13 @@ interface Props {
   species: string[];
   /** La probabilità minima è scesa da sola da Alta a Media perché in Alta c'erano poche zone. */
   lowered: boolean;
+  /** Superficie di ogni bosco, per la scelta degli alberi. */
+  forestArea: ForestArea | null;
 }
+
+/** Un elenco che non occupa mezzo pannello: i primi tre nomi e quanti ne restano. */
+const shortList = (names: string[], t: (k: string, v?: Record<string, string | number>) => string) =>
+  names.length > 4 ? `${names.slice(0, 3).join(", ")} ${t("e altri {n}", { n: names.length - 3 })}` : names.join(", ");
 
 const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
@@ -51,7 +59,7 @@ const PH_MARKS_AT = PH_CLASSES.map((p) => ({
 }));
 
 /** Filtri sulle celle: bosco, suolo, rilievo e meteo, tutti in AND con la probabilità della specie scelta. */
-export default function FiltersPanel({ more, onMore, filters: f, onChange, indexSource, weatherReady, stats, species, lowered }: Props) {
+export default function FiltersPanel({ more, onMore, filters: f, onChange, indexSource, weatherReady, stats, species, lowered, forestArea }: Props) {
   const { t, loc } = useI18n();
   const shownMin = lowered ? AUTO_LOWER_INDEX : f.minIndex;
   // aggiornamenti sullo stato più recente: due clic ravvicinati non si sovrascrivono
@@ -62,6 +70,9 @@ export default function FiltersPanel({ more, onMore, filters: f, onChange, index
   const habitat = speciesHabitat(species.map(speciesById));
   const habitatOn = matchesHabitat(f, habitat);
   const many = species.length > 1;
+  // la scelta degli alberi è per chi li conosce: resta chiusa, e si riapre da sola solo in questa visita
+  const [woods, setWoods] = useState(false);
+  const nWoods = classesOfKeys(f.forests).size;
   // con tante specie l'habitat copre ogni bosco e ogni suolo: non filtrerebbe niente
   const habitatUseless =
     habitat.forests.length === FOREST_GROUPS.length && habitat.ph[0] <= PH_RANGE[0] && habitat.ph[1] >= PH_RANGE[1];
@@ -122,31 +133,6 @@ export default function FiltersPanel({ more, onMore, filters: f, onChange, index
         </button>
       </div>
 
-      <Field label={t("Bosco")} note={f.forests.length ? t("{n} su {m}", { n: f.forests.length, m: FOREST_GROUPS.length }) : t("tutti")}>
-        <div className="chips">
-          {FOREST_GROUPS.map((g, i) => {
-            const on = f.forests.includes(i);
-            return (
-              <button
-                key={g.id}
-                type="button"
-                aria-pressed={on}
-                className={`chip forest-chip${on ? " is-on" : ""}`}
-                onClick={() => set((prev) => ({ forests: toggle(prev.forests, i).sort((a, b) => a - b) }))}
-              >
-                <i className="swatch-dot" style={{ background: g.color }} />
-                {t(g.label)}
-                {habitat.forests.includes(i) && (
-                  <span className="multi-suited" title={many ? t("Adatto alle specie spuntate") : t("Adatto alla specie spuntata")}>
-                    <Leaf />
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-      </Field>
-
       <RangeField
         label={t("Quota")}
         min={ELEV_RANGE[0]}
@@ -157,6 +143,25 @@ export default function FiltersPanel({ more, onMore, filters: f, onChange, index
         format={(v) => `${v.toLocaleString(loc)} m`}
         suited={habitat.elev}
       />
+
+      <button type="button" className="more-btn" aria-expanded={woods} onClick={() => setWoods(!woods)}>
+        <span>
+          {t("Tipo di bosco")}
+          {f.forests.length > 0 && <b className="acc-note">{t(nWoods === 1 ? "{n} scelto" : "{n} scelti", { n: nWoods })}</b>}
+          {!woods && <small className="acc-hint">{f.forests.length ? shortList(forestNames(f.forests, t), t) : t("per chi cerca un albero preciso: faggio, larice, nocciolo…")}</small>}
+        </span>
+        <Chevron up={woods} />
+      </button>
+      {woods && (
+        <ForestPicker
+          keys={f.forests}
+          share={f.forestShare}
+          suited={habitat.forests}
+          many={many}
+          area={forestArea}
+          onChange={(forests, forestShare) => set(() => ({ forests, forestShare }))}
+        />
+      )}
 
       <button type="button" className="more-btn" aria-expanded={more} onClick={() => onMore(!more)}>
         <span>

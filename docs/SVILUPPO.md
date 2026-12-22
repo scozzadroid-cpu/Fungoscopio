@@ -181,6 +181,10 @@ delle specie (`docs/specie.html`) legge `docs/_data/specie.json`, generato da `s
   filtri accesi. I numeri dell'indice hanno lo stesso colore, schiarito dove non si leggerebbe (`scoreInk`).
 - Su telefono la scala dei colori sta sempre in vista nel pulsante «Legenda», sopra la linea del tempo (`LegendPill.tsx`); la legenda
   aperta spiega prima i colori, poi i simboli, e si apre dove sta il pulsante.
+- Filtro sui boschi (`ForestPicker.tsx`, chiuso sotto «Tipo di bosco» perché è per chi conosce gli alberi): si cerca per nome
+  dell'albero o si apre un gruppo sulle sue classi. Le chiavi sono quelle di `lib/forest.ts` (gruppo intero o classe sola);
+  `forestShare` decide se basta che il bosco copra un quarto della cella (`FOREST_PART`). L'habitat proposto per le specie è
+  per classe, non per gruppo.
 - Nessun testo tagliato con i puntini: i nomi vanno a capo. Va controllato a 360 e 390 px, anche nelle liste aperte.
 - Gli unici effetti: il filo di colore che gira intorno ai pannelli principali, il bagliore viola del pulsante 3D e quello sui
   pulsanti mai usati (Guide, Espandi).

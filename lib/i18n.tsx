@@ -763,6 +763,27 @@ const DICT: Record<string, { pi?: string; en: string }> = {
     en: ": choose them on purpose, after looking at the Lookalikes. The pé bleu is picked when in season, but it is toxic raw: cook it well. On the map, the most likely of the selected species counts.",
   },
 
+  // scelta dei boschi
+  "e altri {n}": { en: "and {n} more" },
+  "{n} scelto": { en: "{n} chosen" },
+  "{n} scelti": { en: "{n} chosen" },
+  "per chi cerca un albero preciso: faggio, larice, nocciolo…": { en: "for those after a specific tree: beech, larch, hazel…" },
+  "Cerca un albero: faggio, larice…": { en: "Find a tree: beech, larch…" },
+  "Cerca un albero o un tipo di bosco": { en: "Find a tree or a forest type" },
+  "Adatti alle specie spuntate": { en: "Suited to the selected species" },
+  "Adatti alla specie spuntata": { en: "Suited to the selected species" },
+  "Nessun bosco con questo nome. Prova con il nome dell'albero.": { en: "No forest with this name. Try the name of the tree." },
+  "{n} di {m} tipi": { en: "{n} of {m} types" },
+  "{m} tipi": { en: "{m} types" },
+  "{nome}: mostra i tipi": { en: "{nome}: show the types" },
+  "Quanto bosco deve esserci": { en: "How much of the forest must be there" },
+  "Solo dove prevale": { en: "Only where it prevails" },
+  "Anche dove è almeno un quarto": { en: "Also where it is at least a quarter" },
+  "Ogni cella ha un bosco che prevale e spesso altri in parte minore: i boschi rari, come cembrete e pioppeti di tremolo, quasi mai prevalgono.": {
+    en: "Each cell has a prevailing forest and often others in smaller part: rare forests, such as stone pine and aspen stands, hardly ever prevail.",
+  },
+  "{boschi}, anche dove non prevale": { en: "{boschi}, also where it does not prevail" },
+
   // accesso in auto
   "In auto {dove}, a {d} dal punto": { en: "By car {dove}, {d} from the point" },
   "al bordo strada": { en: "to the roadside" },

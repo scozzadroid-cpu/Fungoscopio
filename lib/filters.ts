@@ -1,4 +1,4 @@
-import { forestGroupIndex, type ForestClass } from "./forest";
+import { classesOfKeys, keysOfClasses, withInheritedHosts, type ForestClass } from "./forest";
 import type { Cells } from "./model";
 import type { Species } from "./species";
 
@@ -9,8 +9,10 @@ import type { Species } from "./species";
 export interface Filters {
   /** Indice minimo della specie scelta (previsione del giorno o habitat); 0 = spento. */
   minIndex: number;
-  /** Indici di FOREST_GROUPS ammessi; vuoto = tutti. */
+  /** Boschi scelti, come chiavi di `lib/forest.ts`: un gruppo intero o una classe sola. Vuoto = tutti. */
   forests: number[];
+  /** "main": solo dove il bosco scelto prevale nella cella; "part": anche dove copre almeno un quarto del bosco. */
+  forestShare: "main" | "part";
   /** Quota in metri [min, max]. */
   elev: [number, number];
   /** pH del suolo [min, max]. */
@@ -63,6 +65,7 @@ export const ASPECTS: { id: AspectId; label: string; hint: string }[] = [
 export const NO_FILTERS: Filters = {
   minIndex: 0,
   forests: [],
+  forestShare: "main",
   elev: ELEV_RANGE,
   ph: PH_RANGE,
   aspect: [],
@@ -109,11 +112,12 @@ const SUITED_HOST = 0.6;
  * di almeno 0,6, plateau di quota e di pH del modello). È la proposta del pulsante "Habitat delle specie".
  */
 export function speciesHabitat(species: Species[]): Pick<Filters, "forests" | "elev" | "ph"> {
-  const forests = new Set<number>();
+  // per classe e non per gruppo: chi cresce nei betuleti non per questo cresce nei robinieti
+  const forests = new Set<ForestClass>();
   let lo = Infinity, hi = -Infinity, phLo = Infinity, phHi = -Infinity;
   for (const s of species) {
     const m = s.model;
-    for (const [c, v] of Object.entries(m.hosts)) if ((v ?? 0) >= SUITED_HOST) forests.add(forestGroupIndex(c as ForestClass));
+    for (const [c, v] of Object.entries(withInheritedHosts(m.hosts))) if ((v ?? 0) >= SUITED_HOST && c !== "altro") forests.add(c as ForestClass);
     lo = Math.min(lo, m.elevation[1]);
     hi = Math.max(hi, m.elevation[2]);
     phLo = Math.min(phLo, m.ph[1]);
@@ -121,7 +125,7 @@ export function speciesHabitat(species: Species[]): Pick<Filters, "forests" | "e
   }
   const step = 100;
   return {
-    forests: [...forests].sort((a, b) => a - b),
+    forests: keysOfClasses(forests),
     elev: [Math.max(ELEV_RANGE[0], Math.floor(lo / step) * step), Math.min(ELEV_RANGE[1], Math.ceil(hi / step) * step)],
     ph: [Math.max(PH_RANGE[0], Math.floor(phLo * 10 + 1e-6) / 10), Math.min(PH_RANGE[1], Math.ceil(phHi * 10 - 1e-6) / 10)],
   };
@@ -141,6 +145,15 @@ function aspectOf(deg: number): AspectId {
   return "O";
 }
 
+/** Sotto questa parte del bosco di una cella una classe non conta come presente. */
+export const FOREST_PART = 0.25;
+
+/** Una delle classi scelte copre almeno un quarto del bosco della cella (o dei suoi prati, per il prato-pascolo). */
+function hasShare(c: Cells, i: number, classes: Set<ForestClass>): boolean {
+  if (classes.has("prateria") && c.grass[i] >= FOREST_PART) return true;
+  return !!c.mix?.[i]?.some(([k, w]) => w >= FOREST_PART && classes.has(k));
+}
+
 export interface FilterData {
   /** Indice della specie scelta: matrice nCelle × span se `indexDaily`, altrimenti vettore nCelle. */
   index: Float32Array | null;
@@ -156,7 +169,8 @@ export interface FilterData {
  */
 export function filterMask(f: Filters, c: Cells, span: number, d: FilterData): Uint8Array | null {
   if (!activeFilters(f)) return null;
-  const forests = f.forests.length ? new Set(f.forests) : null;
+  const forests = f.forests.length ? classesOfKeys(f.forests) : null;
+  const part = f.forestShare === "part";
   const ph = phActive(f);
   const aspect = f.aspect.length ? new Set(f.aspect) : null;
   const elev = elevActive(f);
@@ -166,7 +180,7 @@ export function filterMask(f: Filters, c: Cells, span: number, d: FilterData): U
 
   const out = new Uint8Array(c.n * span);
   for (let i = 0; i < c.n; i++) {
-    if (forests && !forests.has(forestGroupIndex(c.f1[i]))) continue;
+    if (forests && !forests.has(c.f1[i]) && !(part && hasShare(c, i, forests))) continue;
     if (elev && (c.elev[i] < f.elev[0] || c.elev[i] > f.elev[1])) continue;
     // il pH delle celle è un Float32 (6,1 vale 6,0999…): una piccola tolleranza tiene dentro gli estremi
     if (ph && (c.ph[i] < f.ph[0] - 1e-4 || c.ph[i] > f.ph[1] + 1e-4)) continue;

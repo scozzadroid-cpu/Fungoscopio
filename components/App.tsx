@@ -8,7 +8,8 @@ import { AUTO_PICK_IDS, inSeason, localIsoDate, sameSelection, seasonalSelection
 import { knownZones, watchedZones } from "@/lib/bestZones";
 import { compareClasses, comparePair } from "@/lib/compare";
 import { layerById, type LayerId } from "@/lib/layers";
-import { forestGroupIndex } from "@/lib/forest";
+import { FOREST_GROUPS, forestGroupIndex, type ForestClass } from "@/lib/forest";
+import type { ForestArea } from "./ForestPicker";
 import {
   habitatIndex,
   interpolateWeather,
@@ -19,7 +20,7 @@ import {
 } from "@/lib/model";
 import type { CellsFile, SightingsFile, WeatherPayload, ZonesFile } from "@/lib/types";
 import { validateHabitat } from "@/lib/validation";
-import { AUTO_LOWER_INDEX, DEFAULT_FILTERS, MIN_SHOWN_CELLS, NO_FILTERS, canAutoLower, filterMask, type Filters } from "@/lib/filters";
+import { AUTO_LOWER_INDEX, DEFAULT_FILTERS, FOREST_PART, MIN_SHOWN_CELLS, NO_FILTERS, canAutoLower, filterMask, type Filters } from "@/lib/filters";
 import { filterParts } from "@/lib/filterText";
 import { isolateKeyOfClass } from "./forestTiles";
 import type { Place } from "@/lib/places";
@@ -452,6 +453,23 @@ export default function App() {
     } else setColumns(!columns);
   };
   const legendOpen = ui.legend ?? false;
+  // km² di ogni bosco: dove prevale nella cella e dove copre almeno un quarto del bosco
+  const forestArea = useMemo<ForestArea | null>(() => {
+    if (!cells) return null;
+    const classes: ForestArea["classes"] = {};
+    const groups: ForestArea["groups"] = FOREST_GROUPS.map(() => [0, 0]);
+    for (let i = 0; i < cells.n; i++) {
+      const main = cells.f1[i];
+      const part = new Set<ForestClass>([main]);
+      for (const [k, w] of cells.mix?.[i] ?? []) if (w >= FOREST_PART) part.add(k);
+      if (cells.grass[i] >= FOREST_PART) part.add("prateria");
+      (classes[main] ??= [0, 0])[0] += CELL_AREA_KM2;
+      groups[forestGroupIndex(main)][0] += CELL_AREA_KM2;
+      for (const k of part) (classes[k] ??= [0, 0])[1] += CELL_AREA_KM2;
+      for (const g of new Set([...part].map(forestGroupIndex))) groups[g][1] += CELL_AREA_KM2;
+    }
+    return { classes, groups };
+  }, [cells]);
 
   const values = useMemo<Float32Array | null>(() => {
     if (!cells) return null;
@@ -896,6 +914,7 @@ export default function App() {
         onTerrain3d={setTerrain3d}
         columns={columns}
         onColumns={setColumns}
+        forestArea={forestArea}
         basemap={ui.basemap}
         onBasemap={(basemap) => setUi({ basemap })}
         opacity={ui.opacity}

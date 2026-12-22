@@ -122,3 +122,37 @@ export function withInheritedHosts<T extends Partial<Record<ForestClass, number>
 
 export const forestGroupIndex = (c: ForestClass): number =>
   FOREST_GROUPS.findIndex((g) => g.id === FOREST_INFO[c].group);
+
+/**
+ * Chiave di un bosco nei filtri e nella legenda: l'indice del gruppo (0–7) vale per tutto il gruppo,
+ * `CLASS_KEY` + l'indice della classe per una classe sola.
+ */
+export const CLASS_KEY = 100;
+export const classKey = (c: ForestClass): number => CLASS_KEY + FOREST_CLASSES.indexOf(c);
+
+/** Le classi che si possono scegliere: "altro" non compare in nessuna cella. */
+export const PICKABLE_CLASSES = FOREST_CLASSES.filter((c) => c !== "altro");
+export const classesOfGroup = (group: number): ForestClass[] => PICKABLE_CLASSES.filter((c) => forestGroupIndex(c) === group);
+
+/** Le classi indicate da un elenco di chiavi. */
+export function classesOfKeys(keys: number[]): Set<ForestClass> {
+  const out = new Set<ForestClass>();
+  for (const k of keys) {
+    if (k >= CLASS_KEY) out.add(FOREST_CLASSES[k - CLASS_KEY]);
+    else for (const c of FOREST_CLASSES) if (forestGroupIndex(c) === k) out.add(c);
+  }
+  return out;
+}
+
+/** Le chiavi più corte per un insieme di classi: un gruppo scelto per intero vale una chiave sola. */
+export function keysOfClasses(classes: Iterable<ForestClass>): number[] {
+  const set = new Set(classes);
+  const out: number[] = [];
+  FOREST_GROUPS.forEach((_, g) => {
+    const all = classesOfGroup(g);
+    const on = all.filter((c) => set.has(c));
+    if (on.length === all.length) out.push(g);
+    else out.push(...on.map(classKey));
+  });
+  return out.sort((a, b) => a - b);
+}

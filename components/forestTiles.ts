@@ -1,5 +1,5 @@
 import maplibregl from "maplibre-gl";
-import { FOREST_CLASSES, FOREST_GROUPS, FOREST_INFO, type ForestClass } from "@/lib/forest";
+import { FOREST_CLASSES, FOREST_GROUPS, FOREST_INFO, type ForestClass, CLASS_KEY, classKey } from "@/lib/forest";
 
 // Carta dei boschi: le tessere (scripts/make-forest-tiles.mjs) contengono in ogni pixel l'indice della classe
 // forestale + 1. Il protocollo "boschi://" le scarica, le colora con FOREST_INFO e, se si isola una classe o un
@@ -15,8 +15,8 @@ export const FOREST_ATTRIBUTION = "Carta forestale 2025 © Regione Piemonte, IPL
 const MAX_DECODED = 96;
 
 /** Chiavi di isolamento: i gruppi usano il loro indice (0–7), le classi questa base + l'indice in FOREST_CLASSES. */
-export const CLASS_ISOLATE_BASE = 100;
-export const isolateKeyOfClass = (c: ForestClass) => CLASS_ISOLATE_BASE + FOREST_CLASSES.indexOf(c);
+export const CLASS_ISOLATE_BASE = CLASS_KEY;
+export const isolateKeyOfClass = classKey;
 
 const RGB = [[0, 0, 0], ...FOREST_CLASSES.map((c) => hexRgb(FOREST_INFO[c].color))];
 
