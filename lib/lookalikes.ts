@@ -3491,7 +3491,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       },
     ],
     traps: [
-      "L'anello della Pholiotina cade facilmente: la sporata è l'unica prova sicura.",
+      "L'anello della Pholiotina cade facilmente: se manca non vuol dire niente. Fai sempre la sporata.",
       "Nessun funghetto bruno dei prati è sicuro: ce ne sono decine di specie e alcune sono mortali.",
     ],
     traits: [
