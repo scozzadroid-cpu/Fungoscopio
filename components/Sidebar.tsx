@@ -49,7 +49,7 @@ interface Props {
   /** Specie spuntate, sempre almeno una. */
   selected: string[];
   onSelected: (ids: string[]) => void;
-  /** Commestibili di stagione oggi, e la data di oggi (AAAA-MM-GG). */
+  /** Specie di stagione oggi, e la data di oggi (AAAA-MM-GG). */
   seasonal: string[];
   today: string;
   /** Cosa vuol dire la mappa oggi, con i suoi limiti; null senza meteo. */

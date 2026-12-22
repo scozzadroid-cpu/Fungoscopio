@@ -757,11 +757,11 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   "di stagione": { en: "in season" },
   "Solo {nome}": { en: "Only {nome}" },
   solo: { en: "only" },
-  "Non si spuntano da soli tossici, allucinogeni, spugnole, chiodini (tossici da crudi) e, tranne giallarelle e pleuroto, i funghi con un sosia mortale": {
-    en: "Toxic and hallucinogenic mushrooms, morels, honey fungi (toxic raw) and, except chanterelles and oyster mushrooms, those with a deadly lookalike are not picked on their own",
+  "Non si spuntano da soli tossici, allucinogeni, spugnole, chiodini e, tranne giallarelle e pleuroto, i funghi con un sosia mortale": {
+    en: "Toxic and hallucinogenic mushrooms, morels, honey fungi and, except chanterelles and oyster mushrooms, those with a deadly lookalike are not picked on their own",
   },
-  ": sceglili apposta, dopo aver guardato i Falsi amici. Sulla mappa vale la specie più probabile tra quelle spuntate.": {
-    en: ": choose them on purpose, after looking at the Lookalikes. On the map, the most likely of the selected species counts.",
+  ": sceglili apposta, dopo aver guardato i Falsi amici. Il pé bleu si spunta quando è di stagione, ma da crudo è tossico: va cotto bene. Sulla mappa vale la specie più probabile tra quelle spuntate.": {
+    en: ": choose them on purpose, after looking at the Lookalikes. The pé bleu is picked when in season, but it is toxic raw: cook it well. On the map, the most likely of the selected species counts.",
   },
 
   // accesso in auto

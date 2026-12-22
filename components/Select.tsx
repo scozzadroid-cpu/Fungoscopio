@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useMenuRoom } from "./useMenuRoom";
 
 export interface SelectOption<T extends string> {
   value: T;
@@ -32,6 +33,7 @@ export default function Select<T extends string>({ label, ariaLabel, value, opti
   const listRef = useRef<HTMLUListElement>(null);
   const id = useId();
   const current = options[selectedIndex];
+  useMenuRoom(rootRef, open);
 
   useEffect(() => {
     if (!open) return;

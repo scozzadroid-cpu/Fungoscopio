@@ -52,8 +52,8 @@ export interface Species {
    */
   fewSightings?: boolean;
   /**
-   * Non si spunta da sola anche se commestibile e di stagione (scelta fatta per le specie aggiunte il
-   * 2026-11-12: compaiono nella scheda della zona e si spuntano a mano).
+   * Non si spunta da sola anche se commestibile e di stagione: ha sosia velenosi che le somigliano, oppure (coprino
+   * chiomato) la carta non sa dire dove cresce. Compare nella scheda della zona e si spunta a mano.
    */
   manualPick?: boolean;
   color: string;
@@ -871,7 +871,6 @@ const SPECIES_DATA: Species[] = [
     aliases: ["steccherino", "dentino", "lingua di gatto"],
     color: "#e8b77a",
     edibility: "commestibile",
-    manualPick: true,
     summary:
       "Al posto di lamelle o pori ha aculei fitti come denti: è tra i funghi più facili da riconoscere. Cresce a gruppi nei boschi di latifoglie e di conifere, dall'estate al tardo autunno, e regge il freddo.",
     identification: [
@@ -4030,7 +4029,6 @@ const SPECIES_DATA: Species[] = [
   },
   {
     id: "fistulina-hepatica",
-    manualPick: true,
     group: "legno",
     name: "Lingua di bue",
     scientific: "Fistulina hepatica",
@@ -4283,7 +4281,6 @@ const SPECIES_DATA: Species[] = [
   },
   {
     id: "lepista-nuda",
-    manualPick: true,
     group: "bosco",
     name: "Pé bleu",
     scientific: "Lepista nuda",
@@ -4309,10 +4306,10 @@ const SPECIES_DATA: Species[] = [
     weather: "Tardo-autunnale come il fungo delle nebbie: esce con le piogge di ottobre e novembre e regge le brinate.",
     lookalikes: [
       {
-        name: "Cortinarius rubellus (cortinari)",
-        note: "I cortinari viola (C. violaceus, C. traganus) hanno una cortina a ragnatela e sporata bruno ruggine; tra i cortinari ci sono specie mortali.",
-        edibility: "mortale",
-        syndrome: "orellanica",
+        name: "Cortinarius traganus (cortinari viola)",
+        note: "Hanno una cortina a ragnatela nei giovani e sporata bruno ruggine. I cortinari mortali (C. orellanus, C. rubellus) sono arancio-bruni, non viola, ma nessun cortinaro è da raccogliere.",
+        edibility: "tossico",
+        syndrome: "gastrointestinale",
       },
       {
         name: "Laccaria amethystina (laccaria ametista)",

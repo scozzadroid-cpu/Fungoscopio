@@ -148,7 +148,8 @@ mappa e si tolgono con "Torna al meteo di base"; la previsione di prima resta vi
 
 Una coppia nuova dei falsi amici vuole foto e carta d'identità per tutti e due i funghi, almeno una prova `decisiva` e
 le insidie. Un sosia mortale in una coppia toglie la specie buona da quelle spuntate da sole
-(`deadlyLookalikes`), tranne giallarelle e pleuroto (`PICK_DESPITE_TWIN` in `lib/selection.ts`), che tengono il simbolo del sosia.
+(`deadlyLookalikes`), tranne giallarelle e pleuroto (`PICK_DESPITE_TWIN` in `lib/selection.ts`), che tengono il simbolo del sosia. Il pé bleu, tossico da
+crudo, si spunta di stagione per `PICK_COOKED`.
 
 ## Aggiungere una regione
 

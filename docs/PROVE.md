@@ -100,13 +100,21 @@ Sigle usate:
 
 ## Specie e contenuti
 
+- **22/12/2026 · Quali specie si spuntano da sole.** Riviste tutte le commestibili, sosia per sosia.
+  - Il pé bleu aveva tra i sosia mortali il *Cortinarius rubellus*, che è arancio-bruno: al suo posto i cortinari viola
+    (*C. traganus*). Di stagione ora si spunta da solo, con il simbolo del tossico da crudo. Con 12 avvistamenti
+    l'habitat non si può ancora verificare.
+  - Si spuntano di stagione anche steccherino dorato e lingua di bue, che non hanno sosia velenosi.
+  - Restano a mano: coprino chiomato (AUC 0,52, come tirare a caso; scambi con amanite giovani segnalati), fungo solfo
+    (può dare disturbi anche cotto), ordinale e *Lyophyllum* a cespi (clitocibi bianche ed entoloma livido), e tutte
+    quelle con un sosia mortale, tranne giallarelle e pleuroto.
 - **22/12/2026 · Otto coppie nuove nei falsi amici e una scheda tossica.** Vescia e uovo chiuso di tignosa verdognola;
   giallarella e *Cortinarius orellanus*; *Kuehneromyces mutabilis* e galerina; prugnolo bastardo (*Clitopilus
   prunulus*) con l'entoloma livido e con le clitocibi bianche, che per la Guida ragionata sono il vero rischio; porcino
   estivo e boleto lurido; porcino nero e *Rubroboletus rhodoxanthus*; pioppino e foliota del pioppo.
   - Giallarella e *C. orellanus* il 25/10 era rimasta fuori perché in Piemonte non risultano intossicazioni. Entra
-    adesso perché lo scambio è documentato all'estero e può costare i reni. Di conseguenza le giallarelle hanno un sosia
-    mortale e non si spuntano più da sole.
+    adesso perché lo scambio è documentato all'estero e può costare i reni. Le giallarelle hanno quindi un sosia
+    mortale: restano spuntate da sole, con il simbolo del sosia accanto.
   - *Kuehneromyces* e galerina: nessuna prova sul campo è segnata come decisiva, solo il microscopio. Le squamette sul
     gambo possono esserci anche nella galerina (VAPKO chiede la conferma microscopica).
   - *Tricholoma equestre* ha una scheda tra i tossici e non una coppia: la raccolta è vietata in Italia dal 2002, quindi

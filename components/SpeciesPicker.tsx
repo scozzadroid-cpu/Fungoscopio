@@ -7,6 +7,7 @@ import { EDIBLE_IDS, autoPick, inSeason, sameSelection, selectionName } from "@/
 import { useI18n } from "@/lib/i18n";
 import { ToxTrail, TwinsIcon } from "./Edibility";
 import LookalikeMark from "./LookalikeMark";
+import { useMenuRoom } from "./useMenuRoom";
 
 /** I quattro porcini, senza gli altri boleti del gruppo. */
 const PORCINI_IDS = ["boletus-edulis", "boletus-aereus", "boletus-reticulatus", "boletus-pinophilus"];
@@ -15,7 +16,7 @@ interface Props {
   label?: string;
   selected: string[];
   onChange: (ids: string[]) => void;
-  /** Selezione automatica di oggi: commestibili di stagione. */
+  /** Selezione automatica di oggi: specie di stagione. */
   seasonal: string[];
   /** Data per le note "fuori stagione", AAAA-MM-GG. */
   date: string;
@@ -32,6 +33,7 @@ export default function SpeciesPicker({ label, selected, onChange, seasonal, dat
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const id = useId();
+  useMenuRoom(rootRef, open);
   const isSeasonal = sameSelection(selected, seasonal);
   const names = SPECIES.filter((s) => selected.includes(s.id)).map((s) => s.name);
 
@@ -191,11 +193,11 @@ export default function SpeciesPicker({ label, selected, onChange, seasonal, dat
             );
           })}
           <p className="species-list-foot">
-            {t("Non si spuntano da soli tossici, allucinogeni, spugnole, chiodini (tossici da crudi) e, tranne giallarelle e pleuroto, i funghi con un sosia mortale")}{" "}
+            {t("Non si spuntano da soli tossici, allucinogeni, spugnole, chiodini e, tranne giallarelle e pleuroto, i funghi con un sosia mortale")}{" "}
             <span className="tox-twin">
               <TwinsIcon size={13} />
             </span>
-            {t(": sceglili apposta, dopo aver guardato i Falsi amici. Sulla mappa vale la specie più probabile tra quelle spuntate.")}
+            {t(": sceglili apposta, dopo aver guardato i Falsi amici. Il pé bleu si spunta quando è di stagione, ma da crudo è tossico: va cotto bene. Sulla mappa vale la specie più probabile tra quelle spuntate.")}
           </p>
         </div>
       )}

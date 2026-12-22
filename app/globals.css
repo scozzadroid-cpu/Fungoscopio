@@ -3139,7 +3139,7 @@ h3 {
 
 /* un menu aperto deve poter uscire dal pannello, anche quando è ridotto */
 .sidebar:has(.select.is-open),
-.sidebar:has(.select.is-open) .sidebar-body {
+.sidebar-body.lets-menu-out {
   overflow: visible;
 }
 
