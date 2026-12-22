@@ -15,7 +15,8 @@ indice(cella, giorno, specie) =
 ```
 
 La mappa mostra, per ogni cella, il massimo sull'insieme delle specie scelte. L'indice va da 0 a 1 ed è diviso in
-classi di probabilità: scarsa, bassa, media, alta e ottima. È un indice euristico:
+classi: scarsa (sotto 0,15), bassa (da 0,15), media (da 0,35), alta (da 0,55) e ottima (da 0,75). La mappa lo mostra
+moltiplicato per 100, da 0 a 100; non è una percentuale di riuscita. È un indice euristico:
 i parametri vengono dalla letteratura micologica e dall'esperienza dei cercatori, poi sono controllati sui dati
 (vedi [verifiche e limiti](VERIFICHE.md)), non stimati con una regressione.
 

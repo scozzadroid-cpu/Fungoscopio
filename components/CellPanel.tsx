@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { FOREST_INFO } from "@/lib/forest";
 import { SPECIES, type Species } from "@/lib/species";
 import {
@@ -15,6 +15,7 @@ import {
 } from "@/lib/model";
 import { useI18n } from "@/lib/i18n";
 import { IndexChart, Meter, RainChart, TempChart, shortDate } from "./charts";
+import { toxMark } from "@/lib/edibility";
 import { ToxTrail } from "./Edibility";
 import LookalikeMark from "./LookalikeMark";
 import { thumbOf } from "@/lib/lookalikes";
@@ -62,8 +63,10 @@ function SpeciesHead({ sp, v, onInfo, small }: { sp: Species; v: number; onInfo:
         <LookalikeMark species={sp} size={13} />
       </button>
       <span className="species-score">
-        <b>{Math.round(v * 100)}</b> {t(indexClass(v).toLowerCase())}
+        <b>{Math.round(v * 100)}</b>/100 · {t(indexClass(v).toLowerCase())}
       </span>
+      {/* l'indice dice se può esserci; se si può mangiare lo dice questa parola, mai solo un'icona */}
+      <span className={`species-edib is-${sp.edibility === "commestibile" ? "ok" : toxMark(sp.edibility, sp.syndrome) ?? "no"}`}>{t(sp.edibility)}</span>
     </div>
   );
 }
@@ -72,6 +75,8 @@ const ASPECTS = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
 
 /** Contesto mostrato nei grafici: 3 settimane prima della finestra fino all'ultima previsione. */
 const CONTEXT_DAYS = 16;
+/** Altre specie elencate prima di "Mostra tutte". */
+const OTHERS_SHOWN = 10;
 
 export default function CellPanel(p: Props) {
   const { t, loc } = useI18n();
@@ -105,6 +110,11 @@ export default function CellPanel(p: Props) {
   const best = mine.reduce((a, b) => (scoreOf(b) > scoreOf(a) ? b : a));
   // con più specie la più probabile nel giorno scelto va in cima
   const ranked = [...mine].sort((a, b) => scoreOf(b) - scoreOf(a));
+
+  const [kind, setKind] = useState<"tutte" | "commestibili" | "evitare">("tutte");
+  const [showAll, setShowAll] = useState(false);
+  const wanted = others.filter((r) => kind === "tutte" || (r.sp.edibility === "commestibile") === (kind === "commestibili"));
+  const shownOthers = showAll ? wanted : wanted.filter((r) => scoreOf(r) >= 0.005).slice(0, OTHERS_SHOWN);
 
   const ctxFrom = Math.max(0, p.from - CONTEXT_DAYS);
   const weatherCtx = useMemo(() => {
@@ -181,16 +191,6 @@ export default function CellPanel(p: Props) {
               )}
             </div>
           ))}
-          {others.length > 0 && (
-            <>
-              <h4 className="species-others">{t("Le altre specie, dalla più probabile")}</h4>
-              {others.map((r) => (
-                <div key={r.sp.id} className="species-row is-compact">
-                  <SpeciesHead sp={r.sp} v={scoreOf(r)} onInfo={p.onSpeciesInfo} small />
-                </div>
-              ))}
-            </>
-          )}
         </section>
 
         <section>
@@ -199,11 +199,11 @@ export default function CellPanel(p: Props) {
           </h3>
           <Narrative sp={best.sp} diag={best.diag} cw={cw} i={i} />
           <div className="meters">
-            <Meter label={t("Simbionti")} value={best.hab.host} hint={FOREST_INFO[f1] ? t(FOREST_INFO[f1].label) : undefined} />
+            <Meter label={t("Alberi adatti (simbionti)")} value={best.hab.host} hint={FOREST_INFO[f1] ? t(FOREST_INFO[f1].label) : undefined} />
             <Meter
               label={t("pH del suolo")}
               value={best.hab.ph}
-              hint={t("ottimo {a}–{b}", { a: best.sp.model.ph[1], b: best.sp.model.ph[2] })}
+              hint={t("ottimo {a}–{b}", { a: best.sp.model.ph[1].toLocaleString(loc), b: best.sp.model.ph[2].toLocaleString(loc) })}
             />
             <Meter
               label={t("Quota")}
@@ -214,7 +214,7 @@ export default function CellPanel(p: Props) {
             {best.diag && (
               <>
                 <Meter
-                  label={t("Perturbazione d'innesco")}
+                  label={t("Pioggia che fa partire la nascita (innesco)")}
                   value={best.diag.trigger}
                   hint={t("{a}–{b} giorni prima", { a: best.sp.model.lag.min, b: best.sp.model.lag.max })}
                 />
@@ -235,7 +235,7 @@ export default function CellPanel(p: Props) {
                 <Meter
                   label={t("Temperatura")}
                   value={best.diag.temperature * best.diag.frost * best.diag.heat}
-                  hint={t("media {d} gg {t} °C", { d: best.sp.model.tempDays, t: best.diag.tAvg.toFixed(1) })}
+                  hint={t("media {d} gg {t} °C", { d: best.sp.model.tempDays, t: best.diag.tAvg.toLocaleString(loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) })}
                 />
                 {best.diag.gustMax > 0 && (
                   <Meter
@@ -249,6 +249,37 @@ export default function CellPanel(p: Props) {
             )}
           </div>
         </section>
+
+        {others.length > 0 && (
+          <section>
+            <h3>{t("Le altre specie, dalla più probabile")}</h3>
+            <p className="chart-note">{t("L'indice dice se il fungo può esserci, non se si può mangiare.")}</p>
+            <div className="chips others-kind" role="group" aria-label={t("Quali specie")}>
+              {(
+                [
+                  ["tutte", "Tutte"],
+                  ["commestibili", "Commestibili"],
+                  ["evitare", "Tossiche o non commestibili"],
+                ] as const
+              ).map(([k, label]) => (
+                <button key={k} type="button" aria-pressed={kind === k} className={`chip${kind === k ? " is-on" : ""}`} onClick={() => setKind(k)}>
+                  {t(label)}
+                </button>
+              ))}
+            </div>
+            {shownOthers.map((r) => (
+              <div key={r.sp.id} className="species-row is-compact">
+                <SpeciesHead sp={r.sp} v={scoreOf(r)} onInfo={p.onSpeciesInfo} small />
+              </div>
+            ))}
+            {shownOthers.length === 0 && <p className="chart-note">{t("Nessuna in questo giorno.")}</p>}
+            {wanted.length > shownOthers.length && (
+              <button type="button" className="link-btn" onClick={() => setShowAll(true)}>
+                {t("Mostra tutte ({n})", { n: wanted.length })}
+              </button>
+            )}
+          </section>
+        )}
 
         {weatherCtx && (
           <section>

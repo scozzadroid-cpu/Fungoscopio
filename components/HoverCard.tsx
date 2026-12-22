@@ -93,6 +93,7 @@ export default function HoverCard({ hover, cells, layer, values, span, dayIdx, s
         <div className="hover-value">
           <i style={{ background: layer.kind === "categorical" ? layer.stops[v]?.color : colorAt(layer.stops, v) }} />
           <b>{layer.format(v)}</b>
+          {isIndex && <span className="muted">/100 ·</span>}
           {isIndex && <span className="muted">{t(indexClass(v).toLowerCase())}</span>}
         </div>
       )}

@@ -9,6 +9,7 @@ import {
   ELEV_RANGE,
   DEFAULT_FILTERS,
   MIN_INDEX_STEPS,
+  NO_FILTERS,
   PH_CLASSES,
   PH_RANGE,
   RAIN_MAX,
@@ -20,8 +21,6 @@ import {
   type Filters,
 } from "@/lib/filters";
 import { useI18n } from "@/lib/i18n";
-import MultiSelect from "./MultiSelect";
-import type { SelectOption } from "./Select";
 
 interface Props {
   filters: Filters;
@@ -64,31 +63,21 @@ export default function FiltersPanel({ filters: f, onChange, indexSource, weathe
     const c = PH_CLASSES.find((p) => p.id === id)!;
     return { at, label: t(c.label).toLowerCase(), hint: `${t(c.label)} · pH ${t(c.hint)}` };
   });
-  const forestOptions: SelectOption<string>[] = FOREST_GROUPS.map((g, i) => ({
-    value: g.id,
-    label: t(g.label),
-    swatch: <i className="swatch-dot" style={{ background: g.color }} />,
-    trail: habitat.forests.includes(i) ? (
-      <span className="multi-suited" title={many ? t("Adatto alle specie spuntate") : t("Adatto alla specie spuntata")}>
-        <Leaf />
-      </span>
-    ) : undefined,
-  }));
 
   return (
     <div className="filters">
       <Field
-        label={t("Probabilità minima")}
+        label={t("Indice minimo")}
         note={
           lowered
-            ? t("scesa a Media: poche zone in Alta")
+            ? t("sceso a Media: poche zone in Alta")
             : indexSource === "forecast"
               ? t("previsione del giorno")
               : t("habitat")
         }
         className="is-key"
       >
-        <div className="chips seg" role="radiogroup" aria-label={t("Probabilità minima")}>
+        <div className="chips seg" role="radiogroup" aria-label={t("Indice minimo")}>
           {MIN_INDEX_STEPS.map((s) => (
             <button
               key={s.value}
@@ -125,15 +114,29 @@ export default function FiltersPanel({ filters: f, onChange, indexSource, weathe
         </button>
       </div>
 
-      <Field label={t("Bosco")} note={f.forests.length ? t("{n} su {m}", { n: f.forests.length, m: FOREST_GROUPS.length }) : undefined}>
-        <MultiSelect
-          ariaLabel={t("Bosco")}
-          allLabel={t("Tutti i boschi")}
-          summary={(n) => t("{n} tipi di bosco", { n })}
-          values={f.forests.map((i) => FOREST_GROUPS[i].id)}
-          options={forestOptions}
-          onChange={(ids) => set(() => ({ forests: ids.map((id) => FOREST_GROUPS.findIndex((g) => g.id === id)) }))}
-        />
+      <Field label={t("Bosco")} note={f.forests.length ? t("{n} su {m}", { n: f.forests.length, m: FOREST_GROUPS.length }) : t("tutti")}>
+        <div className="chips">
+          {FOREST_GROUPS.map((g, i) => {
+            const on = f.forests.includes(i);
+            return (
+              <button
+                key={g.id}
+                type="button"
+                aria-pressed={on}
+                className={`chip forest-chip${on ? " is-on" : ""}`}
+                onClick={() => set((prev) => ({ forests: toggle(prev.forests, i).sort((a, b) => a - b) }))}
+              >
+                <i className="swatch-dot" style={{ background: g.color }} />
+                {t(g.label)}
+                {habitat.forests.includes(i) && (
+                  <span className="multi-suited" title={many ? t("Adatto alle specie spuntate") : t("Adatto alla specie spuntata")}>
+                    <Leaf />
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
       </Field>
 
       <RangeField
@@ -219,11 +222,18 @@ export default function FiltersPanel({ filters: f, onChange, indexSource, weathe
             t("Nessun filtro: la mappa mostra tutte le celle.")
           )}
         </span>
-        {!isDefaultFilters(f) && (
-          <button className="link-btn" onClick={() => onChange(DEFAULT_FILTERS)} title={t("Torna ai filtri iniziali: probabilità da alta in su")}>
-            {t("Ripristina")}
-          </button>
-        )}
+        <span className="filters-reset">
+          {activeFilters(f) > 0 && (
+            <button className="link-btn" onClick={() => onChange(NO_FILTERS)}>
+              {t("Togli tutti i filtri")}
+            </button>
+          )}
+          {!isDefaultFilters(f) && (
+            <button className="link-btn" onClick={() => onChange(DEFAULT_FILTERS)}>
+              {t("Torna alla vista iniziale (indice alto)")}
+            </button>
+          )}
+        </span>
       </div>
     </div>
   );

@@ -43,6 +43,7 @@ export const sameSelection = (a: string[], b: string[]) => a.length === b.length
 export function selectionName(ids: string[], seasonal?: string[]): string {
   if (ids.length === 1) return speciesById(ids[0]).name;
   if (seasonal && sameSelection(ids, seasonal)) return "Commestibili di stagione";
+  if (ids.length === 4 && ids.every((id) => id.startsWith("boletus-"))) return "Porcini (4 specie)";
   const group = GROUPS.find((g) => sameSelection(ids, g.species));
   if (group) return `${group.label} (tutti)`;
   return `${ids.length} specie`;

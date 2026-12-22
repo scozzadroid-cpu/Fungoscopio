@@ -22,6 +22,9 @@ export interface ReportInput {
   rain: number[];
   area: number[];
   zones: Zone[];
+  /** Celle che passano i filtri della mappa, celle × giorni della finestra (null = tutte), e i filtri in parole. */
+  mask: Uint8Array | null;
+  filters: string[];
   simulated: boolean;
   weatherSource: string;
   weatherNote?: string;
@@ -48,7 +51,7 @@ export function reportCsv(r: ReportInput): string {
   const { cells } = r;
   const span = r.to - r.from + 1;
   const days = r.dates.slice(r.from, r.to + 1);
-  const head = ["h3", "lat", "lon", "bosco", "bosco_secondario", "quota_m", "ph", "copertura_bosco", ...days.map((d) => `indice_${d}`)];
+  const head = ["h3", "lat", "lon", "bosco", "bosco_secondario", "quota_m", "ph", "copertura_bosco", ...(r.mask ? ["passa_filtri"] : []), ...days.map((d) => `indice_${d}`)];
   const lines = [head.join(",")];
   for (let i = 0; i < cells.n; i++) {
     const row: (string | number)[] = [
@@ -60,6 +63,7 @@ export function reportCsv(r: ReportInput): string {
       Math.round(cells.elev[i]),
       cells.ph[i].toFixed(1),
       cells.cover[i].toFixed(2),
+      ...(r.mask ? [r.mask[i * span + r.dayIdx]] : []),
     ];
     for (let k = 0; k < span; k++) row.push(r.forecast[i * span + k].toFixed(3));
     lines.push(row.join(","));
@@ -73,12 +77,16 @@ export function reportHtml(r: ReportInput): string {
   const span = r.to - r.from + 1;
   const day = r.dates[r.from + r.dayIdx];
   const at = (i: number) => r.forecast[i * span + r.dayIdx];
+  const passes = (i: number) => !r.mask || r.mask[i * span + r.dayIdx] === 1;
 
   // superficie per classe dell'indice nel giorno scelto
   const byClass = new Map<string, number>(INDEX_CLASSES.map((c) => [c.label, 0]));
   let sum = 0;
+  let kept = 0;
   for (let i = 0; i < cells.n; i++) {
+    if (!passes(i)) continue;
     const v = at(i);
+    kept++;
     sum += v;
     byClass.set(indexClass(v), byClass.get(indexClass(v))! + 1);
   }
@@ -87,7 +95,7 @@ export function reportHtml(r: ReportInput): string {
   const where = new Map(cells.h3.map((h, i) => [h, i]));
   const zones = r.zones
     .map((z) => ({ z, i: where.get(latLngToCell(z.lat, z.lon, cells.raw.res)) }))
-    .filter((x): x is { z: Zone; i: number } => x.i !== undefined)
+    .filter((x): x is { z: Zone; i: number } => x.i !== undefined && passes(x.i))
     .map((x) => ({ ...x, v: at(x.i) }))
     .sort((a, b) => b.v - a.v)
     .slice(0, 15);
@@ -116,17 +124,17 @@ export function reportHtml(r: ReportInput): string {
   const total = cells.n * r.cellAreaKm2;
   const classes = INDEX_CLASSES.map((c) => {
     const n = byClass.get(c.label)!;
-    return `<tr><td>${c.label}</td><td class="n">≥ ${num(c.min, 2)}</td><td class="n">${num(n * r.cellAreaKm2)}</td><td class="n">${num((n / cells.n) * 100, 1)}%</td></tr>`;
+    return `<tr><td>${c.label}</td><td class="n">≥ ${num(c.min * 100)}</td><td class="n">${num(n * r.cellAreaKm2)}</td><td class="n">${num((n / cells.n) * 100, 1)}%</td></tr>`;
   }).join("");
 
   const zoneRows = zones.length
     ? zones
         .map(
           ({ z, v }) =>
-            `<tr><td>${esc(z.name)}</td><td>${esc(z.province)}</td><td class="n">${num(v, 2)}</td><td>${indexClass(v)}</td><td>${z.restricted ? "raccolta limitata o vietata" : ""}</td></tr>`,
+            `<tr><td>${esc(z.name)}</td><td>${esc(z.province)}</td><td class="n">${num(v * 100)}</td><td>${indexClass(v)}</td><td>${z.restricted ? "raccolta limitata o vietata" : ""}</td></tr>`,
         )
         .join("")
-    : `<tr><td colspan="5">Nessuna zona nota dentro le celle della mappa.</td></tr>`;
+    : `<tr><td colspan="5">Nessuna zona nota fra le celle considerate.</td></tr>`;
 
   const title = `${r.simulated ? "Simulazione" : "Previsione"} per ${longIt(day)}`;
   return `<!doctype html>
@@ -166,10 +174,11 @@ export function reportHtml(r: ReportInput): string {
   } Report creato il ${esc(new Date().toLocaleString("it-IT", { dateStyle: "long", timeStyle: "short" }))}.</p>
 
 <h2>Specie</h2>
-<p>${r.species.map((s) => `${esc(s.name)} (<i>${esc(s.scientific)}</i>)`).join(", ")}. L'indice di una cella è il massimo fra le specie scelte.</p>
+<p>${r.species.map((s) => `${esc(s.name)} (<i>${esc(s.scientific)}</i>)`).join(", ")}. L'indice di una cella va da 0 a 100 ed è il massimo fra le specie scelte; non è una percentuale di riuscita.</p>
+${r.filters.length ? `<p><b>Filtri applicati</b> a tutti i numeri e alle zone: ${esc(r.filters.join("; "))}. Passano ${num(kept * r.cellAreaKm2)} km² nel giorno scelto.</p>` : ""}
 
 <h2>Il giorno scelto: ${esc(longIt(day))}</h2>
-<p>Superficie favorevole (indice ≥ ${num(r.favorable, 2)}): <b>${num(r.area[r.dayIdx])} km²</b> su ${num(total)} km² di bosco e prato. Indice medio ${num(sum / cells.n, 3)}.</p>
+<p>Superficie favorevole (indice ≥ ${num(r.favorable * 100)}): <b>${num(r.area[r.dayIdx])} km²</b> su ${num(total)} km² di bosco e prato. Indice medio delle celle considerate: ${kept ? num((sum / kept) * 100, 1) : "–"}.</p>
 <table>
 <thead><tr><th>Classe</th><th class="n">Indice</th><th class="n">km²</th><th class="n">Celle</th></tr></thead>
 <tbody>${classes}</tbody>

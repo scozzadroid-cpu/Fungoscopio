@@ -110,7 +110,7 @@ export const LAYERS: LayerDef[] = [
       { value: 28, color: "#fed899" },
     ],
     opacity: 0.8,
-    format: (v) => `${v.toFixed(1)} °C`,
+    format: (v) => `${v.toFixed(1).replace(".", ",")} °C`,
   },
   {
     id: "ph",
@@ -132,7 +132,7 @@ export const LAYERS: LayerDef[] = [
       { value: 8.3, color: "#c7ef7b" },
     ],
     opacity: 0.8,
-    format: (v) => v.toFixed(1),
+    format: (v) => v.toFixed(1).replace(".", ","),
   },
   {
     id: "forest",

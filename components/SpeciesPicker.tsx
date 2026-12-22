@@ -8,6 +8,9 @@ import { useI18n } from "@/lib/i18n";
 import { ToxTrail, TwinsIcon } from "./Edibility";
 import LookalikeMark from "./LookalikeMark";
 
+/** I quattro porcini, senza gli altri boleti del gruppo. */
+const PORCINI_IDS = ["boletus-edulis", "boletus-aereus", "boletus-reticulatus", "boletus-pinophilus"];
+
 interface Props {
   label?: string;
   selected: string[];
@@ -40,8 +43,16 @@ export default function SpeciesPicker({ label, selected, onChange, seasonal, dat
       // miniatura gli sta sopra: chiusa la scheda, il menu resta aperto dove lo si era lasciato
       if (!rootRef.current?.contains(target) && !target.closest?.(".twin-pop, .sheet-backdrop")) setOpen(false);
     };
+    // Esc chiude il menu anche se il fuoco è andato perso (il tasto «solo» sparisce appena usato)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !document.querySelector(".sheet-backdrop")) setOpen(false);
+    };
     document.addEventListener("pointerdown", onDown);
-    return () => document.removeEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
   const toggle = (sid: string) => {
@@ -119,6 +130,14 @@ export default function SpeciesPicker({ label, selected, onChange, seasonal, dat
                 onClick={() => onChange(EDIBLE_IDS)}
               >
                 {t("Tutte le commestibili")}
+              </button>
+              <button
+                type="button"
+                className={`chip${sameSelection(selected, PORCINI_IDS) ? " is-on" : ""}`}
+                aria-pressed={sameSelection(selected, PORCINI_IDS)}
+                onClick={() => onChange(PORCINI_IDS)}
+              >
+                {t("Porcini (4 specie)")}
               </button>
             </div>
           </div>

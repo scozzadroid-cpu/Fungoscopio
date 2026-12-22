@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { DEFAULT_REGION, REGIONS, TIMELINE_FROM, TIMELINE_TO } from "@/lib/regions";
 import { SPECIES, speciesById, type SpeciesGroupId } from "@/lib/species";
-import { AUTO_PICK_IDS, inSeason, localIsoDate, seasonalSelection, selectionName } from "@/lib/selection";
+import { AUTO_PICK_IDS, inSeason, localIsoDate, sameSelection, seasonalSelection, selectionName } from "@/lib/selection";
 import { bestZones, zoneCells, type BestZone } from "@/lib/bestZones";
 import { layerById, type LayerId } from "@/lib/layers";
 import { forestGroupIndex } from "@/lib/forest";
@@ -18,7 +18,9 @@ import {
 } from "@/lib/model";
 import type { CellsFile, SightingsFile, WeatherPayload, ZonesFile } from "@/lib/types";
 import { validateHabitat } from "@/lib/validation";
-import { AUTO_LOWER_INDEX, DEFAULT_FILTERS, MIN_SHOWN_CELLS, canAutoLower, filterMask, type Filters } from "@/lib/filters";
+import { AUTO_LOWER_INDEX, DEFAULT_FILTERS, MIN_SHOWN_CELLS, NO_FILTERS, canAutoLower, filterMask, type Filters } from "@/lib/filters";
+import { filterParts } from "@/lib/filterText";
+import { isolateKeyOfClass } from "./forestTiles";
 import type { Place } from "@/lib/places";
 import type { Basemap, HoverInfo, MapTarget, SightingPoint } from "./MapView";
 import Sidebar from "./Sidebar";
@@ -90,6 +92,9 @@ async function getJson<T>(url: string): Promise<T> {
   return res.json();
 }
 
+/** Il report è in italiano: riempie solo i segnaposto. */
+const fillIt = (s: string, v?: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v?.[k] ?? ""));
+
 export default function App() {
   const { t, loc } = useI18n();
   const region = REGIONS[DEFAULT_REGION];
@@ -103,7 +108,10 @@ export default function App() {
 
   // la data esiste solo nel browser: il server parte da tutte le commestibili, poi si tengono quelle di stagione
   const [today, setToday] = useState<string | null>(null);
-  const seasonal = useMemo(() => (today ? seasonalSelection(today) : AUTO_PICK_IDS), [today]);
+  // Simulatore: un giorno passato al posto di oggi. La stagione delle specie segue il giorno mostrato.
+  const [simDay, setSimDay] = useState<string | null>(null);
+  const refDay = simDay ?? today;
+  const seasonal = useMemo(() => (refDay ? seasonalSelection(refDay) : AUTO_PICK_IDS), [refDay]);
   const [picked, setPicked] = useState<string[]>(AUTO_PICK_IDS);
   useEffect(() => {
     const d = localIsoDate();
@@ -269,7 +277,6 @@ export default function App() {
   const cells = cellsLoad.status === "ok" ? cellsLoad.data.cells : null;
 
   // Simulatore: un giorno passato al posto di oggi, con il meteo osservato allora (archivio di Open-Meteo)
-  const [simDay, setSimDay] = useState<string | null>(null);
   const [simLoad, setSimLoad] = useState<Load<WeatherPayload>>({ status: "loading" });
   useEffect(() => {
     if (!simDay) return;
@@ -478,12 +485,14 @@ export default function App() {
   // fruttificazione del giorno, con gli stessi filtri (di default da probabilità alta in su); senza meteo, l'habitat
   const forestGlow = useMemo(() => {
     if (effectiveLayer.id !== "forest" || !cells) return null;
+    // con un bosco isolato si accendono solo le celle di quel bosco
+    const kept = (i: number) => isolate === null || isolateKeyOfClass(cells.f1[i]) === isolate || forestGroupIndex(cells.f1[i]) === isolate;
     const idx = forecast ?? habitat;
     if (!idx) return null;
     const out = new Float32Array(cells.n);
-    for (let i = 0; i < cells.n; i++) out[i] = !mask || mask[i * span + dayIdx] ? (forecast ? idx[i * span + dayIdx] : idx[i]) : NaN;
+    for (let i = 0; i < cells.n; i++) out[i] = kept(i) && (!mask || mask[i * span + dayIdx]) ? (forecast ? idx[i * span + dayIdx] : idx[i]) : NaN;
     return out;
-  }, [effectiveLayer.id, cells, forecast, habitat, mask, span, dayIdx]);
+  }, [effectiveLayer.id, cells, forecast, habitat, mask, span, dayIdx, isolate]);
 
   // statistiche regionali per il cursore temporale (dentro i filtri, se ce ne sono)
   const timelineStats = useMemo(() => {
@@ -506,19 +515,29 @@ export default function App() {
   // "dove andare": le zone note migliori del giorno scelto, senza quelle con raccolta vietata; se non ce ne sono,
   // il giorno migliore dei prossimi
   const around = useMemo(() => (cells && zonesFile ? zoneCells(cells, zonesFile.zones) : null), [cells, zonesFile]);
+  // solo le celle che passano i filtri della mappa
+  const scoreAt = useCallback(
+    (k: number) => (i: number) => (forecast && (!mask || mask[i * span + k]) ? forecast[i * span + k] : 0),
+    [forecast, mask, span],
+  );
   const best = useMemo<BestZone[] | null>(
-    () => (around && forecast ? bestZones(around, (i) => forecast[i * span + dayIdx], FAVORABLE, BEST_ZONES) : null),
-    [around, forecast, span, dayIdx],
+    () => (around && forecast ? bestZones(around, scoreAt(dayIdx), FAVORABLE, BEST_ZONES) : null),
+    [around, forecast, scoreAt, dayIdx],
+  );
+  // senza filtri qualche zona buona ci sarebbe: a escluderle sono i filtri, non le condizioni
+  const hiddenByFilters = useMemo(
+    () => !!(best && !best.length && around && forecast && bestZones(around, (i) => forecast[i * span + dayIdx], FAVORABLE, 1).length),
+    [best, around, forecast, span, dayIdx],
   );
   const betterDay = useMemo(() => {
     if (!around || !forecast || !cw || !best || best.length) return null;
     let top: { k: number; v: number } | null = null;
     for (let k = Math.max(0, cw.todayIndex - from); k < span; k++) {
-      const v = bestZones(around, (i) => forecast[i * span + k], FAVORABLE, 1)[0]?.value;
+      const v = bestZones(around, scoreAt(k), FAVORABLE, 1)[0]?.value;
       if (v !== undefined && (!top || v > top.v)) top = { k, v };
     }
     return top && { offset: from + top.k - cw.todayIndex, date: cw.dates[from + top.k] };
-  }, [around, forecast, cw, best, from, span]);
+  }, [around, forecast, cw, best, from, span, scoreAt]);
   const bestIds = useMemo(() => (best ?? []).map((b) => b.zone.id), [best]);
 
   // dati del report: quello che mostra la mappa nel giorno scelto
@@ -541,8 +560,10 @@ export default function App() {
       weatherNote: weather.degraded,
       cellAreaKm2: CELL_AREA_KM2,
       favorable: FAVORABLE,
+      mask,
+      filters: filterParts(lowered ? { ...filters, minIndex: AUTO_LOWER_INDEX } : filters, (s, v) => fillIt(s, v), "it-IT"),
     };
-  }, [cells, cw, forecast, timelineStats, weather, species, from, to, dayIdx, zonesFile]);
+  }, [cells, cw, forecast, timelineStats, weather, species, from, to, dayIdx, zonesFile, mask, filters, lowered]);
 
   const sightings = useMemo<SightingPoint[]>(() => {
     if (!sightingsFile) return [];
@@ -735,7 +756,7 @@ export default function App() {
         selected={picked}
         onSelected={setPicked}
         seasonal={seasonal}
-        today={today ?? ""}
+        today={refDay ?? ""}
         best={
           weatherLoad.status === "error" && !cw
             ? null
@@ -744,8 +765,10 @@ export default function App() {
                 date: cw?.dates[dayIndexAbs] ?? "",
                 isToday: !weather?.past && offset === 0,
                 better: betterDay,
+                hiddenByFilters,
+                onClearFilters: () => setFilters(NO_FILTERS),
                 species,
-                alternatives: today ? AUTO_PICK_IDS.filter((id) => !picked.includes(id) && inSeason(speciesById(id), today)).slice(0, 2) : [],
+                alternatives: refDay ? AUTO_PICK_IDS.filter((id) => !picked.includes(id) && inSeason(speciesById(id), refDay)).slice(0, 2) : [],
                 onZone: (b) => {
                   onSelect(b.cell);
                   setView({ lon: cells!.lon[b.cell], lat: cells!.lat[b.cell], cover: "panel" });
@@ -776,6 +799,9 @@ export default function App() {
           onDay: (d) => {
             setPlaying(false);
             setDayOffset(0);
+            // chi ha lasciato le specie "di stagione" vede quelle del giorno scelto
+            const day = d ?? today;
+            if (day && sameSelection(picked, seasonal)) setPicked(seasonalSelection(day));
             setSimDay(d);
           },
           canReport: !!report,
@@ -842,7 +868,7 @@ export default function App() {
           onPlay={togglePlay}
           rain={timelineStats.rain}
           area={timelineStats.area}
-          active={effectiveLayer.daily}
+          active={effectiveLayer.daily || effectiveLayer.id === "forest"}
           simulated={!!weather?.past}
         />
       )}
@@ -870,9 +896,9 @@ export default function App() {
           hover={hover}
           cells={cells}
           layer={effectiveLayer}
-          values={mapValues ?? null}
-          span={mapSpan}
-          dayIdx={mapDayIdx}
+          values={values}
+          span={span}
+          dayIdx={dayIdx}
           hidden={!!mask && hover.kind === "cell" && !mask[hover.index * span + dayIdx]}
           sightingSpecies={sightingsFile?.species ?? []}
           zones={zonesFile?.zones ?? []}

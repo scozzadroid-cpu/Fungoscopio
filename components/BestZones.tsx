@@ -14,6 +14,9 @@ export interface BestZonesProps {
   isToday: boolean;
   /** Giorno della finestra con le zone migliori, se quello scelto non ne ha. */
   better: { offset: number; date: string } | null;
+  /** I filtri della mappa tolgono tutte le zone buone. */
+  hiddenByFilters: boolean;
+  onClearFilters: () => void;
   species: Species[];
   /** Specie di stagione da provare al posto di quelle scelte. */
   alternatives: string[];
@@ -52,7 +55,10 @@ export default function BestZones(p: BestZonesProps) {
   if (p.zones.length)
     return (
       <section className="best" aria-label={title}>
-        <h2 className="best-title">{title}</h2>
+        <h2 className="best-title">
+          {title}
+          <small>{p.species.length === 1 ? t(p.species[0].name) : t("la migliore fra {n} specie", { n: p.species.length })}</small>
+        </h2>
         <ol className="best-list">
           {p.zones.map((b, k) => (
             <li key={b.zone.id}>
@@ -62,11 +68,21 @@ export default function BestZones(p: BestZonesProps) {
                   {b.zone.name.split(" (")[0]}
                   {b.zone.name.includes(" (") && <small>{b.zone.name.split(" (")[1].replace(")", "")}</small>}
                 </span>
-                <span className={`best-class is-${indexClass(b.value).toLowerCase()}`}>{t(indexClass(b.value))}</span>
+                <span className={`best-class is-${indexClass(b.value).toLowerCase()}`}>{t(indexClass(b.value))} {Math.round(b.value * 100)}</span>
               </button>
             </li>
           ))}
         </ol>
+      </section>
+    );
+  if (p.hiddenByFilters)
+    return (
+      <section className="best" aria-label={title}>
+        <h2 className="best-title">{title}</h2>
+        <p className="best-note">{t("Nessuna zona nota passa i tuoi filtri.")}</p>
+        <div className="best-actions">
+          <button onClick={p.onClearFilters}>{t("Togli i filtri")}</button>
+        </div>
       </section>
     );
   const months = p.species.length === 1 ? bestMonths(p.species[0], loc) : "";

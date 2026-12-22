@@ -6,7 +6,9 @@ import { FOREST_CLASSES, FOREST_GROUPS, FOREST_INFO } from "@/lib/forest";
 import { isolateKeyOfClass } from "./forestTiles";
 import type { RegionConfig } from "@/lib/regions";
 import type { Validation } from "@/lib/validation";
-import { activeFilters, type Filters } from "@/lib/filters";
+import { NO_FILTERS, activeFilters, canAutoLower, isDefaultFilters, type Filters } from "@/lib/filters";
+import { filterParts } from "@/lib/filterText";
+import { INDEX_CLASSES } from "@/lib/model";
 import { useI18n } from "@/lib/i18n";
 import Logo from "./Logo";
 import { useCallout } from "./useCallout";
@@ -170,7 +172,11 @@ export default function Sidebar(p: Props) {
   // su telefono il pannello chiuso nasconde filtri e opzioni: il pulsante per aprirlo pulsa finché non lo si usa
   const [calling, called] = useCallout("fungoscopio-panel-seen");
 
-  const activeCount = activeFilters(p.filters);
+  // l'indice minimo dell'apertura non l'ha messo l'utente: non si conta
+  const custom = !isDefaultFilters(p.filters);
+  const activeCount = activeFilters(p.filters) - (canAutoLower(p.filters) ? 1 : 0);
+  const none = p.filterStats?.shown === 0;
+  const parts = filterParts(p.filters, t, loc);
 
   // su telefono la specie sale nella testata al posto del nome: da chiuso il pannello è alto due righe
   return (
@@ -214,6 +220,24 @@ export default function Sidebar(p: Props) {
       <div className="sidebar-body">
         {!mobile && speciesPicker}
         {p.best && <BestZones {...p.best} />}
+        {/* sempre in vista, anche a pannello ridotto: perché la mappa mostra solo quelle celle */}
+        {custom && parts.length > 0 ? (
+          <div className={`filter-line${none ? " is-empty" : ""}`} role="status">
+            <span>
+              <b>{none ? t("Nessuna zona passa i filtri:") : t("Mostro solo:")}</b> {parts.join(" · ")}
+              {p.filterLowered && !none && ` (${t("sceso a Media: poche zone in Alta")})`}
+            </span>
+            <button className="link-btn" onClick={() => p.onFilters(NO_FILTERS)}>
+              {t("Togli i filtri")}
+            </button>
+          </div>
+        ) : (
+          p.filterLowered && !none && (
+            <div className="filter-line" role="status">
+              <span>{t("Mostro da Media in su: in Alta ci sono meno di 75 km².")}</span>
+            </div>
+          )
+        )}
 
         <Select
           label={mobile ? undefined : t("Mappa")}
@@ -623,14 +647,30 @@ function Legend({
   const lo = layer.stops[0].value;
   const hi = layer.stops[layer.stops.length - 1].value;
   const isIndex = layer.id === "forecast" || layer.id === "habitat";
-  const ticks = isIndex
-    ? [
-        { v: 0.05, t: t("scarsa") },
-        { v: 0.35, t: t("media") },
-        { v: 0.65, t: t("alta") },
-        { v: 0.95, t: t("ottima") },
-      ]
-    : [0, 1 / 3, 2 / 3, 1].map((f) => ({ v: lo + f * (hi - lo), t: layer.format(lo + f * (hi - lo)) }));
+  if (isIndex) {
+    // le stesse cinque classi dei filtri, della lista e del report, con i loro limiti
+    const classes = [...INDEX_CLASSES].reverse();
+    return (
+      <div className="legend">
+        <div className="legend-bar" style={{ background: layerGradient(layer, opacity) }} />
+        <ul className="legend-classes">
+          {classes.map((c, k) => {
+            const top = k + 1 < classes.length ? Math.round(classes[k + 1].min * 100) - 1 : 100;
+            return (
+              <li key={c.label} style={{ flexGrow: top + 1 - Math.round(c.min * 100) }}>
+                <b>{t(c.label.toLowerCase())}</b>
+                <span>
+                  {Math.round(c.min * 100)}–{top}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="fineprint">{t("Indice da 0 a 100: più è alto, più le condizioni sono favorevoli. Non è una percentuale di riuscita.")}</p>
+      </div>
+    );
+  }
+  const ticks = [0, 1 / 3, 2 / 3, 1].map((f) => ({ v: lo + f * (hi - lo), t: layer.format(lo + f * (hi - lo)) }));
   return (
     <div className="legend">
       <div className="legend-bar" style={{ background: layerGradient(layer, opacity) }} />
