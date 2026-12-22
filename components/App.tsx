@@ -47,6 +47,7 @@ import ToxicSheet from "./ToxicSheet";
 import PlaceSearch from "./PlaceSearch";
 import PlaceCard from "./PlaceCard";
 import Toolbar from "./Toolbar";
+import LegendPill, { useTimelineTop } from "./LegendPill";
 import MapLegend from "./MapLegend";
 import Tour, { tourSeen } from "./Tour";
 import SafetyNotice from "./SafetyNotice";
@@ -561,6 +562,7 @@ export default function App() {
     }
     return { rain, temp, area };
   }, [cells, cw, forecast, span, mask]);
+  const timelineTop = useTimelineTop(`${isMobile} ${ui.focus} ${ui.days} ${!!cw && !!timelineStats} ${cellsLoad.status}`);
 
   // zone conosciute: solo quelle documentate per le specie scelte nel mese mostrato; i filtri sul territorio valgono, quello
   // sull'indice no, perché toglierebbe le celle scarse dalla media della zona
@@ -791,7 +793,17 @@ export default function App() {
       />
 
       {legendOpen && !ui.focus && (
-        <MapLegend layer={effectiveLayer} showSightings={showSightings} showZones={showZones} onClose={() => setUi({ legend: false })} />
+        <MapLegend
+          layer={effectiveLayer}
+          opacity={ui.opacity}
+          showSightings={showSightings}
+          showZones={showZones}
+          bottom={isMobile ? timelineTop : null}
+          onClose={() => setUi({ legend: false })}
+        />
+      )}
+      {isMobile && cells && !legendOpen && !ui.focus && !(selected !== null && panelOpen) && (
+        <LegendPill layer={effectiveLayer} bottom={timelineTop} onOpen={() => setUi({ legend: true })} />
       )}
 
       {!ui.focus && ui.sidebarHidden && (

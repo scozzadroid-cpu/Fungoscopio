@@ -62,7 +62,7 @@ const STEPS: Step[] = [
   {
     target: [".topbar-nav", ".guide-menu-btn"],
     title: "Guide e vista",
-    text: "Come cercarli, i falsi amici (confronti, prove sul campo e una chiave passo passo), i funghi tossici e come funziona il modello. Accanto: legenda, Boschi (i tipi di bosco), 3D (colonne alte quanto l'indice), lingua e \"Solo mappa\" (tasto H), che nasconde i pannelli.",
+    text: "Come cercarli, i falsi amici (confronti, prove sul campo e una chiave passo passo), i funghi tossici e come funziona il modello. Vicino trovi la Legenda di colori e simboli, Boschi (i tipi di bosco), 3D (colonne alte quanto l'indice), lingua e \"Solo mappa\" (tasto H), che nasconde i pannelli.",
   },
   {
     title: "Occhio ai sosia",

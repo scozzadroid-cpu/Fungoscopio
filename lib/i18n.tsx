@@ -49,10 +49,9 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   Info: { pi: "Anformassion", en: "Info" },
   " · fonti · regole": { pi: " · fonti · règole", en: " · sources · rules" },
   Legenda: { pi: "Legenda", en: "Legend" },
-  "Legenda dei simboli": { pi: "Legenda dij sìmboj", en: "Symbol legend" },
+  "Legenda di colori e simboli": { pi: "Legenda ëd color e sìmboj", en: "Legend of colours and symbols" },
+  "Mostra la legenda di colori e simboli": { pi: "Mostra la legenda ëd color e sìmboj", en: "Show the legend of colours and symbols" },
   "Nascondi la legenda": { pi: "Ascond la legenda", en: "Hide the legend" },
-  "Nascondi la legenda dei simboli": { pi: "Ascond la legenda dij sìmboj", en: "Hide the symbol legend" },
-  "Mostra la legenda dei simboli": { pi: "Mostra la legenda dij sìmboj", en: "Show the symbol legend" },
   Boschi: { pi: "Bòsch", en: "Forests" },
   "Tipi di bosco": { pi: "Sòrt ëd bòsch", en: "Forest types" },
   "Tipi di bosco: castagno, faggio, querce, abeti, larici…": {
@@ -307,7 +306,7 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   tutti: { en: "all" },
   "Nessuna in questo giorno.": { en: "None on this day." },
   "Mostra tutte ({n})": { en: "Show all ({n})" },
-  "Zona conosciuta con buone condizioni in quel giorno": { en: "Known spot with good conditions on that day" },
+  "Zona nota con buone condizioni in quel giorno": { en: "Known foragers' area with good conditions on that day" },
   "Porcini (4 specie)": { en: "Porcini (4 species)" },
   "Alberi adatti (simbionti)": { en: "Suitable trees (hosts)" },
   "Pioggia che fa partire la nascita (innesco)": { en: "Rain that starts fruiting (trigger)" },
@@ -526,9 +525,9 @@ const DICT: Record<string, { pi?: string; en: string }> = {
     {
       en: "The forecast changes day by day: look at past and coming days, with the rain that fell and the favourable area. The \"Go through the days\" button scrolls them by itself.",
     },
-  "Come cercarli, i falsi amici (confronti, prove sul campo e una chiave passo passo), i funghi tossici e come funziona il modello. Accanto: legenda, Boschi (i tipi di bosco), 3D (colonne alte quanto l'indice), lingua e \"Solo mappa\" (tasto H), che nasconde i pannelli.":
+  "Come cercarli, i falsi amici (confronti, prove sul campo e una chiave passo passo), i funghi tossici e come funziona il modello. Vicino trovi la Legenda di colori e simboli, Boschi (i tipi di bosco), 3D (colonne alte quanto l'indice), lingua e \"Solo mappa\" (tasto H), che nasconde i pannelli.":
     {
-      en: "How to find them, the lookalikes (comparisons, field tests and a step-by-step key), the toxic mushrooms and how the model works. Next to them: legend, Forests (the forest types), 3D (columns as tall as the index), language and \"Map only\" (H key), which hides the panels.",
+      en: "How to find them, the lookalikes (comparisons, field tests and a step-by-step key), the toxic mushrooms and how the model works. Nearby: the Legend of colours and symbols, Forests (the forest types), 3D (columns as tall as the index), language and \"Map only\" (H key), which hides the panels.",
     },
   "Occhio ai sosia": { en: "Watch out for lookalikes" },
   "La mappa dice dove cercare, non cosa si può mangiare. Il simbolo giallo dei due funghi segnala un sosia mortale: controlla sempre i falsi amici e, nel dubbio, porta i funghi all'ispettorato micologico. Puoi rivedere questo tour da \"Come funziona\".":
@@ -673,8 +672,8 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   "Cella di circa 0,7 km², colorata secondo la mappa scelta:": { en: "Cell of about 0.7 km², coloured by the chosen map:" },
   "Cella selezionata: il dettaglio è nel pannello": { en: "Selected cell: details are in the panel" },
   "Avvistamento GBIF delle specie spuntate": { en: "GBIF sighting of the selected species" },
-  "Zona nota dei cercatori: anello pieno con fonti affidabili, tenue con una fonte debole": {
-    en: "Known foragers' area: solid ring with reliable sources, faint with a weak source",
+  "Zona nota dei cercatori: anello spesso con fonti affidabili, sottile con una fonte debole": {
+    en: "Known foragers' area: thick ring with reliable sources, thin with a weak source",
   },
   "Area dove la raccolta è limitata o vietata": { en: "Area where picking is restricted or banned" },
   "Luogo cercato": { en: "Searched place" },

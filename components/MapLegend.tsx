@@ -4,10 +4,14 @@ import type { ReactNode } from "react";
 import type { LayerDef } from "@/lib/layers";
 import { useI18n } from "@/lib/i18n";
 import { SkullIcon, TwinsIcon, WarningIcon, WizardHatIcon } from "./Edibility";
-import { layerGradient } from "./Sidebar";
+import { Legend, layerGradient } from "./Sidebar";
 
 interface Props {
   layer: LayerDef;
+  /** Opacità scelta per la mappa: la scala dei colori si sbiadisce allo stesso modo. */
+  opacity: number;
+  /** Su telefono: distanza dal fondo, per stare sopra la linea del tempo. */
+  bottom: number | null;
   showSightings: boolean;
   showZones: boolean;
   onClose: () => void;
@@ -16,11 +20,11 @@ interface Props {
 // esagono a punta in su, come le celle H3 sulla mappa
 const HEX = "9,1.5 15.5,5.25 15.5,12.75 9,16.5 2.5,12.75 2.5,5.25";
 
-/** Legenda dei simboli disegnati sulla mappa e delle icone di tossicità; si nasconde con la ×. */
-export default function MapLegend({ layer, showSightings, showZones, onClose }: Props) {
+/** Legenda dei colori e dei simboli della mappa, poi delle icone di tossicità; si nasconde con la ×. */
+export default function MapLegend({ layer, opacity, bottom, showSightings, showZones, onClose }: Props) {
   const { t } = useI18n();
   return (
-    <aside className="map-legend glass" aria-label={t("Legenda dei simboli")}>
+    <aside className="map-legend glass" style={bottom === null ? undefined : { bottom: bottom + 8 }} aria-label={t("Legenda di colori e simboli")}>
       <header className="map-legend-head">
         <span className="eyebrow">{t("Legenda")}</span>
         <button className="icon-btn" onClick={onClose} aria-label={t("Nascondi la legenda")} title={t("Nascondi la legenda")}>
@@ -28,41 +32,38 @@ export default function MapLegend({ layer, showSightings, showZones, onClose }: 
         </button>
       </header>
 
+      {layer.id !== "forest" && layer.kind !== "categorical" && (
+        <div className="map-legend-scale">
+          <b>{t(layer.label)}</b>
+          <Legend layer={layer} isolate={null} onIsolate={() => {}} opacity={opacity} />
+        </div>
+      )}
       <ul className="map-legend-list">
-        <Row symbol={<i className="legend-hex" style={{ background: layerGradient(layer) }} />}>
-          {layer.id === "forest" ? (
-            <>
-              <b>{t("Bosco reale")}</b>{" "}
-              {t(
-                "dalla Carta forestale 2025 (tipi di bosco nella legenda del pannello); le celle schiarite sono le zone di fruttificazione del giorno",
-              )}
-            </>
-          ) : (
-            <>
-              {t("Cella di circa 0,7 km², colorata secondo la mappa scelta:")} <b>{t(layer.short)}</b>
-            </>
-          )}
-        </Row>
+        {(layer.id === "forest" || layer.kind === "categorical") && (
+          <Row symbol={<i className="legend-hex" style={{ background: layerGradient(layer) }} />}>
+            {layer.id === "forest" ? (
+              <>
+                <b>{t("Bosco reale")}</b>{" "}
+                {t(
+                  "dalla Carta forestale 2025 (tipi di bosco nella legenda del pannello); le celle schiarite sono le zone di fruttificazione del giorno",
+                )}
+              </>
+            ) : (
+              <>
+                {t("Cella di circa 0,7 km², colorata secondo la mappa scelta:")} <b>{t(layer.short)}</b>
+              </>
+            )}
+          </Row>
+        )}
         <Row
+          off={!showZones}
           symbol={
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden>
-              <polygon points={HEX} fill="none" stroke="#6f8dff" strokeWidth="4" opacity="0.35" />
-              <polygon points={HEX} fill="none" stroke="#fff" strokeWidth="1.6" />
+              <circle cx="9" cy="9" r="6" fill="#f4f0ff" stroke="#06040d" strokeWidth="2" />
             </svg>
           }
         >
-          {t("Cella selezionata: il dettaglio è nel pannello")}
-        </Row>
-        <Row
-          off={!showSightings}
-          symbol={
-            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden>
-              <circle cx="9" cy="9" r="7" fill="#6f8dff" opacity="0.22" />
-              <circle cx="9" cy="9" r="3.4" fill="#6f8dff" stroke="#0a0f2e" strokeWidth="1" />
-            </svg>
-          }
-        >
-          {t("Avvistamento GBIF delle specie spuntate")}
+          {t("Zona nota con buone condizioni in quel giorno")}
         </Row>
         <Row
           off={!showZones}
@@ -75,7 +76,7 @@ export default function MapLegend({ layer, showSightings, showZones, onClose }: 
             </svg>
           }
         >
-          {t("Zona nota dei cercatori: anello pieno con fonti affidabili, tenue con una fonte debole")}
+          {t("Zona nota dei cercatori: anello spesso con fonti affidabili, sottile con una fonte debole")}
         </Row>
         <Row
           off={!showZones}
@@ -89,14 +90,25 @@ export default function MapLegend({ layer, showSightings, showZones, onClose }: 
           {t("Area dove la raccolta è limitata o vietata")}
         </Row>
         <Row
-          off={!showZones}
+          off={!showSightings}
           symbol={
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden>
-              <circle cx="9" cy="9" r="6" fill="#f4f0ff" stroke="#06040d" strokeWidth="2" />
+              <circle cx="9" cy="9" r="7" fill="#6f8dff" opacity="0.22" />
+              <circle cx="9" cy="9" r="3.4" fill="#6f8dff" stroke="#0a0f2e" strokeWidth="1" />
             </svg>
           }
         >
-          {t("Zona conosciuta con buone condizioni in quel giorno")}
+          {t("Avvistamento GBIF delle specie spuntate")}
+        </Row>
+        <Row
+          symbol={
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden>
+              <polygon points={HEX} fill="none" stroke="#6f8dff" strokeWidth="4" opacity="0.35" />
+              <polygon points={HEX} fill="none" stroke="#fff" strokeWidth="1.6" />
+            </svg>
+          }
+        >
+          {t("Cella selezionata: il dettaglio è nel pannello")}
         </Row>
         <Row symbol={<i className="legend-pin" />}>{t("Luogo cercato")}</Row>
         <Row

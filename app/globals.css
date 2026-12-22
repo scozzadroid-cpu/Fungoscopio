@@ -4628,7 +4628,7 @@ h3 {
   top: calc(max(var(--gap), env(safe-area-inset-top)) + 52px);
   right: 56px;
   width: 268px;
-  max-height: calc(100% - 300px);
+  max-height: calc(100% - 348px);
   overflow-y: auto;
   padding: 10px 12px 12px;
   border-radius: 12px;
@@ -4702,17 +4702,58 @@ h3 {
   border-radius: 0 0 8px 8px;
 }
 @media (max-width: 860px) and (orientation: portrait), (max-width: 860px) and (min-height: 501px) {
-  /* su telefono scende dall'alto sotto la ricerca e lascia libera la colonna dei controlli */
+  /* su telefono si apre in basso, dove sta il suo pulsante, e lascia libera la colonna dei controlli */
   .map-legend {
-    top: calc(max(var(--gap), env(safe-area-inset-top)) + 50px);
+    top: auto;
     left: var(--gap);
     right: 62px;
     width: auto;
-    max-height: 55%;
+    max-height: 48%;
     z-index: 7;
     background: var(--glass-strong);
     font-size: 13px;
   }
+}
+.map-legend-scale {
+  margin-bottom: 12px;
+}
+.map-legend-scale > b {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--text);
+  font-weight: 600;
+}
+.map-legend-scale .fineprint {
+  margin: 0;
+}
+/* telefono: la scala dei colori sempre in vista, un tocco apre la legenda */
+.legend-pill {
+  position: absolute;
+  z-index: 2;
+  left: var(--gap);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 18px;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+/* area di tocco di 44 px senza ingrandire il pulsante sulla mappa */
+.legend-pill::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+.legend-pill i {
+  width: 44px;
+  height: 8px;
+  border-radius: 4px;
 }
 
 /* --- ricerca nelle schede e funghi tossici --------------------------------------- */

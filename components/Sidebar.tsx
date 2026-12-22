@@ -672,7 +672,7 @@ function ForestLegend({ isolate, onIsolate }: { isolate: number | null; onIsolat
   );
 }
 
-function Legend({
+export function Legend({
   layer,
   isolate,
   onIsolate,

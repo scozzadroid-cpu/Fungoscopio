@@ -179,6 +179,8 @@ delle specie (`docs/specie.html`) legge `docs/_data/specie.json`, generato da `s
 - Scala dell'indice (`INDEX_STOPS`, `INDEX_OPACITY` in `lib/layers.ts`): come un semaforo, rosso spento, giallo, verde, con un gradino
   di opacità a ogni classe. Il verde vivo è solo delle celle ottime, così un giorno mediocre si riconosce anche con i
   filtri accesi. I numeri dell'indice hanno lo stesso colore, schiarito dove non si leggerebbe (`scoreInk`).
+- Su telefono la scala dei colori sta sempre in vista nel pulsante «Legenda», sopra la linea del tempo (`LegendPill.tsx`); la legenda
+  aperta spiega prima i colori, poi i simboli, e si apre dove sta il pulsante.
 - Nessun testo tagliato con i puntini: i nomi vanno a capo. Va controllato a 360 e 390 px, anche nelle liste aperte.
 - Gli unici effetti: il filo di colore che gira intorno ai pannelli principali, il bagliore viola del pulsante 3D e quello sui
   pulsanti mai usati (Guide, Espandi).

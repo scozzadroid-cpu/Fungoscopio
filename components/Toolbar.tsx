@@ -35,7 +35,8 @@ const GUIDES: { id: Guide; label: string; short: string; more?: string; icon: Re
 /**
  * Barra in cima alla mappa con le guide e "solo mappa": le etichette si accorciano quando manca spazio e,
  * quando non entrano più, sotto l'icona resta il nome piccolo (.cap).
- * Su telefono "solo mappa" e le guide diventano pulsanti nella colonna dei controlli della mappa.
+ * Su telefono "solo mappa" e le guide diventano pulsanti nella colonna dei controlli della mappa; la legenda ha il suo
+ * pulsante sopra la linea del tempo (LegendPill).
  */
 export default function Toolbar({ focus, onFocus, onGuide, legend, onLegend, forest, onForest, columns, onColumns }: Props) {
   const mobile = useIsMobile();
@@ -80,7 +81,7 @@ export default function Toolbar({ focus, onFocus, onGuide, legend, onLegend, for
           {focus ? <Eye /> : <EyeOff />}
           <span className="cap">{focus ? t("Pannelli") : t("Mappa")}</span>
         </button>
-        {!focus && <GuideMenu onGuide={onGuide} legend={legend} onLegend={onLegend} />}
+        {!focus && <GuideMenu onGuide={onGuide} />}
         {!focus && (
           <button className={`side-btn is-forest glass${forest ? " is-on" : ""}`} {...forestProps}>
             <TreeIcon />
@@ -126,8 +127,8 @@ export default function Toolbar({ focus, onFocus, onGuide, legend, onLegend, for
               className={`topbar-btn is-view${legend ? " is-on" : ""}`}
               onClick={onLegend}
               aria-pressed={legend}
-              title={legend ? t("Nascondi la legenda dei simboli") : t("Mostra la legenda dei simboli")}
-              aria-label={t("Legenda dei simboli")}
+              title={legend ? t("Nascondi la legenda") : t("Mostra la legenda di colori e simboli")}
+              aria-label={t("Legenda di colori e simboli")}
             >
               <LegendIcon />
               <span className="topbar-label">{t("Legenda")}</span>
@@ -169,7 +170,7 @@ export default function Toolbar({ focus, onFocus, onGuide, legend, onLegend, for
   );
 }
 
-function GuideMenu({ onGuide, legend, onLegend }: { onGuide: (g: Guide) => void; legend: boolean; onLegend: () => void }) {
+function GuideMenu({ onGuide }: { onGuide: (g: Guide) => void }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   // il pulsante pulsa piano finché non lo si apre la prima volta
@@ -227,18 +228,6 @@ function GuideMenu({ onGuide, legend, onLegend }: { onGuide: (g: Guide) => void;
               </span>
             </button>
           ))}
-          <button
-            role="menuitemcheckbox"
-            aria-checked={legend}
-            className="guide-menu-item is-sep"
-            onClick={() => {
-              setOpen(false);
-              onLegend();
-            }}
-          >
-            <LegendIcon />
-            <span>{legend ? t("Nascondi la legenda") : t("Legenda dei simboli")}</span>
-          </button>
         </div>
       )}
     </div>
