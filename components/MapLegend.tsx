@@ -92,14 +92,11 @@ export default function MapLegend({ layer, showSightings, showZones, onClose }: 
           off={!showZones}
           symbol={
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden>
-              <circle cx="9" cy="9" r="7.4" fill="#06040d" stroke="#19f0c3" strokeWidth="1.8" />
-              <text x="9" y="12.6" textAnchor="middle" fontSize="10" fill="#fff">
-                1
-              </text>
+              <circle cx="9" cy="9" r="6" fill="#06040d" stroke="#19f0c3" strokeWidth="2.6" />
             </svg>
           }
         >
-          {t("Zone migliori del giorno, in ordine: le stesse di «Dove andare»")}
+          {t("Zona conosciuta con buone condizioni in quel giorno")}
         </Row>
         <Row symbol={<i className="legend-pin" />}>{t("Luogo cercato")}</Row>
         <Row

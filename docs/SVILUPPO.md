@@ -20,7 +20,7 @@ guide, falsi amici e carte d'identità. Le voci piemontesi vanno ancora controll
 |---|---|
 | `components/App.tsx` | stato dell'app: specie scelte, livello, giorno, filtri, caricamento di celle e meteo, Carta dei boschi, schede aperte |
 | `components/MapView.tsx` | mappa MapLibre: celle H3 colorate via feature-state `v`, Carta dei boschi (raster), zone, avvistamenti, selezione |
-| `components/Sidebar.tsx` | pannello unico, senza modalità: in vista specie, "Dove andare", mappa e legenda; il resto in quattro sezioni chiuse che dicono cosa contengono e restano come le si lascia (`SidebarUi`, nel browser). `#completo` le apre tutte. A pannello ridotto sul telefono la scelta della mappa compare solo se non è quella della previsione. Contiene: specie, livello, legende (anche `ForestLegend` e `ForestStrip` a pannello ridotto), filtri, opzioni |
+| `components/Sidebar.tsx` | pannello unico, senza modalità: in vista specie, condizioni in breve, mappa e legenda; il resto in quattro sezioni chiuse che dicono cosa contengono e restano come le si lascia (`SidebarUi`, nel browser). `#completo` le apre tutte. A pannello ridotto sul telefono la scelta della mappa compare solo se non è quella della previsione. Contiene: specie, livello, legende (anche `ForestLegend` e `ForestStrip` a pannello ridotto), filtri, opzioni |
 | `components/Toolbar.tsx` | barra in alto e pulsanti laterali su telefono (Solo mappa, guide, Boschi, schermo intero), questi con il nome piccolissimo sotto l'icona (`.cap`, 8 px). Su computer la barra ha l'etichetta intera e, dove non entra, lo stesso nome piccolo (9 px) a gradini con i container query di `globals.css` (soglie = larghezze misurate: 998, 918, 724, 683 px; sotto 385 px solo icone): da rimisurare se cambiano pulsanti o testi |
 | `components/Timeline.tsx` | pannello del meteo e dei giorni: sopra il livello del terreno la superficie favorevole (piena per i giorni misurati, solo contorno per la previsione), sotto la pioggia; si trascina il grafico, il cursore vero resta per la tastiera |
 | `components/Tour.tsx` | tour guidato (8 passi, `STEPS`): al primo avvio dopo l'avviso del micologo, rivedibile da "Come funziona". Da aggiornare quando cambiano pulsanti o funzioni, anche la frase "In otto passi" e le voci in `lib/i18n.tsx` |
@@ -102,9 +102,13 @@ cache poco, così appena la fonte principale torna si riprende quella. Il report
 una pagina HTML da stampare o salvare in PDF (superficie favorevole per classe e per giorno, pioggia, zone note) e un
 CSV con l'indice di ogni cella per ogni giorno della linea del tempo.
 
-"Dove andare" (`lib/bestZones.ts`, `components/BestZones.tsx`): le 5 zone note con l'indice più alto nel giorno scelto,
-prendendo la cella migliore entro 2 anelli (circa 2 km) dal punto della zona e solo da 0,55 in su; escluse le zone con
-raccolta limitata o vietata. Sulla mappa hanno lo stesso numero dell'elenco.
+"Zone conosciute" (`lib/bestZones.ts`, `components/KnownZones.tsx`, sezione chiusa del pannello): zone con affidabilità alta o
+media, raccolta permessa, documentate per una delle specie scelte nel mese mostrato, dove l'indice medio delle celle entro
+circa 2 km è almeno 0,55 e lo è almeno metà delle celle. Vale l'indice delle sole specie documentate lì. Niente
+graduatoria: si ordina per fasce di 10 punti, poi per solidità delle fonti. Gli indici arrivano dal worker (`zones`).
+
+"Le condizioni in breve" (`components/DayNote.tsx`): la parte di territorio favorevole e i limiti della mappa per le specie
+scelte. "Ho capito" lascia solo la prima riga; in `localStorage["fungoscopio-note-read"]` restano i limiti già letti.
 
 Meteo (`/api/weather`): storico di 60 giorni dalla Historical Forecast API, previsione di 8 giorni dalla Forecast API
 (cache 6 ore); `models=italia_meteo_arpae_icon_2i,best_match` fusi valore per valore. Lo storico va a gruppi di 20

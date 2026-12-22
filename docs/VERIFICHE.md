@@ -20,6 +20,20 @@ dice poco; la più alta è *Echinoderma asperum* (0,90). Le specie con meno di 5
 (`fewSightings`) e la loro scheda avvisa che la previsione poggia su pochi dati. Il numero di avvistamenti di ogni
 specie, mese per mese, è nella [tabella delle specie](specie.html).
 
+## Dove: le zone conosciute
+
+Riviste, stampa locale e parchi citano 59 zone di raccolta, quasi tutte per i porcini. Si è confrontato l'indice di habitat
+dei porcini, medio entro circa 2 km dal punto della zona, con quello di aree prese a caso nei boschi e prati della regione:
+
+| Affidabilità delle fonti | Zone | Probabilità di battere un'area a caso |
+|---|---|---|
+| alta | 6 | 0,78 |
+| media | 35 | 0,68 |
+| bassa | 8 | 0,49 |
+
+Quelle a bassa affidabilità non si distinguono dal caso: per questo non compaiono tra le "Zone conosciute" del pannello. Le
+zone alte sono solo 6, e le fonti dicono dove si va a funghi, non quanti se ne trovano.
+
 ## Quando: una valle, la Val Sangone
 
 Nella stagione 2025 l'indice medio dei porcini ha seguito i ritrovamenti per quindicina pubblicati dal

@@ -19,6 +19,9 @@ interface Props {
   /** Carta dei boschi accesa. */
   forest: boolean;
   onForest: () => void;
+  /** Colonne 3D: ogni cella alta quanto il suo valore. */
+  columns: boolean;
+  onColumns: () => void;
 }
 
 /** `short`: il nome piccolo sotto l'icona quando l'etichetta intera non entra nella barra. */
@@ -34,7 +37,7 @@ const GUIDES: { id: Guide; label: string; short: string; more?: string; icon: Re
  * quando non entrano più, sotto l'icona resta il nome piccolo (.cap).
  * Su telefono "solo mappa" e le guide diventano pulsanti nella colonna dei controlli della mappa.
  */
-export default function Toolbar({ focus, onFocus, onGuide, legend, onLegend, forest, onForest }: Props) {
+export default function Toolbar({ focus, onFocus, onGuide, legend, onLegend, forest, onForest, columns, onColumns }: Props) {
   const mobile = useIsMobile();
   const full = useFullscreen();
   const { t, lang, setLang } = useI18n();
@@ -50,6 +53,12 @@ export default function Toolbar({ focus, onFocus, onGuide, legend, onLegend, for
     "aria-pressed": forest,
     title: forest ? t("Torna alla mappa di prima") : t("Tipi di bosco: castagno, faggio, querce, abeti, larici…"),
     "aria-label": t("Tipi di bosco"),
+  };
+  const columnsProps = {
+    onClick: onColumns,
+    "aria-pressed": columns,
+    title: columns ? t("Torna alla mappa piatta") : t("Colonne 3D: ogni cella è alta quanto il suo valore"),
+    "aria-label": t("Colonne 3D"),
   };
   const fullProps = {
     onClick: full.toggle,
@@ -78,13 +87,19 @@ export default function Toolbar({ focus, onFocus, onGuide, legend, onLegend, for
             <span className="cap">{t("Boschi")}</span>
           </button>
         )}
+        {!focus && (
+          <button className={`side-btn is-columns glass${columns ? " is-on" : ""}`} {...columnsProps}>
+            <ColumnsIcon />
+            <span className="cap">3D</span>
+          </button>
+        )}
         {!focus && full.supported && (
           <button className={`side-btn is-full glass${full.active ? " is-on" : ""}`} {...fullProps}>
             {full.active ? <ShrinkIcon /> : <ExpandIcon />}
             <span className="cap">{full.active ? t("Esci") : t("Schermo")}</span>
           </button>
         )}
-        <button className="side-btn is-lang glass" {...langProps}>
+        <button className={`side-btn is-lang glass${full.supported ? "" : " is-up"}`} {...langProps}>
           <span className="lang-code">{cur.code}</span>
           <span className="cap">{t("Lingua")}</span>
         </button>
@@ -122,6 +137,11 @@ export default function Toolbar({ focus, onFocus, onGuide, legend, onLegend, for
               <TreeIcon />
               <span className="topbar-label">{t("Boschi")}</span>
               <span className="cap">{t("Boschi")}</span>
+            </button>
+            <button className={`topbar-btn is-view is-labelled${columns ? " is-on" : ""}`} {...columnsProps}>
+              <ColumnsIcon />
+              <span className="topbar-label">{t("Colonne 3D")}</span>
+              <span className="cap">3D</span>
             </button>
             {full.supported && (
               <button className={`topbar-btn is-view${full.active ? " is-on" : ""}`} {...fullProps}>
@@ -257,6 +277,18 @@ function TreeIcon() {
       <path d="M5 11v3.2" />
       <circle cx="11.6" cy="6.6" r="3" />
       <path d="M11.6 9.6v4.6" />
+    </svg>
+  );
+}
+
+/** Tre colonne di altezza diversa, viste di tre quarti. */
+function ColumnsIcon() {
+  return (
+    <svg {...ICON}>
+      <path d="M1.8 9.4 4 8.3l2.2 1.1v4L4 14.500l-2.200-1.100Z" />
+      <path d="M1.800 9.400 4 10.500l2.200-1.100M4 10.500v4" />
+      <path d="M8.600 3.200 11.400 1.800l2.800 1.400v8.600l-2.800 1.400-2.800-1.400Z" />
+      <path d="m8.600 3.200 2.800 1.400 2.800-1.400M11.400 4.600v8.600" />
     </svg>
   );
 }

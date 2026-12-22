@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { DEFAULT_REGION, REGIONS, TIMELINE_FROM, TIMELINE_TO } from "@/lib/regions";
 import { SPECIES, speciesById, type SpeciesGroupId } from "@/lib/species";
 import { AUTO_PICK_IDS, inSeason, localIsoDate, sameSelection, seasonalSelection, selectionName } from "@/lib/selection";
-import { bestZones, zoneCells, type BestZone } from "@/lib/bestZones";
+import { knownZones, watchedZones } from "@/lib/bestZones";
 import { compareClasses, comparePair } from "@/lib/compare";
 import { layerById, type LayerId } from "@/lib/layers";
 import { forestGroupIndex } from "@/lib/forest";
@@ -66,8 +66,8 @@ const MapView = dynamic(() => import("./MapView"), { ssr: false });
 /** Superficie media di una cella H3 di risoluzione 8, in km². */
 export const CELL_AREA_KM2 = 0.737;
 export const FAVORABLE = 0.55;
-/** Zone elencate in "Dove andare". */
-const BEST_ZONES = 5;
+/** Sotto questa parte di territorio le condizioni del giorno si dicono scarse. */
+const SCARCE = 0.01;
 
 type Load<T> = { status: "loading" } | { status: "ok"; data: T } | { status: "error"; error: string };
 
@@ -145,6 +145,7 @@ export default function App() {
       sidebarHidden: false,
       collapsed: false,
       // sezioni del pannello e dettagli: chiusi alla prima visita, poi restano come li si lascia
+      zonesOpen: false,
       dataOpen: false,
       moreFilters: false,
       details: false,
@@ -165,7 +166,7 @@ export default function App() {
   // link diretto con tutte le sezioni aperte, per esempio per chi fa ricerca: #completo
   useEffect(() => {
     if (window.location.hash === "#completo")
-      setUi({ collapsed: false, filtersOpen: true, moreFilters: true, simOpen: true, viewOpen: true, dataOpen: true, details: true });
+      setUi({ collapsed: false, filtersOpen: true, moreFilters: true, zonesOpen: true, simOpen: true, viewOpen: true, dataOpen: true, details: true });
   }, [setUi]);
 
   // H nasconde/mostra tutti i pannelli
@@ -386,7 +387,8 @@ export default function App() {
 
   const species = useMemo(() => picked.map(speciesById), [picked]);
   const targetGroup: SpeciesGroupId = species[0].group;
-  const { forecast, each, pending: forecastPending, refreshing: forecastRefreshing } = useForecast(species, cells, cw, from, to, cells && baseCw ? weatherFamily : null);
+  const watched = useMemo(() => (cells && zonesFile ? watchedZones(cells, zonesFile.zones) : []), [cells, zonesFile]);
+  const { forecast, each, zoneScores, pending: forecastPending, refreshing: forecastRefreshing } = useForecast(species, cells, cw, from, to, cells && baseCw ? weatherFamily : null, watched);
   const habitat = useMemo(() => (cells ? habitatIndex(species, cells) : null), [cells, species]);
 
   // attesa in corso: dati dei boschi, poi meteo, poi previsione (che senza meteo non parte); le fasi si susseguono
@@ -439,6 +441,13 @@ export default function App() {
   const asked = layerId === "compare" && picked.length !== 2 ? layerById("forecast") : layer;
   const effectiveLayer = asked.needsWeather && !cw ? layerById("habitat") : asked;
   const compared = useMemo(() => (effectiveLayer.id === "compare" && each ? compareClasses(each[0], each[1]) : null), [effectiveLayer.id, each]);
+  // pulsante "3D": la Carta dei boschi non ha un valore da alzare, quindi si torna alla mappa di prima
+  const toggleColumns = () => {
+    if (layerId === "forest") {
+      toggleForest();
+      setColumns(true);
+    } else setColumns(!columns);
+  };
   const legendOpen = ui.legend ?? false;
 
   const values = useMemo<Float32Array | null>(() => {
@@ -551,33 +560,33 @@ export default function App() {
     return { rain, temp, area };
   }, [cells, cw, forecast, span, mask]);
 
-  // "dove andare": le zone note migliori del giorno scelto, senza quelle con raccolta vietata; se non ce ne sono,
-  // il giorno migliore dei prossimi
-  const around = useMemo(() => (cells && zonesFile ? zoneCells(cells, zonesFile.zones) : null), [cells, zonesFile]);
-  // solo le celle che passano i filtri della mappa
-  const scoreAt = useCallback(
-    (k: number) => (i: number) => (forecast && (!mask || mask[i * span + k]) ? forecast[i * span + k] : 0),
-    [forecast, mask, span],
+  // zone conosciute: solo quelle documentate per le specie scelte nel mese mostrato; i filtri sul territorio valgono, quello
+  // sull'indice no, perché toglierebbe le celle scarse dalla media della zona
+  const landMask = useMemo(
+    () => (cells ? filterMask({ ...filters, minIndex: 0 }, cells, span, filterData) : null),
+    [filters, cells, span, filterData],
   );
-  const best = useMemo<BestZone[] | null>(
-    () => (around && forecast ? bestZones(around, scoreAt(dayIdx), FAVORABLE, BEST_ZONES) : null),
-    [around, forecast, scoreAt, dayIdx],
+  const shownDate = cw?.dates[dayIndexAbs] ?? "";
+  const known = useMemo(
+    () => (zoneScores && shownDate ? knownZones(watched, zoneScores, span, dayIdx, picked, shownDate, (i) => !landMask || !!landMask[i * span + dayIdx]) : null),
+    [watched, zoneScores, span, dayIdx, picked, shownDate, landMask],
   );
-  // senza filtri qualche zona buona ci sarebbe: a escluderle sono i filtri, non le condizioni
-  const hiddenByFilters = useMemo(
-    () => !!(best && !best.length && around && forecast && bestZones(around, (i) => forecast[i * span + dayIdx], FAVORABLE, 1).length),
-    [best, around, forecast, span, dayIdx],
-  );
+  const bestIds = useMemo(() => (known?.good ?? []).map((b) => b.zone.id), [known]);
+
+  // parte del territorio con condizioni buone, giorno per giorno, senza filtri: è la frase in cima al pannello
+  const goodShare = useMemo(() => {
+    if (!cells || !forecast) return null;
+    const out = new Float32Array(span);
+    for (let i = 0; i < cells.n; i++) for (let k = 0; k < span; k++) if (forecast[i * span + k] >= FAVORABLE) out[k]++;
+    return out.map((v) => v / cells.n);
+  }, [cells, forecast, span]);
+  // con condizioni scarse, il giorno migliore da oggi in poi
   const betterDay = useMemo(() => {
-    if (!around || !forecast || !cw || !best || best.length) return null;
-    let top: { k: number; v: number } | null = null;
-    for (let k = Math.max(0, cw.todayIndex - from); k < span; k++) {
-      const v = bestZones(around, scoreAt(k), FAVORABLE, 1)[0]?.value;
-      if (v !== undefined && (!top || v > top.v)) top = { k, v };
-    }
-    return top && { offset: from + top.k - cw.todayIndex, date: cw.dates[from + top.k] };
-  }, [around, forecast, cw, best, from, span, scoreAt]);
-  const bestIds = useMemo(() => (best ?? []).map((b) => b.zone.id), [best]);
+    if (!goodShare || !cw || goodShare[dayIdx] >= SCARCE) return null;
+    let top = -1;
+    for (let k = Math.max(0, cw.todayIndex - from); k < span; k++) if (goodShare[k] >= SCARCE && (top < 0 || goodShare[k] > goodShare[top])) top = k;
+    return top < 0 ? null : { offset: from + top - cw.todayIndex, date: cw.dates[from + top] };
+  }, [goodShare, cw, dayIdx, from, span]);
 
   // dati del report: quello che mostra la mappa nel giorno scelto
   const report = useMemo<ReportInput | null>(() => {
@@ -593,7 +602,7 @@ export default function App() {
       forecast,
       rain: timelineStats.rain,
       area: timelineStats.area,
-      zones: zonesFile?.zones ?? [],
+      known: known ?? { documented: 0, good: [] },
       simulated: !!weather.past,
       weatherSource: weather.source,
       weatherNote: weather.degraded,
@@ -602,7 +611,7 @@ export default function App() {
       mask,
       filters: filterParts(lowered ? { ...filters, minIndex: AUTO_LOWER_INDEX } : filters, (s, v) => fillIt(s, v), "it-IT"),
     };
-  }, [cells, cw, forecast, timelineStats, weather, species, from, to, dayIdx, zonesFile, mask, filters, lowered]);
+  }, [cells, cw, forecast, timelineStats, weather, species, from, to, dayIdx, known, mask, filters, lowered]);
 
   const sightings = useMemo<SightingPoint[]>(() => {
     if (!sightingsFile) return [];
@@ -775,6 +784,8 @@ export default function App() {
         onLegend={() => setUi({ legend: !legendOpen })}
         forest={layerId === "forest"}
         onForest={toggleForest}
+        columns={columns && layerId !== "forest"}
+        onColumns={toggleColumns}
       />
 
       {legendOpen && !ui.focus && (
@@ -796,28 +807,37 @@ export default function App() {
         onSelected={setPicked}
         seasonal={seasonal}
         today={refDay ?? ""}
-        best={
-          weatherLoad.status === "error" && !cw
-            ? null
-            : {
-                zones: best,
-                date: cw?.dates[dayIndexAbs] ?? "",
-                isToday: !weather?.past && offset === 0,
-                better: betterDay,
-                hiddenByFilters,
-                onClearFilters: () => setFilters(NO_FILTERS),
+        note={
+          goodShare && shownDate
+            ? {
                 species,
-                alternatives: refDay ? AUTO_PICK_IDS.filter((id) => !picked.includes(id) && inSeason(speciesById(id), refDay)).slice(0, 2) : [],
-                onZone: (b) => {
-                  onSelect(b.cell);
-                  setView({ lon: cells!.lon[b.cell], lat: cells!.lat[b.cell], cover: "panel" });
-                },
+                date: shownDate,
+                isToday: !weather?.past && offset === 0,
+                share: goodShare[dayIdx],
+                scarce: SCARCE,
+                checkedCells: validation?.presenceCells ?? 0,
+                othersInSeason: seasonal.filter((id) => !picked.includes(id) && inSeason(speciesById(id), shownDate)).length,
+                better: betterDay,
+                alternatives: AUTO_PICK_IDS.filter((id) => !picked.includes(id) && inSeason(speciesById(id), shownDate)).slice(0, 2),
                 onDay: (d) => {
                   setPlaying(false);
                   setDayOffset(d);
                 },
                 onSpecies: (id) => setPicked([id]),
               }
+            : null
+        }
+        known={
+          known && {
+            ...known,
+            date: shownDate,
+            isToday: !weather?.past && offset === 0,
+            onZone: (z) => {
+              onSelect(z.cell);
+              setView({ lon: cells!.lon[z.cell], lat: cells!.lat[z.cell], cover: "panel" });
+            },
+            onSource: (id) => setSheet({ kind: "zone", id }),
+          }
         }
         layerId={effectiveLayer.id}
         compare={effectiveLayer.id === "compare" ? { km2: compareStats, onPick: setPicked } : null}
@@ -865,7 +885,7 @@ export default function App() {
         onBasemap={(basemap) => setUi({ basemap })}
         opacity={ui.opacity}
         onOpacity={(opacity) => setUi({ opacity })}
-        ui={{ collapsed: ui.collapsed, dataOpen: ui.dataOpen, moreFilters: ui.moreFilters, viewOpen: ui.viewOpen, filtersOpen: ui.filtersOpen, simOpen: ui.simOpen }}
+        ui={{ collapsed: ui.collapsed, zonesOpen: ui.zonesOpen, dataOpen: ui.dataOpen, moreFilters: ui.moreFilters, viewOpen: ui.viewOpen, filtersOpen: ui.filtersOpen, simOpen: ui.simOpen }}
         onUi={setUi}
         onHide={() => setUi({ sidebarHidden: true })}
         onSpeciesInfo={(id) => setSheet({ kind: "species", id })}
@@ -996,7 +1016,7 @@ export default function App() {
       )}
       {/* suggerimenti a scomparsa: solo a mappa libera, mai sopra avviso, tour o schede */}
       <Tips
-        active={!!cells && !notice && !tour && !sheet && !placeOpen && !ui.focus}
+        active={!!cells && !notice && !tour && !sheet && !placeOpen && !ui.focus && !(isMobile && !ui.collapsed)}
         mobile={isMobile}
         onAction={(a) =>
           setSheet(

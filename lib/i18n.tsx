@@ -132,8 +132,6 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   // stato del meteo e meteo di dettaglio
   "Scarico pioggia e temperature…": { en: "Downloading rain and temperatures…" },
   "Calcolo la previsione…": { en: "Computing the forecast…" },
-  "Dove andare oggi": { en: "Where to go today" },
-  "Dove andare: {d}": { en: "Where to go: {d}" },
   "Condizioni scarse in tutte le zone note.": { en: "Poor conditions in all the known areas." },
   "Condizioni scarse ovunque, anche nei prossimi giorni.": { en: "Poor conditions everywhere, in the coming days too." },
   "Periodo migliore: {m}.": { en: "Best period: {m}." },
@@ -309,7 +307,7 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   tutti: { en: "all" },
   "Nessuna in questo giorno.": { en: "None on this day." },
   "Mostra tutte ({n})": { en: "Show all ({n})" },
-  "Zone migliori del giorno, in ordine: le stesse di «Dove andare»": { en: "Best areas of the day, in order: the same as in “Where to go”" },
+  "Zona conosciuta con buone condizioni in quel giorno": { en: "Known spot with good conditions on that day" },
   "Porcini (4 specie)": { en: "Porcini (4 species)" },
   "Alberi adatti (simbionti)": { en: "Suitable trees (hosts)" },
   "Pioggia che fa partire la nascita (innesco)": { en: "Rain that starts fruiting (trigger)" },
@@ -447,15 +445,15 @@ const DICT: Record<string, { pi?: string; en: string }> = {
     {
       en: "Choose the species here: at first they are the ones in season. The \"i\" opens the species card, with photos, where it grows and its lookalikes. The open panel also has filters for forest and elevation.",
     },
-  "Dove andare": { en: "Where to go" },
-  "Le zone conosciute con le condizioni migliori nel giorno scelto. Toccane una per vederla sulla mappa. Se le condizioni sono scarse, ti dice quale giorno o quale specie provare.":
+  "Le condizioni in breve": { en: "Conditions in short" },
+  "Quanta parte di boschi e prati è favorevole nel giorno scelto, e che cosa la mappa non può sapere. Letta la spiegazione, tocca «Ho capito»: resta solo la prima riga. Il «?» la riapre.":
     {
-      en: "The known spots with the best conditions on the chosen day. Tap one to see it on the map. If conditions are poor, it tells you which day or which species to try.",
+      en: "How much woodland and meadow is favourable on the chosen day, and what the map cannot know. Once you have read the explanation, tap \"Got it\": only the first line stays. The \"?\" opens it again.",
     },
   "Se vuoi approfondire": { en: "If you want to go deeper" },
-  "Le mappe di pioggia, temperatura, suolo e boschi, gli altri filtri, i giorni passati e i report sono nel pannello, chiusi finché non li apri. Sotto ogni titolo c'è scritto cosa contiene, e le sezioni restano come le lasci.":
+  "Le zone conosciute, le mappe di pioggia, temperatura, suolo e boschi, i filtri, i giorni passati e i report sono nel pannello, chiusi finché non li apri. Sotto ogni titolo c'è scritto cosa contiene, e le sezioni restano come le lasci.":
     {
-      en: "The rain, temperature, soil and forest maps, the other filters, past days and reports are in the panel, closed until you open them. Under each title you can read what it holds, and sections stay the way you leave them.",
+      en: "The known spots, the rain, temperature, soil and forest maps, the filters, past days and reports are in the panel, closed until you open them. Under each title you can read what it holds, and sections stay the way you leave them.",
     },
   "Giorni passati e report": { en: "Past days and reports" },
   "la mappa di una data, dati da scaricare": { en: "the map on a given date, data to download" },
@@ -466,6 +464,35 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   "verifica del modello, meteo di dettaglio": { en: "model check, detailed weather" },
   "Il meteo di dettaglio c'è solo con il meteo preciso di oggi.": { en: "Detailed weather is only available with today's precise weather." },
   "{n} specie": { en: "{n} species" },
+  "Torna alla mappa piatta": { en: "Back to the flat map" },
+  "Colonne 3D: ogni cella è alta quanto il suo valore": { en: "3D columns: each cell is as tall as its value" },
+  "Zone conosciute": { en: "Known spots" },
+  "nessuna documentata per queste specie in questo periodo": { en: "none documented for these species at this time of year" },
+  "buone condizioni in {n} su {m}": { en: "good conditions in {n} of {m}" },
+  "nessuna con buone condizioni, su {m}": { en: "none with good conditions, of {m}" },
+  "Riviste, stampa locale e parchi citano queste zone per porcini e giallarelle, da maggio a novembre. Per le altre specie o in altri mesi guarda la mappa.": {
+    en: "Magazines, local press and parks name these spots for porcini and chanterelles, from May to November. For other species or months, look at the map.",
+  },
+  "Qui le fonti citano porcini o giallarelle in questo mese, e {d} le condizioni sono buone in almeno metà della zona.": {
+    en: "Here the sources name porcini or chanterelles in this month, and conditions {d} are good in at least half of the area.",
+  },
+  "Nelle {m} zone documentate per queste specie, {d} le condizioni non sono buone in almeno metà della zona.": {
+    en: "In the {m} spots documented for these species, conditions {d} are not good in at least half of the area.",
+  },
+  "Sono tante: le differenze sono piccole, scegli la più comoda.": { en: "There are many: the differences are small, pick the handiest." },
+  "indice medio {v}, buono nel {p}% della zona": { en: "average index {v}, good in {p}% of the area" },
+  "più fonti": { en: "several sources" },
+  "una fonte": { en: "one source" },
+  "Le altre {n} hanno l'anello verde sulla mappa.": { en: "The other {n} have a green ring on the map." },
+  "Cresce sul legno: la mappa vede il tipo di bosco, non i tronchi e i ceppi.": { en: "It grows on wood: the map sees the forest type, not the logs and stumps." },
+  "Crescono sul legno: la mappa vede il tipo di bosco, non i tronchi e i ceppi.": { en: "They grow on wood: the map sees the forest type, not the logs and stumps." },
+  "È una stima delle condizioni: non dice dove ci sono funghi.": { en: "It is an estimate of the conditions: it does not tell where mushrooms are." },
+  "Per questa specie la verifica poggia su sole {n} celle con avvistamenti.": { en: "For this species the check rests on only {n} cells with sightings." },
+  "Per questa specie non ci sono abbastanza avvistamenti per verificarla.": { en: "For this species there are not enough sightings to check it." },
+  "Quasi tutte le altre specie ora sono fuori stagione.": { en: "Almost all other species are out of season now." },
+  "{d} condizioni scarse quasi ovunque.": { en: "poor conditions almost everywhere {d}." },
+  "{d} condizioni buone {su}{p}% di boschi e prati.": { en: "good conditions {d} on {p}% of woodland and meadows." },
+  "Cosa non può dire la mappa": { en: "What the map cannot tell" },
   "Altri filtri": { en: "More filters" },
   "pH del suolo, esposizione, pioggia, temperatura": { en: "soil pH, aspect, rain, temperature" },
   "Confronto tra due specie": { en: "Compare two species" },
@@ -495,9 +522,9 @@ const DICT: Record<string, { pi?: string; en: string }> = {
     {
       en: "The forecast changes day by day: look at past and coming days, with the rain that fell and the favourable area. The \"Go through the days\" button scrolls them by itself.",
     },
-  "Come cercarli, i falsi amici (confronti, prove sul campo e una chiave passo passo), i funghi tossici e come funziona il modello. Accanto: legenda, Boschi (i tipi di bosco), lingua e \"Solo mappa\" (tasto H), che nasconde i pannelli.":
+  "Come cercarli, i falsi amici (confronti, prove sul campo e una chiave passo passo), i funghi tossici e come funziona il modello. Accanto: legenda, Boschi (i tipi di bosco), 3D (colonne alte quanto l'indice), lingua e \"Solo mappa\" (tasto H), che nasconde i pannelli.":
     {
-      en: "How to find them, the lookalikes (comparisons, field tests and a step-by-step key), the toxic mushrooms and how the model works. Next to them: legend, Forests (the forest types), language and \"Map only\" (H key), which hides the panels.",
+      en: "How to find them, the lookalikes (comparisons, field tests and a step-by-step key), the toxic mushrooms and how the model works. Next to them: legend, Forests (the forest types), 3D (columns as tall as the index), language and \"Map only\" (H key), which hides the panels.",
     },
   "Occhio ai sosia": { en: "Watch out for lookalikes" },
   "La mappa dice dove cercare, non cosa si può mangiare. Il simbolo giallo dei due funghi segnala un sosia mortale: controlla sempre i falsi amici e, nel dubbio, porta i funghi all'ispettorato micologico. Puoi rivedere questo tour da \"Come funziona\".":

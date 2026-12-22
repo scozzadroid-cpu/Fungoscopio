@@ -1,7 +1,6 @@
-import { latLngToCell } from "h3-js";
+import type { KnownZone } from "./bestZones";
 import { INDEX_CLASSES, indexClass, type Cells } from "./model";
 import type { Species } from "./species";
-import type { Zone } from "./types";
 
 // Report scaricabili della previsione mostrata sulla mappa (oggi o un giorno passato del simulatore):
 // una pagina HTML da leggere, stampare o salvare in PDF, e un CSV con l'indice di ogni cella giorno per giorno.
@@ -21,7 +20,8 @@ export interface ReportInput {
   /** Pioggia media regionale per ogni giorno di `dates` (mm) e superficie favorevole per ogni giorno della finestra (km²). */
   rain: number[];
   area: number[];
-  zones: Zone[];
+  /** Zone documentate per le specie scelte, con buone condizioni nel giorno. */
+  known: { documented: number; good: KnownZone[] };
   /** Celle che passano i filtri della mappa, celle × giorni della finestra (null = tutte), e i filtri in parole. */
   mask: Uint8Array | null;
   filters: string[];
@@ -91,15 +91,6 @@ export function reportHtml(r: ReportInput): string {
     byClass.set(indexClass(v), byClass.get(indexClass(v))! + 1);
   }
 
-  // zone note dei cercatori, dalla più favorevole
-  const where = new Map(cells.h3.map((h, i) => [h, i]));
-  const zones = r.zones
-    .map((z) => ({ z, i: where.get(latLngToCell(z.lat, z.lon, cells.raw.res)) }))
-    .filter((x): x is { z: Zone; i: number } => x.i !== undefined && passes(x.i))
-    .map((x) => ({ ...x, v: at(x.i) }))
-    .sort((a, b) => b.v - a.v)
-    .slice(0, 15);
-
   // grafico a barre: superficie favorevole e pioggia per giorno
   const W = 640, H = 150, bw = W / span;
   const aMax = Math.max(1, ...r.area);
@@ -127,14 +118,15 @@ export function reportHtml(r: ReportInput): string {
     return `<tr><td>${c.label}</td><td class="n">≥ ${num(c.min * 100)}</td><td class="n">${num(n * r.cellAreaKm2)}</td><td class="n">${num((n / cells.n) * 100, 1)}%</td></tr>`;
   }).join("");
 
-  const zoneRows = zones.length
-    ? zones
+  const { documented, good } = r.known;
+  const zoneRows = good.length
+    ? good
         .map(
-          ({ z, v }) =>
-            `<tr><td>${esc(z.name)}</td><td>${esc(z.province)}</td><td class="n">${num(v * 100)}</td><td>${indexClass(v)}</td><td>${z.restricted ? "raccolta limitata o vietata" : ""}</td></tr>`,
+          ({ zone, mean, share }) =>
+            `<tr><td>${esc(zone.name)}</td><td>${esc(zone.province)}</td><td class="n">${num(mean * 100)}</td><td class="n">${num(share * 100)}%</td><td>${zone.reliability}</td></tr>`,
         )
         .join("")
-    : `<tr><td colspan="5">Nessuna zona nota fra le celle considerate.</td></tr>`;
+    : `<tr><td colspan="5">${documented ? `Nessuna delle ${documented} zone documentate per queste specie in questo mese ha buone condizioni in almeno metà delle celle.` : "Nessuna zona documentata per queste specie in questo mese."}</td></tr>`;
 
   const title = `${r.simulated ? "Simulazione" : "Previsione"} per ${longIt(day)}`;
   return `<!doctype html>
@@ -192,10 +184,10 @@ ${r.filters.length ? `<p><b>Filtri applicati</b> a tutti i numeri e alle zone: $
 <tbody>${days}</tbody>
 </table>
 
-<h2>Zone note dei cercatori</h2>
-<p class="tenue">Le 15 zone con l'indice più alto nel giorno scelto, fra quelle citate da fonti pubbliche.</p>
+<h2>Zone conosciute con buone condizioni</h2>
+<p class="tenue">Zone che riviste, stampa locale e parchi citano per le specie scelte in questo mese, dove le condizioni sono buone in almeno metà delle celle entro circa 2 km.</p>
 <table>
-<thead><tr><th>Zona</th><th>Prov.</th><th class="n">Indice</th><th>Classe</th><th></th></tr></thead>
+<thead><tr><th>Zona</th><th>Prov.</th><th class="n">Indice medio</th><th class="n">Parte favorevole</th><th>Fonti: affidabilità</th></tr></thead>
 <tbody>${zoneRows}</tbody>
 </table>
 

@@ -41,14 +41,14 @@ const STEPS: Step[] = [
     text: "Qui scegli le specie: all'inizio sono quelle di stagione. La «i» apre la scheda della specie, con foto, dove cresce e sosia. Nel pannello aperto trovi anche i filtri per bosco e quota.",
   },
   {
-    target: [".best"],
-    title: "Dove andare",
-    text: "Le zone conosciute con le condizioni migliori nel giorno scelto. Toccane una per vederla sulla mappa. Se le condizioni sono scarse, ti dice quale giorno o quale specie provare.",
+    target: [".day-note"],
+    title: "Le condizioni in breve",
+    text: "Quanta parte di boschi e prati è favorevole nel giorno scelto, e che cosa la mappa non può sapere. Letta la spiegazione, tocca «Ho capito»: resta solo la prima riga. Il «?» la riapre.",
   },
   {
     target: [".acc-list", ".sidebar .panel-actions .has-cap"],
     title: "Se vuoi approfondire",
-    text: "Le mappe di pioggia, temperatura, suolo e boschi, gli altri filtri, i giorni passati e i report sono nel pannello, chiusi finché non li apri. Sotto ogni titolo c'è scritto cosa contiene, e le sezioni restano come le lasci.",
+    text: "Le zone conosciute, le mappe di pioggia, temperatura, suolo e boschi, i filtri, i giorni passati e i report sono nel pannello, chiusi finché non li apri. Sotto ogni titolo c'è scritto cosa contiene, e le sezioni restano come le lasci.",
   },
   {
     title: "Leggi la mappa",
@@ -62,7 +62,7 @@ const STEPS: Step[] = [
   {
     target: [".topbar-nav", ".guide-menu-btn"],
     title: "Guide e vista",
-    text: "Come cercarli, i falsi amici (confronti, prove sul campo e una chiave passo passo), i funghi tossici e come funziona il modello. Accanto: legenda, Boschi (i tipi di bosco), lingua e \"Solo mappa\" (tasto H), che nasconde i pannelli.",
+    text: "Come cercarli, i falsi amici (confronti, prove sul campo e una chiave passo passo), i funghi tossici e come funziona il modello. Accanto: legenda, Boschi (i tipi di bosco), 3D (colonne alte quanto l'indice), lingua e \"Solo mappa\" (tasto H), che nasconde i pannelli.",
   },
   {
     title: "Occhio ai sosia",

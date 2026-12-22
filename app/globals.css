@@ -477,13 +477,6 @@ h3 {
 
 
 /* "Dove andare": le zone migliori del giorno, numerate come sulla mappa */
-.best {
-  margin: 12px 0 4px;
-}
-.best-title {
-  font-size: 15px;
-  margin-bottom: 6px;
-}
 .best-note {
   margin: 0;
   font-size: 13px;
@@ -510,17 +503,6 @@ h3 {
 .best-list button:hover {
   background: var(--surface-3);
 }
-.best-rank {
-  flex: none;
-  width: 22px;
-  height: 22px;
-  display: grid;
-  place-items: center;
-  border: 2px solid var(--accent);
-  border-radius: 50%;
-  font-size: 12px;
-  font-weight: 600;
-}
 .best-name {
   flex: 1;
   min-width: 0;
@@ -531,18 +513,6 @@ h3 {
   display: block;
   font-size: 12px;
   color: var(--text-2);
-}
-.sidebar.is-mobile .best-name small {
-  display: none;
-}
-.best-class {
-  flex: none;
-  font-size: 13px;
-  color: var(--accent-soft);
-}
-.best-class.is-ottima {
-  color: var(--accent);
-  font-weight: 600;
 }
 .best-actions {
   display: flex;
@@ -564,22 +534,6 @@ h3 {
 /* telefono: una riga sola da scorrere di lato, la mappa resta libera */
 .sidebar.is-mobile .best {
   margin: 0 0 8px;
-}
-.sidebar.is-mobile .best-list {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.sidebar.is-mobile .best-list li + li {
-  border-top: 0;
-}
-.sidebar.is-mobile .best-list button {
-  min-height: 44px;
-  padding: 4px 12px 4px 8px;
-  border: 0;
-  background: var(--surface-2);
-  white-space: nowrap;
 }
 .sidebar.is-mobile .best-actions button {
   min-height: 44px;
@@ -3192,7 +3146,7 @@ h3 {
 @media (max-width: 860px) and (orientation: portrait), (max-width: 860px) and (min-height: 501px) {
   .sidebar {
     right: 62px;
-    max-height: min(72%, calc(100% - 214px));
+    max-height: min(72%, calc(100% - 238px));
   }
   .sidebar.is-mobile .brand {
     gap: 8px;
@@ -3599,7 +3553,7 @@ h3 {
   }
   .sidebar {
     top: calc(max(var(--gap), env(safe-area-inset-top)) + 50px);
-    max-height: min(calc(72% - 50px), calc(100% - 264px));
+    max-height: min(calc(72% - 50px), calc(100% - 288px));
   }
   .reopen-btn {
     top: calc(max(var(--gap), env(safe-area-inset-top)) + 50px);
@@ -3793,11 +3747,26 @@ h3 {
 .side-btn.is-forest {
   top: calc(286px + env(safe-area-inset-top));
 }
-.side-btn.is-full {
+.side-btn.is-columns {
   top: calc(334px + env(safe-area-inset-top));
 }
-.side-btn.is-lang {
+.side-btn.is-full {
   top: calc(382px + env(safe-area-inset-top));
+}
+.side-btn.is-lang {
+  top: calc(430px + env(safe-area-inset-top));
+}
+.side-btn.is-lang.is-up {
+  top: calc(382px + env(safe-area-inset-top));
+}
+/* schermi bassi: la colonna di pulsanti non deve finire sotto il pannello dei giorni */
+@media (max-width: 860px) and (max-height: 720px) {
+  .side-btn.is-full {
+    display: none;
+  }
+  .side-btn.is-lang {
+    top: calc(382px + env(safe-area-inset-top));
+  }
 }
 .lang-code {
   font-size: 12px;
@@ -3806,8 +3775,8 @@ h3 {
   letter-spacing: 0.02em;
 }
 .side-btn.is-on {
-  color: var(--indigo-soft);
-  border-color: rgba(var(--indigo-rgb), 0.55);
+  background: var(--indigo-soft);
+  color: #14102b;
 }
 /* "Boschi": da spento brilla piano di verde, così si nota; acceso diventa verde pieno */
 :root {
@@ -5746,13 +5715,6 @@ button.idcard-test:hover {
 }
 
 /* --- filtri in vista, classi dell'indice, commestibilità in parole --------------------- */
-.best-title small {
-  display: block;
-  font-family: var(--font-ui), sans-serif;
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--text-2);
-}
 .filter-line {
   display: flex;
   align-items: center;
@@ -6362,5 +6324,88 @@ button.idcard-test:hover {
   }
   .sidebar.is-mobile .brand .select-btn .select-main {
     font-size: 12.5px;
+  }
+}
+
+/* --- condizioni in breve e zone conosciute -------------------------------------------------- */
+.day-note {
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.day-note p {
+  margin: 0;
+}
+.day-note-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.day-note-line p {
+  flex: 1;
+}
+.day-note-more {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin: -5px -4px -5px 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-3);
+  color: var(--text-2);
+  font-weight: 700;
+}
+.day-note-full {
+  margin-top: 6px;
+  color: var(--text-2);
+}
+.day-note-full button {
+  min-height: 40px;
+  margin-top: 8px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+.day-note-full button:hover {
+  background: var(--accent-soft);
+}
+.best-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.best-list .link-btn {
+  flex: none;
+  width: auto;
+}
+@media (max-width: 860px) and (orientation: portrait), (max-width: 860px) and (min-height: 501px) {
+  .day-note {
+    margin: 6px 0;
+  }
+  .day-note-more {
+    width: 44px;
+    height: 44px;
+    margin: -11px -6px -11px 0;
+    background: none;
+    font-size: 16px;
+  }
+  .day-note-full button {
+    min-height: 44px;
+  }
+}
+.acc-note {
+  white-space: nowrap;
+}
+@media (max-width: 379px) {
+  .wx-now {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .wx-now b {
+    font-size: 14px;
   }
 }

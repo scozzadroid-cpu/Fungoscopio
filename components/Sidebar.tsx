@@ -20,10 +20,12 @@ import type { Basemap } from "./MapView";
 import SpeciesPicker from "./SpeciesPicker";
 import { useIsMobile } from "./useIsMobile";
 import FiltersPanel from "./FiltersPanel";
-import BestZones, { type BestZonesProps } from "./BestZones";
+import KnownZones, { zonesHint, type KnownZonesProps } from "./KnownZones";
+import DayNote, { type DayNoteProps } from "./DayNote";
 
 export interface SidebarUi {
   collapsed: boolean;
+  zonesOpen: boolean;
   dataOpen: boolean;
   moreFilters: boolean;
   viewOpen: boolean;
@@ -50,8 +52,10 @@ interface Props {
   /** Commestibili di stagione oggi, e la data di oggi (AAAA-MM-GG). */
   seasonal: string[];
   today: string;
-  /** Le zone migliori del giorno; null senza meteo. */
-  best: BestZonesProps | null;
+  /** Cosa vuol dire la mappa oggi, con i suoi limiti; null senza meteo. */
+  note: DayNoteProps | null;
+  /** Zone documentate con buone condizioni; null senza meteo. */
+  known: KnownZonesProps | null;
   layerId: LayerId;
   onLayer: (id: LayerId) => void;
   weatherState: "loading" | "ok" | "error";
@@ -227,7 +231,7 @@ export default function Sidebar(p: Props) {
 
       <div className="sidebar-body">
         {!mobile && speciesPicker}
-        {p.best && <BestZones {...p.best} />}
+        {p.note && <DayNote {...p.note} />}
         {/* sempre in vista, anche a pannello ridotto: perché la mappa mostra solo quelle celle */}
         {custom && parts.length > 0 ? (
           <div className={`filter-line${none ? " is-empty" : ""}`} role="status">
@@ -274,6 +278,12 @@ export default function Sidebar(p: Props) {
           {p.compare ? <CompareLegend layer={layer} ids={p.selected} {...p.compare} /> : <Legend layer={layer} isolate={p.isolate} onIsolate={p.onIsolate} opacity={p.opacity} />}
 
           <div className="acc-list">
+          {p.known && (
+            <Section title={t("Zone conosciute")} hint={zonesHint(p.known, t)} open={p.ui.zonesOpen} onToggle={() => p.onUi({ zonesOpen: !p.ui.zonesOpen })}>
+              <KnownZones {...p.known} />
+            </Section>
+          )}
+
           <Section
             title={t("Filtri")}
             hint={t("indice, bosco, quota, suolo, meteo")}

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import maplibregl, {
   type ExpressionSpecification,
+  type FilterSpecification,
   type GeoJSONSource,
   type Map as MLMap,
   type MapLayerMouseEvent,
@@ -425,21 +426,13 @@ export default function MapView(props: Props) {
         },
         paint: { "text-color": "#f9f37a", "text-halo-color": "#06040d", "text-halo-width": 1.4 },
       });
-      // le zone migliori del giorno, con lo stesso numero dell'elenco "Dove andare"
+      // zone conosciute con buone condizioni: anello acceso, senza graduatoria
       map.addLayer({
         id: "zones-best",
         type: "circle",
         source: "zones",
-        filter: [">", ["get", "k"], 0],
-        paint: { "circle-radius": 11, "circle-color": "#06040d", "circle-stroke-color": "#19f0c3", "circle-stroke-width": 2.4 },
-      });
-      map.addLayer({
-        id: "zones-best-num",
-        type: "symbol",
-        source: "zones",
-        filter: [">", ["get", "k"], 0],
-        layout: { "text-field": ["to-string", ["get", "k"]], "text-font": font, "text-size": 13, "text-allow-overlap": true, "text-ignore-placement": true },
-        paint: { "text-color": "#ffffff" },
+        filter: ["get", "k"],
+        paint: { "circle-radius": 8, "circle-color": "rgba(6, 4, 13, 0.6)", "circle-stroke-color": "#19f0c3", "circle-stroke-width": 3 },
       });
 
       map.addSource("selected", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
@@ -558,6 +551,17 @@ export default function MapView(props: Props) {
     }
   }, [ready, cells, values, layer, span, dayIdx]);
 
+  // --- colonne: solo le celle con un valore ------------------------------------
+  // L'opacità delle colonne vale per tutto il livello: senza questo filtro le celle escluse resterebbero disegnate a terra
+  // nel colore più basso, come se fossero poco favorevoli invece che fuori dai filtri.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map || !columns) return;
+    const ids: number[] = [];
+    for (let i = 0; i < cells.n; i++) if (values && Number.isFinite(layer.daily ? values[i * span + dayIdx] : values[i])) ids.push(i);
+    map.setFilter("cells-3d", ids.length === cells.n ? null : ids.length ? (["match", ["id"], ids, true, false] as unknown as FilterSpecification) : ["==", ["id"], -1]);
+  }, [ready, cells, values, layer, span, dayIdx, columns]);
+
   // --- stile in funzione del livello ------------------------------------------
   useEffect(() => {
     const map = mapRef.current;
@@ -625,11 +629,11 @@ export default function MapView(props: Props) {
       type: "FeatureCollection",
       features: zones.map((z) => ({
         type: "Feature",
-        properties: { id: z.id, k: bestZones.indexOf(z.id) + 1, r: z.restricted, a: z.reliability, label: z.name.split(" (")[0].split(" / ")[0] },
+        properties: { id: z.id, k: bestZones.includes(z.id), r: z.restricted, a: z.reliability, label: z.name.split(" (")[0].split(" / ")[0] },
         geometry: { type: "Point", coordinates: [z.lon, z.lat] },
       })),
     });
-    for (const id of ["zones-halo", "zones-ring", "zones-dot", "zones-label", "zones-best", "zones-best-num"]) map.setLayoutProperty(id, "visibility", showZones ? "visible" : "none");
+    for (const id of ["zones-halo", "zones-ring", "zones-dot", "zones-label", "zones-best"]) map.setLayoutProperty(id, "visibility", showZones ? "visible" : "none");
   }, [ready, zones, showZones, bestZones]);
 
   // --- selezione --------------------------------------------------------------
