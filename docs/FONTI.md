@@ -5,7 +5,6 @@ usati per tarare il modello sono nel [metodo](METODO.md#studi-di-riferimento).
 
 ## Le fonti
 
-
 - Boschi: [Carta forestale del Piemonte ed. 2025](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:130b499f-3e2d-4388-8cf0-66892cd7ee25),
   Regione Piemonte e IPLA (CC BY 4.0)
 - Suolo: [Carta dei suoli 1:50.000](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/search?any=carta%20dei%20suoli),
@@ -50,7 +49,7 @@ file è anche nel campo `sources` di `public/data/piemonte/cells.json`.
 | [`docs/dati/specie.csv`](dati/specie.csv) | le 71 specie: commestibilità, calendario del modello, avvistamenti GBIF per mese, boschi, quota e pH (la stessa [tabella delle specie](specie.html)) |
 | `public/data/piemonte/cells.json` | le 25.451 celle H3: quota, pendenza, esposizione, pH, composizione del bosco per classe forestale, copertura |
 | `public/data/piemonte/sightings.json` | gli avvistamenti GBIF usati per le verifiche: longitudine, latitudine, specie, anno, mese |
-| `public/data/piemonte/zones.json` | le zone di raccolta citate in rete, con le fonti ([versione da leggere](zone-di-raccolta.md)) |
+| `public/data/piemonte/zones.json` | le 59 zone di raccolta citate in rete, con specie, affidabilità, fonte e regole locali ([elenco da leggere](zone-di-raccolta.md)) |
 | `public/data/piemonte/parking.json` | i parcheggi pubblici da OpenStreetMap |
 | `public/data/piemonte/boundary.geojson` | il confine della regione |
 | `public/tiles/` | le tessere della Carta forestale per la mappa |

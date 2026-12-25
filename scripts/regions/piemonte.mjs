@@ -7,11 +7,10 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { CACHE, fetchCached } from "../lib/util.mjs";
+import { CACHE, extractZip, fetchCached } from "../lib/util.mjs";
 import { readPolygons } from "../lib/gpkg.mjs";
 import { ClassGrid, toUTM } from "../lib/raster.mjs";
 import { GeoWindow } from "../lib/cog.mjs";
-import { execFileSync } from "node:child_process";
 
 export const name = "Piemonte";
 export const boundaryName = "Piemonte";
@@ -147,9 +146,7 @@ async function loadRegionalReaction(log) {
     log("  scarico la Carta dei suoli 1:50.000 (~216 MB)…");
     const zip = path.join(CACHE, "piemonte", "Carta_Suoli_50.zip");
     await fetchCached(SOIL50_URL, "piemonte/Carta_Suoli_50.zip", { timeoutMs: 30 * 60 * 1000 });
-    fs.mkdirSync(dir, { recursive: true });
-    // tar (bsdtar) estrae gli zip su Windows 10+, macOS e Linux
-    execFileSync("tar", ["-xf", zip, "-C", dir]);
+    extractZip(zip, dir);
   }
   const grid = new ClassGrid([300000, 4870000, 530000, 5150000], 100);
   const cache = path.join(CACHE, "piemonte", "reazione_topsoil_100m.bin");

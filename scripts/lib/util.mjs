@@ -1,5 +1,6 @@
 // Utilità condivise dalla pipeline dati: download con cache su disco, geometria.
 
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -38,6 +39,29 @@ export function writeJson(file, data) {
   fs.writeFileSync(file, JSON.stringify(data));
   const kb = (fs.statSync(file).size / 1024).toFixed(0);
   console.log(`  → ${path.relative(ROOT, file)} (${kb} KB)`);
+}
+
+/**
+ * Estrae uno zip in `dir` con il primo programma che ci riesce. Su Windows 10+ e macOS `tar` è bsdtar e apre anche
+ * gli zip; su Linux di solito è GNU tar, che non li apre, e serve `unzip` (o `bsdtar`).
+ */
+export function extractZip(zip, dir) {
+  const tries = [
+    ["tar", ["-xf", zip, "-C", dir]],
+    ["bsdtar", ["-xf", zip, "-C", dir]],
+    ["unzip", ["-o", "-q", zip, "-d", dir]],
+  ];
+  fs.mkdirSync(dir, { recursive: true });
+  const errors = [];
+  for (const [cmd, args] of tries) {
+    const r = spawnSync(cmd, args, { encoding: "utf8" });
+    // unzip esce con 1 se ha estratto tutto ma con un avviso
+    if (r.status === 0 || (cmd === "unzip" && r.status === 1)) return;
+    errors.push(`${cmd}: ${r.error?.code === "ENOENT" ? "non installato" : (r.stderr?.trim() || r.error?.message || `uscita ${r.status}`)}`);
+  }
+  // un file estratto a metà non deve sembrare buono al prossimo avvio
+  fs.rmSync(dir, { recursive: true, force: true });
+  throw new Error(`Non riesco ad aprire ${zip}: serve unzip o bsdtar. Se c'è già, cancella lo zip e riprova.\n  ${errors.join("\n  ")}`);
 }
 
 /** Esegue `fn` su `items` con al massimo `limit` promesse in parallelo. */

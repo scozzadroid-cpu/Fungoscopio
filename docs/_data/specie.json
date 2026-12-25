@@ -3409,8 +3409,8 @@
   "scientifico": "Macrolepiota procera",
   "gruppo": "Funghi dei prati",
   "ordine": 4,
-  "commestibilita": "commestibile",
-  "etichetta": "Commestibile",
+  "commestibilita": "tossico da crudo",
+  "etichetta": "Solo ben cotto",
   "stagione": [
    0,
    0,

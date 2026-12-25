@@ -16,7 +16,7 @@ Per ogni specie si calcola l'AUC presenza/sfondo dell'indice di habitat sulle ce
 (`lib/validation.ts`); il valore compare anche nel pannello della mappa. Sulle 36 specie con avvistamenti in almeno
 10 celle la media è 0,723 e la mediana 0,72; 23 specie sono sopra 0,70. Le più basse sono le specie dei prati e
 quelle che crescono quasi ovunque (gambesecche 0,50, coprino chiomato 0,52, mazza di tamburo 0,54), per cui il bosco
-dice poco; la più alta è *Echinoderma asperum* (0,90). Le specie con meno di 5 avvistamenti in Piemonte sono segnate
+dice poco; la più alta è *Echinoderma asperum* (0,90). Le specie con 5 avvistamenti o meno in Piemonte sono segnate
 (`fewSightings`) e la loro scheda avvisa che la previsione poggia su pochi dati. Il numero di avvistamenti di ogni
 specie, mese per mese, è nella [tabella delle specie](specie.html).
 

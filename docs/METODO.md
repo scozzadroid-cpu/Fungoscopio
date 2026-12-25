@@ -9,14 +9,19 @@ Come Fungoscopio calcola l'indice di fruttificazione e con quali dati. I paramet
 
 ```
 indice(cella, giorno, specie) =
-    habitat(cella, specie)
+  ( habitat(cella, specie)
   × stagione(giorno, specie)
-  × meteo(cella, giorno, specie)
+  × meteo(cella, giorno, specie) )^0,8
 ```
 
+I tre fattori vanno da 0 a 1. Il prodotto è elevato a 0,8 (`toIndex` in `lib/model.ts`): l'ordine delle celle non cambia,
+ma i valori intermedi salgono un poco e la mappa si legge meglio. La stessa trasformazione vale per il livello
+dell'habitat, che mostra solo il primo fattore.
+
 La mappa mostra, per ogni cella, il massimo sull'insieme delle specie scelte. L'indice va da 0 a 1 ed è diviso in
-classi: scarsa (sotto 0,15), bassa (da 0,15), media (da 0,35), alta (da 0,55) e ottima (da 0,75). La mappa lo mostra
-moltiplicato per 100, da 0 a 100; non è una percentuale di riuscita. È un indice euristico:
+classi: scarsa (sotto 0,15), bassa (da 0,15), media (da 0,35), alta (da 0,55) e ottima (da 0,75).
+Le soglie valgono dopo l'esponente: sul prodotto dei tre fattori corrispondono a circa 0,09, 0,27, 0,47 e 0,70.
+La mappa mostra l'indice moltiplicato per 100, da 0 a 100; non è una percentuale di riuscita. È un indice euristico:
 i parametri vengono dalla letteratura micologica e dall'esperienza dei cercatori, poi sono controllati sui dati
 (vedi [verifiche e limiti](VERIFICHE.md)), non stimati con una regressione.
 
@@ -40,7 +45,13 @@ i parametri vengono dalla letteratura micologica e dall'esperienza dei cercatori
   come bosco di X, quelle "con X" restano nel loro tipo. Se una specie non dà un valore a una classe staccata, prende
   quello della classe da cui viene. Il valore della cella è la media sulle classi presenti, pesata per quanti punti
   ne occupano.
-- **pH, quota**: trapezi `[min, ottimo-min, ottimo-max, max]` per specie (0 fuori da min–max, 1 nel tratto piano).
+- **Quota**: trapezio `[min, ottimo-min, ottimo-max, max]` per specie: 1 nel tratto piano, 0 fuori da min–max.
+- **pH**: trapezio dello stesso tipo, ma il fattore va da 0,15 a 1 (`0,15 + 0,85 × trapezio`). Il pH delle carte è
+  incerto, quindi da solo non azzera mai una cella.
+- **Copertura**: da 0,55 a 1, pieno quando il bosco (o il prato, per le specie dei prati) occupa almeno il 60% della
+  cella, perché anche i margini sono produttivi. Per le specie che crescono sia nel bosco sia nei prati vale l'ambiente
+  che rende di più.
+- **Pendenza**: 1 fino a 25°, poi cala fino a 0,45 dai 45° in su.
 - **Suolo**: classi di reazione del topsoil della Carta dei suoli 1:50.000 (Regione Piemonte e IPLA) dove esiste,
   convertite nel valore centrale della classe (A 4,2 … G 8,7); altrove il pH 0–10 cm di OpenLandMap a 250 m,
   ricalibrato perché, addestrato soprattutto su suoli agrari, sovrastima il pH dei suoli forestali.
@@ -63,6 +74,13 @@ mappe sono meno dettagliate di quella di oggi. Se Open-Meteo non risponde, i gio
 previsione da MET Norway, con evapotraspirazione e raffiche stimate; il pannello lo segnala. I particolari sono in
 [Come è fatto il codice](SVILUPPO.md).
 
+Il fattore meteo si calcola così:
+
+```
+meteo   = pioggia × (0,3 + 0,7 × umidità del suolo) × temperatura × gelo × caldo × vento
+pioggia = 0,6 × innesco + 0,5 × pioggia di fondo   (al massimo 1)
+```
+
 - **Griglia e correzioni**: nodi ogni 0,125°, interpolazione bilineare sulle celle; temperatura corretta per la quota
   (−0,65 °C ogni 100 m) e per l'esposizione (fino a ±2 °C tra versanti ripidi a sud e a nord). Un meteo di dettaglio
   a passo dimezzato (~7 km) si può chiedere per la zona visualizzata.
@@ -72,9 +90,11 @@ previsione da MET Norway, con evapotraspirazione e raffiche stimate; il pannello
 - **Pioggia di fondo** (`cumulative`): millimetri e giorni piovosi (≥ 1 mm) nelle settimane prima, esclusi gli ultimi
   3 giorni.
 - **Umidità del suolo**: un secchio da 60 mm (`BUCKET_MAX`) che si riempie con la pioggia e si svuota con
-  l'evapotraspirazione, meno sui versanti a nord.
+  l'evapotraspirazione, meno sui versanti a nord. Conta la media degli ultimi 3 giorni; un suolo secco lascia il 30%
+  del valore.
 - **Temperatura** (`temp`, `tempDays`): media dell'aria sui giorni della specie (10–20), dentro un trapezio; freni per
-  gelo (`frostSensitivity`) e per caldo (`heatLimit`).
+  il gelo degli ultimi 4 giorni (`frostSensitivity`) e per il caldo degli ultimi 7: se la massima supera `heatLimit`
+  il fattore meteo si dimezza, da 2 °C prima scende del 20%.
 - **Vento**: se negli ultimi 7 giorni la raffica massima supera 40 km/h l'indice scende, fino a −40% da 80 km/h
   (`GUST_*`, `WIND_BRAKE`).
 - **Durata** (`persistence`): quanto restano i carpofori dopo l'innesco.

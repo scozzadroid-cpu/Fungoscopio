@@ -2,7 +2,7 @@
   "name": "fungoscopio",
   "version": "0.1.0",
   "private": true,
-  "description": "Mappa di idoneità per porcini e giallarelle: incrocia boschi, pH del suolo, quota e meteo.",
+  "description": "Mappa del Piemonte che stima dove e quando possono spuntare 71 specie di funghi: boschi, suolo, quota e meteo.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -28,6 +28,7 @@
     "flatbush": "^4.6.2",
     "geotiff": "^3.0.5",
     "pngjs": "^7.0.0",
+    "sharp": "^0.35.5",
     "typescript": "^5.9.0"
   },
   "engines": {

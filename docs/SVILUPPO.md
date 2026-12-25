@@ -60,11 +60,14 @@ guide, falsi amici e carte d'identità. Le voci piemontesi vanno ancora controll
 
 ## Flusso dei dati
 
-Generati in locale e versionati (il deploy non li rigenera):
+Generati in locale e versionati (il deploy non li rigenera). Gli script chiedono Node.js 22.18 o più recente (leggono i
+GeoPackage con `node:sqlite` e importano i file `.ts` di `lib/`), mentre al sito basta Node.js 20.9:
 
 - `scripts/build-region.mjs piemonte` + `scripts/regions/piemonte.mjs` → `public/data/piemonte/cells.json` (25.451
   celle H3 risoluzione 8: quota, pendenza, esposizione, pH, composizione del bosco, copertura, prato) e
   `data/piemonte/weather-nodes.json` (griglia meteo 0,125°). Download in `.cache/` (fuori da git).
+  La Carta dei suoli arriva in uno zip: `extractZip` lo apre con `tar` su Windows e macOS, con `unzip` o `bsdtar` su
+  Linux.
 - `scripts/fetch-sightings.mjs piemonte` → `public/data/piemonte/sightings.json` (GBIF, chiavi in `TAXA`; una voce può
   essere `{ key, verbatim }` per riprendere i record che GBIF ha messo nel genere perché non conosce il nome, come "Collybia nuda" di iNaturalist).
 - `scripts/build-parking.mjs piemonte` → `public/data/piemonte/parking.json` (24.379 parcheggi pubblici di OpenStreetMap,
@@ -163,7 +166,8 @@ fonti), registrare la regione in `lib/regions.ts` e nella route meteo, poi lanci
 
 Le pagine in `docs/` sono pubblicate con GitHub Pages (Jekyll) a ogni push su `main`: i testi sono in Markdown, la
 grafica in `docs/_layouts/default.html` e `docs/assets/stile.css`, la pagina iniziale in `docs/index.html`. La pagina
-delle specie (`docs/specie.html`) legge `docs/_data/specie.json`, generato da `scripts/docs-data.mjs`. I font
+delle specie (`docs/specie.html`) legge `docs/_data/specie.json`, generato da `scripts/docs-data.mjs`. Lo stesso script
+scrive per intero `docs/zone-di-raccolta.md` da `zones.json`: quella pagina non si modifica a mano. I font
 (Literata e Atkinson Hyperlegible Next, licenza SIL OFL) sono in `docs/assets/font/`.
 
 ## Controlli

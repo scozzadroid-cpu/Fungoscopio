@@ -68,7 +68,7 @@ Sigle usate:
   d'autunno scendono di circa 3–4 giorni ogni 100 m. Sulla prova svizzera non migliora (commestibili 0,732 → 0,731
   con 4 giorni ogni 100 m, 0,725 con 8) e il guadagno in un secondo disegno di prova lo dà quasi uguale anche il
   placebo, anche specie per specie. Non entrato.
-- **17/12/2026 · Lettura del meteo in due tempi.** Lo storico completo (80 nodi × 60 giorni) costa circa 1.400
+- **17/12/2026 · Lettura del meteo in due tempi.** Lo storico completo (280 nodi × 60 giorni) costa circa 1.400
   chiamate Open-Meteo, oltre il limite gratuito di 600 al minuto. La mappa parte con una lettura generica (un nodo su
   nove, ~35 km, una sola richiesta) e passa a quella precisa appena arriva, senza bloccare chi la usa.
 - **19/12/2026 · Tipi e varianti della Carta forestale.** Le categorie che mettono insieme boschi diversi si dividono
@@ -80,8 +80,9 @@ Sigle usate:
   - cembreta: cembreta xero-acidofila e larici-cembreto a cembro.
 
   La boscaglia rupestre a betulla passa al betuleto. Le classi nuove prendono il valore della classe da cui vengono,
-  salvo otto valori dove l'albero non ospita la specie (porcinello con tiglio; laricino con
-  cembro; porcino nero, ovolo buono, porcino estivo, griffone e lingua di bue con carpino; porcino estivo con tiglio).
+  salvo otto valori: sette più bassi, dove l'albero ospita poco la specie (porcinello con tiglio; laricino con
+  cembro; porcino nero, ovolo buono, porcino estivo, griffone e lingua di bue con carpino), e uno più alto (porcino
+  estivo con tiglio, 0,5 contro 0,3).
   Cambia la classe principale di circa 360 celle su 25.451. Correzione del 22/12/2026: noccioleti e pioppeti di
   tremolo tornano a 0,7 per il porcinello, che qui riunisce più specie di *Leccinum*, alcune legate proprio a quegli
   alberi. Cambiano classe di habitat 253 celle; l'AUC passa da 0,688 a 0,684 su 24 celle, troppo poche per decidere.
@@ -159,7 +160,7 @@ Sigle usate:
   trattamento): punto aperto.
 - **11/11/2026 · Giallarelle unite in una voce** (*Cantharellus cibarius* con *C. amethysteus* e *C. pallens*): le tre
   specie avevano 20, 0 e 3 avvistamenti GBIF. Modello = unione dei tre.
-- **11/11/2026 · Specie con meno di 5 avvistamenti GBIF** in Piemonte: restano sulla mappa ma non si scelgono da sole
+- **11/11/2026 · Specie con 5 avvistamenti GBIF o meno** in Piemonte: restano sulla mappa ma non si scelgono da sole
   e la scheda avvisa che la previsione poggia su pochi dati.
 - **12/11/2026 · Venti specie nuove**: mortali (galerina, amanite bianche, falsa spugnola), tossiche (inocibe
   rossastra, inocibe geofila, boleto satana, scleroderma, coprino atramentario e lepiota aspra con la sindrome
@@ -185,6 +186,21 @@ Sigle usate:
 - **17/12/2026 · Scosse sismiche e fulmini come innesco della fruttificazione.** Nessuno studio sui terremoti.
   Fulmini, scariche e suoni forti fanno fruttificare lo shiitake coltivato sui tronchi (Iwate University); le
   vibrazioni aiutano il micelio in laboratorio (Kobayashi et al. 2023, *Ecology*). Non entra nel modello.
+- **25/12/2026 · Schede e chiave rilette dal lato della prudenza.**
+  - Il gusto non è più una prova da nessuna parte: tolti il sapore dalle carte d'identità e la guida all'assaggio. Per
+    il porcino amaro contano il reticolo scuro e i pori rosa, per la colombina nessuna prova basta da sola.
+  - Mazza di tamburo: avviso di lasciare nel bosco le mazze chiuse e gli «ovetti» bianchi. Nessuna coppia con le
+    amanite mortali: aperta, la mazza non si confonde con loro.
+  - Bulbo della falsa mazza di tamburo: graduale in *C. rhacodes*, con l'orlo in *C. brunneum*. Ora è solo un indizio.
+  - Chiave: mostra anche le risposte senza funghi, chiede sempre base e sporata a chi ha lamelle e avvisa anche se si
+    salta la prima domanda. Valori allargati per cortinari, *Pholiotina*, galerina, paxillo e falsa spugnola.
+  - Prova simulata: 204.852 combinazioni di risposte compatibili con i dieci mortali, compresi «non lo so», volva e
+    anello non visti e carne che non cambia; il mortale resta sempre in elenco. Con una risposta sbagliata (8.955
+    prove, forma del fungo esclusa) resta in elenco o tra i «da non escludere». Nessuna prova sul campo.
+  - Mazza di tamburo segnata «tossico da crudo»: l'Associazione Micologica Bresadola (bollettino 38/2013) lo dice di
+    tutte le *Macrolepiota*, altre fonti no. Scelta la dicitura più prudente.
+  - Scleroderma molto giovane ancora bianco dentro, falloide anche sotto conifere, legno del pleuroto non più decisivo.
+  - Da far rivedere a un micologo: base di *C. rubellus*, falsa spugnola sul legno, pori del porcino amaro giovane.
 
 ## Interfaccia
 

@@ -19,7 +19,7 @@ un pasto di funghi: **112** o Centro antiveleni, portando gli avanzi.
   tempo su telefono.
 - **Filtri**: indice minimo, habitat delle specie scelte, quota; poi pH, esposizione, pioggia e temperatura. Chi cerca un
   albero preciso sceglie il tipo di bosco tra 27 classi, scrivendo il nome dell'albero, anche dove quel bosco non prevale.
-- **71 specie**: 30 commestibili, 7 da mangiare solo ben cotte, 2 non commestibili e 32 da riconoscere e lasciare
+- **71 specie**: 29 commestibili, 8 da mangiare solo ben cotte, 2 non commestibili e 32 da riconoscere e lasciare
   nel bosco (8 mortali, 18 tossiche, 6 allucinogene). Icone: teschio per le mortali, cappello da mago per le specie
   con sostanze psicoattive, triangolo per le altre tossiche.
 - **Falsi amici**: 70 coppie di sosia a confronto con foto, le prove sul campo in ordine di affidabilità e le
@@ -49,8 +49,10 @@ Link diretti alle guide: [#falsi-amici](https://fungoscopio.vercel.app/#falsi-am
 ## Come funziona, in breve
 
 ```
-indice(giorno) = habitat × stagione × meteo
+indice(giorno) = (habitat × stagione × meteo)^0,8
 ```
+
+Ogni fattore va da 0 a 1. L'esponente 0,8 alza un poco i valori intermedi, per leggere meglio la mappa.
 
 - **Habitat**: idoneità del tipo di bosco (partner micorrizici o legno della specie) o del prato-pascolo, per
   idoneità del pH del suolo, della quota, della copertura e della pendenza.
@@ -72,17 +74,18 @@ Per chi fa ricerca (le stesse pagine si leggono più comodamente su
 | [Verifiche e limiti](docs/VERIFICHE.md) | i controlli su GBIF, iNaturalist, Val Sangone e SwissFungi, e cosa la mappa non vede |
 | [Prove fatte](docs/PROVE.md) | ogni modifica provata, con i numeri: cosa è entrato nel modello, cosa no e perché |
 | [Dati e fonti](docs/FONTI.md) | boschi, suolo, meteo, avvistamenti e foto, con le licenze, e i file di dati |
-| [Zone di raccolta](docs/zone-di-raccolta.md) | le zone citate in rete, con le fonti e le regole locali |
+| [Zone di raccolta](docs/zone-di-raccolta.md) | le 59 zone citate in rete, con specie, affidabilità e fonte |
 | [Come è fatto il codice](docs/SVILUPPO.md) | file principali, dati, come aggiungere una specie o una regione |
 
 ## Provarlo in locale
 
-Serve Node.js 20.9 o più recente.
+Serve Node.js 20.9 o più recente. Gli script che rigenerano i dati (`npm run data`, tessere dei boschi, tabella delle
+specie) chiedono Node.js 22.18 o più recente; su Linux `npm run data` usa anche `unzip` (o `bsdtar`).
 
 ```bash
 npm install
 npm run dev           # http://localhost:3000
-npm run data          # facoltativo: rigenera i dati del Piemonte (~10–20 minuti la prima volta)
+npm run data          # facoltativo, Node.js 22.18+: rigenera i dati del Piemonte (~10–20 minuti la prima volta)
 ```
 
 I dati generati (`public/data/`, `public/tiles/`, `data/`) sono già nel repository, quindi `npm run data` serve solo
