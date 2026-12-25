@@ -16,7 +16,6 @@ export default function IdCardView({ slug, onGuide }: { slug: string; onGuide?: 
     { test: "taglio", label: "Carne al taglio", value: t.taglio },
     { test: "latte", label: "Latte", value: t.latte },
     { test: "odore", label: "Odore", value: t.odore },
-    { test: "sapore", label: "Sapore", value: t.sapore },
     { test: "crescita", label: "Cresce", value: t.crescita },
     { test: "reagente", label: "Reattivi", value: t.reagenti },
   ];

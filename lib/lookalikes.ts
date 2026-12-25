@@ -114,22 +114,15 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
         test: "gambo",
         do: "Guarda il reticolo del gambo, la rete di linee in rilievo, soprattutto in alto.",
         edible: "Fine, a maglie strette, bianco o chiaro.",
-        lookalike: "Grossolano, a maglie larghe, bruno scuro su fondo chiaro o ocra.",
-        weight: "decisiva",
-      },
-      {
-        test: "sapore",
-        do: "Tocca con la punta della lingua un pezzetto di carne o di pori, poi sputa.",
-        edible: "Dolce, di nocciola.",
-        lookalike: "Amarissimo, subito.",
+        lookalike: "In rilievo, a maglie larghe, bruno scuro su fondo chiaro o ocra.",
         weight: "decisiva",
       },
       {
         test: "sotto",
         do: "Gira il fungo e guarda il colore dei pori.",
         edible: "Bianchi, poi gialli e verde oliva.",
-        lookalike: "Bianchi nei giovani, poi rosa carne o rosa sporco.",
-        weight: "conferma",
+        lookalike: "Rosa carne o rosa sporco; nei giovani sono ancora bianchi.",
+        weight: "decisiva",
       },
       {
         test: "sporata",
@@ -140,17 +133,17 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       },
     ],
     traps: [
-      "Il porcino amaro giovane ha i pori bianchi come il porcino: guarda sempre il reticolo, non solo i pori.",
+      "Il porcino amaro giovane ha i pori bianchi come il porcino: guarda sempre il reticolo, non solo i pori. Se non si vede bene, lascia il fungo o portalo al micologo.",
       "Col secco il reticolo è meno evidente; il porcino estivo (B. reticulatus) ha un reticolo brunastro su tutto il gambo, ma fine e chiaro.",
-      "L'amaro non sparisce con la cottura: un solo esemplare rovina il piatto.",
+      "La cottura non lo rende mangiabile: un solo esemplare rovina il piatto.",
     ],
     traits: [
       { label: "Pori", edible: PORI_PORCINO, lookalike: "Bianchi nei giovani, poi rosa carne" },
       { label: "Reticolo del gambo", edible: "Fine, bianco o chiaro, soprattutto in alto", lookalike: "Grossolano, a maglie larghe, bruno scuro su fondo chiaro" },
-      { label: "Carne", edible: "Bianca, immutabile, sapore dolce", lookalike: "Bianca, immutabile, sapore amarissimo" },
+      { label: "Carne", edible: "Bianca, immutabile", lookalike: "Bianca, immutabile: non distingue" },
       { label: "Habitat", edible: "Latifoglie e conifere", lookalike: "Conifere e latifoglie (faggio, quercia, castagno) su suoli acidi, spesso vicino alle ceppaie" },
     ],
-    risk: "Non è velenoso, ma basta un esemplare a rendere amaro tutto il piatto.",
+    risk: "Non è commestibile: basta un esemplare a rendere immangiabile tutto il piatto.",
   },
   {
     id: "porcino-nero-satana",
@@ -199,7 +192,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
     traps: [
       "Il blu del satana è lento e pallido: non aspettarti il blu istantaneo del boleto dal piede rosso.",
       "Altri boleti a pori rossi (Suillellus luridus, Rubroboletus rhodoxanthus, R. legaliae) cambiano i dettagli ma non la regola: un porcino non ha mai pori rossi né gambo rosso.",
-      "Non serve assaggiare: il satana dà vomito violento anche in piccole dosi.",
+      "Non assaggiarlo: il satana dà vomito violento anche in piccole dosi.",
     ],
     traits: [
       { label: "Cappello", edible: "Bruno scuro, quasi nero, vellutato", lookalike: "Biancastro, grigio gesso o grigio oliva" },
@@ -270,7 +263,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
     group: "porcini",
     edible: PORCINO,
     lookalike: { slug: "caloboletus-calopus", name: "Boleto calopode", scientific: "Caloboletus calopus", edibility: "non commestibile" },
-    quick: "Pori giallo limone fin da giovane e gambo rosso carminio: il porcino non ha mai il gambo rosso. La carne vira al blu ed è amarissima.",
+    quick: "Pori giallo limone fin da giovane e gambo rosso carminio: il porcino non ha mai il gambo rosso. Al taglio la carne vira al blu.",
     tests: [
       {
         test: "gambo",
@@ -294,13 +287,6 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
         weight: "conferma",
       },
       {
-        test: "sapore",
-        do: "Tocca con la punta della lingua un pezzetto di carne e sputa.",
-        edible: "Dolce.",
-        lookalike: "Amarissimo.",
-        weight: "conferma",
-      },
-      {
         test: "cappello",
         do: "Guarda il colore del cappello.",
         edible: "Bruno nocciola.",
@@ -310,16 +296,16 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
     ],
     traps: [
       "Negli esemplari vecchi il rosso del gambo può ridursi alla base o sbiadire: guarda anche i pori gialli e il blu al taglio.",
-      "Caloboletus radicans, amaro come il calopode, ha il gambo giallo senza rosso e radicante: pori gialli e blu al taglio bastano a dire che non è un porcino.",
+      "Caloboletus radicans, anche lui da lasciare nel bosco, ha il gambo giallo senza rosso e radicante: pori gialli e blu al taglio bastano a dire che non è un porcino.",
     ],
     traits: [
       { label: "Cappello", edible: "Bruno nocciola", lookalike: "Grigio chiaro, beige o grigio oliva, asciutto" },
       { label: "Pori", edible: PORI_PORCINO, lookalike: "Giallo limone, al tocco virano al blu" },
       { label: "Gambo", edible: "Chiaro con reticolo bianco", lookalike: "Giallo in alto, rosso carminio in basso, con reticolo chiaro" },
-      { label: "Carne", edible: "Bianca, immutabile, dolce", lookalike: "Biancastra, vira al blu, amarissima" },
+      { label: "Carne", edible: "Bianca, immutabile", lookalike: "Biancastra, vira al blu" },
       { label: "Habitat", edible: "Latifoglie e conifere", lookalike: "Conifere e faggio in montagna, su suoli acidi" },
     ],
-    risk: "È amarissimo e può dare lievi disturbi gastrointestinali: in Piemonte, nel 2025, ha intossicato due persone.",
+    risk: "Non va mangiato: può dare disturbi digestivi.",
   },
   {
     id: "estivo-satana",
@@ -496,10 +482,10 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
         weight: "decisiva",
       },
       {
-        test: "sapore",
-        do: "Tocca con la punta della lingua un pezzetto di carne e sputa.",
-        edible: "Dolce.",
-        lookalike: "Amarissimo.",
+        test: "sotto",
+        do: "Gira il fungo e guarda i pori.",
+        edible: "Bianchi, poi gialli e verde oliva.",
+        lookalike: "Rosa carne; nei giovani sono ancora bianchi.",
         weight: "decisiva",
       },
       {
@@ -507,13 +493,6 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
         do: "Guarda il colore del cappello.",
         edible: "Rosso vinoso o bruno-rosso, spesso rugoso.",
         lookalike: "Bruno chiaro, nocciola o ocra, liscio.",
-        weight: "conferma",
-      },
-      {
-        test: "sotto",
-        do: "Gira il fungo e guarda i pori.",
-        edible: "Bianchi, poi gialli e verde oliva.",
-        lookalike: "Bianchi nei giovani, poi rosa carne.",
         weight: "conferma",
       },
       {
@@ -525,7 +504,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       },
     ],
     traps: [
-      "Il porcino amaro giovane ha pori bianchi: guarda il reticolo.",
+      "Il porcino amaro giovane ha pori bianchi: guarda il reticolo. Se non si vede bene, lascia il fungo o portalo al micologo.",
       "Crescono negli stessi boschi acidi di conifere e castagno.",
     ],
     traits: [
@@ -534,7 +513,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       { label: "Reticolo del gambo", edible: "Fine, chiaro, a volte rossastro in alto", lookalike: "Grossolano, bruno scuro, a maglie larghe" },
       { label: "Habitat", edible: "Pinete, peccete e castagneti su suoli acidi, anche in quota", lookalike: "Conifere e latifoglie su suoli acidi, spesso vicino ai ceppi" },
     ],
-    risk: "Non è velenoso, ma un solo esemplare rende amaro tutto il piatto.",
+    risk: "Non è commestibile: un solo esemplare rende immangiabile tutto il piatto.",
   },
   {
     id: "badio-fiele",
@@ -559,13 +538,6 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
         weight: "decisiva",
       },
       {
-        test: "sapore",
-        do: "Assaggia un pezzetto e sputa.",
-        edible: "Dolce.",
-        lookalike: "Amarissimo.",
-        weight: "decisiva",
-      },
-      {
         test: "cappello",
         do: "Tocca il cappello.",
         edible: "Bruno castagna, vischioso da bagnato.",
@@ -581,10 +553,9 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       { label: "Pori", edible: "Crema, poi gialli e verdastri; al tocco blu-verdi", lookalike: "Bianchi, poi rosa carne; al tocco bruni" },
       { label: "Gambo", edible: "Bruno chiaro, striato, senza reticolo", lookalike: "Reticolo bruno scuro a maglie larghe" },
       { label: "Cappello", edible: "Bruno castagna, vischioso da bagnato", lookalike: "Bruno chiaro o nocciola, asciutto" },
-      { label: "Sapore", edible: "Dolce", lookalike: "Amarissimo" },
       { label: "Habitat", edible: "Conifere e faggete acide, anche su ceppi marci", lookalike: "Conifere e latifoglie acide, spesso vicino ai ceppi" },
     ],
-    risk: "Non è velenoso, ma un solo esemplare rende amaro tutto il piatto.",
+    risk: "Non è commestibile: un solo esemplare rende immangiabile tutto il piatto.",
   },
   {
     id: "giallarella-falso-gallinaccio",
@@ -1120,7 +1091,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
     traps: [
       "Tagliando il gambo a filo del terreno la volva resta sotto: raccogli sempre il fungo intero.",
       "Nei funghi vecchi l'anello della falloide può cadere: resta la volva.",
-      "Non assaggiare mai un fungo verdastro a lamelle bianche: la falloide ha sapore gradevole.",
+      "Non assaggiare mai un fungo verdastro a lamelle bianche: il sapore non avverte del veleno.",
     ],
     traits: [
       { label: "Cappello", edible: "Violetto, lilla, bluastro o verde, spesso con più colori insieme", lookalike: "Verde oliva o giallo-verde, con fibrille radiali scure" },
@@ -1198,17 +1169,10 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
     id: "colombina-russule-acri",
     group: "bosco",
     edible: { slug: "russula-cyanoxantha", name: "Colombina", scientific: "Russula cyanoxantha", edibility: "commestibile" },
-    lookalike: { slug: "russula-emetica", name: "Russule acri", scientific: "Russula emetica, R. sardonia, R. queletii e affini", edibility: "tossico", syndrome: "gastrointestinale" },
+    lookalike: { slug: "russula-emetica", name: "Russule tossiche", scientific: "Russula emetica, R. sardonia, R. queletii e affini", edibility: "tossico", syndrome: "gastrointestinale" },
     quick:
-      "Prima escludi l'amanita: né anello né volva, e un gambo che si spezza netto come un gessetto. Poi tocca con la lingua un frammento di lamella e sputa: la colombina è dolce, le russule acri bruciano dopo pochi secondi. Le lamelle della colombina si piegano senza rompersi.",
+      "Prima escludi l'amanita: né anello né volva, e un gambo che si spezza netto come un gessetto. Poi passa un dito sulle lamelle: quelle della colombina si piegano senza rompersi, quelle delle altre russule di solito si spezzano in schegge. Sul campo resta un margine di errore: se hai un dubbio, porta tutto il raccolto al micologo dell'ASL.",
     tests: [
-      {
-        test: "sapore",
-        do: "Solo se sei certo che è una russula (gambo che si spezza come gesso, niente anello né volva): mastica un frammento di lamella per 10 secondi e sputa.",
-        edible: "Dolce.",
-        lookalike: "Acre o piccante nelle russule acri; dolce in R. olivacea.",
-        weight: "decisiva",
-      },
       {
         test: "sotto",
         do: "Passa un dito sulle lamelle.",
@@ -1220,7 +1184,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
         test: "sporata",
         do: "Lascia il cappello su carta nera per qualche ora.",
         edible: "Bianca.",
-        lookalike: "Bianca o crema nelle acri; giallo ocra in R. olivacea.",
+        lookalike: "Bianca o crema in quasi tutte; giallo ocra in R. olivacea.",
         weight: "conferma",
       },
       {
@@ -1239,25 +1203,25 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       },
     ],
     traps: [
-      "La regola «russula dolce = commestibile» ha un'eccezione: Russula olivacea è dolce ma dà gastroenteriti se cruda o poco cotta.",
-      "L'assaggio vale solo per le russule: anche la falloide ha sapore gradevole.",
-      "L'acre può arrivare dopo qualche secondo: aspetta prima di decidere e sputa sempre.",
+      "Nessuna di queste prove separa da sola la colombina da tutte le russule tossiche: contano insieme, e nel dubbio decide il micologo.",
+      "Le lamelle elastiche si sentono bene nei funghi giovani: nei vecchi la prova vale meno.",
+      "Russula olivacea dà gastroenteriti se cruda o poco cotta: guarda la sporata ocra e il rosa sul gambo.",
+      "Non assaggiare le russule per riconoscerle: il sapore non dice se un fungo è velenoso.",
     ],
     traits: [
-      { label: "Sapore", edible: "Dolce", lookalike: "Acre: brucia dopo pochi secondi (dolce in R. olivacea)" },
       { label: "Lamelle", edible: "Elastiche e untuose: si piegano senza rompersi", lookalike: "Fragili: si spezzano in schegge" },
       { label: "Gambo", edible: "Bianco, a volte sfumato di viola", lookalike: "Spesso sfumato di rosa-porpora o di viola" },
       { label: "Sporata", edible: "Bianca", lookalike: "Bianca o crema; giallo ocra in R. olivacea" },
       { label: "Reattivo", edible: "Solfato di ferro: nessuna reazione o verdastra", lookalike: "Rosa-arancio nella maggior parte delle russule" },
     ],
-    risk: "Le russule acri danno vomito e diarrea poche ore dopo il pasto. Attenzione all'eccezione: Russula olivacea è dolce ma tossica se cruda o poco cotta.",
+    risk: "Le russule tossiche danno vomito e diarrea poche ore dopo il pasto. Anche Russula olivacea fa star male, se cruda o poco cotta.",
   },
   {
     id: "sanguinello-torminoso",
     group: "bosco",
     edible: { slug: "lactarius-deliciosus", name: "Sanguinello", scientific: "Lactarius deliciosus", edibility: "commestibile" },
     lookalike: { slug: "lactarius-torminosus", name: "Lattario torminoso", scientific: "Lactarius torminosus", edibility: "tossico", syndrome: "gastrointestinale" },
-    quick: "Spezza un pezzo di cappello: il sanguinello versa latte arancio carota, il torminoso latte bianco e piccantissimo. Poi tocca l'orlo: peloso e arrotolato nel torminoso.",
+    quick: "Spezza un pezzo di cappello: il sanguinello versa latte arancio carota, il torminoso latte bianco. Poi tocca l'orlo: peloso e arrotolato nel torminoso.",
     tests: [
       {
         test: "latte",
@@ -1271,13 +1235,6 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
         do: "Tocca l'orlo del cappello.",
         edible: "Liscio, non peloso.",
         lookalike: "Peloso, con una frangia lanosa arrotolata in dentro.",
-        weight: "conferma",
-      },
-      {
-        test: "sapore",
-        do: "Tocca il latte con la punta della lingua, aspetta 10 secondi e sputa.",
-        edible: "Dolce o appena amarognolo.",
-        lookalike: "Acre: brucia dopo pochi secondi.",
         weight: "conferma",
       },
       {
@@ -1298,15 +1255,15 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
     traps: [
       "Col secco o negli esemplari vecchi il latte è scarso: incidi le lamelle vicino al gambo.",
       "Il torminoso sbiadito sembra un sanguinello: cerca il latte e l'orlo peloso, non il colore.",
-      "Lactarius pubescens, pallido e peloso, ha latte bianco e acre: stessa regola.",
+      "Lactarius pubescens, pallido e peloso, ha anche lui il latte bianco: stessa regola.",
     ],
     traits: [
-      { label: "Latte", edible: "Arancio carota, resta arancio; le ferite diventano verdi dopo ore", lookalike: "Bianco, immutabile, acre" },
+      { label: "Latte", edible: "Arancio carota, resta arancio; le ferite diventano verdi dopo ore", lookalike: "Bianco, immutabile" },
       { label: "Orlo del cappello", edible: "Liscio", lookalike: "Peloso, con una frangia lanosa arrotolata" },
       { label: "Colore", edible: "Arancio carota con zone concentriche e macchie verdi", lookalike: "Rosa salmone con zone concentriche più scure" },
       { label: "Albero", edible: "Pini (L. deliciosus); abete rosso (L. deterrimus) e abete bianco (L. salmonicolor)", lookalike: "Betulla" },
     ],
-    risk: "Il latte acre irrita stomaco e intestino: vomito e diarrea poche ore dopo il pasto.",
+    risk: "Il latte bianco irrita stomaco e intestino: vomito e diarrea poche ore dopo il pasto.",
   },
   {
     id: "sanguinello-sanguifluo",
@@ -1339,7 +1296,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       },
     ],
     traps: [
-      "Ci sono vie di mezzo: L. semisanguifluus (arancio che vira al vino in 5–10 minuti) e L. deterrimus sotto abete rosso (vira in 10–30 minuti, amarognolo).",
+      "Ci sono vie di mezzo: L. semisanguifluus (arancio che vira al vino in 5–10 minuti) e L. deterrimus sotto abete rosso (vira in 10–30 minuti).",
       "Sono tutti commestibili: il pericolo è il latte bianco del torminoso.",
       "Possono colorare di rosso l'urina: è innocuo.",
     ],
@@ -1406,7 +1363,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
     edible: { slug: "hydnum-repandum", name: "Steccherino dorato", scientific: "Hydnum repandum", edibility: "commestibile" },
     lookalike: { slug: "sarcodon-scabrosus", name: "Steccherino amaro", scientific: "Sarcodon scabrosus", edibility: "non commestibile" },
     quick:
-      "Guarda il colore: lo steccherino dorato è crema o albicocca, con aculei chiari. I Sarcodon hanno il cappello bruno a squame scure, gli aculei bruno-grigi e sono amari.",
+      "Guarda il colore: lo steccherino dorato è crema o albicocca, con aculei chiari. I Sarcodon hanno il cappello bruno a squame scure e gli aculei bruno-grigi; nello steccherino amaro la base del gambo è verde-azzurra.",
     tests: [
       {
         test: "taglio",
@@ -1423,13 +1380,6 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
         weight: "decisiva",
       },
       {
-        test: "sapore",
-        do: "Assaggia un pezzetto con la punta della lingua e sputa.",
-        edible: "Dolce, appena amarognolo da vecchio.",
-        lookalike: "Amaro.",
-        weight: "conferma",
-      },
-      {
         test: "sporata",
         do: "Lascia il cappello su carta nera e bianca per qualche ora.",
         edible: "Bianca o crema.",
@@ -1438,17 +1388,15 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       },
     ],
     traps: [
-      "Lo steccherino vecchio può essere amarognolo: l'amaro del Sarcodon è netto.",
       "Altri Sarcodon (S. imbricatus, S. squamosus) non hanno la base verde: vanno comunque lasciati a chi li conosce.",
     ],
     traits: [
       { label: "Cappello", edible: "Crema, camoscio o albicocca, liscio", lookalike: "Bruno, con squame scure e ruvide" },
       { label: "Aculei", edible: "Crema, fragili", lookalike: "Biancastri, poi bruno-grigi" },
       { label: "Gambo", edible: "Biancastro, corto", lookalike: "Bruno, con la base verde-azzurra" },
-      { label: "Sapore", edible: "Dolce, appena amarognolo da adulto", lookalike: "Amaro" },
       { label: "Habitat", edible: "Boschi di ogni tipo, a gruppi o in archi", lookalike: "Pinete e boschi di latifoglie su suoli acidi e sabbiosi" },
     ],
-    risk: "Nessun pericolo serio: i Sarcodon amari rovinano il piatto. Lo steccherino dorato non ha sosia velenosi.",
+    risk: "Nessun pericolo serio: i Sarcodon non sono commestibili e rovinano il piatto. Lo steccherino dorato non ha sosia velenosi.",
   },
   {
     id: "laricino-grigio",
@@ -1481,7 +1429,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       },
     ],
     traps: [
-      "Sono commestibili tutti e due: l'errore costa solo il gusto.",
+      "Sono commestibili tutti e due: qui lo scambio non è grave.",
       "Sotto il larice cresce anche Suillus tridentinus (arancio, pori arancio-rossi, suoli calcarei), commestibile.",
     ],
     traits: [
@@ -1507,18 +1455,11 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
         weight: "decisiva",
       },
       {
-        test: "sapore",
-        do: "Assaggia un pezzetto e sputa.",
-        edible: "Dolce.",
-        lookalike: "Amarissimo.",
-        weight: "decisiva",
-      },
-      {
         test: "sotto",
         do: "Guarda i pori.",
         edible: "Bianchi o grigiastri, brunastri al tocco.",
-        lookalike: "Bianchi nei giovani, poi rosa.",
-        weight: "conferma",
+        lookalike: "Rosa carne; nei giovani sono ancora bianchi.",
+        weight: "decisiva",
       },
       {
         test: "crescita",
@@ -1529,16 +1470,15 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       },
     ],
     traps: [
-      "Il porcino amaro giovane ha i pori bianchi: guarda il gambo.",
+      "Il porcino amaro giovane ha i pori bianchi: guarda il gambo. Se il reticolo non si vede bene, lascia il fungo o portalo al micologo.",
       "Sotto pioppo e carpino crescono altri porcinelli (Leccinum duriusculum, Leccinellum pseudoscabrum) con carne che arrossa o annerisce al taglio: commestibili, ma non sono L. scabrum.",
     ],
     traits: [
       { label: "Gambo", edible: "Biancastro, con squamette ruvide grigie o nere", lookalike: "Reticolo bruno scuro a maglie larghe" },
       { label: "Pori", edible: "Bianchi o grigiastri", lookalike: "Bianchi, poi rosa carne" },
       { label: "Albero", edible: "Betulla (sotto pioppi e carpini crescono altri porcinelli)", lookalike: "Conifere e latifoglie su suoli acidi" },
-      { label: "Sapore", edible: "Dolce", lookalike: "Amarissimo" },
     ],
-    risk: "Non è velenoso, ma è immangiabile per l'amaro.",
+    risk: "Non è commestibile: un solo esemplare rende immangiabile tutto il piatto.",
   },
   {
     id: "dormiente-entoloma",
@@ -1801,7 +1741,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       { label: "Lamelle", edible: "Crema, poi bruno tabacco", lookalike: "Biancastre, poi bruno cannella" },
       { label: "Crescita", edible: "Cespi fitti", lookalike: "Isolata, a gruppi o a cespi" },
     ],
-    risk: "Non si mangia: ha un sapore amaro e sgradevole. Il rischio più serio è un altro: chi raccoglie funghi bruni dal legno senza controllarli uno per uno può prendere anche una Galerina, che è mortale.",
+    risk: "Non si mangia. Il rischio più serio è un altro: chi raccoglie funghi bruni dal legno senza controllarli uno per uno può prendere anche una Galerina, che è mortale.",
   },
   {
     id: "pleuroto-pleurocybella",
@@ -1816,7 +1756,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
         do: "Guarda su che legno cresce.",
         edible: "Latifoglie: faggio, pioppo, salice, noce.",
         lookalike: "Conifere: ceppi e tronchi marci di abete rosso, abete bianco, pino.",
-        weight: "decisiva",
+        weight: "conferma",
       },
       {
         test: "tocco",
@@ -1841,6 +1781,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       },
     ],
     traps: [
+      "Il pleuroto a volte cresce anche su conifere: il legno da solo non decide, guarda lo spessore della carne.",
       "Pleurotus pulmonarius, chiaro e d'estate, si avvicina per colore e stagione: guarda legno e spessore.",
       "La sporata è chiara in tutti e due: non aiuta.",
       "Su legno di conifera crescono anche altri piccoli funghi bianchi a ventaglio (Crepidotus e simili): non raccoglierli.",
@@ -1892,7 +1833,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       { label: "Al tocco", edible: "Non cambia colore", lookalike: "Annerisce in 10–30 minuti" },
       { label: "Albero", edible: "Querce e castagni", lookalike: "Soprattutto faggi, a volte querce" },
     ],
-    risk: "Nessun pericolo: il meripilo giovane si mangia, da vecchio è coriaceo e acidulo.",
+    risk: "Nessun pericolo: il meripilo giovane si mangia, da vecchio è coriaceo.",
   },
   {
     id: "chiodino-galerina",
@@ -1949,7 +1890,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
     group: "legno",
     edible: CHIODINO,
     lookalike: { slug: "hypholoma-fasciculare", name: "Falso chiodino", scientific: "Hypholoma fasciculare", edibility: "tossico", syndrome: "gastrointestinale" },
-    quick: "Guarda sotto il cappello: lamelle bianco-crema nel chiodino, giallo verdastre e poi nerastre nel falso chiodino. Il falso chiodino è giallo zolfo, senza anello e amarissimo.",
+    quick: "Guarda sotto il cappello: lamelle bianco-crema nel chiodino, giallo verdastre e poi nerastre nel falso chiodino. Il falso chiodino è giallo zolfo e senza anello.",
     tests: [
       {
         test: "sotto",
@@ -1982,7 +1923,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
     ],
     traps: [
       "I chiodini vecchi hanno lamelle brunastre e sembrano sporchi: fai la sporata.",
-      "Hypholoma capnoides (sulle conifere) ha lamelle grigie e sapore dolce; H. lateritium è rosso mattone e amaro: nessuno dei due ha lamelle bianche.",
+      "Hypholoma capnoides (sulle conifere) ha lamelle grigie; H. lateritium ha il cappello rosso mattone: nessuno dei due ha lamelle bianche.",
       "Mai assaggiare funghetti bruni del legno: potrebbe essere una galerina.",
     ],
     traits: [
@@ -1990,7 +1931,6 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       { label: "Lamelle", edible: "Bianche o crema", lookalike: "Giallo verdastre, poi oliva e bruno violacee" },
       { label: "Sporata", edible: "Bianca", lookalike: "Bruno-viola scuro, quasi nera" },
       { label: "Anello", edible: "Cotonoso, evidente", lookalike: "Assente: solo fibrille sul gambo" },
-      { label: "Sapore", edible: "Dolce, appena astringente", lookalike: "Amarissimo" },
     ],
     risk: "Provoca vomito, diarrea e crampi poche ore dopo il pasto; in dosi abbondanti l'intossicazione può essere seria.",
   },
@@ -2026,7 +1966,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
     ],
     traps: [
       "La foliota cresce a cespi alla base di alberi vivi, come il chiodino: guarda le squame grosse e ricurve anche sul gambo.",
-      "Le squamette del chiodino giovane possono sembrare ruvide: la sporata bianca decide.",
+      "Le squamette del chiodino giovane possono sembrare ruvide: fai anche la sporata, bianca nel chiodino.",
       "Mai assaggiare funghetti bruni del legno: potrebbe esserci una Galerina.",
     ],
     traits: [
@@ -2035,7 +1975,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       { label: "Lamelle", edible: "Bianche o crema", lookalike: "Giallastre, poi bruno ruggine" },
       { label: "Sporata", edible: "Bianca", lookalike: "Bruno ruggine" },
     ],
-    risk: "Non è mortale, ma non si mangia: è amarognola e in qualcuno ha dato disturbi gastrointestinali. Lo stesso vale per l'ifoloma laterizio, rosso mattone e amaro.",
+    risk: "Non è mortale, ma non si mangia: in qualcuno ha dato disturbi gastrointestinali. Non si mangia nemmeno l'ifoloma laterizio, rosso mattone.",
   },
   {
     id: "kuehneromyces-galerina",
@@ -2092,7 +2032,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
   {
     id: "mazza-lepiota",
     group: "prati",
-    edible: { slug: "macrolepiota-procera", name: "Mazza di tamburo", scientific: "Macrolepiota procera", edibility: "commestibile" },
+    edible: { slug: "macrolepiota-procera", name: "Mazza di tamburo", scientific: "Macrolepiota procera", edibility: "tossico da crudo" },
     lookalike: { slug: "lepiota-brunneoincarnata", name: "Lepiota bruno-incarnata", scientific: "Lepiota brunneoincarnata", edibility: "mortale", syndrome: "falloidea" },
     quick:
       "Guarda la taglia e il gambo: la mazza di tamburo ha il cappello oltre i 10 cm e un gambo alto e tigrato con un anello doppio che scorre. Le lepiote mortali sono piccole, sotto i 10 cm, senza anello scorrevole.",
@@ -2127,7 +2067,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       },
     ],
     traps: [
-      "Le mazze giovani ancora chiuse sono piccole: raccoglile solo se vedi gambo tigrato e anello doppio.",
+      "Le mazze giovani ancora chiuse sono piccole: lasciale crescere e raccogli solo quelle aperte, con gambo tigrato e anello doppio. Lascia lì anche gli «ovetti» bianchi: possono essere amanite mortali ancora chiuse.",
       "Esistono mazze minori (Macrolepiota mastoidea, M. excoriata) sotto i 10 cm con anello scorrevole: commestibili, ma da lasciare a chi le conosce.",
       "La sporata è bianca in tutte le lepiote: non aiuta.",
     ],
@@ -2143,7 +2083,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
   {
     id: "mazza-clorofillo",
     group: "prati",
-    edible: { slug: "macrolepiota-procera", name: "Mazza di tamburo", scientific: "Macrolepiota procera", edibility: "commestibile" },
+    edible: { slug: "macrolepiota-procera", name: "Mazza di tamburo", scientific: "Macrolepiota procera", edibility: "tossico da crudo" },
     lookalike: { slug: "chlorophyllum-rhacodes", name: "Falsa mazza di tamburo", scientific: "Chlorophyllum rhacodes", edibility: "tossico", syndrome: "gastrointestinale" },
     quick:
       "Guarda il gambo e taglia la carne: la mazza di tamburo ha il gambo alto e tigrato a bande brune e la carne bianca che non cambia colore. La falsa mazza ha il gambo liscio, senza bande, con un grosso bulbo, e la carne che al taglio arrossa subito.",
@@ -2166,8 +2106,8 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
         test: "base",
         do: "Estrai il fungo intero e guarda la base.",
         edible: "Bulbo arrotondato.",
-        lookalike: "Bulbo grosso e netto, spesso con un orlo.",
-        weight: "conferma",
+        lookalike: "Bulbo grosso: graduale in C. rhacodes, brusco e spesso con un orlo netto in C. brunneum.",
+        weight: "indizio",
       },
       {
         test: "cappello",
@@ -2185,13 +2125,14 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       },
     ],
     traps: [
+      "Un bulbo senza orlo non esclude la falsa mazza: contano il gambo liscio e la carne che arrossa.",
       "Col secco l'arrossamento della falsa mazza è più lento: aspetta qualche minuto e taglia anche il cappello.",
       "La mazza vecchia può avere la carne del gambo appena brunastra: non è il rosso-arancio immediato.",
       "La sporata è bianca in tutte e due: non aiuta.",
     ],
     traits: [
       { label: "Gambo", edible: "Alto 15–40 cm, slanciato, con bande brune a pelle di serpente", lookalike: "Più corto e tozzo, liscio e biancastro, senza bande" },
-      { label: "Base del gambo", edible: "Bulbo arrotondato", lookalike: "Bulbo grosso e marcato, spesso con un orlo netto" },
+      { label: "Base del gambo", edible: "Bulbo arrotondato", lookalike: "Bulbo grosso: graduale in C. rhacodes, brusco e spesso con un orlo netto in C. brunneum" },
       { label: "Carne al taglio", edible: "Bianca, non cambia colore", lookalike: "Arrossa subito (rosso-arancio), poi diventa bruna" },
       {
         label: "Cappello",
@@ -2210,7 +2151,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
   {
     id: "mazza-panterina",
     group: "prati",
-    edible: { slug: "macrolepiota-procera", name: "Mazza di tamburo", scientific: "Macrolepiota procera", edibility: "commestibile" },
+    edible: { slug: "macrolepiota-procera", name: "Mazza di tamburo", scientific: "Macrolepiota procera", edibility: "tossico da crudo" },
     lookalike: { slug: "amanita-pantherina", name: "Tignosa bruna", scientific: "Amanita pantherina", edibility: "tossico", syndrome: "panterinica" },
     quick:
       "Estrai il fungo intero e guarda il gambo: la mazza di tamburo ha bande brune a pelle di serpente e un bulbo senza orlo; la tignosa bruna ha il gambo bianco e liscio e un bulbo con un orlo a colletto. Il pericolo è nelle mazze giovani, ancora chiuse.",
@@ -2264,7 +2205,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
     edible: PRATAIOLO,
     lookalike: { slug: "agaricus-xanthodermus", name: "Prataiolo giallo", scientific: "Agaricus xanthodermus", edibility: "tossico", syndrome: "gastrointestinale" },
     quick:
-      "Taglia la base del gambo e annusa: nel prataiolo giallo la carne diventa subito giallo cromo e sa di inchiostro o di fenolo. Il prataiolo resta bianco o rosa appena e ha un buon odore di fungo.",
+      "Taglia la base del gambo e annusa: nel prataiolo giallo la carne diventa subito giallo cromo e odora di inchiostro o di fenolo. Il prataiolo resta bianco o rosa appena e ha un buon odore di fungo.",
     tests: [
       {
         test: "taglio",
@@ -2304,7 +2245,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
     ],
     traps: [
       "Il giallo dura pochi minuti, poi vira al bruno: guarda subito dopo il taglio.",
-      "Anche i prataioli che sanno di anice (A. arvensis, A. silvicola) ingialliscono al tocco ma non alla base del gambo: annusa.",
+      "Anche i prataioli che odorano di anice (A. arvensis, A. silvicola) ingialliscono al tocco ma non alla base del gambo: annusa.",
       "Agaricus moelleri, con squamette grigie, ha lo stesso odore di fenolo ed è tossico come lo xantodermo.",
     ],
     traits: [
@@ -2322,7 +2263,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
     edible: { slug: "agaricus-arvensis", name: "Prataiolo maggiore", scientific: "Agaricus arvensis", edibility: "commestibile" },
     lookalike: { slug: "agaricus-xanthodermus", name: "Prataiolo giallo", scientific: "Agaricus xanthodermus", edibility: "tossico", syndrome: "gastrointestinale" },
     quick:
-      "Taglia la base del gambo e annusa: il prataiolo giallo diventa subito giallo cromo alla base e sa di inchiostro. Il prataiolo maggiore ingiallisce piano, soprattutto sul cappello e mai alla base, e sa di anice.",
+      "Taglia la base del gambo e annusa: il prataiolo giallo diventa subito giallo cromo alla base e odora di inchiostro. Il prataiolo maggiore ingiallisce piano, soprattutto sul cappello e mai alla base, e odora di anice.",
     tests: [
       {
         test: "taglio",
@@ -2470,7 +2411,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
         test: "crescita",
         do: "Guarda dove cresce.",
         edible: "Pascoli e prati lontano dagli alberi.",
-        lookalike: "Boschi di latifoglie e loro margini.",
+        lookalike: "Boschi, soprattutto di latifoglie, margini e radure.",
         weight: "indizio",
       },
     ],
@@ -2485,7 +2426,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       { label: "Anello", edible: "Sottile e fugace", lookalike: "Bianco, membranoso, pendente" },
       { label: "Sporata", edible: "Bruno cioccolato", lookalike: "Bianca" },
       { label: "Cappello", edible: "Bianco sericeo", lookalike: "Verde oliva, giallo-verde o quasi bianco, con fibrille radiali" },
-      { label: "Habitat", edible: "Pascoli e prati lontano dagli alberi", lookalike: "Boschi di latifoglie e loro margini, da giugno a novembre" },
+      { label: "Habitat", edible: "Pascoli e prati lontano dagli alberi", lookalike: "Boschi, soprattutto di latifoglie, margini e radure, da giugno a novembre" },
     ],
     risk: "Amatossine: i sintomi arrivano dopo 6–24 ore, quando il fegato è già colpito, e un solo esemplare può uccidere. Il Centro Antiveleni di Pavia cita i prataioli per primi tra i funghi scambiati con funghi ad amatossine, anche in Piemonte.",
   },
@@ -2863,7 +2804,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
     group: "tossici",
     edible: { slug: "laccaria-amethystina", name: "Laccaria ametista", scientific: "Laccaria amethystina", edibility: "commestibile" },
     lookalike: { slug: "mycena-pura", name: "Micena pura", scientific: "Mycena pura", edibility: "tossico", syndrome: "gastrointestinale" },
-    quick: "Annusa: la Mycena pura sa di ravanello. Poi guarda sotto: lamelle spesse, spaziate e viola nella Laccaria, sottili e biancastre o rosate nella Mycena.",
+    quick: "Annusa: la Mycena pura odora di ravanello. Poi guarda sotto: lamelle spesse, spaziate e viola nella Laccaria, sottili e biancastre o rosate nella Mycena.",
     tests: [
       {
         test: "odore",
@@ -2897,7 +2838,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
     traps: [
       "La laccaria asciugando sbiadisce in lilla-grigio: annusa e guarda lamelle e gambo.",
       "Le più pericolose sono le inocibi viola (Inocybe geophylla var. lilacina): lamelle grigio-brune, odore di terra, sporata bruna.",
-      "Anche Mycena rosea sa di ravanello: la regola vale per tutte.",
+      "Anche Mycena rosea odora di ravanello: la regola vale per tutte.",
     ],
     traits: [
       { label: "Colore", edible: "Viola ametista intenso, schiarisce col secco", lookalike: "Rosa-lilla o grigio-violetto" },
@@ -3224,13 +3165,13 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
     group: "bosco",
     edible: { slug: "lycoperdon-perlatum", name: "Vescia gemmata", scientific: "Lycoperdon perlatum", edibility: "commestibile" },
     lookalike: { slug: "scleroderma-citrinum", name: "Scleroderma", scientific: "Scleroderma citrinum", edibility: "tossico", syndrome: "gastrointestinale" },
-    quick: "Taglia sempre per il lungo: la vescia giovane è tutta bianca e morbida come una mozzarella. Lo scleroderma ha la scorza spessa e dentro è nero o violaceo.",
+    quick: "Taglia sempre per il lungo: la vescia giovane è tutta bianca e morbida come una mozzarella. Lo scleroderma ha la scorza spessa e dentro diventa presto violaceo e poi nero.",
     tests: [
       {
         test: "sezione",
         do: "Taglia il fungo a metà per il lungo, dalla cima alla base.",
         edible: "Bianco puro e omogeneo, morbido: nessuna sagoma dentro.",
-        lookalike: "Interno grigio-violaceo o nero marmorizzato di bianco, sodo, già da giovane.",
+        lookalike: "Presto grigio-violaceo, poi nero marmorizzato di bianco, sodo; bianco solo nei giovanissimi.",
         weight: "decisiva",
       },
       {
@@ -3250,11 +3191,12 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
     ],
     traps: [
       "Una vescia tagliata che mostra la sagoma di un fungo con cappello e lamelle è un'amanita nell'uovo: buttala.",
+      "Uno scleroderma molto giovane può essere ancora bianco dentro: guarda anche la scorza spessa e dura e la mancanza di aculei.",
       "Le vesce ingiallite dentro non si mangiano più.",
       "Lo scleroderma è a volte ricoperto dal boleto parassita (Pseudoboletus parasiticus): anche quello va lasciato.",
     ],
     traits: [
-      { label: "Dentro", edible: "Bianco e morbido", lookalike: "Nero-violaceo e sodo" },
+      { label: "Dentro", edible: "Bianco e morbido", lookalike: "Presto violaceo, poi nero, e sodo" },
       { label: "Superficie", edible: "Aculei bianchi che si staccano", lookalike: "Placche giallo-ocra, scorza spessa" },
       { label: "Forma", edible: "A pera con un piede", lookalike: "Palla o tubero senza piede" },
       { label: "Odore", edible: "Debole", lookalike: "Forte, metallico o di gomma" },
@@ -3316,7 +3258,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
   {
     id: "mazza-lepiota-aspra",
     group: "prati",
-    edible: { slug: "macrolepiota-procera", name: "Mazza di tamburo", scientific: "Macrolepiota procera", edibility: "commestibile" },
+    edible: { slug: "macrolepiota-procera", name: "Mazza di tamburo", scientific: "Macrolepiota procera", edibility: "tossico da crudo" },
     lookalike: { slug: "echinoderma-asperum", name: "Lepiota aspra", scientific: "Echinoderma asperum", edibility: "tossico", syndrome: "coprinica" },
     quick:
       "La mazza ha il gambo alto con la pelle di serpente e squame piatte sul cappello. La lepiota aspra ha verruche appuntite e piramidali, il gambo corto senza bande e un odore di gas.",
@@ -3360,7 +3302,7 @@ export const LOOKALIKE_PAIRS: LookalikePair[] = [
       { label: "Anello", edible: "Doppio, scorre", lookalike: "Membranoso, fisso" },
       { label: "Odore", edible: "Di nocciola", lookalike: "Di gas o di gomma" },
     ],
-    risk: "Con l'alcol, fino a 2 giorni dopo il pasto: rossore al viso, mal di testa pulsante, cuore accelerato e fiato corto (Haberl e colleghi, 2011). Senza alcol di solito nessun disturbo.",
+    risk: "Con l'alcol, fino a 2 giorni dopo il pasto: rossore al viso, mal di testa pulsante, cuore accelerato e fiato corto (Haberl e colleghi, 2011).",
   },
   {
     id: "ovolo-gemmata",

@@ -13,8 +13,6 @@ const PATHS: Record<TestId, string[]> = {
   latte: ["M8 1.8C6 4.8 4 7.2 4 9.8a4 4 0 0 0 8 0c0-2.6-2-5-4-8Z", "M6.2 10.4a1.9 1.9 0 0 0 1.8 1.8"],
   // odore: tre volute che salgono
   odore: ["M4.4 14c-1.2-1.6 1.2-2.6 0-4.4S5.6 6.8 4.4 5", "M8 14c-1.2-1.6 1.2-2.6 0-4.4S9.2 6.8 8 5", "M11.6 14c-1.2-1.6 1.2-2.6 0-4.4s1.2-2.8 0-4.6", "M3.6 2.6h1.6M7.2 1.8h1.6M10.8 2.6h1.6"],
-  // assaggio: la punta della lingua
-  sapore: ["M2.4 5.4h11.2", "M3.6 5.4v3a4.4 4.4 0 0 0 8.8 0v-3", "M8 5.4v4.2"],
   // tocco e consistenza: il gambo che si torce
   tocco: ["M6.4 2v12M9.6 2v12", "M4 5.2c1.6-1.4 6.4-1.4 8 0", "M4 10.8c1.6 1.4 6.4 1.4 8 0", "M10.8 3.4 12 5.2l-2 .4M5.2 12.6 4 10.8l2-.4"],
   // sezione: il fungo tagliato per il lungo

@@ -13,7 +13,7 @@ import { TOXIC } from "./toxic";
 /** Cosa c'è sotto il cappello. */
 export type Under = "pori" | "lamelle" | "pieghe" | "aculei" | "alveoli" | "liscio" | "uovo";
 export type Grows = "bosco" | "prato" | "legno";
-/** Colore di lamelle, pori, pieghe o aculei, dal giovane all'adulto. */
+/** Colore di lamelle, pori, pieghe o aculei, dal giovane all'adulto; dell'esterno nei funghi che sotto non hanno niente. */
 export type HymColor = "bianco" | "giallo" | "arancio" | "rosa" | "rosso" | "bruno" | "grigio" | "viola" | "verde";
 /** Base del gambo estratta dal terreno: sacco della volva, bulbo con un orlo o cercini, bulbo semplice, niente. */
 export type Base = "sacco" | "orlo" | "bulbo" | "niente";
@@ -21,6 +21,8 @@ export type Ring = "si" | "fibre" | "no";
 export type Cut = "nessuno" | "blu" | "giallo" | "rosso" | "altro";
 export type Latex = "arancio" | "bianco" | "no";
 export type Smell = "farina" | "ravanello" | "anice" | "fenolo" | "mandorla" | "fruttato" | "sgradevole" | "nessuno";
+/** Com'è dentro, tagliato per il lungo: per le uova chiuse e per i funghi senza un cappello a ombrello. */
+export type Inside = "sagoma" | "bianca" | "scura" | "polvere" | "vuota" | "camere" | "bambagia";
 export type Spores = "bianca" | "rosa" | "ocra" | "ruggine" | "cioccolato" | "nera" | "oliva" | "rosa-bruna";
 
 export interface CardKey {
@@ -33,6 +35,7 @@ export interface CardKey {
   latex?: Latex[];
   smell?: Smell[];
   spores?: Spores[];
+  inside?: Inside[];
   /** a cespi fitti, con i gambi uniti alla base */
   cluster?: boolean[];
 }
@@ -49,7 +52,6 @@ export interface IdCard {
     taglio: string;
     latte?: string;
     odore: string;
-    sapore?: string;
     crescita: string;
     /** reazioni ai reattivi usate dai micologi */
     reagenti?: string;

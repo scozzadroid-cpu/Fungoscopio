@@ -10,7 +10,6 @@ export type TestId =
   | "taglio"
   | "latte"
   | "odore"
-  | "sapore"
   | "tocco"
   | "sezione"
   | "anello"
@@ -83,7 +82,7 @@ export const TEST_GUIDES: TestGuide[] = [
       "Fallo con ogni fungo a lamelle che non conosci benissimo, anche se poi lo lasci lì.",
     ],
     caution:
-      "La volva è fragile e resta spesso nel terreno: se il gambo esce spezzato, scava ancora. Nel 2006, nel Torinese, una donna è morta per degli «ovetti bianchi» raccolti accanto a una mazza di tamburo: erano tignose verdognole. La legge regionale chiede funghi interi, con tutte le parti che servono a riconoscerli.",
+      "La volva è fragile e resta spesso nel terreno: se il gambo esce spezzato, scava ancora. Nel 2006, nel Torinese, una donna è morta per degli «ovetti bianchi» raccolti accanto a una mazza di tamburo: secondo l'indagine erano con ogni probabilità tignose verdognole. La legge regionale chiede funghi interi, con tutte le parti che servono a riconoscerli.",
     src: [
       { label: "ISS, BEN 2006", url: "https://www.epicentro.iss.it/ben/2006/dicembre/2" },
       { label: "L.R. Piemonte 24/2007", url: "http://arianna.cr.piemonte.it/iterlegcoordweb/dettaglioLegge.do?urnLegge=urn:nir:regione.piemonte:legge:2007-12-17;24@2024-04-05" },
@@ -123,10 +122,10 @@ export const TEST_GUIDES: TestGuide[] = [
     short: "Molti funghi cambiano colore dove li tagli o li premi: blu, giallo vivo, rosso vino. Conta anche quanto in fretta.",
     steps: [
       "Taglia il fungo per il lungo, dal cappello alla base, con un coltello pulito.",
-      "Guarda la carne per uno o due minuti: alcuni virano all'istante, altri lentamente.",
+      "Guarda la carne per uno o due minuti, poi di nuovo dopo 10–15: alcuni virano all'istante, altri lentamente.",
       "Premi i pori o le lamelle con un dito e graffia la base del gambo: alcuni colori compaiono solo lì.",
     ],
-    time: "Un paio di minuti.",
+    time: "Da un paio di minuti a un quarto d'ora.",
     caution: "Il colore serve a distinguere le specie, non dice se un fungo è velenoso: molti boleti che diventano blu si mangiano, e la tignosa verdognola resta bianca.",
     src: [REGIONE_2025],
   },
@@ -175,7 +174,7 @@ export const TEST_GUIDES: TestGuide[] = [
   {
     id: "latte",
     name: "Guarda il latte",
-    short: "I lattari versano un latte quando li rompi: il colore e il sapore separano il sanguinello dai lattari acri.",
+    short: "I lattari versano un latte quando li rompi: il colore separa il sanguinello dai lattari tossici a latte bianco.",
     steps: [
       "Spezza l'orlo del cappello o una lamella.",
       "Guarda il colore del latte appena esce e dopo qualche minuto, anche su un fazzoletto bianco.",
@@ -191,21 +190,8 @@ export const TEST_GUIDES: TestGuide[] = [
       "Odori utili: farina fresca (prugnolo, ma anche entoloma livido), ravanello (micena pura), anice (prataiolo dei boschi), inchiostro o fenolo (prataiolo giallo), mandorla amara (gambesecche), albicocca (giallarella).",
     ],
     caution:
-      "Non tutti sentono gli stessi odori. E un buon odore non vuol dire commestibile: l'entoloma livido sa di farina come il prugnolo, e la tignosa verdognola ha un odore debole, sgradevole solo da vecchia.",
+      "Non tutti sentono gli stessi odori. E un buon odore non vuol dire commestibile: l'entoloma livido odora di farina come il prugnolo, e la tignosa verdognola ha un odore debole, sgradevole solo da vecchia.",
     src: [{ label: "Gruppo micologico AVIS Bologna", url: "https://bologna.avisemiliaromagna.it/wp-content/uploads/2018/12/Occhio-al-Fungo-Ottobre-2006.pdf" }],
-  },
-  {
-    id: "sapore",
-    name: "Assaggia e sputa",
-    short: "Il sapore della carne cruda separa i boleti amari e le russule e i lattari acri. Solo in questi casi, e mai ingoiando.",
-    steps: [
-      "Solo per boleti, russule e lattari, e solo dopo aver escluso amanite e lepiote: lamelle bianche con anello, volva o bulbo con l'orlo.",
-      "Tocca con la punta della lingua un pezzetto di carne cruda, aspetta qualche secondo e sputa tutto. Sciacqua la bocca.",
-      "Amarissimo: porcino amaro o boleto calopode. Piccante o bruciante: russula o lattario acre.",
-    ],
-    caution:
-      "Il sapore non dice se un fungo è velenoso: le amanite mortali hanno un sapore gradevole. Non ingoiare mai e non assaggiare funghetti a lamelle che non conosci. Chi non è pratico eviti l'assaggio: il controllo all'ispettorato è gratis.",
-    src: [TOX_SUISSE, { label: "Woo, Introduction to Russula", url: "https://www.psms.org/sporeprints/SP219.pdf" }],
   },
   {
     id: "tocco",
@@ -275,7 +261,7 @@ export const TEST_GUIDES: TestGuide[] = [
 /** Prove popolari che non distinguono i funghi velenosi. */
 export const MYTHS: { myth: string; truth: string; src?: Source }[] = [
   { myth: "Il cucchiaino o la moneta d'argento anneriscono", truth: "Con la tignosa verdognola l'argento non annerisce.", src: MINISTERO },
-  { myth: "L'aglio o il prezzemolo anneriscono in cottura", truth: "Servono solo a dare sapore: non reagiscono alle tossine.", src: MINISTERO },
+  { myth: "L'aglio o il prezzemolo anneriscono in cottura", truth: "Servono solo a condire: non reagiscono alle tossine.", src: MINISTERO },
   {
     myth: "Se l'hanno mangiato lumache, insetti o animali, è buono",
     truth: "Le lumache mangiano la tignosa verdognola senza danni; a noi distrugge il fegato.",
@@ -294,7 +280,7 @@ export const MYTHS: { myth: string; truth: string; src?: Source }[] = [
   { myth: "Aceto, sale o ammollo tolgono il veleno", truth: "L'aceto dei sottaceti serve contro il botulino, non contro le tossine dei funghi.", src: TOX_SUISSE },
   {
     myth: "Buon odore e buon sapore vogliono dire fungo buono",
-    truth: "Le amanite mortali hanno un odore debole e, a detta di chi è sopravvissuto, un sapore gradevole.",
+    truth: "Le amanite mortali hanno un odore debole e, a detta di chi è sopravvissuto, un sapore gradevole. Non assaggiare mai un fungo per riconoscerlo.",
     src: TOX_SUISSE,
   },
   {
@@ -314,7 +300,7 @@ export const MYTHS: { myth: string; truth: string; src?: Source }[] = [
   },
   {
     myth: "Li ho trovati dove ne raccolgo sempre di buoni",
-    truth: "I sosia crescono negli stessi posti e negli stessi giorni: nel Torinese delle tignose verdognole sono state raccolte accanto a una mazza di tamburo.",
+    truth: "I sosia crescono negli stessi posti e negli stessi giorni: nel Torinese degli «ovetti bianchi», con ogni probabilità tignose verdognole, sono stati raccolti accanto a una mazza di tamburo.",
     src: { label: "ISS, BEN 2006", url: "https://www.epicentro.iss.it/ben/2006/dicembre/2" },
   },
   {
@@ -324,7 +310,7 @@ export const MYTHS: { myth: string; truth: string; src?: Source }[] = [
   },
   {
     myth: "Un'app o una foto mandata a un amico bastano",
-    truth: "In uno studio del 2023 la migliore app ha riconosciuto bene solo il 49% dei funghi e ha sbagliato la tignosa verdognola.",
+    truth: "In uno studio del 2023 la migliore app ha riconosciuto bene solo il 49% dei funghi, e in alcuni casi ha sbagliato anche la tignosa verdognola.",
     src: { label: "Hodgson et al. 2023", url: "https://doi.org/10.1080/15563650.2022.2162917" },
   },
   { myth: "Vicino a ferri arrugginiti diventano velenosi", truth: "Il ferro non c'entra: un fungo buono diventa pericoloso se ha assorbito pesticidi o inquinanti.", src: MINISTERO },

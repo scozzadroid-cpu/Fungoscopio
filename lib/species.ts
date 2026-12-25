@@ -30,7 +30,7 @@ export interface SpeciesModel {
   lag: { min: number; peak: number; max: number };
   /** Sensibilità allo "shock termico" (calo di temperatura dopo la perturbazione), 0..1. */
   shock: number;
-  /** Temperatura massima oltre la quale la fruttificazione si blocca (°C). */
+  /** Temperatura massima (°C) oltre la quale l'indice si dimezza; il freno comincia 2 °C prima. */
   heatLimit: number;
   /** Quanto a lungo restano i carpofori dopo l'innesco, 0..1 (le giallarelle durano settimane). */
   persistence: number;
@@ -47,7 +47,7 @@ export interface Species {
   /** Altre specie unite in questa voce (id delle loro carte e coppie): la scheda mostra anche le loro coppie. */
   includes?: string[];
   /**
-   * Pochi avvistamenti in Piemonte (meno di 5 su GBIF): la previsione poggia su pochi dati, la specie non si spunta
+   * Pochi avvistamenti in Piemonte (5 o meno su GBIF): la previsione poggia su pochi dati, la specie non si spunta
    * da sola e la scheda lo dice.
    */
   fewSightings?: boolean;
@@ -88,7 +88,7 @@ export type SpeciesGroupId = "porcini" | "giallarelle" | "bosco" | "legno" | "pr
 const PORCINO_LOOKALIKES: Species["lookalikes"] = [
   {
     name: "Tylopilus felleus (porcino amaro)",
-    note: "Pori rosati e reticolo bruno scuro sul gambo; amarissimo, basta un esemplare a rovinare il piatto.",
+    note: "Pori che diventano rosa e reticolo bruno scuro in rilievo sul gambo; basta un esemplare a rovinare il piatto.",
     edibility: "non commestibile",
   },
   {
@@ -99,7 +99,7 @@ const PORCINO_LOOKALIKES: Species["lookalikes"] = [
   },
   {
     name: "Caloboletus calopus",
-    note: "Cappello grigio chiaro, pori giallo limone, gambo giallo in alto e rosso carminio in basso con reticolo, carne che vira al blu e sapore amarissimo.",
+    note: "Cappello grigio chiaro, pori giallo limone, gambo giallo in alto e rosso carminio in basso con reticolo, carne che vira al blu.",
     edibility: "non commestibile",
   },
 ];
@@ -121,7 +121,7 @@ const SPECIES_DATA: Species[] = [
       "Cappello 8–25 cm, nocciola-bruno, lievemente viscido con l'umidità, spesso con orlo chiaro.",
       "Pori bianchi da giovane, poi gialli e verde oliva; non virano al tocco.",
       "Gambo panciuto, biancastro, con reticolo bianco fine nella parte alta.",
-      "Carne bianca, soda, immutabile; odore lieve e gradevole, sapore di nocciola.",
+      "Carne bianca, soda, immutabile; odore lieve e gradevole.",
     ],
     habitat:
       "Boschi maturi e luminosi, margini e radure, spesso dove il sottobosco è povero (aghi, foglie, muschio).",
@@ -391,7 +391,7 @@ const SPECIES_DATA: Species[] = [
       },
       {
         name: "Caloboletus calopus",
-        note: "Pori gialli, non rossi, gambo rosso carminio con reticolo e sapore amarissimo.",
+        note: "Pori gialli, non rossi, gambo rosso carminio in basso con reticolo chiaro.",
         edibility: "non commestibile",
       },
     ],
@@ -460,7 +460,7 @@ const SPECIES_DATA: Species[] = [
     lookalikes: [
       {
         name: "Tylopilus felleus (porcino amaro)",
-        note: "Pori bianchi, poi rosa, che non si macchiano di blu, e un reticolo bruno sul gambo; amarissimo.",
+        note: "Pori bianchi, poi rosa, che non si macchiano di blu, e un reticolo bruno scuro sul gambo.",
         edibility: "non commestibile",
       },
       {
@@ -532,7 +532,7 @@ const SPECIES_DATA: Species[] = [
       "Cappello 3–12 cm, prima convesso poi imbutiforme, margine ondulato: giallo uovo-albicocca nella giallarella comune, con squamette lilla al centro nell'ametista, bianco crema come infarinato nella pallida.",
       "Sotto il cappello pieghe decorrenti, basse e forcute: non lamelle vere.",
       "Gambo pieno, sodo, che si restringe verso la base.",
-      "Carne bianco-giallina, soda e fibrosa; odore di albicocca, sapore leggermente pepato. La pallida al tocco macchia lentamente di giallo-ocra.",
+      "Carne bianco-giallina, soda e fibrosa; odore di albicocca. La pallida al tocco macchia lentamente di giallo-ocra.",
     ],
     habitat:
       "Boschi di latifoglie e conifere con sottobosco di muschio, scarpate e margini di sentieri, spesso in gruppi. L'ametista preferisce faggete e castagneti acidi, la pallida querceti, castagneti e faggete termofile di collina, anche su argilla.",
@@ -877,7 +877,7 @@ const SPECIES_DATA: Species[] = [
       "Cappello 5–15 cm, color crema, camoscio o albicocca, irregolare e spesso ondulato.",
       "Sotto il cappello aculei fitti e fragili, color crema, che scendono un po' sul gambo.",
       "Gambo pieno, corto, biancastro, spesso eccentrico.",
-      "Carne bianca, soda e fragile; da adulto leggermente amarognola.",
+      "Carne bianca, soda e fragile.",
     ],
     habitat: "Lettiera e muschio in boschi di ogni tipo, spesso in archi o in file; ricompare negli stessi posti.",
     hostsText: "Faggio, castagno, querce, abete bianco, abete rosso, pino silvestre.",
@@ -895,7 +895,7 @@ const SPECIES_DATA: Species[] = [
       {
         name: "Sarcodon e Hydnellum",
         photo: "sarcodon-scabrosus",
-        note: "Hanno anche loro gli aculei, ma sono scuri (bruni, grigi o violacei), coriacei o con il cappello a grosse squame: amari o immangiabili.",
+        note: "Hanno anche loro gli aculei, ma sono scuri (bruni, grigi o violacei), coriacei o con il cappello a grosse squame: immangiabili.",
         edibility: "non commestibile",
       },
     ],
@@ -958,7 +958,7 @@ const SPECIES_DATA: Species[] = [
     lookalikes: [
       {
         name: "Lactarius torminosus (lattario torminoso)",
-        note: "Cappello rosa salmone con l'orlo peloso e arrotolato, latte bianco e acre; sotto le betulle.",
+        note: "Cappello rosa salmone con l'orlo peloso e arrotolato, latte bianco; sotto le betulle.",
         edibility: "tossico",
         syndrome: "gastrointestinale",
       },
@@ -1066,7 +1066,7 @@ const SPECIES_DATA: Species[] = [
       "Cappello 5–15 cm, violetto, lilla, bluastro o verde, spesso con più colori insieme.",
       "Lamelle bianche, fitte, elastiche e untuose al tatto: si piegano senza spezzarsi, a differenza delle altre russule.",
       "Gambo bianco, sodo, senza anello e senza volva.",
-      "Carne bianca e soda, sapore dolce.",
+      "Carne bianca e soda, che si spezza netta come un gessetto.",
     ],
     habitat: "Boschi di latifoglie, più di rado di conifere, su suoli acidi o neutri; frequente nei castagneti e nelle faggete.",
     hostsText: "Faggio, castagno, querce, carpino, betulla; più rara sotto abete.",
@@ -1082,9 +1082,9 @@ const SPECIES_DATA: Species[] = [
         syndrome: "falloidea",
       },
       {
-        name: "Russule acri (R. emetica, R. fellea e affini)",
+        name: "Russule tossiche (R. emetica, R. fellea e affini)",
         photo: "russula-emetica",
-        note: "Lamelle fragili che si sbriciolano al tocco e sapore piccante: da lasciare nel bosco.",
+        note: "Lamelle fragili, che di solito si sbriciolano al tocco. Non è una prova sicura: nel dubbio portale al micologo.",
         edibility: "tossico",
         syndrome: "gastrointestinale",
       },
@@ -1130,12 +1130,12 @@ const SPECIES_DATA: Species[] = [
     warning:
       "Estrai sempre il fungo intero: la tignosa verdognola, mortale, ha un anello e una volva a sacco alla base, la colombina verde no. Nel dubbio, niente funghi verdi a lamelle bianche.",
     summary:
-      "La russula più pregiata: cappello verde screpolato a piccole placche, come una pelle di rettile, e carne soda e dolce. Cresce d'estate nei castagneti e nei querceti di collina e di pianura; in Piemonte è un fungo di tradizione, vendibile per legge regionale.",
+      "La russula più pregiata: cappello verde screpolato a piccole placche, come una pelle di rettile, e carne soda. Cresce d'estate nei castagneti e nei querceti di collina e di pianura; in Piemonte è un fungo di tradizione, vendibile per legge regionale.",
     identification: [
       "Cappello 5–15 cm, verde rame o verde grigiastro, asciutto, con la pellicola che si screpola in piccole placche più scure.",
       "Lamelle bianche o crema, fitte e fragili.",
       "Gambo bianco, sodo, corto, senza anello e senza volva.",
-      "Carne bianca, soda e croccante, sapore dolce di nocciola.",
+      "Carne bianca, soda e croccante.",
     ],
     habitat:
       "Castagneti, querceti e faggete luminosi, spesso nell'erba ai margini, lungo i sentieri e nelle radure; ricompare negli stessi punti ogni anno.",
@@ -1224,7 +1224,7 @@ const SPECIES_DATA: Species[] = [
     lookalikes: [
       {
         name: "Tylopilus felleus (porcino amaro)",
-        note: "Pori rosa e reticolo bruno sul gambo invece delle squamette; amarissimo.",
+        note: "Pori rosa e reticolo bruno sul gambo invece delle squamette.",
         edibility: "non commestibile",
       },
     ],
@@ -1276,7 +1276,7 @@ const SPECIES_DATA: Species[] = [
       "Cappello 4–12 cm, prima bianco-grigio poi grigio piombo o nerastro, liscio, carnoso, spesso deformato dalla lettiera.",
       "Lamelle spesse, distanti, un po' decorrenti, bianche poi grigie.",
       "Gambo tozzo, pieno, bianco con sfumature grigie, senza anello e senza volva.",
-      "Carne bianca e soda, odore e sapore lievi.",
+      "Carne bianca e soda, odore lieve.",
     ],
     habitat: "Abetine e boschi misti di abete e faggio di montagna, nei punti dove la neve si scioglie prima: margini, radure, piccoli dossi.",
     hostsText: "Abete bianco e abete rosso, spesso mescolati al faggio; più raro sotto pini e larici.",
@@ -1423,13 +1423,13 @@ const SPECIES_DATA: Species[] = [
       },
       {
         name: "Hypholoma fasciculare (falso chiodino)",
-        note: "Giallo zolfo, lamelle verdastre, sapore amarissimo; a cespi su ceppi di ogni tipo.",
+        note: "Giallo zolfo, lamelle verdastre, senza anello; a cespi su ceppi di ogni tipo.",
         edibility: "tossico",
         syndrome: "gastrointestinale",
       },
       {
         name: "Pholiota populnea (foliota del pioppo)",
-        note: "Anche lei sul pioppo, ma grossa, isolata o in pochi esemplari, con cappello biancastro coperto di fiocchi cotonosi e lamelle bruno ruggine; carne amara.",
+        note: "Anche lei sul pioppo, ma grossa, isolata o in pochi esemplari, con cappello biancastro coperto di fiocchi cotonosi e lamelle bruno ruggine.",
         edibility: "non commestibile",
       },
     ],
@@ -1466,7 +1466,7 @@ const SPECIES_DATA: Species[] = [
     edibility: "tossico da crudo",
     syndrome: "gastrointestinale",
     warning:
-      "Tossico crudo o poco cotto: sbollentalo, butta l'acqua e poi cuocilo a lungo. Usa solo i cappelli giovani e non mangiarne troppo. Sugli stessi ceppi può crescere la Galerina marginata, mortale.",
+      "Tossico crudo o poco cotto: prebollilo per almeno 15–20 minuti, butta l'acqua e poi cuocilo bene. Non raccoglierlo dopo le gelate, usa solo i cappelli giovani e non mangiarne troppo. Sugli stessi ceppi può crescere la Galerina marginata, mortale.",
     summary:
       "Il fungo dei ceppi d'autunno: cespi di decine di cappelli color miele alla base di alberi e ceppaie, soprattutto nei castagneti. Sono più specie (A. mellea sulle latifoglie, A. ostoyae sulle conifere, A. gallica sulle radici, A. cepistipes sul legno morto): la mappa le tratta insieme.",
     identification: [
@@ -1491,7 +1491,7 @@ const SPECIES_DATA: Species[] = [
       },
       {
         name: "Hypholoma fasciculare (falso chiodino)",
-        note: "Giallo zolfo, lamelle verdastre poi bruno violacee, sapore amarissimo, nessun anello vero.",
+        note: "Giallo zolfo, lamelle verdastre poi bruno violacee, nessun anello vero.",
         edibility: "tossico",
         syndrome: "gastrointestinale",
       },
@@ -1522,13 +1522,13 @@ const SPECIES_DATA: Species[] = [
             "Sporata bianca: appoggia un cappello su un foglio scuro per qualche ora e lascia una polvere bianca. Nei cespi fitti la polvere si deposita sui cappelli di sotto, come si vede nella foto di A. ostoyae.",
             "Lamelle bianche o crema, che con l'età si macchiano di bruno-rosato. Squamette scure al centro del cappello, più rade verso l'orlo.",
             "Gambi fibrosi e tenaci, uniti in basso in un unico cespo, con un anello (tranne in D. tabescens). Crescono sempre sul legno, anche quando non si vede perché la radice è sepolta: sembra che escano da terra.",
-            "La prova che conta davvero è la sporata: la Galerina marginata, mortale e spesso sugli stessi ceppi, ha la polvere bruno ruggine, non bianca. Controllala sempre prima di mangiare un cespo.",
+            "La sporata aiuta molto, ma da sola non basta: la Galerina marginata, mortale, ha la polvere bruno ruggine e può crescere dentro lo stesso cespo. Guarda ogni fungo, uno per uno (squamette, anello cotonoso, lamelle chiare), e nel dubbio porta tutto il raccolto all'ispettorato micologico dell'ASL.",
           ],
         },
         {
           title: "Sotto la corteccia: un fungo più grande di quel che si vede",
           text: [
-            "I cespi sono solo i frutti. Il fungo vero è il micelio, che vive nel legno e nel terreno per anni o decenni. Sotto la corteccia di ceppi e radici malate si trova un feltro bianco a ventaglio che sa di fungo; fuori dal legno corrono i rizomorfi, cordoni neri e duri come lacci di scarpa con cui il fungo passa da un albero all'altro attraverso il terreno.",
+            "I cespi sono solo i frutti. Il fungo vero è il micelio, che vive nel legno e nel terreno per anni o decenni. Sotto la corteccia di ceppi e radici malate si trova un feltro bianco a ventaglio che odora di fungo; fuori dal legno corrono i rizomorfi, cordoni neri e duri come lacci di scarpa con cui il fungo passa da un albero all'altro attraverso il terreno.",
             "Il legno marcio colonizzato dal micelio può emettere al buio una debole luce verdastra (bioluminescenza, il cosiddetto «fuoco di volpe»). Un solo individuo di A. ostoyae nelle Blue Mountains dell'Oregon copre circa 965 ettari ed è tra gli organismi viventi più grandi che si conoscano.",
             "Armillaria uccide: provoca il marciume radicale bianco di castagni, querce, conifere, viti e alberi da frutto. Quando i cespi spuntano alla base di un albero vivo, di solito l'infezione è già avanzata. Nei castagneti cedui e nei vigneti è un problema vero.",
           ],
@@ -1543,8 +1543,8 @@ const SPECIES_DATA: Species[] = [
         {
           title: "In cucina, con prudenza",
           text: [
-            "Il chiodino non si mangia crudo né poco cotto: contiene sostanze che irritano l'intestino. Prebollilo per alcuni minuti, butta l'acqua e poi cuocilo a lungo (la cottura completa dura almeno 15–20 minuti). Usa solo i cappelli giovani e sodi; il gambo è fibroso e si scarta. In Piemonte la prima causa di intossicazione da funghi è proprio il chiodino non prebollito.",
-            "Alcune persone stanno male anche con il fungo ben cotto: la prima volta assaggiane poco. Se hai un dubbio sul cespo, anche uno solo, portalo all'ispettorato micologico della tua ASL: il controllo è gratuito.",
+            "Il chiodino non si mangia crudo né poco cotto: contiene sostanze che irritano l'intestino. La Regione Piemonte indica di prebollirlo per almeno 15–20 minuti e di buttare l'acqua; poi va cotto bene. Non raccoglierlo dopo le gelate, come raccomanda l'ASL di Biella. Usa solo i cappelli giovani e sodi; il gambo è fibroso e si scarta. In Piemonte la prima causa di intossicazione da funghi è proprio il chiodino non prebollito.",
+            "Alcune persone stanno male anche con il fungo ben cotto: la prima volta mangiane una porzione piccola. Se hai un dubbio sul cespo, anche uno solo, portalo all'ispettorato micologico della tua ASL: il controllo è gratuito.",
           ],
         },
       ],
@@ -1655,16 +1655,16 @@ const SPECIES_DATA: Species[] = [
     scientific: "Macrolepiota procera",
     aliases: ["bubbola maggiore", "parasole", "ombrellone"],
     color: "#cdb79e",
-    edibility: "commestibile",
+    edibility: "tossico da crudo",
     warning:
-      "Si mangia solo il cappello, ben cotto. Non raccogliere lepiote con il cappello sotto i 10 cm: tra quelle piccole ci sono specie mortali.",
+      "Tossica da cruda o poco cotta: si mangia solo il cappello, ben cotto. Non raccogliere lepiote con il cappello sotto i 10 cm: tra quelle piccole ci sono specie mortali. Lascia nel bosco le mazze ancora chiuse e gli «ovetti» bianchi che trovi vicino: un'amanita mortale ancora chiusa è una palla bianca.",
     summary:
       "Il fungo più alto dei nostri prati: un ombrello squamoso su un gambo slanciato e tigrato. Cresce nelle radure, ai margini dei boschi e nei castagneti luminosi, dall'estate all'autunno.",
     identification: [
       "Cappello 10–30 cm, prima a mazza di tamburo poi aperto a ombrello, con un umbone bruno e squame brune su fondo crema.",
       "Lamelle bianche, fitte, libere dal gambo.",
       "Gambo alto 15–40 cm, slanciato, con bande brune a pelle di serpente e un anello doppio che scorre su e giù.",
-      "Base a bulbo senza volva; carne bianca immutabile, odore lieve, sapore di nocciola.",
+      "Base a bulbo senza volva; carne bianca immutabile, odore lieve.",
     ],
     habitat: "Radure, margini, prati vicini al bosco, pascoli alberati e castagneti radi; spesso a gruppi negli stessi posti.",
     hostsText: "Vive dell'humus, senza un albero preferito; più frequente vicino a castagni, querce e pini.",
@@ -2048,7 +2048,7 @@ const SPECIES_DATA: Species[] = [
     group: "tossici",
     name: "Micena pura",
     scientific: "Mycena pura",
-    aliases: ["micena rosa-lilla", "fungo che sa di ravanello"],
+    aliases: ["micena rosa-lilla", "fungo che odora di ravanello"],
     color: "#c58bd6",
     edibility: "tossico",
     syndrome: "gastrointestinale",
@@ -2058,7 +2058,7 @@ const SPECIES_DATA: Species[] = [
       "Cappello 2–6 cm, rosa-lilla, violetto o grigio-rosato, che schiarisce asciugando; orlo striato.",
       "Lamelle biancastre o rosate, piuttosto spaziate.",
       "Gambo sottile, cavo e fragile, dello stesso colore del cappello.",
-      "Odore e sapore netti di ravanello o rafano.",
+      "Odore netto di ravanello o rafano.",
     ],
     habitat: "Lettiera di foglie e aghi in faggete, abetine, peccete e castagneti; isolata o in piccoli gruppi.",
     hostsText: "Decompone la lettiera: faggio, abeti, castagno, querce.",
@@ -2331,12 +2331,12 @@ const SPECIES_DATA: Species[] = [
     edibility: "tossico",
     syndrome: "gastrointestinale",
     summary:
-      "Il sosia più comune del chiodino: cespi giallo zolfo su ceppi di ogni albero, quasi tutto l'anno. Si riconosce dalle lamelle verdastre e dal sapore amarissimo.",
+      "Il sosia più comune del chiodino: cespi giallo zolfo su ceppi di ogni albero, quasi tutto l'anno. Si riconosce dalle lamelle verdastre, dal gambo senza anello e dalla sporata bruno-viola.",
     identification: [
       "Cappello 2–7 cm, giallo zolfo con il centro arancio, liscio.",
       "Lamelle giallo verdastre, poi oliva e infine bruno violacee per le spore.",
       "Gambo sottile, giallo, con resti fibrillosi del velo ma senza anello vero.",
-      "Carne gialla, sapore amarissimo; cespi fitti sul legno.",
+      "Carne gialla; cespi fitti sul legno.",
     ],
     habitat: "Ceppi, radici e tronchi morti di latifoglie e conifere, anche nei giardini e lungo i sentieri.",
     hostsText: "Ogni tipo di legno morto: castagno, querce, faggio, robinia, pini, abeti.",
@@ -2353,7 +2353,7 @@ const SPECIES_DATA: Species[] = [
       },
       {
         name: "Hypholoma lateritium (ifoloma laterizio)",
-        note: "Cappello rosso mattone, lamelle crema, poi grigio-olivastre e bruno-viola, sapore meno amaro; anche lui da scartare.",
+        note: "Cappello rosso mattone, lamelle crema, poi grigio-olivastre e bruno-viola; anche lui da scartare.",
         edibility: "non commestibile",
       },
     ],
@@ -2543,7 +2543,7 @@ const SPECIES_DATA: Species[] = [
     edibility: "tossico",
     syndrome: "gastrointestinale",
     warning:
-      "Velenoso anche cotto: gastroenterite violenta, a volte con danni al fegato. Sa di farina come il prugnolo: niente funghi grigio-crema con lamelle gialline che diventano rosa.",
+      "Velenoso anche cotto: gastroenterite violenta, a volte con danni al fegato. Odora di farina come il prugnolo: niente funghi grigio-crema con lamelle gialline che diventano rosa.",
     summary:
       "Grosso, carnoso e invitante, con un odore di farina che ricorda il prugnolo: è una delle prime cause di intossicazione in Italia e, con il fungo dell'olivo, in Piemonte. Cresce in autunno nei querceti e nei boschi di latifoglie di collina.",
     identification: [
@@ -2616,9 +2616,9 @@ const SPECIES_DATA: Species[] = [
     edibility: "tossico",
     syndrome: "gastrointestinale",
     warning:
-      "Velenoso anche cotto. Gratta la base del gambo: se diventa subito giallo cromo e sa di inchiostro, non è un prataiolo da mangiare.",
+      "Velenoso anche cotto. Gratta la base del gambo: se diventa subito giallo cromo e odora di inchiostro, non è un prataiolo da mangiare.",
     summary:
-      "Il prataiolo velenoso dei parchi, dei giardini e dei margini erbosi: sembra un agarico qualsiasi, ma ingiallisce al tocco e sa di inchiostro. Con lui la mappa comprende A. moelleri, dal cappello a squamette grigio-brune, con le stesse tossine.",
+      "Il prataiolo velenoso dei parchi, dei giardini e dei margini erbosi: sembra un agarico qualsiasi, ma ingiallisce al tocco e odora di inchiostro. Con lui la mappa comprende A. moelleri, dal cappello a squamette grigio-brune, con le stesse tossine.",
     identification: [
       "Cappello 5–15 cm: bianco e squadrato da giovane in A. xanthodermus, coperto di squamette grigio-brune in A. moelleri; ingiallisce dove lo tocchi.",
       "Base del gambo che al taglio diventa subito giallo cromo, poi bruna.",
@@ -3926,7 +3926,7 @@ const SPECIES_DATA: Species[] = [
       {
         name: "Inosperma erubescens (inocibe rossastra)",
         note: "Bianca, arrossa al tocco, senza verde: carica di muscarina, in passato ha ucciso.",
-        edibility: "tossico",
+        edibility: "mortale",
         syndrome: "muscarinica",
       },
       {
@@ -3996,7 +3996,7 @@ const SPECIES_DATA: Species[] = [
       },
       {
         name: "Hypholoma fasciculare (falso chiodino)",
-        note: "Giallo zolfo, a cespi sui ceppi, lamelle verdastre, amarissimo; non diventa blu.",
+        note: "Giallo zolfo, a cespi sui ceppi, lamelle verdastre; non diventa blu.",
         edibility: "tossico",
         syndrome: "gastrointestinale",
       },
@@ -4036,11 +4036,11 @@ const SPECIES_DATA: Species[] = [
     color: "#b4372f",
     edibility: "commestibile",
     summary:
-      "La mensola rosso sangue che esce alla base dei castagni e delle querce vecchie. Tagliata sembra carne cruda e cola un succo rosso; si mangia anche cruda in insalata, giovane e tenera, ed è acidula. Non ha sosia pericolosi.",
+      "La mensola rosso sangue che esce alla base dei castagni e delle querce vecchie. Tagliata sembra carne cruda e cola un succo rosso; si mangia anche cruda in insalata, giovane e tenera. Non ha sosia pericolosi.",
     identification: [
       "Mensola o lingua carnosa 10–25 cm, rosso fegato o rosso arancio, umida e gelatinosa in superficie.",
       "Sotto, tubuli corti e separati uno dall'altro, crema poi rosati, che arrossano al tocco.",
-      "Carne rossa venata di chiaro come la carne cruda, che cola un succo rosso; sapore acidulo.",
+      "Carne rossa venata di chiaro come la carne cruda, che cola un succo rosso.",
     ],
     habitat: "Alla base e sulle ferite di castagni e querce vivi e vecchi, a volte sui ceppi; spesso a 1–2 m da terra.",
     hostsText: "Castagno soprattutto, poi farnia, rovere e cerro.",
@@ -4148,7 +4148,7 @@ const SPECIES_DATA: Species[] = [
     edibility: "tossico da crudo",
     syndrome: "gastrointestinale",
     warning:
-      "Solo il bordo tenero degli esemplari giovani, sempre ben cotto. Crudo o vecchio dà disturbi; evita quello cresciuto su tasso, robinia e conifere, che può essere più irritante, e assaggiane poco la prima volta.",
+      "Solo il bordo tenero degli esemplari giovani, sempre ben cotto. Crudo o vecchio dà disturbi; evita quello cresciuto su tasso, robinia e conifere, che può essere più irritante, e la prima volta mangiane una porzione piccola.",
     summary:
       "Grandi mensole sovrapposte giallo zolfo e arancio sui tronchi delle latifoglie, visibili da lontano. Giovani e ben cotte hanno la consistenza del pollo; c'è però chi sta male anche dopo la cottura.",
     identification: [
@@ -4452,14 +4452,14 @@ const SPECIES_DATA: Species[] = [
             "Ampulloclitocybe clavipes: cappello grigio-bruno, gambo gonfio a fiasco alla base. Con alcol bevuto anche qualche giorno dopo dà vampate, palpitazioni e malessere.",
             "Leucopaxillus giganteus: bianco puro, fino a 30 cm, senza umbone, gambo corto e tozzo, in grandi cerchi nei prati.",
             "Infundibulicybe gibba: un imbuto color camoscio di pochi centimetri su un gambo esile, d'estate e d'autunno.",
-            "Entoloma livido e prugnolo (Clitopilus prunulus): sporata rosa, odore di farina; l'entoloma ha lamelle non decorrenti e dà una grave gastroenterite.",
+            "Entoloma livido e prugnolo bastardo (Clitopilus prunulus): sporata rosa, odore di farina; l'entoloma ha lamelle non decorrenti e dà una grave gastroenterite.",
           ],
         },
         {
           title: "In pratica",
           text: [
             "Raccogli solo esemplari adulti, grandi, con l'umbone ben visibile e il gambo robusto; lascia i giovani e tutti i funghi bianchi piccoli.",
-            "Fai la sporata di almeno un esemplare per gruppo: deve essere bianca. Rosa vuol dire entoloma o prugnolo.",
+            "Fai la sporata di almeno un esemplare per gruppo: deve essere bianca. Rosa vuol dire entoloma livido o prugnolo bastardo: in tutti e due i casi non è un ordinale, lascialo.",
             "Non mescolarli con altri funghi nel cestino e, nel dubbio, portali al controllo micologico gratuito dell'ASL.",
           ],
         },
@@ -4530,7 +4530,7 @@ const SPECIES_DATA: Species[] = [
       },
       {
         name: "Hypholoma fasciculare (falso chiodino)",
-        note: "Lamelle giallo-verdastre poi nerastre, sapore amaro, gambo giallo non vellutato.",
+        note: "Lamelle giallo-verdastre poi nerastre, gambo giallo non vellutato.",
         edibility: "tossico",
         syndrome: "gastrointestinale",
       },
@@ -4599,7 +4599,7 @@ const SPECIES_DATA: Species[] = [
       },
       {
         name: "Hypholoma fasciculare (falso chiodino)",
-        note: "Cresce sul legno, cappello giallo-arancio e lamelle giallo-verdastre, sapore amaro.",
+        note: "Cresce sul legno, cappello giallo-arancio e lamelle giallo-verdastre.",
         edibility: "tossico",
         syndrome: "gastrointestinale",
       },
@@ -4846,12 +4846,12 @@ const SPECIES_DATA: Species[] = [
     color: "#c8b45a",
     edibility: "non commestibile",
     summary:
-      "Un boleto robusto col cappello grigio chiaro, i pori giallo limone e il gambo rosso carminio in basso, nelle peccete e abetine di montagna. Non è velenoso, ma amarissimo: un solo esemplare rovina una padella di porcini.",
+      "Un boleto robusto col cappello grigio chiaro, i pori giallo limone e il gambo rosso carminio in basso, nelle peccete e abetine di montagna. Non va mangiato: può dare disturbi digestivi, e un solo esemplare rovina una padella di porcini.",
     identification: [
       "Cappello 6–15 cm grigio chiaro, beige o grigio oliva, asciutto, spesso screpolato.",
       "Pori giallo limone fin da giovane; virano al blu al tocco.",
       "Gambo giallo in alto, rosso carminio in basso, con un reticolo chiaro.",
-      "Carne biancastra che vira al blu chiaro, sapore amarissimo.",
+      "Carne biancastra che vira al blu chiaro.",
     ],
     habitat: "Peccete, abetine e faggete di montagna su suoli acidi, spesso accanto ai porcini.",
     hostsText: "Abete rosso, abete bianco, faggio; più raro con querce e castagno.",
@@ -4862,7 +4862,7 @@ const SPECIES_DATA: Species[] = [
     lookalikes: [
       {
         name: "Boletus edulis (porcino)",
-        note: "Pori bianchi poi verdastri, gambo chiaro con reticolo bianco, carne bianca immutabile e dolce.",
+        note: "Pori bianchi poi verdastri, gambo chiaro con reticolo bianco, carne bianca immutabile.",
         edibility: "commestibile",
       },
       {

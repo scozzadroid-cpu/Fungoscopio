@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { SYNDROMES, toxMark } from "@/lib/edibility";
 import type { TestId } from "@/lib/fieldtests";
-import { ALERTS, QUESTIONS, candidates, openOptions, ranked, suspects, useful, type Answers, type QuestionId } from "@/lib/idkey";
+import { ALERTS, QUESTIONS, applies, candidates, openOptions, ranked, suspects, useful, wording, type Answers, type QuestionId } from "@/lib/idkey";
 import { ID_CARDS } from "@/lib/idcards";
 import { LOOKALIKE_PAIRS, thumbOf } from "@/lib/lookalikes";
 import { EdibilityBadge, EdibilityIcon, SkullIcon } from "./Edibility";
@@ -34,7 +34,7 @@ export default function IdKeyView({
   const resultRef = useRef<HTMLElement>(null);
   const left = candidates(answers);
   // si mostrano le domande già risposte e quelle che separano ancora i funghi rimasti
-  const shown = QUESTIONS.filter((q) => answers[q.id] !== undefined || useful(q, left));
+  const shown = QUESTIONS.filter((q) => answers[q.id] !== undefined || useful(q, left, answers));
   const next = shown.find((q) => answers[q.id] === undefined);
   const list = ranked(left);
   const deadly = list.filter((m) => m.edibility === "mortale");
@@ -51,13 +51,13 @@ export default function IdKeyView({
   const answer = (q: QuestionId, v: string | undefined) => {
     const a: Answers = { ...answers, [q]: v };
     if (v === undefined) delete a[q];
-    // le risposte successive che non hanno più funghi compatibili si tolgono
-    for (const other of QUESTIONS) {
-      const x = a[other.id];
-      if (other.id === q || x === undefined || x === "?") continue;
-      const rest = candidates(Object.fromEntries(Object.entries(a).filter(([k]) => k !== other.id)));
-      if (!openOptions(other, rest).some((o) => o.v === x)) delete a[other.id];
-    }
+    // cambiando la forma del fungo alcune domande non hanno più senso, e le loro risposte si tolgono
+    if (q === "under")
+      for (const other of QUESTIONS) {
+        const x = a[other.id];
+        if (x === undefined) continue;
+        if (!applies(other, a) || (x !== "?" && !openOptions(other, [], a).some((o) => o.v === x))) delete a[other.id];
+      }
     onAnswers(a);
     setOpenSlug(null);
   };
@@ -90,8 +90,8 @@ export default function IdKeyView({
         {shown.map((q) => {
           const a = answers[q.id];
           const isNext = q === next;
-          const rest = candidates(Object.fromEntries(Object.entries(answers).filter(([k]) => k !== q.id)));
-          const opts = openOptions(q, rest);
+          const opts = openOptions(q, left, answers);
+          const { title, help } = wording(q, answers);
           return (
             <li key={q.id} className={`idkey-step${a !== undefined ? " is-done" : ""}${isNext ? " is-next" : ""}`}>
               <div className="idkey-q">
@@ -99,10 +99,10 @@ export default function IdKeyView({
                   <TestIcon test={q.test} />
                 </span>
                 <div>
-                  <b>{q.title}</b>
+                  <b>{title}</b>
                   {a === undefined || isNext ? (
                     <p>
-                      {q.help}{" "}
+                      {help}{" "}
                       <button type="button" className="link-btn" onClick={() => onGuide(q.test)}>
                         Come si fa
                       </button>
@@ -110,7 +110,7 @@ export default function IdKeyView({
                   ) : null}
                 </div>
                 {a !== undefined && (
-                  <button type="button" className="idkey-change" onClick={() => answer(q.id, undefined)} aria-label={`Cambia la risposta: ${q.title}`}>
+                  <button type="button" className="idkey-change" onClick={() => answer(q.id, undefined)} aria-label={`Cambia la risposta: ${title}`}>
                     {a === "?" ? "Saltata" : q.options.find((o) => o.v === a)?.label}
                     <span aria-hidden> ✎</span>
                   </button>
@@ -127,6 +127,12 @@ export default function IdKeyView({
                     Non lo so
                   </button>
                 </div>
+              )}
+              {isNext && opts.some((o) => o.n === 0) && (
+                <p className="fineprint" style={{ marginTop: 8 }}>
+                  Il numero dice quanti dei funghi rimasti hanno quel carattere. Se vedi una cosa segnata 0, rispondi così lo stesso: può essere
+                  un fungo che qui non c&apos;è, e gli avvisi ne tengono conto.
+                </p>
               )}
             </li>
           );
@@ -151,21 +157,25 @@ export default function IdKeyView({
             letto male: torna indietro e salta le risposte incerte. Nel dubbio, lascialo nel bosco.
           </p>
         )}
-        {deadly.length > 0 && left.length > 1 && (
+        {deadly.length > 0 && (
           <p className="idkey-alert is-deadly">
             <SkullIcon size={15} />
-            <span>
-              Tra i funghi che restano {deadly.length === 1 ? "c'è un mortale" : `ci sono ${deadly.length} mortali`}: {deadly.map((m) => m.name).join(", ")}.
-              Finché restano in elenco, non raccoglierlo.
-            </span>
+            {left.length === 1 ? (
+              <span>L&apos;unico fungo compatibile è mortale: {deadly[0].name}. Non raccoglierlo.</span>
+            ) : (
+              <span>
+                Tra i funghi che restano {deadly.length === 1 ? "c'è un mortale" : `ci sono ${deadly.length} mortali`}: {deadly.map((m) => m.name).join(", ")}.
+                Finché {deadly.length === 1 ? "resta" : "restano"} in elenco, non raccoglierlo.
+              </span>
+            )}
           </p>
         )}
         {doubtful.length > 0 && (
           <div className="idkey-alert is-deadly">
             <SkullIcon size={15} />
             <div>
-              <b>Mortali da non escludere: una sola risposta non torna.</b> Basta una volva rimasta nel terreno o un anello caduto. Ricontrolla prima di
-              andare avanti:
+              <b>Mortali da non escludere: basta una risposta letta male.</b> Una volva rimasta nel terreno, un anello caduto, un odore che senti in
+              modo diverso. Ricontrolla prima di andare avanti:
               <ul className="idkey-doubt">
                 {doubtful.map((m) => {
                   const open = sheetFor(m.slug);

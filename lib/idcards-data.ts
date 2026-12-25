@@ -15,10 +15,9 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambo panciuto o a clava, senza volva",
       taglio: "Carne bianca, immutabile",
       odore: "Lieve, gradevole",
-      sapore: "Dolce, di nocciola",
       crescita: "Sul terreno, sotto faggi, abeti, castagni, pini e querce",
     },
-    decisive: ["Pori mai rossi né rosa: bianchi, poi gialli e verdastri", "Reticolo bianco e fine sul gambo, almeno in alto", "Carne bianca che non cambia colore, sapore dolce"],
+    decisive: ["Pori mai rossi né rosa: bianchi, poi gialli e verdastri", "Reticolo bianco e fine sul gambo, almeno in alto", "Carne bianca che non cambia colore"],
   },
   "boletus-aereus": {
     key: { under: ["pori"], grows: ["bosco"], color: ["bianco", "giallo", "verde"], base: ["bulbo", "niente"], ring: ["no"], cut: ["nessuno"], smell: ["nessuno"], spores: ["oliva"], cluster: [false] },
@@ -29,7 +28,6 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambo robusto e panciuto, senza volva",
       taglio: "Carne bianca, soda, immutabile",
       odore: "Gradevole",
-      sapore: "Dolce",
       crescita: "Sul terreno di castagneti e querceti caldi",
     },
     decisive: ["Cappello bruno scuro quasi nero, vellutato e asciutto", "Pori mai rossi; gambo bruno-ocra con un reticolo dello stesso colore", "Carne bianca immutabile"],
@@ -43,7 +41,6 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambo panciuto, senza volva",
       taglio: "Carne bianca, immutabile; spesso tarlata",
       odore: "Gradevole",
-      sapore: "Dolce",
       crescita: "Sul terreno di querceti, castagneti e faggete, da maggio",
     },
     decisive: ["Reticolo chiaro e ben rilevato fino alla base del gambo", "Cappello bruno chiaro, asciutto, che col secco si screpola", "Pori mai rossi, carne immutabile"],
@@ -57,7 +54,6 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambo panciuto, senza volva",
       taglio: "Carne bianca, rosso vinoso appena sotto la pelle del cappello",
       odore: "Gradevole",
-      sapore: "Dolce",
       crescita: "Sul terreno di pinete, peccete e castagneti acidi",
     },
     decisive: ["Cappello rosso vinoso o bruno-rosso, spesso rugoso", "Gambo con reticolo chiaro, a volte rossastro in alto", "Pori mai rossi né rosa, carne immutabile"],
@@ -71,13 +67,12 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambo panciuto, senza volva",
       taglio: "Carne gialla che diventa blu scuro all'istante",
       odore: "Debole",
-      sapore: "Dolce",
       crescita: "Sul terreno di faggete e abetine acide",
     },
     decisive: ["Pori rossi e gambo giallo fitto di puntini rossi, senza reticolo", "Carne gialla che vira subito al blu intenso", "Cappello bruno scuro, vellutato"],
   },
   "imleria-badia": {
-    key: { under: ["pori"], grows: ["bosco"], color: ["bianco", "giallo", "verde"], base: ["niente"], ring: ["no"], cut: ["blu", "nessuno"], smell: ["nessuno"], spores: ["oliva"], cluster: [false] },
+    key: { under: ["pori"], grows: ["bosco", "legno"], color: ["bianco", "giallo", "verde"], base: ["niente"], ring: ["no"], cut: ["blu", "nessuno"], smell: ["nessuno"], spores: ["oliva"], cluster: [false] },
     text: {
       sotto: "Pori crema, poi gialli e verdastri; premuti diventano blu-verdi",
       sporata: "Bruno oliva",
@@ -85,7 +80,6 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambo cilindrico, senza volva",
       taglio: "Carne bianco-giallina, leggermente azzurra sopra i tubuli",
       odore: "Gradevole",
-      sapore: "Dolce",
       crescita: "Sul terreno di conifere e faggete acide, anche su ceppi marci",
     },
     decisive: ["Cappello bruno castagna, vischioso da bagnato", "Gambo bruno chiaro a strie, senza reticolo", "Pori gialli che premuti virano al blu-verde"],
@@ -99,10 +93,9 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambo panciuto, senza volva",
       taglio: "Carne bianca, immutabile",
       odore: "Debole",
-      sapore: "Amarissimo: basta toccarlo con la lingua",
       crescita: "Sul terreno di conifere e latifoglie acide, spesso vicino a ceppi",
     },
-    decisive: ["Pori che diventano rosa", "Reticolo bruno scuro a maglie larghe sul gambo", "Sapore amarissimo"],
+    decisive: ["Pori che diventano rosa", "Reticolo bruno scuro a maglie larghe sul gambo", "Sporata bruno rosata, non bruno oliva"],
   },
   "rubroboletus-satanas": {
     key: { under: ["pori"], grows: ["bosco"], color: ["rosso", "arancio", "giallo"], base: ["bulbo"], ring: ["no"], cut: ["blu", "nessuno"], smell: ["sgradevole", "nessuno"], spores: ["oliva"], cluster: [false] },
@@ -139,10 +132,9 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambo giallo in alto e rosso carminio in basso, con reticolo",
       taglio: "Carne biancastra che vira al blu",
       odore: "Debole",
-      sapore: "Amarissimo",
       crescita: "Sul terreno di conifere e faggete di montagna",
     },
-    decisive: ["Pori gialli e gambo rosso carminio in basso", "Carne che vira al blu", "Sapore amarissimo"],
+    decisive: ["Pori gialli e gambo rosso carminio in basso", "Carne che vira al blu", "Reticolo sul gambo"],
   },
   "leccinum-scabrum": {
     key: { under: ["pori"], grows: ["bosco"], color: ["bianco", "grigio"], base: ["niente"], ring: ["no"], cut: ["nessuno", "rosso", "blu", "altro"], smell: ["nessuno"], spores: ["oliva"], cluster: [false] },
@@ -153,7 +145,6 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambo alto, senza volva",
       taglio: "Secondo la specie: immutabile, rosata, grigio-nera o verde-azzurra alla base",
       odore: "Gradevole",
-      sapore: "Dolce",
       crescita: "Sul terreno, legati a betulle, pioppi tremoli e carpini",
     },
     decisive: ["Gambo biancastro coperto di squamette ruvide grigie o nere", "Pori chiari, mai rosa", "Sempre vicino a betulle, pioppi o carpini"],
@@ -195,7 +186,6 @@ export const CARDS: Record<string, IdCard> = {
       base: "Il gambo si assottiglia verso il basso",
       taglio: "Carne bianco-giallina, soda e fibrosa, immutabile",
       odore: "Fruttato, di albicocca",
-      sapore: "Dolce, poi appena pepato",
       crescita: "Sul terreno muschioso di faggete, castagneti e conifere; isolata o in gruppetti",
     },
     decisive: ["Pieghe e non lamelle: non si staccano col dito", "Carne soda e fibrosa, che si sfilaccia come il petto di pollo", "Cresce dal terreno, mai a cespi fitti sul legno"],
@@ -240,7 +230,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Lamelle sottili e fitte, più accese del cappello", "Carne molle, non fibrosa", "Spesso sul legno marcio o tra gli aghi"],
   },
   "omphalotus-olearius": {
-    key: { under: ["lamelle", "pieghe"], grows: ["legno", "bosco"], color: ["arancio", "giallo"], base: ["niente"], ring: ["no"], cut: ["nessuno"], smell: ["nessuno", "sgradevole"], spores: ["bianca"], cluster: [true] },
+    key: { under: ["lamelle", "pieghe"], grows: ["legno", "bosco"], color: ["arancio", "giallo"], base: ["niente"], ring: ["no"], cut: ["nessuno"], smell: ["nessuno", "sgradevole"], spores: ["bianca"], cluster: [true, false] },
     text: {
       sotto: "Lamelle vere, fitte, arancio intenso, che scendono sul gambo",
       sporata: "Bianca o crema",
@@ -248,9 +238,9 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambi lunghi, saldati tra loro alla base",
       taglio: "Carne arancio fino al cuore del gambo, immutabile",
       odore: "Debole, a volte sgradevole",
-      crescita: "A cespi fitti su ceppi e radici, anche sepolte, di querce, castagni e olivi",
+      crescita: "A cespi fitti su ceppi e radici, anche sepolte, di querce, castagni e olivi; a volte isolato",
     },
-    decisive: ["Cresce a cespi fitti dal legno o da radici sepolte", "Lamelle vere e fitte, non pieghe", "Carne arancio anche dentro il gambo"],
+    decisive: ["Cresce dal legno o da radici sepolte, di solito a cespi fitti", "Lamelle vere e fitte, non pieghe", "Carne arancio anche dentro il gambo"],
   },
   "craterellus-tubaeformis": {
     key: { under: ["pieghe"], grows: ["bosco"], color: ["grigio", "giallo"], base: ["niente"], ring: ["no"], cut: ["nessuno"], smell: ["nessuno"], spores: ["bianca"], cluster: [false] },
@@ -305,12 +295,12 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Coppa con l'orlo dentellato", "Su legno caduto", "Marzo–maggio"],
   },
   "cortinarius-rubellus": {
-    key: { under: ["lamelle", "pieghe"], grows: ["bosco"], color: ["arancio", "bruno", "giallo"], base: ["niente"], ring: ["fibre", "no"], cut: ["nessuno"], smell: ["nessuno", "ravanello"], spores: ["ruggine", "ocra"], cluster: [false] },
+    key: { under: ["lamelle", "pieghe"], grows: ["bosco"], color: ["arancio", "bruno", "giallo"], base: ["niente", "bulbo"], ring: ["fibre", "no"], cut: ["nessuno"], smell: ["nessuno", "ravanello"], spores: ["ruggine", "ocra", "cioccolato"], cluster: [false] },
     text: {
       sotto: "Lamelle vere, spaziate, giallo-cannella poi ruggine",
       sporata: "Bruno ruggine",
       anello: "Una cortina a ragnatela nei giovani, poi fasce giallastre sul gambo",
-      base: "Gambo fibroso e pieno, senza volva",
+      base: "Gambo fibroso e pieno, senza volva; in C. rubellus la base può essere ingrossata a bulbo",
       taglio: "Carne giallo-arancio, immutabile",
       odore: "Debole, a volte di ravanello",
       crescita: "Nel muschio di peccete e abetine, tra i mirtilli (C. rubellus); querceti caldi (C. orellanus)",
@@ -320,7 +310,7 @@ export const CARDS: Record<string, IdCard> = {
 
   // --- altri funghi del bosco
   "amanita-caesarea": {
-    key: { under: ["lamelle", "uovo"], grows: ["bosco"], color: ["giallo"], base: ["sacco"], ring: ["si"], cut: ["nessuno"], smell: ["nessuno"], spores: ["bianca"], cluster: [false] },
+    key: { under: ["lamelle", "uovo"], grows: ["bosco"], color: ["giallo"], base: ["sacco"], ring: ["si"], inside: ["sagoma", "bianca"], cut: ["nessuno"], smell: ["nessuno"], spores: ["bianca"], cluster: [false] },
     text: {
       sotto: "Lamelle gialle, fitte, libere dal gambo",
       sporata: "Bianca",
@@ -333,7 +323,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Lamelle, gambo e anello gialli, mai bianchi", "Cappello arancio vivo con l'orlo striato", "Uovo tagliato: dentro la pellicola arancio, lamelle e gambo gialli"],
   },
   "amanita-phalloides": {
-    key: { under: ["lamelle", "uovo"], grows: ["bosco", "prato"], color: ["bianco", "giallo"], base: ["sacco", "orlo", "bulbo", "niente"], ring: ["si", "no"], cut: ["nessuno"], smell: ["nessuno", "sgradevole", "fruttato"], spores: ["bianca"], cluster: [false] },
+    key: { under: ["lamelle", "uovo"], grows: ["bosco", "prato"], color: ["bianco", "giallo"], base: ["sacco", "orlo", "bulbo", "niente"], ring: ["si", "fibre", "no"], inside: ["sagoma", "bianca"], cut: ["nessuno"], smell: ["nessuno", "sgradevole", "fruttato"], spores: ["bianca"], cluster: [false] },
     text: {
       sotto: "Lamelle bianche, fitte, libere; crema nei vecchi, mai rosa vivo né brune come nei prataioli",
       sporata: "Bianca",
@@ -341,13 +331,13 @@ export const CARDS: Record<string, IdCard> = {
       base: "Volva bianca a sacco, spesso nascosta nel terreno",
       taglio: "Carne bianca, immutabile",
       odore: "Debole nei giovani; dolciastro e nauseante, di rosa appassita, nei vecchi",
-      crescita: "Sul terreno di boschi di latifoglie: querce, castagni, faggi, noccioli",
+      crescita: "Soprattutto sotto latifoglie (querce, castagni, faggi, noccioli), più di rado sotto conifere e nelle radure",
       reagenti: "Nessuna prova sul campo è affidabile: il test del giornale (di Meixner) sbaglia in tutte e due le direzioni",
     },
-    decisive: ["Lamelle bianche, anello e volva a sacco: tutti e tre", "Cappello verde oliva o giallo-verde con fibrille radiali, mai a placche", "Gambo con fasce verdastre a zig-zag"],
+    decisive: ["Lamelle bianche, anello e volva a sacco; l'anello può cadere e la volva restare nel terreno", "Cappello verde oliva o giallo-verde con fibrille radiali, mai a placche", "Gambo con fasce verdastre a zig-zag"],
   },
   "amanita-verna": {
-    key: { under: ["lamelle", "uovo"], grows: ["bosco", "prato"], color: ["bianco"], base: ["sacco", "orlo", "bulbo", "niente"], ring: ["si", "no"], cut: ["nessuno"], smell: ["nessuno", "sgradevole", "fruttato"], spores: ["bianca"], cluster: [false] },
+    key: { under: ["lamelle", "uovo"], grows: ["bosco", "prato"], color: ["bianco"], base: ["sacco", "orlo", "bulbo", "niente"], ring: ["si", "fibre", "no"], inside: ["sagoma", "bianca"], cut: ["nessuno"], smell: ["nessuno", "sgradevole", "fruttato"], spores: ["bianca"], cluster: [false] },
     text: {
       sotto: "Lamelle bianche, fitte, libere: mai rosa",
       sporata: "Bianca",
@@ -358,10 +348,10 @@ export const CARDS: Record<string, IdCard> = {
       crescita: "Boschi e margini: conifere e faggi in montagna (virosa), querce e castagni (verna)",
       reagenti: "Potassa sul cappello: giallo-arancio vivo nell'Amanita virosa",
     },
-    decisive: ["Tutta bianca, lamelle bianche", "Volva a sacco alla base: scava sempre", "Anello bianco sul gambo"],
+    decisive: ["Tutta bianca, lamelle bianche", "Volva a sacco alla base: scava sempre, può restare nel terreno", "Anello bianco sul gambo, che può mancare"],
   },
   "amanita-muscaria": {
-    key: { under: ["lamelle", "uovo"], grows: ["bosco"], color: ["bianco", "giallo"], base: ["orlo", "bulbo", "niente"], ring: ["si", "no"], cut: ["nessuno"], smell: ["nessuno"], spores: ["bianca"], cluster: [false] },
+    key: { under: ["lamelle", "uovo"], grows: ["bosco"], color: ["bianco", "giallo"], base: ["orlo", "bulbo", "niente"], ring: ["si", "no"], inside: ["sagoma", "bianca"], cut: ["nessuno"], smell: ["nessuno"], spores: ["bianca"], cluster: [false] },
     text: {
       sotto: "Lamelle bianche o giallo pallidissimo, fitte, libere",
       sporata: "Bianca",
@@ -374,7 +364,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Cappello rosso con verruche bianche, che la pioggia può lavare via", "Lamelle e gambo bianchi", "Bulbo con cercini di verruche"],
   },
   "amanita-pantherina": {
-    key: { under: ["lamelle", "uovo"], grows: ["bosco"], color: ["bianco"], base: ["orlo", "bulbo", "niente"], ring: ["si", "no"], cut: ["nessuno"], smell: ["nessuno", "ravanello"], spores: ["bianca"], cluster: [false] },
+    key: { under: ["lamelle", "uovo"], grows: ["bosco"], color: ["bianco"], base: ["orlo", "bulbo", "niente"], ring: ["si", "no"], inside: ["sagoma", "bianca"], cut: ["nessuno"], smell: ["nessuno", "ravanello"], spores: ["bianca"], cluster: [false] },
     text: {
       sotto: "Lamelle bianche, fitte, libere",
       sporata: "Bianca",
@@ -387,13 +377,13 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Cappello bruno con verruche bianco puro e orlo striato", "Carne che non arrossa mai", "Bulbo con un orlo a colletto"],
   },
   "amanita-rubescens": {
-    key: { under: ["lamelle"], grows: ["bosco"], color: ["bianco"], base: ["bulbo", "orlo"], ring: ["si"], cut: ["rosso"], smell: ["nessuno"], spores: ["bianca"], cluster: [false] },
+    key: { under: ["lamelle"], grows: ["bosco"], color: ["bianco"], base: ["bulbo", "orlo"], ring: ["si", "no"], cut: ["rosso", "nessuno"], smell: ["nessuno"], spores: ["bianca"], cluster: [false] },
     text: {
       sotto: "Lamelle bianche, macchiate di rosso col tempo",
       sporata: "Bianca",
       anello: "Ampio, striato sulla faccia di sopra",
       base: "Bulbo a rapa senza orlo, macchiato di rosso",
-      taglio: "Carne bianca che arrossa: rosso vino dove è rotta o rosicchiata",
+      taglio: "Carne bianca che arrossa: rosso vino dove è rotta o rosicchiata, piano nei giovani e col secco",
       odore: "Debole",
       crescita: "Sul terreno di boschi di ogni tipo",
     },
@@ -408,10 +398,9 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambo corto e tozzo, biancastro",
       taglio: "Carne bianca, soda e cassante; ingiallisce appena all'aria",
       odore: "Gradevole",
-      sapore: "Dolce, appena amarognolo da adulto",
       crescita: "Sul terreno di boschi di ogni tipo, a gruppi o in archi",
     },
-    decisive: ["Aculei al posto delle lamelle", "Colore crema o albicocca, mai bruno a squame", "Sapore dolce"],
+    decisive: ["Aculei al posto delle lamelle", "Colore crema o albicocca, mai bruno a squame", "Carne bianca, soda e cassante"],
   },
   "sarcodon-scabrosus": {
     key: { under: ["aculei"], grows: ["bosco"], color: ["bruno", "grigio", "bianco", "rosa"], base: ["niente"], ring: ["no"], cut: ["nessuno", "blu", "altro"], smell: ["nessuno", "farina"], spores: ["cioccolato", "ruggine"], cluster: [false] },
@@ -422,14 +411,13 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambo bruno con la base verde-azzurra",
       taglio: "Carne biancastra-rosata, blu-verde nerastra alla base del gambo",
       odore: "Di farina, debole",
-      sapore: "Amaro",
       crescita: "Sul terreno di pinete e latifoglie su suoli acidi e sabbiosi",
       reagenti: "Potassa sulla carne: verde",
     },
-    decisive: ["Cappello bruno con squame scure e ruvide", "Base del gambo verde-azzurra", "Amaro"],
+    decisive: ["Cappello bruno con squame scure e ruvide", "Base del gambo verde-azzurra", "Aculei biancastri, poi bruno-grigi"],
   },
   "lactarius-deliciosus": {
-    key: { under: ["lamelle"], grows: ["bosco"], color: ["arancio"], base: ["niente"], ring: ["no"], latex: ["arancio"], cut: ["altro", "nessuno"], smell: ["fruttato", "nessuno"], spores: ["bianca", "ocra"], cluster: [false] },
+    key: { under: ["lamelle"], grows: ["bosco"], color: ["arancio"], base: ["niente"], ring: ["no"], latex: ["arancio", "no"], cut: ["altro", "nessuno"], smell: ["fruttato", "nessuno"], spores: ["bianca", "ocra"], cluster: [false] },
     text: {
       sotto: "Lamelle arancio, fitte, che dove si toccano diventano verdi",
       sporata: "Crema o ocra pallido",
@@ -438,25 +426,23 @@ export const CARDS: Record<string, IdCard> = {
       taglio: "Carne biancastra, arancio sotto la pelle; le ferite diventano verdi dopo ore",
       latte: "Arancio carota, resta arancio; nel L. deterrimus diventa rosso vinoso in 10–30 minuti; rosso vino subito nel L. sanguifluus",
       odore: "Fruttato, debole",
-      sapore: "Dolce o appena amarognolo",
       crescita: "Sul terreno: pini (L. deliciosus), abete rosso (L. deterrimus), abete bianco (L. salmonicolor)",
     },
     decisive: ["Latte arancio carota o rosso, mai bianco", "Macchie verdi dove è toccato o invecchiato", "Orlo del cappello liscio, non peloso"],
   },
   "lactarius-torminosus": {
-    key: { under: ["lamelle"], grows: ["bosco"], color: ["bianco", "rosa"], base: ["niente"], ring: ["no"], latex: ["bianco"], cut: ["nessuno"], smell: ["fruttato", "nessuno"], spores: ["bianca"], cluster: [false] },
+    key: { under: ["lamelle"], grows: ["bosco"], color: ["bianco", "rosa"], base: ["niente"], ring: ["no"], latex: ["bianco", "no"], cut: ["nessuno"], smell: ["fruttato", "nessuno"], spores: ["bianca"], cluster: [false] },
     text: {
       sotto: "Lamelle crema o rosate, fitte",
       sporata: "Crema",
       anello: "Assente",
       base: "Gambo cavo, senza volva",
       taglio: "Carne con latte bianco",
-      latte: "Bianco, immutabile, acre e bruciante",
+      latte: "Bianco, immutabile",
       odore: "Debole, fruttato",
-      sapore: "Piccantissimo",
       crescita: "Sul terreno, sotto le betulle",
     },
-    decisive: ["Latte bianco e piccante", "Orlo del cappello peloso e arrotolato", "Sempre sotto betulle"],
+    decisive: ["Latte bianco, mai arancio", "Orlo del cappello peloso e arrotolato", "Sempre sotto betulle"],
   },
   "russula-cyanoxantha": {
     key: { under: ["lamelle"], grows: ["bosco"], color: ["bianco"], base: ["niente"], ring: ["no"], latex: ["no"], cut: ["nessuno"], smell: ["nessuno"], spores: ["bianca"], cluster: [false] },
@@ -467,11 +453,10 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambo dritto, bianco, senza volva",
       taglio: "Carne bianca, soda, immutabile; si spezza netta come un gessetto",
       odore: "Nessuno particolare",
-      sapore: "Dolce",
       crescita: "Sul terreno di faggete, castagneti e querceti",
       reagenti: "Solfato di ferro sul gambo: nessun colore o verdastro, mentre su quasi tutte le russule diventa rosa-arancio",
     },
-    decisive: ["Né anello né volva", "Lamelle elastiche, non si sbriciolano", "Carne che si spezza come un gessetto, sapore dolce"],
+    decisive: ["Né anello né volva", "Lamelle elastiche, non si sbriciolano", "Carne che si spezza come un gessetto"],
   },
   "russula-virescens": {
     key: { under: ["lamelle"], grows: ["bosco"], color: ["bianco"], base: ["niente"], ring: ["no"], latex: ["no"], cut: ["nessuno"], smell: ["nessuno"], spores: ["bianca"], cluster: [false] },
@@ -482,7 +467,6 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambo dritto, bianco, senza volva",
       taglio: "Carne bianca, soda e croccante, immutabile; si spezza netta",
       odore: "Nessuno particolare",
-      sapore: "Dolce, di nocciola",
       crescita: "Sul terreno di castagneti e querceti luminosi, d'estate",
       reagenti: "Solfato di ferro sulla carne: rosa-arancio",
     },
@@ -517,7 +501,7 @@ export const CARDS: Record<string, IdCard> = {
 
   // --- funghi del legno
   "pleurotus-ostreatus": {
-    key: { under: ["lamelle"], grows: ["legno"], color: ["bianco"], base: ["niente"], ring: ["no"], latex: ["no"], cut: ["nessuno"], smell: ["nessuno", "anice"], spores: ["bianca"], cluster: [true] },
+    key: { under: ["lamelle"], grows: ["legno"], color: ["bianco"], base: ["niente"], ring: ["no"], latex: ["no"], cut: ["nessuno"], smell: ["nessuno", "anice"], spores: ["bianca"], cluster: [true, false] },
     text: {
       sotto: "Lamelle bianche, che scendono lungo il gambo corto e laterale",
       sporata: "Bianca o grigio-lilla",
@@ -530,7 +514,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Carnoso, grigio, bruno o beige", "Sulle latifoglie, d'inverno", "Lamelle bianche decorrenti"],
   },
   "pleurocybella-porrigens": {
-    key: { under: ["lamelle"], grows: ["legno"], color: ["bianco"], base: ["niente"], ring: ["no"], latex: ["no"], cut: ["nessuno"], smell: ["nessuno"], spores: ["bianca"], cluster: [true] },
+    key: { under: ["lamelle"], grows: ["legno"], color: ["bianco"], base: ["niente"], ring: ["no"], latex: ["no"], cut: ["nessuno"], smell: ["nessuno"], spores: ["bianca"], cluster: [true, false] },
     text: {
       sotto: "Lamelle bianche, strette e fitte",
       sporata: "Bianca",
@@ -556,7 +540,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Robusto: cappello 4–10 cm, gambo spesso circa 1 cm", "Anello membranoso ampio", "Su pioppo o salice"],
   },
   "galerina-marginata": {
-    key: { under: ["lamelle"], grows: ["legno", "bosco"], color: ["giallo", "bruno"], base: ["niente"], ring: ["si", "fibre", "no"], latex: ["no"], cut: ["nessuno"], smell: ["farina", "nessuno"], spores: ["ruggine", "ocra", "cioccolato"], cluster: [true, false] },
+    key: { under: ["lamelle"], grows: ["legno", "bosco", "prato"], color: ["giallo", "bruno"], base: ["niente", "bulbo"], ring: ["si", "fibre", "no"], latex: ["no"], cut: ["nessuno"], smell: ["farina", "nessuno"], spores: ["ruggine", "ocra", "cioccolato"], cluster: [true, false] },
     text: {
       sotto: "Lamelle giallo-ocra, poi bruno ruggine",
       sporata: "Bruno ruggine",
@@ -564,7 +548,7 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambo sottile che annerisce verso la base",
       taglio: "Carne bruna, immutabile",
       odore: "Di farina, debole",
-      crescita: "A piccoli gruppi su ceppi e legno marcio, soprattutto di conifera",
+      crescita: "A piccoli gruppi su ceppi e legno marcio, soprattutto di conifera; sul legno sepolto sembra nata dalla terra, anche in un prato",
     },
     decisive: ["Piccola: cappello 1,5–5 cm, gambo di pochi millimetri", "Sporata bruno ruggine", "Gambo con fibrille argentee che annerisce in basso"],
   },
@@ -591,7 +575,6 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambi fibrosi uniti in cespi",
       taglio: "Carne bianca, immutabile",
       odore: "Debole, un po' acidulo",
-      sapore: "Dolce, poi astringente",
       crescita: "A cespi grossi su ceppi, tronchi e radici, anche sepolte, in autunno",
     },
     decisive: ["Sporata bianca", "Squamette scure al centro del cappello", "Anello cotonoso"],
@@ -605,10 +588,9 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambi gialli uniti in cespi",
       taglio: "Carne giallo zolfo, immutabile",
       odore: "Debole",
-      sapore: "Amarissimo",
       crescita: "A cespi su ceppi e tronchi, tutto l'anno",
     },
-    decisive: ["Giallo zolfo con il centro arancio", "Lamelle verdastre", "Amarissimo"],
+    decisive: ["Giallo zolfo con il centro arancio", "Lamelle verdastre", "Sporata bruno-violacea scura"],
   },
   "grifola-frondosa": {
     key: { under: ["pori"], grows: ["legno", "bosco"], color: ["bianco"], base: ["niente"], ring: ["no"], cut: ["nessuno"], smell: ["nessuno", "sgradevole"], spores: ["bianca"], cluster: [true] },
@@ -634,7 +616,6 @@ export const CARDS: Record<string, IdCard> = {
       base: "Bulbo arrotondato, senza volva",
       taglio: "Carne bianca, immutabile",
       odore: "Lieve, gradevole",
-      sapore: "Dolce, di nocciola",
       crescita: "Radure, margini e prati vicini al bosco",
     },
     decisive: ["Grande: cappello 10–30 cm", "Gambo alto con bande brune a pelle di serpente", "Anello doppio che scorre"],
@@ -654,12 +635,12 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Piccola: cappello 2–6 cm", "Squamette bruno-vinose su fondo rosato", "Nessun anello che scorre"],
   },
   "chlorophyllum-rhacodes": {
-    key: { under: ["lamelle"], grows: ["bosco", "prato"], color: ["bianco"], base: ["orlo", "bulbo"], ring: ["si"], latex: ["no"], cut: ["rosso", "altro"], smell: ["nessuno"], spores: ["bianca"], cluster: [false] },
+    key: { under: ["lamelle"], grows: ["bosco", "prato"], color: ["bianco"], base: ["orlo", "bulbo", "niente"], ring: ["si", "no"], latex: ["no"], cut: ["rosso", "altro"], smell: ["nessuno"], spores: ["bianca"], cluster: [false] },
     text: {
       sotto: "Lamelle bianche che al tocco si macchiano di rosso mattone",
       sporata: "Bianca",
       anello: "Doppio, che scorre",
-      base: "Bulbo grosso e marcato, spesso con un orlo netto",
+      base: "Base ingrossata a bulbo: graduale in C. rhacodes e C. olivieri, brusca e con un orlo netto in C. brunneum",
       taglio: "Carne che arrossa subito (rosso-arancio), poi diventa bruna",
       odore: "Debole",
       crescita: "Margini ombrosi, robinieti, giardini e compost",
@@ -681,14 +662,14 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Lamelle rosa, poi brune: mai bianche", "Nessuna volva alla base", "Carne che non ingiallisce alla base del gambo"],
   },
   "agaricus-xanthodermus": {
-    key: { under: ["lamelle"], grows: ["prato", "bosco"], color: ["rosa", "bruno", "bianco"], base: ["bulbo", "niente"], ring: ["si"], latex: ["no"], cut: ["giallo"], smell: ["fenolo"], spores: ["cioccolato"], cluster: [false] },
+    key: { under: ["lamelle"], grows: ["prato", "bosco"], color: ["rosa", "bruno", "bianco"], base: ["bulbo", "niente"], ring: ["si", "no"], latex: ["no"], cut: ["giallo"], smell: ["fenolo", "nessuno"], spores: ["cioccolato"], cluster: [false] },
     text: {
       sotto: "Lamelle grigio-rosate, poi bruno scuro",
       sporata: "Bruno cioccolato",
       anello: "Ampio, doppio, persistente",
       base: "Bulbo leggero, senza volva",
       taglio: "Base del gambo che diventa subito giallo cromo",
-      odore: "Di inchiostro, fenolo o ospedale, più forte in cottura",
+      odore: "Di inchiostro, fenolo o ospedale, più forte in cottura; a volte debole",
       crescita: "Giardini, parchi, margini e siepi",
       reagenti: "Potassa sul cappello: giallo vivo; reazione di Schäffer negativa (arancio nei prataioli all'anice)",
     },
@@ -734,17 +715,17 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Esce in primavera", "Odore forte di farina e sporata bianca", "Carnoso, liscio, con l'orlo arrotolato"],
   },
   "inosperma-erubescens": {
-    key: { under: ["lamelle"], grows: ["bosco", "prato"], color: ["bianco", "rosa", "bruno", "grigio"], base: ["niente", "bulbo"], ring: ["no", "fibre"], latex: ["no"], cut: ["rosso"], smell: ["fruttato", "nessuno", "sgradevole"], spores: ["ocra", "ruggine"], cluster: [false] },
+    key: { under: ["lamelle"], grows: ["bosco", "prato"], color: ["bianco", "rosa", "bruno", "grigio"], base: ["niente", "bulbo"], ring: ["no", "fibre"], latex: ["no"], cut: ["rosso", "nessuno"], smell: ["fruttato", "nessuno", "sgradevole"], spores: ["ocra", "ruggine", "cioccolato"], cluster: [false] },
     text: {
       sotto: "Lamelle biancastre, poi beige-rosate e bruno-olivastre, macchiate di rosso",
       sporata: "Bruna",
       anello: "Assente",
       base: "Gambo fibroso, senza volva",
-      taglio: "Carne bianca che arrossa al tocco e con l'età",
+      taglio: "Carne bianca che arrossa al tocco e con l'età; nei giovani il rosso può comparire dopo 10–15 minuti",
       odore: "Debole, fruttato, mai di farina; sgradevole nei vecchi",
       crescita: "Parchi e boschi di latifoglie, sotto faggi e tigli, da maggio",
     },
-    decisive: ["Cappello conico e fibroso, screpolato all'orlo", "Arrossa al tocco", "Sporata bruna"],
+    decisive: ["Cappello conico e fibroso, screpolato all'orlo", "Arrossa al tocco, a volte solo dopo 10–15 minuti", "Sporata bruna"],
   },
   "entoloma-sinuatum": {
     key: { under: ["lamelle"], grows: ["bosco"], color: ["giallo", "rosa", "bianco"], base: ["niente", "bulbo"], ring: ["no"], latex: ["no"], cut: ["nessuno"], smell: ["farina", "nessuno"], spores: ["rosa"], cluster: [false] },
@@ -786,15 +767,15 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Cappello conico con un capezzolo sottile", "Pellicina che si stacca come una membrana elastica", "Gambo ondulato"],
   },
   "pholiotina-rugosa": {
-    key: { under: ["lamelle"], grows: ["prato", "legno"], color: ["giallo", "bruno"], base: ["niente"], ring: ["si", "fibre", "no"], latex: ["no"], cut: ["nessuno"], smell: ["nessuno"], spores: ["ruggine", "ocra"], cluster: [false] },
+    key: { under: ["lamelle"], grows: ["prato", "legno", "bosco"], color: ["giallo", "bruno"], base: ["niente"], ring: ["si", "fibre", "no"], latex: ["no"], cut: ["nessuno"], smell: ["nessuno"], spores: ["ruggine", "ocra", "cioccolato"], cluster: [false, true] },
     text: {
       sotto: "Lamelle ocra, poi bruno ruggine",
       sporata: "Bruno ruggine",
-      anello: "Membranoso, mobile, sul gambo sottile",
+      anello: "Membranoso, mobile, sul gambo sottile; può staccarsi",
       base: "Gambo sottile e fragile",
       taglio: "Carne sottile",
       odore: "Debole",
-      crescita: "Prati, giardini, aiuole con pacciamatura o cippato",
+      crescita: "Prati, giardini, aiuole con pacciamatura o cippato, margini e lettiera dei boschi",
     },
     decisive: ["Anello membranoso su un gambo sottile", "Lamelle e sporata color ruggine", "Cappello bruno-arancio striato da bagnato"],
   },
@@ -851,7 +832,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Odore di ravanello", "Gambo cavo e fragile", "Lamelle chiare, non viola"],
   },
   "paxillus-involutus": {
-    key: { under: ["lamelle", "pieghe"], grows: ["bosco", "prato"], color: ["giallo", "bruno"], base: ["niente"], ring: ["no"], latex: ["no"], cut: ["altro", "nessuno"], smell: ["nessuno", "fruttato"], spores: ["ocra", "ruggine"], cluster: [false] },
+    key: { under: ["lamelle", "pieghe"], grows: ["bosco", "prato", "legno"], color: ["giallo", "bruno"], base: ["niente"], ring: ["no"], latex: ["no"], cut: ["altro", "nessuno"], smell: ["nessuno", "fruttato"], spores: ["ocra", "ruggine", "cioccolato"], cluster: [false] },
     text: {
       sotto: "Lamelle giallo-ocra, decorrenti, che si staccano facilmente dalla carne e imbruniscono al tocco",
       sporata: "Bruno ocra",
@@ -859,7 +840,7 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambo corto, senza volva",
       taglio: "Carne giallina che imbrunisce",
       odore: "Acidulo, fruttato",
-      crescita: "Sotto betulle e altre latifoglie, anche nei parchi",
+      crescita: "Sotto betulle e altre latifoglie, anche nei parchi; a volte sul legno, intorno ai ceppi",
     },
     decisive: ["Orlo del cappello arrotolato in dentro", "Lamelle che diventano brune dove le tocchi", "Lamelle che si staccano dalla carne come una pellicola"],
   },
@@ -887,10 +868,9 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambo bianco e fragile, senza volva",
       taglio: "Carne bianca, rosata sotto la pelle, fragile",
       odore: "Lieve, fruttato",
-      sapore: "Acre, brucia sulla lingua dopo pochi secondi",
       crescita: "Sul terreno di conifere e boschi umidi, anche tra gli sfagni",
     },
-    decisive: ["Lamelle fragili che si spezzano in schegge", "Sapore piccante", "Russula: gambo che si spezza come un gessetto, né anello né volva"],
+    decisive: ["Lamelle fragili che si spezzano in schegge", "Russula: gambo che si spezza come un gessetto, né anello né volva"],
   },
   "russula-olivacea": {
     as: { name: "Russula olivacea", scientific: "Russula olivacea", edibility: "tossico da crudo", syndrome: "gastrointestinale" },
@@ -902,14 +882,13 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambo robusto, bianco sfumato di rosa in alto",
       taglio: "Carne bianca e soda",
       odore: "Debole",
-      sapore: "Dolce: l'eccezione alla regola delle russule",
       crescita: "Sul terreno di faggete e peccete",
       reagenti: "Fenolo sul gambo: rosso-viola in fretta",
     },
     decisive: ["Grande, cappello verde oliva o bruno-violaceo", "Lamelle e sporata giallo ocra", "Gambo rosato in alto"],
   },
   "lactarius-sanguifluus": {
-    key: { under: ["lamelle"], grows: ["bosco"], color: ["arancio", "rosso"], base: ["niente"], ring: ["no"], latex: ["arancio"], cut: ["altro", "rosso"], smell: ["fruttato", "nessuno"], spores: ["bianca", "ocra"], cluster: [false] },
+    key: { under: ["lamelle"], grows: ["bosco"], color: ["arancio", "rosso"], base: ["niente"], ring: ["no"], latex: ["arancio", "no"], cut: ["altro", "rosso"], smell: ["fruttato", "nessuno"], spores: ["bianca", "ocra"], cluster: [false] },
     text: {
       sotto: "Lamelle arancio-vinose",
       sporata: "Crema-ocra",
@@ -918,7 +897,6 @@ export const CARDS: Record<string, IdCard> = {
       taglio: "Carne con latte rosso vino",
       latte: "Rosso vino fin da subito",
       odore: "Fruttato, debole",
-      sapore: "Dolce",
       crescita: "Sotto i pini, su suoli calcarei e caldi",
     },
     decisive: ["Latte rosso vino appena esce", "Cappello arancio con toni vinosi, poco zonato", "Pini su calcare"],
@@ -945,7 +923,6 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambi in cespi, squamosi sotto l'anello",
       taglio: "Carne giallo pallido, soda",
       odore: "Di ravanello",
-      sapore: "Amarognolo",
       crescita: "A cespi alla base di latifoglie vive",
     },
     decisive: ["Squame grosse, rialzate e ricurve su cappello e gambo", "Sporata bruno ruggine", "Cappello sempre asciutto"],
@@ -973,7 +950,6 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambi fibrosi, bruno-rossastri in basso, in cespi",
       taglio: "Carne crema-giallo pallido",
       odore: "Gradevole o nullo",
-      sapore: "Amarognolo o mite",
       crescita: "A cespi su ceppi di latifoglie, in autunno",
     },
     decisive: ["Cappello rosso mattone al centro, ocra all'orlo", "Lamelle grigio-olivastre, mai bianche", "Sporata bruno-viola"],
@@ -1001,7 +977,6 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambo bianco, con un piccolo bulbo",
       taglio: "Carne bianca, ingiallisce piano e poco; mai giallo cromo alla base",
       odore: "Di anice",
-      sapore: "Dolce",
       crescita: "Pascoli concimati",
       reagenti: "Potassa sul cappello: giallo; reazione di Schäffer: arancio-rossa",
     },
@@ -1023,7 +998,7 @@ export const CARDS: Record<string, IdCard> = {
 
   // --- spugnole
   "morchella-esculenta": {
-    key: { under: ["alveoli"], grows: ["bosco", "prato"], color: ["giallo", "bruno", "grigio"], cut: ["nessuno"], smell: ["nessuno"], cluster: [false] },
+    key: { under: ["alveoli"], grows: ["bosco", "prato"], color: ["giallo", "bruno", "grigio"], ring: ["no"], inside: ["vuota"], cut: ["nessuno"], smell: ["nessuno"], cluster: [false] },
     text: {
       sotto: "Cappello a celle e alveoli, come un nido d'ape",
       sporata: "Crema-ocra, ma non serve",
@@ -1036,7 +1011,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Vuota dentro, con una sola cavità", "Celle regolari, non circonvoluzioni", "Cappello attaccato al gambo per tutta la base"],
   },
   "gyromitra-esculenta": {
-    key: { under: ["alveoli"], grows: ["bosco"], color: ["bruno", "rosso"], cut: ["nessuno"], smell: ["nessuno"], cluster: [false] },
+    key: { under: ["alveoli"], grows: ["bosco", "legno"], color: ["bruno", "rosso", "giallo", "arancio", "grigio"], ring: ["no"], inside: ["camere", "vuota"], cut: ["nessuno"], smell: ["nessuno"], cluster: [false] },
     text: {
       sotto: "Cappello a circonvoluzioni, come un cervello, bruno-rossastro",
       sporata: "Non serve",
@@ -1044,12 +1019,12 @@ export const CARDS: Record<string, IdCard> = {
       base: "Cappello ripiegato e lobato sul gambo",
       taglio: "Tagliata per il lungo: camere irregolari, gambo a più cavità",
       odore: "Debole",
-      crescita: "Sotto le conifere, su suoli sabbiosi e acidi, in primavera",
+      crescita: "Sotto le conifere, su suoli sabbiosi e acidi, anche su legno marcio, in primavera",
     },
     decisive: ["Cervello, non nido d'ape", "Dentro camere irregolari", "Bruno-rossastro"],
   },
   "verpa-bohemica": {
-    key: { under: ["alveoli"], grows: ["bosco"], color: ["giallo", "bruno"], cut: ["nessuno"], smell: ["nessuno"], cluster: [false] },
+    key: { under: ["alveoli"], grows: ["bosco"], color: ["giallo", "bruno"], ring: ["no"], inside: ["bambagia", "vuota"], cut: ["nessuno"], smell: ["nessuno"], cluster: [false] },
     text: {
       sotto: "Cappello a ditale con rughe per il lungo",
       sporata: "Non serve",
@@ -1063,13 +1038,13 @@ export const CARDS: Record<string, IdCard> = {
   },
   // --- aggiunte il 2026-11-12
   "scleroderma-citrinum": {
-    key: { under: ["liscio", "uovo"], grows: ["bosco"], color: ["giallo", "bruno"], cut: ["altro"], smell: ["sgradevole"], cluster: [false] },
+    key: { under: ["liscio", "uovo"], grows: ["bosco"], color: ["giallo", "bruno"], ring: ["no"], inside: ["scura", "polvere", "bianca"], cut: ["altro"], smell: ["sgradevole"], cluster: [false] },
     text: {
       sotto: "Nessun cappello: una palla senza gambo, con un piede di radichette",
       sporata: "Bruno scura, come polvere che esce da una crepa negli esemplari vecchi",
       anello: "Assente",
       base: "Piede corto di radichette, nessun gambo vero",
-      taglio: "Scorza spessa e bianca, interno sodo grigio-violaceo poi nero marmorizzato di bianco",
+      taglio: "Scorza spessa e bianca, interno sodo, bianco solo nei giovanissimi, presto grigio-violaceo e poi nero marmorizzato di bianco",
       odore: "Forte, metallico o di gomma",
       crescita: "Sul terreno acido dei boschi, nel muschio, sui bordi dei sentieri",
     },
@@ -1077,13 +1052,13 @@ export const CARDS: Record<string, IdCard> = {
   },
   "lycoperdon-perlatum": {
     as: { name: "Vescia gemmata", scientific: "Lycoperdon perlatum", edibility: "commestibile" },
-    key: { under: ["liscio", "uovo"], grows: ["bosco", "prato"], color: ["bianco", "bruno"], cut: ["nessuno"], smell: ["nessuno"], cluster: [false] },
+    key: { under: ["liscio", "uovo"], grows: ["bosco", "prato"], color: ["bianco", "bruno"], ring: ["no"], inside: ["bianca", "polvere"], cut: ["nessuno"], smell: ["nessuno"], cluster: [false] },
     text: {
       sotto: "Nessun cappello: una pera bianca coperta di aculei che si staccano",
       sporata: "Bruno oliva, come polvere da un foro in cima negli esemplari maturi",
       anello: "Assente",
       base: "Piede ristretto e spugnoso",
-      taglio: "Bianca e omogenea come una mozzarella nei giovani (solo così si mangia), poi giallo-oliva e polverosa",
+      taglio: "Bianca e omogenea come una mozzarella nei giovani, poi giallo-oliva e polverosa",
       odore: "Debole, fungino",
       crescita: "Lettiera dei boschi, margini e radure, a gruppi",
     },
@@ -1111,13 +1086,12 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambo cavo, appena ingrossato, senza volva",
       taglio: "Carne bianca, immutabile",
       odore: "Gradevole, fungino",
-      sapore: "Dolce",
       crescita: "Isolato o a gruppi nei prati, ai bordi delle strade e su terreni smossi",
     },
     decisive: ["Cappello bianco alto e cilindrico, coperto di squame lanose", "Lamelle bianche nei giovani, poi rosa e nere dall'orlo", "Anello mobile sul gambo cavo"],
   },
   "echinoderma-asperum": {
-    key: { under: ["lamelle"], grows: ["bosco", "prato"], color: ["bianco"], base: ["bulbo", "niente"], ring: ["si"], cut: ["nessuno"], smell: ["sgradevole"], spores: ["bianca"], cluster: [false] },
+    key: { under: ["lamelle"], grows: ["bosco", "prato"], color: ["bianco"], base: ["bulbo", "niente"], ring: ["si", "no"], cut: ["nessuno"], smell: ["sgradevole"], spores: ["bianca"], cluster: [false] },
     text: {
       sotto: "Lamelle bianche, fittissime e libere, spesso forcate",
       sporata: "Bianca",
@@ -1130,7 +1104,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Verruche brune appuntite e piramidali sul cappello", "Lamelle bianche fittissime e anello membranoso", "Nessuna volva e carne che non arrossa"],
   },
   "amanita-gemmata": {
-    key: { under: ["lamelle", "uovo"], grows: ["bosco"], color: ["bianco", "giallo"], base: ["orlo", "sacco", "bulbo", "niente"], ring: ["si", "no"], cut: ["nessuno"], smell: ["nessuno"], spores: ["bianca"], cluster: [false] },
+    key: { under: ["lamelle", "uovo"], grows: ["bosco"], color: ["bianco", "giallo"], base: ["orlo", "sacco", "bulbo", "niente"], ring: ["si", "no"], inside: ["sagoma", "bianca"], cut: ["nessuno"], smell: ["nessuno", "ravanello"], spores: ["bianca"], cluster: [false] },
     text: {
       sotto: "Lamelle bianche, libere",
       sporata: "Bianca",
@@ -1208,7 +1182,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Diventa blu al tocco", "Sporata bruno-viola quasi nera, mai ruggine", "Cappello caramello con l'orlo ondulato"],
   },
   "fistulina-hepatica": {
-    key: { under: ["pori"], grows: ["legno"], color: ["bianco", "rosa", "rosso"], cut: ["rosso"], smell: ["fruttato", "nessuno"], spores: ["rosa-bruna", "ocra"], cluster: [false] },
+    key: { under: ["pori"], grows: ["legno"], color: ["bianco", "rosa", "rosso"], latex: ["arancio", "no"], cut: ["rosso"], smell: ["fruttato", "nessuno"], spores: ["rosa-bruna", "ocra"], cluster: [false] },
     text: {
       sotto: "Tubuli corti e separati, crema poi rosati, che arrossano al tocco",
       sporata: "Rosa-ocra",
@@ -1216,7 +1190,6 @@ export const CARDS: Record<string, IdCard> = {
       base: "Attaccata al tronco con un corto peduncolo laterale",
       taglio: "Carne rossa venata di chiaro come carne cruda, che cola succo rosso",
       odore: "Gradevole, acidulo",
-      sapore: "Acidulo",
       crescita: "Alla base di castagni e querce vecchi",
     },
     decisive: ["Lingua rosso sangue sul legno di castagno o quercia", "Carne venata che cola succo rosso", "Tubuli separati uno dall'altro"],
@@ -1314,7 +1287,7 @@ export const CARDS: Record<string, IdCard> = {
     decisive: ["Bulbo tondo con orlo netto, senza sacco membranoso", "Odore di patata cruda", "Placche di velo sul cappello giallo pallido"],
   },
   "suillellus-luridus": {
-    key: { under: ["pori"], grows: ["bosco", "prato"], color: ["arancio", "rosso"], base: ["niente"], ring: ["no"], cut: ["blu"], smell: ["nessuno"], spores: ["oliva"], cluster: [false] },
+    key: { under: ["pori"], grows: ["bosco", "prato"], color: ["arancio", "rosso", "giallo"], base: ["niente"], ring: ["no"], cut: ["blu"], smell: ["nessuno"], spores: ["oliva"], cluster: [false] },
     text: {
       sotto: "Pori arancio-rossi, gialli nei giovanissimi; virano al blu al tocco",
       sporata: "Bruno oliva",
@@ -1322,13 +1295,12 @@ export const CARDS: Record<string, IdCard> = {
       base: "Gambo giallo-arancio con un reticolo rosso a maglie allungate",
       taglio: "Carne gialla che vira subito al blu; rosso vino alla base del gambo",
       odore: "Debole",
-      sapore: "Mite",
       crescita: "Latifoglie e parchi su suolo calcareo, d'estate",
     },
     decisive: ["Reticolo rosso a maglie allungate sul gambo", "Linea rossa sopra i tubuli al taglio", "Carne rosso vino alla base del gambo"],
   },
   "leucoagaricus-leucothites": {
-    key: { under: ["lamelle"], grows: ["prato"], color: ["bianco", "rosa"], base: ["bulbo", "niente"], ring: ["si"], latex: ["no"], cut: ["nessuno"], smell: ["nessuno"], spores: ["bianca"], cluster: [false] },
+    key: { under: ["lamelle"], grows: ["prato"], color: ["bianco", "rosa"], base: ["bulbo", "niente"], ring: ["si", "no"], latex: ["no"], cut: ["nessuno"], smell: ["nessuno"], spores: ["bianca"], cluster: [false] },
     text: {
       sotto: "Lamelle bianche, libere, appena rosate da vecchie",
       sporata: "Bianca",
