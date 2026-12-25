@@ -368,6 +368,10 @@ h3 {
   padding: 24px;
   color: var(--text-2);
 }
+.fatal .tour-btn {
+  justify-self: center;
+  margin-top: 8px;
+}
 
 /* --- sidebar --------------------------------------------------------------- */
 
@@ -658,8 +662,6 @@ h3 {
   margin-right: 6px;
   vertical-align: -1px;
   border-radius: 3px;
-  background: linear-gradient(90deg, #00a42b, #9be38f 45%, #ffffff);
-  box-shadow: none;
 }
 .legend-hint {
   grid-column: span 2;
@@ -1026,7 +1028,8 @@ h3 {
 }
 .facts {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  /* larghe quanto il contenuto: a 360 px quattro colonne uguali non basterebbero alle parole più lunghe */
+  grid-template-columns: repeat(4, auto);
   gap: 6px;
   padding: 14px 0;
 }
@@ -3759,15 +3762,6 @@ h3 {
 .side-btn.is-lang.is-up {
   top: calc(382px + env(safe-area-inset-top));
 }
-/* schermi bassi: la colonna di pulsanti non deve finire sotto il pannello dei giorni */
-@media (max-width: 860px) and (max-height: 720px) {
-  .side-btn.is-full {
-    display: none;
-  }
-  .side-btn.is-lang {
-    top: calc(382px + env(safe-area-inset-top));
-  }
-}
 .lang-code {
   font-size: 12px;
   font-weight: 700;
@@ -4129,14 +4123,15 @@ h3 {
   border-color: rgba(var(--indigo-rgb), 0.5);
   color: var(--text);
 }
-/* probabilità minima in rosso: è il filtro che decide cosa resta sulla mappa */
+/* indice minimo: è il filtro che decide cosa resta sulla mappa, e la scelta ha il colore della sua classe */
 .filter-field.is-key .select-label {
-  color: var(--critical-soft);
+  color: var(--text);
+  font-weight: 600;
 }
 .filter-field.is-key .chip.is-on {
-  border-color: rgba(var(--critical-rgb), 0.7);
-  background: rgba(var(--critical-rgb), 0.16);
-  box-shadow: none;
+  color: var(--class-ink, var(--text));
+  background: color-mix(in srgb, var(--class-ink, var(--accent)) 18%, transparent);
+  font-weight: 600;
 }
 /* bosco: menu a tendina con più scelte */
 .filter-field .select.multi {
@@ -4804,6 +4799,13 @@ h3 {
   color: var(--muted);
   font-size: 18px;
   line-height: 1;
+}
+.sheet:focus,
+.zoom:focus,
+.tour-card:focus,
+.twin-pop:focus {
+  /* il riquadro prende il fuoco all'apertura: si vede già, il contorno serve sui comandi dentro */
+  outline: none;
 }
 .sheet-search-clear:hover {
   color: var(--text);
@@ -5701,6 +5703,10 @@ button.idcard-test:hover {
   font-size: 13px;
   color: var(--text-2);
 }
+.idkey-count .link-btn {
+  flex: none;
+  white-space: nowrap;
+}
 .idkey-count b {
   font-family: var(--font-mono), monospace;
   font-size: 15px;
@@ -5718,7 +5724,6 @@ button.idcard-test:hover {
 @media (max-width: 860px) and (orientation: portrait), (max-width: 860px) and (min-height: 501px) {
   .idkey-count {
     top: -20px;
-  background: var(--surface-2);
   }
 }
 
@@ -5744,8 +5749,8 @@ button.idcard-test:hover {
     height: 40px;
   }
   .timeline .panel-actions .icon-btn {
-    width: 36px;
-    min-width: 36px;
+    width: 44px;
+    min-width: 44px;
     height: 44px;
   }
   .timeline .panel-actions .icon-btn.has-cap {
@@ -6651,3 +6656,132 @@ button.idcard-test:hover {
   }
 }
 
+/* telefono: anche nelle schede, nella zona e nei suggerimenti ogni comando si tocca in 44 px. Dove il disegno resta
+   piccolo si allarga solo l'area sensibile, con un quadrato invisibile centrato sul comando. */
+@media (max-width: 860px) and (orientation: portrait), (max-width: 860px) and (min-height: 501px) {
+  .cell-head-actions .icon-btn,
+  .cell-head-actions .maps-link,
+  .sheet-head .icon-btn,
+  .zoom-close,
+  .place-search-clear,
+  .sheet-search-clear,
+  .tip-close,
+  .tip-off,
+  .tip-go,
+  .tour-skip,
+  .only-btn,
+  .twin-btn,
+  .forest-strip button,
+  .idkey-change,
+  .pair-back,
+  .species-name,
+  .sheet .chip,
+  .cell-panel .chip {
+    position: relative;
+  }
+  .tip-close,
+  .zoom-close {
+    position: absolute;
+  }
+  .cell-head-actions .icon-btn::after,
+  .cell-head-actions .maps-link::after,
+  .sheet-head .icon-btn::after,
+  .zoom-close::after,
+  .place-search-clear::after,
+  .sheet-search-clear::after,
+  .tip-close::after,
+  .tip-off::after,
+  .tip-go::after,
+  .tour-skip::after,
+  .only-btn::after,
+  .twin-btn::after,
+  .forest-strip button::after,
+  .idkey-change::after,
+  .pair-back::after,
+  .species-name::after,
+  .sheet .chip::after,
+  .cell-panel .chip::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+  .cell-head-actions {
+    gap: 14px;
+  }
+  .cell-head-actions .icon-btn.has-cap {
+    min-width: 44px;
+  }
+  .sheet .chips,
+  .cell-panel .chips,
+  .tox-card-links {
+    gap: 8px 6px;
+  }
+  .sheet .chip,
+  .cell-panel .chip {
+    min-height: 36px;
+  }
+  .sheet-views button,
+  .sheet .tab,
+  .sheet .link-btn,
+  .sheet summary,
+  .cell-panel .link-btn,
+  .twin-pop .link-btn,
+  .cell-panel .maps-link,
+  .place-card .install-btn,
+  .tour-btn {
+    min-height: 44px;
+  }
+  /* dentro una frase l'altezza allargherebbe la riga: si allarga solo l'area che si tocca */
+  .sheet p .link-btn,
+  .cell-panel p .link-btn,
+  .twin-pop p .link-btn {
+    position: relative;
+    min-height: 0;
+  }
+  .sheet p .link-btn::after,
+  .cell-panel p .link-btn::after,
+  .twin-pop p .link-btn::after {
+    content: "";
+    position: absolute;
+    inset: -13px -6px;
+  }
+  .guide-menu-item {
+    min-height: 44px;
+  }
+  .species-thumb {
+    width: 44px;
+    height: 44px;
+  }
+  .sheet summary {
+    align-content: center;
+  }
+  .tip-toast {
+    padding-right: 44px;
+  }
+  .tip-actions {
+    gap: 18px 14px;
+    margin-block: 14px 6px;
+  }
+  /* due righe invece di tre, con lo spazio per il dito fra una e l'altra */
+  .forest-strip {
+    grid-template-rows: repeat(2, 30px);
+    gap: 14px 6px;
+    margin-top: 1px;
+    padding-block: 7px;
+  }
+  /* sotto i 16 px iOS ingrandisce la pagina quando la casella riceve il fuoco */
+  .sheet-search {
+    height: 44px;
+  }
+  .sheet-search input,
+  .sim-day input {
+    font-size: 16px;
+  }
+  .sim-day input {
+    min-height: 44px;
+  }
+}

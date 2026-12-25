@@ -11,8 +11,8 @@ import { EdibilityBadge, EdibilityIcon, ToxicityLegend, TwinsIcon, WarningIcon }
 import FieldTestsView from "./FieldTestsView";
 import IdKeyView from "./IdKeyView";
 import SearchBox, { matches } from "./SearchBox";
-import { useEscape } from "./SpeciesSheet";
 import TestIcon from "./TestIcon";
+import { useDialog, useLayer } from "./useLayer";
 
 export type Zoom = { photo: Photo; mushroom: Pick<Mushroom, "name" | "scientific"> };
 type Filter = SpeciesGroupId | "tutti";
@@ -62,8 +62,8 @@ export default function LookalikesSheet({
   const [query, setQuery] = useState("");
   const [zoom, setZoom] = useState<Zoom | null>(null);
   const [guide, setGuide] = useState<TestId | null>(null);
-  const sheetRef = useRef<HTMLElement>(null);
-  useEscape(zoom ? () => setZoom(null) : view === "coppie" && openId ? () => setOpenId(null) : onClose);
+  const dialog = useDialog(view === "coppie" && openId ? () => setOpenId(null) : onClose);
+  const sheetRef = dialog.ref;
 
   const pairs = filter === "tutti" ? LOOKALIKE_PAIRS : LOOKALIKE_PAIRS.filter((p) => p.group === filter);
   const groups = GROUPS.filter((g) => LOOKALIKE_PAIRS.some((p) => p.group === g.id));
@@ -76,8 +76,11 @@ export default function LookalikesSheet({
 
   // a ogni cambio di vista si riparte dall'alto della scheda; la guida di una prova scorre fino a sé
   useEffect(() => {
-    if (view !== "prove" || !guide) sheetRef.current?.scrollTo({ top: 0 });
-  }, [openId, filter, view, guide]);
+    const sheet = sheetRef.current;
+    if (view !== "prove" || !guide) sheet?.scrollTo({ top: 0 });
+    // il pulsante toccato può essere sparito con la vista di prima: il fuoco resta nella scheda
+    if (document.activeElement === document.body) sheet?.focus({ preventScroll: true });
+  }, [openId, filter, view, guide, sheetRef]);
 
   const open = (p: LookalikePair) => {
     // aperta da una ricerca, la coppia si sfoglia insieme al suo gruppo
@@ -100,7 +103,7 @@ export default function LookalikesSheet({
 
   return (
     <div className="sheet-backdrop" onClick={onClose}>
-      <article ref={sheetRef} className="sheet glass" onClick={(e) => e.stopPropagation()} aria-label="Falsi amici">
+      <article {...dialog} className="sheet glass" onClick={(e) => e.stopPropagation()} aria-label="Falsi amici">
         <header className="sheet-head">
           <div>
             <h2>Falsi amici</h2>
@@ -223,6 +226,8 @@ let openZooms = 0;
  * telefono chiude la foto invece di uscire dall'app.
  */
 export function PhotoZoom({ zoom, onClose }: { zoom: Zoom; onClose: () => void }) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  useLayer(boxRef, onClose);
   const closeRef = useRef(onClose);
   useEffect(() => {
     closeRef.current = onClose;
@@ -247,13 +252,16 @@ export function PhotoZoom({ zoom, onClose }: { zoom: Zoom; onClose: () => void }
   }, []);
   return (
     <div
+      ref={boxRef}
       className="zoom"
       onClick={(e) => {
         e.stopPropagation();
         onClose();
       }}
       role="dialog"
+      aria-modal
       aria-label={zoom.photo.alt}
+      tabIndex={-1}
     >
       <figure onClick={(e) => e.stopPropagation()}>
         {/* eslint-disable-next-line @next/next/no-img-element */}

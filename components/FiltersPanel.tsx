@@ -25,6 +25,7 @@ import {
   type Filters,
 } from "@/lib/filters";
 import { useI18n } from "@/lib/i18n";
+import { scoreInk } from "@/lib/layers";
 import Chevron from "./Chevron";
 
 interface Props {
@@ -104,6 +105,8 @@ export default function FiltersPanel({ more, onMore, filters: f, onChange, index
               role="radio"
               aria-checked={shownMin === s.value}
               className={`chip${shownMin === s.value ? " is-on" : ""}`}
+              // la classe scelta ha il suo colore della scala, preso a metà classe; «Tutte» resta neutra
+              style={s.value > 0 ? ({ "--class-ink": scoreInk(s.value + 0.1) } as CSSProperties) : undefined}
               onClick={() => set(() => ({ minIndex: s.value, autoLower: false }))}
             >
               {t(s.label)}

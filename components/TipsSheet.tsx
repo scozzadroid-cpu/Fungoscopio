@@ -1,7 +1,7 @@
 "use client";
 
 import { todayInRome } from "@/lib/weatherFallback";
-import { useEscape } from "./SpeciesSheet";
+import { useDialog } from "./useLayer";
 
 const PORCINI = [
   {
@@ -54,7 +54,7 @@ const GIALLARELLE = [
   },
   {
     t: "Attenzione",
-    d: "Il falso finferlo (Hygrophoropsis aurantiaca) ha lamelle vere che si staccano col dito e cresce su legno o aghi; l'Omphalotus olearius, velenoso, cresce a cespi su ceppi.",
+    d: "Il falso finferlo (Hygrophoropsis aurantiaca) ha lamelle vere che si staccano col dito e cresce su legno o aghi; l'Omphalotus olearius, velenoso, cresce su ceppi e radici, quasi sempre a cespi ma a volte isolato.",
     src: "https://funghimagazine.it/hygrophoropsis-aurantiaca-attenti-al-falso-finferlo/",
   },
 ];
@@ -139,10 +139,10 @@ function Truffles() {
 }
 
 export default function TipsSheet({ onClose }: { onClose: () => void }) {
-  useEscape(onClose);
+  const dialog = useDialog(onClose);
   return (
     <div className="sheet-backdrop" onClick={onClose}>
-      <article className="sheet glass" onClick={(e) => e.stopPropagation()} aria-label="Come cercarli">
+      <article {...dialog} className="sheet glass" onClick={(e) => e.stopPropagation()} aria-label="Come cercarli">
         <header className="sheet-head">
           <div>
             <h2>Come cercarli</h2>

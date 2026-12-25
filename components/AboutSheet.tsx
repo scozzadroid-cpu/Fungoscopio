@@ -1,6 +1,6 @@
 "use client";
 
-import { useEscape } from "./SpeciesSheet";
+import { useDialog } from "./useLayer";
 
 const RUNTIME_SOURCES = [
   { label: "Open-Meteo: pioggia, temperature, evapotraspirazione, raffiche di vento (storico, previsione e, per il simulatore, rianalisi ERA5 di Copernicus)", url: "https://open-meteo.com/" },
@@ -35,10 +35,10 @@ export default function AboutSheet({
   onClose: () => void;
   onTour: () => void;
 }) {
-  useEscape(onClose);
+  const dialog = useDialog(onClose);
   return (
     <div className="sheet-backdrop" onClick={onClose}>
-      <article className="sheet glass" onClick={(e) => e.stopPropagation()} aria-label="Come funziona">
+      <article {...dialog} className="sheet glass" onClick={(e) => e.stopPropagation()} aria-label="Come funziona">
         <header className="sheet-head">
           <div>
             <h2>Come funziona</h2>
@@ -54,7 +54,7 @@ export default function AboutSheet({
           <b>temperature</b> delle ultime settimane e dei prossimi giorni.
         </p>
         <p className="lead">
-          Le specie sono 71: 30 commestibili, 7 da mangiare solo ben cotte (tra cui chiodino, spugnola e boleto dal piede rosso), 2 non
+          Le specie sono 71: 29 commestibili, 8 da mangiare solo ben cotte (tra cui chiodino, spugnola, mazza di tamburo e boleto dal piede rosso), 2 non
           commestibili e 32 da riconoscere per lasciarle nel bosco (8 mortali, 18 tossiche e 6 allucinogene), scelte tra quelle che in
           Piemonte causano più intossicazioni secondo i dati regionali o si confondono più spesso con le commestibili. Ogni scheda ha le
           foto, i sosia con la loro foto e i parametri del modello.
@@ -68,6 +68,9 @@ export default function AboutSheet({
           <div className="formula">
             indice = <span>habitat</span> × <span>stagione</span> × <span>meteo</span>
           </div>
+          <p className="fineprint">
+            Il prodotto è poi elevato a 0,8, per leggere meglio i valori intermedi sulla mappa. Le classi, da scarsa a ottima, valgono sul numero così ottenuto.
+          </p>
           <dl className="dl">
             <dt>Habitat</dt>
             <dd>
@@ -80,9 +83,9 @@ export default function AboutSheet({
               Somma due segnali di pioggia: la perturbazione &quot;di innesco&quot; (cumulata su 3 giorni) nella finestra di ritardo tipica
               della specie (8–30 giorni per il porcino, 4–32 per la giallarella), con un bonus se dopo il fronte la temperatura cala (shock
               termico); e la pioggia di fondo delle 3–6 settimane precedenti, in millimetri e in giorni piovosi. Poi verifica che il suolo sia
-              rimasto umido (bilancio pioggia − evapotraspirazione, minore sui versanti a nord), che la temperatura media delle ultime 2–3
-              settimane sia nella fascia ideale (circa 10–16 °C sui 20 giorni per il porcino) e che non ci siano gelate o picchi di caldo.
-              Infine frena l'indice fino al 40% se nell'ultima settimana ci sono state raffiche di vento forti (da 40 a oltre 80 km/h),
+              rimasto umido (bilancio pioggia − evapotraspirazione, minore sui versanti a nord), che la temperatura media degli ultimi
+              10–20 giorni, secondo la specie, sia nella fascia ideale (circa 10–16 °C sui 20 giorni per il porcino) e che non ci siano gelate o picchi di caldo.
+              Infine scende fino al 40% in meno se nell'ultima settimana ci sono state raffiche di vento forti (da 40 a oltre 80 km/h),
               che seccano lettiera e funghi giovani.
             </dd>
             <dt>Correzioni locali</dt>

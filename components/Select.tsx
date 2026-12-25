@@ -57,6 +57,9 @@ export default function Select<T extends string>({ label, ariaLabel, value, opti
 
   const onKey = (e: KeyboardEvent) => {
     if (e.key.length === 1 && e.key !== " " && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      // la lettera serve a cercare la voce: non deve valere anche come scorciatoia della mappa (H, /)
+      e.preventDefault();
+      e.stopPropagation();
       const now = Date.now();
       typed.current = { text: (now - typed.current.at > 700 ? "" : typed.current.text) + e.key.toLowerCase(), at: now };
       const text = typed.current.text;

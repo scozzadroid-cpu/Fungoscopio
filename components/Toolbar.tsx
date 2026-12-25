@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { TwinsIcon } from "./Edibility";
 import { Eye, EyeOff } from "./Sidebar";
 import { useIsMobile } from "./useIsMobile";
@@ -22,7 +22,12 @@ interface Props {
   /** Colonne 3D: ogni cella alta quanto il suo valore. */
   columns: boolean;
   onColumns: () => void;
+  /** Su telefono: spazio occupato in basso dalla linea del tempo, che la colonna di pulsanti non deve coprire. */
+  timelineTop: number;
 }
+
+/** Passo della colonna di pulsanti del telefono, in px (44 più 4 di spazio). */
+const SIDE_STEP = 48;
 
 /** `short`: il nome piccolo sotto l'icona quando l'etichetta intera non entra nella barra. */
 const GUIDES: { id: Guide; label: string; short: string; more?: string; icon: ReactNode }[] = [
@@ -38,7 +43,7 @@ const GUIDES: { id: Guide; label: string; short: string; more?: string; icon: Re
  * Su telefono "solo mappa" e le guide diventano pulsanti nella colonna dei controlli della mappa; la legenda ha il suo
  * pulsante sopra la linea del tempo (LegendPill).
  */
-export default function Toolbar({ focus, onFocus, onGuide, legend, onLegend, forest, onForest, columns, onColumns }: Props) {
+export default function Toolbar({ focus, onFocus, onGuide, legend, onLegend, forest, onForest, columns, onColumns, timelineTop }: Props) {
   const mobile = useIsMobile();
   const full = useFullscreen();
   const { t, lang, setLang } = useI18n();
@@ -73,6 +78,24 @@ export default function Toolbar({ focus, onFocus, onGuide, legend, onLegend, for
     "aria-label": focus ? t("Mostra i pannelli") : t("Nascondi tutti i pannelli"),
   };
 
+  // posti liberi sotto "Boschi" e sopra la linea del tempo: quando non bastano sparisce "Schermo", poi lingua e 3D
+  // passano nel menu delle guide
+  const forestRef = useRef<HTMLButtonElement>(null);
+  const [free, setFree] = useState(3);
+  useLayoutEffect(() => {
+    if (!mobile || focus) return;
+    const measure = () => {
+      const el = forestRef.current;
+      if (el?.offsetHeight) setFree(Math.floor((window.innerHeight - timelineTop - 6 - el.getBoundingClientRect().bottom) / SIDE_STEP));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [mobile, focus, timelineTop]);
+  const showColumns = free >= 1;
+  const showLang = focus || free >= 2;
+  const showFull = full.supported && free >= 3;
+
   // su telefono ogni pulsante ha un nome piccolissimo sotto l'icona (.cap); su computer il nome sta nella barra
   if (mobile)
     return (
@@ -81,29 +104,39 @@ export default function Toolbar({ focus, onFocus, onGuide, legend, onLegend, for
           {focus ? <Eye /> : <EyeOff />}
           <span className="cap">{focus ? t("Pannelli") : t("Mappa")}</span>
         </button>
-        {!focus && <GuideMenu onGuide={onGuide} />}
         {!focus && (
-          <button className={`side-btn is-forest glass${forest ? " is-on" : ""}`} {...forestProps}>
+          <GuideMenu
+            onGuide={onGuide}
+            extra={[
+              ...(showColumns ? [] : [{ id: "columns", icon: <ColumnsIcon />, label: columns ? t("Torna alla mappa piatta") : t("Colonne 3D"), run: onColumns }]),
+              ...(showLang ? [] : [{ id: "lang", icon: <span className="lang-code">{cur.code}</span>, label: `${t("Cambia lingua")}: ${next.name}`, run: langProps.onClick }]),
+            ]}
+          />
+        )}
+        {!focus && (
+          <button ref={forestRef} className={`side-btn is-forest glass${forest ? " is-on" : ""}`} {...forestProps}>
             <TreeIcon />
             <span className="cap">{t("Boschi")}</span>
           </button>
         )}
-        {!focus && (
+        {!focus && showColumns && (
           <button className={`side-btn is-columns glass${columns ? " is-on" : ""}`} {...columnsProps}>
             <ColumnsIcon />
             <span className="cap">3D</span>
           </button>
         )}
-        {!focus && full.supported && (
+        {!focus && showFull && (
           <button className={`side-btn is-full glass${full.active ? " is-on" : ""}`} {...fullProps}>
             {full.active ? <ShrinkIcon /> : <ExpandIcon />}
             <span className="cap">{full.active ? t("Esci") : t("Schermo")}</span>
           </button>
         )}
-        <button className={`side-btn is-lang glass${full.supported ? "" : " is-up"}`} {...langProps}>
-          <span className="lang-code">{cur.code}</span>
-          <span className="cap">{t("Lingua")}</span>
-        </button>
+        {showLang && (
+          <button className={`side-btn is-lang glass${showFull ? "" : " is-up"}`} {...langProps}>
+            <span className="lang-code">{cur.code}</span>
+            <span className="cap">{t("Lingua")}</span>
+          </button>
+        )}
       </>
     );
 
@@ -171,7 +204,8 @@ export default function Toolbar({ focus, onFocus, onGuide, legend, onLegend, for
   );
 }
 
-function GuideMenu({ onGuide }: { onGuide: (g: Guide) => void }) {
+/** `extra`: i comandi che su uno schermo basso non entrano nella colonna. */
+function GuideMenu({ onGuide, extra }: { onGuide: (g: Guide) => void; extra: { id: string; icon: ReactNode; label: string; run: () => void }[] }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   // il pulsante pulsa piano finché non lo si apre la prima volta
@@ -230,6 +264,8 @@ function GuideMenu({ onGuide }: { onGuide: (g: Guide) => void }) {
               className="guide-menu-item"
               onClick={() => {
                 setOpen(false);
+                // la voce sparisce col menu: chiusa la guida, il fuoco torna al pulsante che la apre
+                rootRef.current?.querySelector<HTMLElement>(".guide-menu-btn")?.focus();
                 onGuide(g.id);
               }}
             >
@@ -238,6 +274,21 @@ function GuideMenu({ onGuide }: { onGuide: (g: Guide) => void }) {
                 {t(g.label)}
                 {g.more && <span className="topbar-more">{t(g.more)}</span>}
               </span>
+            </button>
+          ))}
+          {extra.map((x) => (
+            <button
+              key={x.id}
+              role="menuitem"
+              className="guide-menu-item"
+              onClick={() => {
+                setOpen(false);
+                rootRef.current?.querySelector<HTMLElement>(".guide-menu-btn")?.focus();
+                x.run();
+              }}
+            >
+              {x.icon}
+              <span>{x.label}</span>
             </button>
           ))}
         </div>

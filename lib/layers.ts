@@ -66,6 +66,12 @@ const SCORE_INK: Stop[] = [
 ];
 export const scoreInk = (v: number): string => colorAt(SCORE_INK, v);
 
+/** Carta dei boschi: il colore che schiarisce le zone di fruttificazione, dagli indici medi a quelli ottimi. */
+export const GLOW_STOPS: Stop[] = [
+  { value: 0.35, color: "#ffb3dc" },
+  { value: 0.8, color: "#ffffff" },
+];
+
 const pct = (v: number) => `${Math.round(v * 100)}`;
 
 export const LAYERS: LayerDef[] = [

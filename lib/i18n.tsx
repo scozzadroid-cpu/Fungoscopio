@@ -445,9 +445,34 @@ const DICT: Record<string, { pi?: string; en: string }> = {
       en: "Choose the species here: at first they are the ones in season. The \"i\" opens the species card, with photos, where it grows and its lookalikes. The open panel also has filters for forest and elevation.",
     },
   "Le condizioni in breve": { en: "Conditions in short" },
-  "Quanta parte di boschi e prati è favorevole nel giorno scelto, e che cosa la mappa non può sapere. Letta la spiegazione, tocca «Ho capito»: resta solo la prima riga. Il «?» la riapre.":
+  "Quanta parte di boschi e prati è favorevole nel giorno scelto, e che cosa la mappa non può sapere. «Ho capito» chiude la spiegazione e lascia la prima riga; il «?» la riapre.":
     {
-      en: "How much woodland and meadow is favourable on the chosen day, and what the map cannot know. Once you have read the explanation, tap \"Got it\": only the first line stays. The \"?\" opens it again.",
+      en: "How much of the woods and meadows is favourable on the chosen day, and what the map cannot know. \"Got it\" closes the explanation and keeps the first line; the \"?\" opens it again.",
+    },
+  // gli stessi passi sul telefono
+  "Tocca il nome per scegliere le specie: all'inizio sono quelle di stagione. La «i» apre la scheda della specie, con foto, dove cresce e sosia. «Espandi» apre il resto del pannello.":
+    {
+      en: "Tap the name to choose the species: at first they are the ones in season. The \"i\" opens the species card, with photos, where it grows and its lookalikes. \"Expand\" opens the rest of the panel.",
+    },
+  "Tocca «Espandi»: in cima leggi quanta parte di boschi e prati è favorevole nel giorno scelto e che cosa la mappa non può sapere. «Ho capito» chiude la spiegazione e lascia la prima riga; il «?» la riapre.":
+    {
+      en: "Tap \"Expand\": at the top you read how much of the woods and meadows is favourable on the chosen day and what the map cannot know. \"Got it\" closes the explanation and keeps the first line; the \"?\" opens it again.",
+    },
+  "Sempre in «Espandi», più in basso: le mappe di pioggia, temperatura, suolo e boschi, le zone conosciute, i filtri, i giorni passati e i report. Sotto ogni titolo c'è scritto cosa contiene, e le sezioni restano come le lasci.":
+    {
+      en: "Also under \"Expand\", further down: the maps of rain, temperature, soil and forests, the known spots, the filters, past days and reports. Each title says what is inside, and sections stay as you leave them.",
+    },
+  "Ogni esagono è circa 0,7 km². Il colore è un indice da 0 a 100 e si legge come un semaforo: rosso spento scarso, giallo medio, verde alto. Non è una garanzia. «Legenda» spiega colori e simboli. Tocca un esagono per sapere perché è colorato, quali specie ci possono essere e dove lasciare l'auto.":
+    {
+      en: "Each hexagon is about 0.7 km². The colour is an index from 0 to 100 and reads like a traffic light: dull red poor, yellow medium, green high. It is no guarantee. \"Legend\" explains colours and symbols. Tap a hexagon to learn why it is coloured, which species may be there and where to leave the car.",
+    },
+  "La previsione cambia giorno per giorno: tocca un giorno del grafico, o trascina il dito, per vedere quelli passati e i prossimi, con la pioggia caduta e l'area favorevole. Il triangolo li fa scorrere da soli.":
+    {
+      en: "The forecast changes day by day: tap a day on the chart, or drag your finger, to see past and coming days, with the rain that fell and the favourable area. The triangle goes through them by itself.",
+    },
+  "«Guide» contiene come cercarli, i falsi amici (confronti, prove sul campo e una chiave passo passo), i funghi tossici e come funziona il modello. Nella stessa colonna, «Mappa» nasconde i pannelli e «Boschi» mostra i tipi di bosco. «3D» (colonne alte quanto l'indice) e «Lingua» stanno sotto o, se lo schermo è basso, dentro «Guide».":
+    {
+      en: "\"Guides\" holds how to find them, the lookalikes (comparisons, field tests and a step-by-step key), the toxic mushrooms and how the model works. In the same column, \"Map\" hides the panels and \"Forests\" shows the forest types. \"3D\" (columns as tall as the index) and \"Language\" are below or, on a short screen, inside \"Guides\".",
     },
   "Se vuoi approfondire": { en: "If you want to go deeper" },
   "Le zone conosciute, le mappe di pioggia, temperatura, suolo e boschi, i filtri, i giorni passati e i report sono nel pannello, chiusi finché non li apri. Sotto ogni titolo c'è scritto cosa contiene, e le sezioni restano come le lasci.":
@@ -614,7 +639,7 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   SO: { en: "SW" },
   O: { en: "W" },
   NO: { en: "NW" },
-  pianeggiante: { en: "flat" },
+  "in piano": { en: "flat" },
   "Scheda: {nome}": { en: "Profile: {nome}" },
   "{n}% bosco": { en: "{n}% forest" },
   "{n}% prato": { en: "{n}% meadow" },
@@ -657,6 +682,7 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   "Fa caldo per la specie ({t}).": { en: "It is warm for the species ({t})." },
   "Temperature nella fascia ideale ({t}).": { en: "Temperatures in the ideal range ({t})." },
   "Gelate notturne recenti.": { en: "Recent night frosts." },
+  "Notti fredde, vicine a zero, negli ultimi giorni.": { en: "Cold nights, close to zero, in the last few days." },
   "Picchi di caldo che frenano la crescita.": { en: "Heat peaks slowing growth." },
   "Suolo asciutto.": { en: "Dry soil." },
   "Vento forte nell'ultima settimana (raffiche fino a {x} km/h nella zona, più forti sui crinali): lettiera e funghi giovani si seccano.": {

@@ -7,6 +7,7 @@ import { EDIBLE_IDS, autoPick, inSeason, sameSelection, selectionName } from "@/
 import { useI18n } from "@/lib/i18n";
 import { ToxTrail, TwinsIcon } from "./Edibility";
 import LookalikeMark from "./LookalikeMark";
+import { hasLayers } from "./useLayer";
 import { useMenuRoom } from "./useMenuRoom";
 
 /** I quattro porcini, senza gli altri boleti del gruppo. */
@@ -47,7 +48,7 @@ export default function SpeciesPicker({ label, selected, onChange, seasonal, dat
     };
     // Esc chiude il menu anche se il fuoco è andato perso (il tasto «solo» sparisce appena usato)
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !document.querySelector(".sheet-backdrop")) setOpen(false);
+      if (e.key === "Escape" && !hasLayers()) setOpen(false);
     };
     document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
@@ -73,8 +74,8 @@ export default function SpeciesPicker({ label, selected, onChange, seasonal, dat
       className={`select species-picker${open ? " is-open" : ""}`}
       ref={rootRef}
       onKeyDown={(e) => {
-        // con una scheda aperta Esc chiude solo quella (il fuoco è rimasto sulla miniatura)
-        if (e.key === "Escape" && open && !document.querySelector(".sheet-backdrop")) {
+        // con una scheda o il riquadro dei sosia aperti Esc chiude solo quelli
+        if (e.key === "Escape" && open && !hasLayers()) {
           e.preventDefault();
           setOpen(false);
           rootRef.current?.querySelector<HTMLElement>(".select-btn")?.focus();

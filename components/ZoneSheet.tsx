@@ -2,7 +2,7 @@
 
 import type { Zone } from "@/lib/types";
 import { useI18n } from "@/lib/i18n";
-import { useEscape } from "./SpeciesSheet";
+import { useDialog } from "./useLayer";
 
 const RELIABILITY: Record<Zone["reliability"], { cls: string; text: string }> = {
   alta: { cls: "badge-good", text: "più fonti sulla specie, almeno una specialistica o un ritrovamento documentato" },
@@ -12,7 +12,7 @@ const RELIABILITY: Record<Zone["reliability"], { cls: string; text: string }> = 
 
 export default function ZoneSheet({ zone: z, onClose, onTips }: { zone: Zone; onClose: () => void; onTips: () => void }) {
   const { t } = useI18n();
-  useEscape(onClose);
+  const dialog = useDialog(onClose);
   const host = (() => {
     try {
       return new URL(z.source).hostname.replace(/^www\./, "");
@@ -22,7 +22,7 @@ export default function ZoneSheet({ zone: z, onClose, onTips }: { zone: Zone; on
   })();
   return (
     <div className="sheet-backdrop" onClick={onClose}>
-      <article className="sheet glass" onClick={(e) => e.stopPropagation()} aria-label={z.name}>
+      <article {...dialog} className="sheet glass" onClick={(e) => e.stopPropagation()} aria-label={z.name}>
         <header className="sheet-head">
           <div>
             <div className="eyebrow">

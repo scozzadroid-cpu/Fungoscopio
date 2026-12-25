@@ -13,6 +13,8 @@ interface Props {
   cells: Cells;
   /** Punteggio della cella per la specie e il giorno scelti (previsione, o habitat senza meteo). */
   score: ((i: number) => number) | null;
+  /** Si sta calcolando per le specie appena scelte: i punteggi sono ancora di quelle di prima. */
+  busy: boolean;
   scoreLabel: string;
   targetLabel: string;
   onZone: (index: number) => void;
@@ -22,7 +24,7 @@ interface Props {
 const RADIUS_KM = 5;
 
 /** Scheda del luogo cercato: dove si trova, quota, boschi e previsione nei dintorni, collegamenti a Google Maps. */
-export default function PlaceCard({ place, cells, score, scoreLabel, targetLabel, onZone, onClose }: Props) {
+export default function PlaceCard({ place, cells, score, busy, scoreLabel, targetLabel, onZone, onClose }: Props) {
   const { t, loc } = useI18n();
   const [elev, setElev] = useState<{ id: string; m: number | null } | null>(null);
   const km = (v: number) =>
@@ -105,7 +107,9 @@ export default function PlaceCard({ place, cells, score, scoreLabel, targetLabel
           <div className="eyebrow">
             {scoreLabel} · {targetLabel}
           </div>
-          {around ? (
+          {busy ? (
+            <p className="muted small">{t("Calcolo la previsione…")}</p>
+          ) : around ? (
             <ul>
               {row(
                 around.nearest.km < 0.6 ? t("Qui") : t("Bosco più vicino"),

@@ -12,6 +12,7 @@ import {
   type Place,
 } from "@/lib/places";
 import { useI18n } from "@/lib/i18n";
+import { hasLayers } from "./useLayer";
 
 interface Props {
   bbox: [number, number, number, number];
@@ -98,7 +99,7 @@ export default function PlaceSearch({ bbox, region, place, onPick, onClear }: Pr
   useEffect(() => {
     const onKey = (e: globalThis.KeyboardEvent) => {
       const t = e.target as HTMLElement;
-      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || t.closest("input, textarea, [contenteditable]")) return;
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || t.closest("input, textarea, [contenteditable]") || hasLayers()) return;
       e.preventDefault();
       inputRef.current?.focus();
     };

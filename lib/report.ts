@@ -17,13 +17,14 @@ export interface ReportInput {
   dayIdx: number;
   /** Indice di previsione, celle × giorni della finestra. */
   forecast: Float32Array;
-  /** Pioggia media regionale per ogni giorno di `dates` (mm) e superficie favorevole per ogni giorno della finestra (km²). */
+  /** Pioggia media regionale per ogni giorno di `dates` (mm). */
   rain: number[];
-  area: number[];
   /** Zone documentate per le specie scelte, con buone condizioni nel giorno. */
   known: { documented: number; good: KnownZone[] };
   /** Celle che passano i filtri della mappa, celle × giorni della finestra (null = tutte), e i filtri in parole. */
   mask: Uint8Array | null;
+  /** Le stesse celle senza il filtro sull'indice: su queste si contano superfici, classi e media. */
+  landMask: Uint8Array | null;
   filters: string[];
   simulated: boolean;
   weatherSource: string;
@@ -77,14 +78,19 @@ export function reportHtml(r: ReportInput): string {
   const span = r.to - r.from + 1;
   const day = r.dates[r.from + r.dayIdx];
   const at = (i: number) => r.forecast[i * span + r.dayIdx];
-  const passes = (i: number) => !r.mask || r.mask[i * span + r.dayIdx] === 1;
+  const inLand = (i: number, k: number) => !r.landMask || r.landMask[i * span + k] === 1;
 
   // superficie per classe dell'indice nel giorno scelto
   const byClass = new Map<string, number>(INDEX_CLASSES.map((c) => [c.label, 0]));
   let sum = 0;
   let kept = 0;
+  let onMap = 0;
+  // superficie favorevole di ogni giorno della finestra
+  const area = new Array<number>(span).fill(0);
   for (let i = 0; i < cells.n; i++) {
-    if (!passes(i)) continue;
+    for (let k = 0; k < span; k++) if (inLand(i, k) && r.forecast[i * span + k] >= r.favorable) area[k] += r.cellAreaKm2;
+    if (!r.mask || r.mask[i * span + r.dayIdx] === 1) onMap++;
+    if (!inLand(i, r.dayIdx)) continue;
     const v = at(i);
     kept++;
     sum += v;
@@ -93,10 +99,10 @@ export function reportHtml(r: ReportInput): string {
 
   // grafico a barre: superficie favorevole e pioggia per giorno
   const W = 640, H = 150, bw = W / span;
-  const aMax = Math.max(1, ...r.area);
+  const aMax = Math.max(1, ...area);
   const rMax = Math.max(5, ...r.rain.slice(r.from, r.to + 1));
   const bars = Array.from({ length: span }, (_, k) => {
-    const a = (r.area[k] / aMax) * (H - 30);
+    const a = (area[k] / aMax) * (H - 30);
     const p = (r.rain[r.from + k] / rMax) * (H - 30);
     const x = k * bw;
     const sel = k === r.dayIdx;
@@ -109,7 +115,7 @@ export function reportHtml(r: ReportInput): string {
     const d = r.dates[r.from + k];
     const rel = r.from + k - r.todayIndex;
     const what = rel === 0 ? (r.simulated ? "giorno simulato" : "oggi") : rel < 0 ? `${-rel} gg prima` : r.simulated ? `${rel} gg dopo` : `previsione a ${rel} gg`;
-    return `<tr${k === r.dayIdx ? ' class="sel"' : ""}><td>${esc(shortIt(d))}</td><td>${what}</td><td class="n">${num(r.area[k])}</td><td class="n">${num(r.rain[r.from + k], 1)}</td></tr>`;
+    return `<tr${k === r.dayIdx ? ' class="sel"' : ""}><td>${esc(shortIt(d))}</td><td>${what}</td><td class="n">${num(area[k])}</td><td class="n">${num(r.rain[r.from + k], 1)}</td></tr>`;
   }).join("");
 
   const total = cells.n * r.cellAreaKm2;
@@ -167,10 +173,10 @@ export function reportHtml(r: ReportInput): string {
 
 <h2>Specie</h2>
 <p>${r.species.map((s) => `${esc(s.name)} (<i>${esc(s.scientific)}</i>)`).join(", ")}. L'indice di una cella va da 0 a 100 ed è il massimo fra le specie scelte; non è una percentuale di riuscita.</p>
-${r.filters.length ? `<p><b>Filtri applicati</b> a tutti i numeri e alle zone: ${esc(r.filters.join("; "))}. Passano ${num(kept * r.cellAreaKm2)} km² nel giorno scelto.</p>` : ""}
+${r.filters.length ? `<p><b>Filtri della mappa</b>: ${esc(r.filters.join("; "))}. Nel giorno scelto passano ${num(onMap * r.cellAreaKm2)} km². Quelli su territorio e meteo valgono anche per superfici, classi e zone conosciute; l'indice minimo solo per la mappa e per la colonna «passa_filtri» del CSV. La pioggia è la media di tutta la regione.</p>` : ""}
 
 <h2>Il giorno scelto: ${esc(longIt(day))}</h2>
-<p>Superficie favorevole (indice ≥ ${num(r.favorable * 100)}): <b>${num(r.area[r.dayIdx])} km²</b> su ${num(total)} km² di bosco e prato. Indice medio delle celle considerate: ${kept ? num((sum / kept) * 100, 1) : "–"}.</p>
+<p>Superficie favorevole (indice ≥ ${num(r.favorable * 100)}): <b>${num(area[r.dayIdx])} km²</b> su ${num(total)} km² di bosco e prato. Indice medio delle celle considerate: ${kept ? num((sum / kept) * 100, 1) : "–"}.</p>
 <table>
 <thead><tr><th>Classe</th><th class="n">Indice</th><th class="n">km²</th><th class="n">Celle</th></tr></thead>
 <tbody>${classes}</tbody>
@@ -193,7 +199,7 @@ ${r.filters.length ? `<p><b>Filtri applicati</b> a tutti i numeri e alle zone: $
 
 <h2>Dati e metodo</h2>
 <p>Meteo: ${esc(r.weatherSource)}.${r.simulated ? " La mappa di oggi usa invece ICON-2I a 2 km dove c'è: il simulatore è più grezzo." : ""}${r.weatherNote ? ` ${esc(r.weatherNote)}` : ""}
-Indice = habitat × stagione × meteo, per ${num(cells.n)} celle di circa ${num(r.cellAreaKm2, 2)} km². Il metodo è descritto in
+Indice = (habitat × stagione × meteo)^0,8, per ${num(cells.n)} celle di circa ${num(r.cellAreaKm2, 2)} km². Il metodo è descritto in
 <a href="https://scozzadroid-cpu.github.io/Fungoscopio/METODO.html">scozzadroid-cpu.github.io/Fungoscopio</a>.</p>
 <p class="avviso"><b>L'indice è sperimentale e non garantisce i funghi.</b> Prima di mangiarli falli controllare all'ispettorato
 micologico dell'ASL. In caso di malessere dopo aver mangiato funghi chiama il 112.</p>

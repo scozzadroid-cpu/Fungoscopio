@@ -1,6 +1,6 @@
 // Motore del modello di idoneità e fruttificazione.
 //
-//   indice(giorno) = habitat × stagione(giorno) × meteo(giorno)
+//   indice(giorno) = (habitat × stagione(giorno) × meteo(giorno))^0,8
 //
 // habitat: simbionti (tipo di bosco, o prato-pascolo per le specie dei prati) × pH × quota
 //          × copertura × pendenza
@@ -146,7 +146,7 @@ export function habitatBreakdown(sp: Species, c: HabitatCells, i: number): Habit
     host = grassHost;
     cover = coverFactor(c.grass[i]);
   }
-  // il pH di SoilGrids ha un'incertezza di circa ±0,5: non azzera mai del tutto
+  // il pH delle carte (Carta dei suoli, OpenLandMap) ha un'incertezza di circa ±0,5: non azzera mai del tutto
   const ph = 0.15 + 0.85 * trapezoid(c.ph[i], m.ph);
   const elevation = trapezoid(c.elev[i], m.elevation);
   const slope = c.slope[i] <= 25 ? 1 : Math.max(0.45, 1 - ((c.slope[i] - 25) / 20) * 0.55);
@@ -305,6 +305,8 @@ export interface DayDiagnostics {
   moisture: number;
   temperature: number;
   frost: number;
+  /** Minima più bassa degli ultimi 4 giorni (°C): il freno del gelo parte già sotto 1,5 °C. */
+  tminMin: number;
   heat: number;
   /** Freno del vento 0..1 e raffica più forte degli ultimi 7 giorni (km/h; 0 senza dati). */
   wind: number;
@@ -480,6 +482,7 @@ export function weatherSeries(
         season: seasons ? seasons[D] : 0,
         tAvg,
         soilWater: sw,
+        tminMin,
         bestRainDay,
       });
     }

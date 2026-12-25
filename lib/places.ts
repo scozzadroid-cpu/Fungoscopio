@@ -158,7 +158,12 @@ export function parseMapsLink(text: string, bbox: [number, number, number, numbe
     return next ? parseMapsLink(next, bbox) : null;
   }
   if (!/(^|\.)google\.[a-z.]+$/.test(url.hostname) || !(url.pathname.startsWith("/maps") || url.hostname.startsWith("maps."))) return null;
-  const path = decodeURIComponent(url.pathname.replace(/\+/g, " "));
+  let path = url.pathname.replace(/\+/g, " ");
+  try {
+    path = decodeURIComponent(path);
+  } catch {
+    // link tagliato a metà di un carattere (…Citt%C3): si legge com'è
+  }
   const params = ["q", "query", "ll", "destination", "center"].map((k) => url.searchParams.get(k)).filter((v): v is string => !!v);
   const exact = /!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/.exec(url.pathname);
   const center = /@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(path);

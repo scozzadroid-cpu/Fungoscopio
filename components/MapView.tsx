@@ -12,7 +12,7 @@ import maplibregl, {
 import "maplibre-gl/dist/maplibre-gl.css";
 import { cellToBoundary } from "h3-js";
 import type { Cells } from "@/lib/model";
-import type { LayerDef } from "@/lib/layers";
+import { GLOW_STOPS, type LayerDef } from "@/lib/layers";
 import type { RegionConfig } from "@/lib/regions";
 import type { Zone } from "@/lib/types";
 import type { Place } from "@/lib/places";
@@ -151,8 +151,8 @@ function opacityExpr(layer: LayerDef, isolate: number | null): ExpressionSpecifi
 
 // Carta dei boschi: le zone di fruttificazione si schiariscono sopra i boschi, appena sulle probabilità medie e
 // sempre di più su alte e ottime, così risaltano le migliori e i colori dei boschi restano leggibili;
-// il colore va dal rosa della previsione al bianco
-const GLOW_COLOR = ["interpolate", ["linear"], V, 0.35, "#ffb3dc", 0.8, "#ffffff"] as unknown as ExpressionSpecification;
+// il colore va dal rosa chiaro al bianco: il campione della legenda prende gli stessi valori
+const GLOW_COLOR = ["interpolate", ["linear"], V, ...GLOW_STOPS.flatMap((s) => [s.value, s.color])] as unknown as ExpressionSpecification;
 const GLOW_OPACITY = ["case", HAS_V, ["interpolate", ["linear"], V, 0.3, 0, 0.4, 0.08, 0.55, 0.32, 0.8, 0.62], 0] as unknown as ExpressionSpecification;
 
 function heightExpr(layer: LayerDef): ExpressionSpecification {

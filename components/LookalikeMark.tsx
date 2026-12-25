@@ -6,6 +6,7 @@ import { LOOKALIKE_PAIRS, deadlyLookalikes, pairPhotosOf, type LookalikePair, ty
 import type { Species } from "@/lib/species";
 import { toxMark } from "@/lib/edibility";
 import { EdibilityIcon, TwinsIcon } from "./Edibility";
+import { useLayer } from "./useLayer";
 
 /** Apre i Falsi amici su una coppia. Lo fornisce App, così il simbolo funziona in ogni pannello. */
 export const OpenPairContext = createContext<((pair: LookalikePair) => void) | null>(null);
@@ -59,26 +60,24 @@ export default function LookalikeMark({ species, size = 14, interactive = true }
     setPos({ left, top });
   }, [open]);
 
-  // si chiude toccando fuori, con Esc o se sotto scorre qualcosa (il riquadro resterebbe sospeso nel vuoto)
+  // aperto col mouse non prende il fuoco; con un clic o da tastiera sì
+  useLayer(popRef, () => setOpen(false), { open: !!open, level: 2, focus: open === "pin" });
+
+  // si chiude toccando fuori o se sotto scorre qualcosa (il riquadro resterebbe sospeso nel vuoto)
   useEffect(() => {
     if (!open) return;
     const outside = (e: Event) => {
       const t = e.target as Node;
       if (!anchorRef.current?.contains(t) && !popRef.current?.contains(t)) setOpen(false);
     };
-    const onKey = (e: globalThis.KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
     const onResize = () => setOpen(false);
     document.addEventListener("pointerdown", outside);
     document.addEventListener("scroll", outside, true);
     window.addEventListener("resize", onResize);
-    document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("scroll", outside, true);
       window.removeEventListener("resize", onResize);
-      document.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
@@ -127,8 +126,10 @@ export default function LookalikeMark({ species, size = 14, interactive = true }
             ref={popRef}
             className="twin-pop glass"
             role="dialog"
+            aria-modal={open === "pin" || undefined}
+            tabIndex={-1}
             aria-label={`${pair.edible.name} o ${pair.lookalike.name}`}
-            style={pos ?? { left: 0, top: 0, visibility: "hidden" }}
+            style={pos ?? { left: 0, top: 0, opacity: 0 }}
             onPointerEnter={(e) => e.pointerType === "mouse" && keep()}
             onPointerLeave={(e) => e.pointerType === "mouse" && leave()}
             // nell'albero di React il riquadro sta dentro il pulsante della specie: i clic non devono risalire

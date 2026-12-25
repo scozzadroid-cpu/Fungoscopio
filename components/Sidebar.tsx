@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, type Dispatch, type ReactNode, type SetStateAction } from "react";
-import { LAYERS, colorAt, layerById, type LayerDef, type LayerId, type Stop } from "@/lib/layers";
+import { GLOW_STOPS, LAYERS, colorAt, layerById, type LayerDef, type LayerId, type Stop } from "@/lib/layers";
 import { FOREST_CLASSES, FOREST_GROUPS, FOREST_INFO } from "@/lib/forest";
 import { isolateKeyOfClass } from "./forestTiles";
 import { GROUPS, SPECIES, speciesById } from "@/lib/species";
@@ -671,7 +671,7 @@ function ForestLegend({ isolate, onIsolate }: { isolate: number | null; onIsolat
         );
       })}
       <li className="legend-hint">
-        <span className="legend-glow" aria-hidden />
+        <span className="legend-glow" style={{ background: `linear-gradient(90deg, ${GLOW_STOPS.map((s) => s.color).join(", ")})` }} aria-hidden />
         {t("Le zone schiarite sono quelle di fruttificazione del giorno, più chiare dove la previsione è più alta.")}
       </li>
       <li className="legend-hint">{isolate === null ? t("Clicca un bosco o un gruppo per isolarlo") : t("Clicca di nuovo per vederli tutti")}</li>

@@ -5,6 +5,7 @@ import type { LayerDef } from "@/lib/layers";
 import { useI18n } from "@/lib/i18n";
 import { SkullIcon, TwinsIcon, WarningIcon, WizardHatIcon } from "./Edibility";
 import { Legend, layerGradient } from "./Sidebar";
+import { hasLayers } from "./useLayer";
 
 interface Props {
   layer: LayerDef;
@@ -26,7 +27,7 @@ export default function MapLegend({ layer, opacity, bottom, showSightings, showZ
   // Esc la chiude, se sopra non c'è una scheda o un menu aperto che deve chiudersi prima
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || e.defaultPrevented || document.querySelector(".sheet-backdrop, .tour-backdrop, .select.is-open, .guide-menu-list")) return;
+      if (e.key !== "Escape" || e.defaultPrevented || hasLayers() || document.querySelector(".select.is-open, .guide-menu-list")) return;
       onClose();
       requestAnimationFrame(() => document.querySelector<HTMLElement>("[data-legend-btn]")?.focus({ preventScroll: true }));
     };

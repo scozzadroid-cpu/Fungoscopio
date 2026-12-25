@@ -1,8 +1,9 @@
 "use client";
 
+import { useRef } from "react";
 import { useI18n } from "@/lib/i18n";
 import { SkullIcon } from "./Edibility";
-import { useEscape } from "./SpeciesSheet";
+import { useLayer } from "./useLayer";
 
 /** Elenco ufficiale dei centri di controllo micologico delle ASL, con indirizzi e recapiti (Regione Piemonte). */
 const CENTRI_URL = "https://www.regione.piemonte.it/web/media/310/download";
@@ -13,10 +14,11 @@ const CENTRI_URL = "https://www.regione.piemonte.it/web/media/310/download";
  */
 export default function SafetyNotice({ onClose }: { onClose: () => void }) {
   const { t } = useI18n();
-  useEscape(onClose);
+  const ref = useRef<HTMLDivElement>(null);
+  useLayer(ref, onClose, { level: 1 });
   return (
     <div className="tour-backdrop" onClick={onClose}>
-      <div className="tour-card notice glass" role="dialog" aria-modal="true" aria-labelledby="notice-title" onClick={(e) => e.stopPropagation()}>
+      <div ref={ref} className="tour-card notice glass" role="dialog" aria-modal="true" aria-labelledby="notice-title" tabIndex={-1} onClick={(e) => e.stopPropagation()}>
         <h2 id="notice-title">{t("Fatti seguire da un micologo")}</h2>
         <p>{t("Fungoscopio stima dove i funghi possono crescere: non riconosce i funghi e non dice se si possono mangiare.")}</p>
         <p>
@@ -34,7 +36,7 @@ export default function SafetyNotice({ onClose }: { onClose: () => void }) {
           </span>
         </p>
         <div className="tour-actions">
-          <button className="tour-btn is-primary" onClick={onClose} autoFocus>
+          <button className="tour-btn is-primary" onClick={onClose} data-focus>
             {t("Ho capito")}
           </button>
         </div>

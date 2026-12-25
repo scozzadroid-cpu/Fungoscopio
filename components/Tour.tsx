@@ -3,6 +3,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Logo from "./Logo";
 import { useI18n } from "@/lib/i18n";
+import { useIsMobile } from "./useIsMobile";
+import { useLayer } from "./useLayer";
 
 /** Ricorda nel browser che il tour è stato visto o saltato. */
 export const TOUR_KEY = "fungoscopio-tour";
@@ -27,6 +29,8 @@ interface Step {
   target?: string[];
   title: string;
   text: string;
+  /** Sul telefono i comandi stanno altrove e hanno altri nomi: bersaglio e testo suoi. */
+  mobile?: { target?: string[]; text: string };
 }
 
 const STEPS: Step[] = [
@@ -39,30 +43,52 @@ const STEPS: Step[] = [
     target: [".sidebar", ".reopen-btn"],
     title: "Scegli cosa cercare",
     text: "Qui scegli le specie: all'inizio sono quelle di stagione. La «i» apre la scheda della specie, con foto, dove cresce e sosia. Nel pannello aperto trovi anche i filtri per bosco e quota.",
+    mobile: {
+      text: "Tocca il nome per scegliere le specie: all'inizio sono quelle di stagione. La «i» apre la scheda della specie, con foto, dove cresce e sosia. «Espandi» apre il resto del pannello.",
+    },
   },
   {
     target: [".day-note", ".sidebar .panel-actions .has-cap"],
     title: "Le condizioni in breve",
-    text: "Quanta parte di boschi e prati è favorevole nel giorno scelto, e che cosa la mappa non può sapere. Letta la spiegazione, tocca «Ho capito»: resta solo la prima riga. Il «?» la riapre.",
+    text: "Quanta parte di boschi e prati è favorevole nel giorno scelto, e che cosa la mappa non può sapere. «Ho capito» chiude la spiegazione e lascia la prima riga; il «?» la riapre.",
+    mobile: {
+      target: [".sidebar .panel-actions .has-cap"],
+      text: "Tocca «Espandi»: in cima leggi quanta parte di boschi e prati è favorevole nel giorno scelto e che cosa la mappa non può sapere. «Ho capito» chiude la spiegazione e lascia la prima riga; il «?» la riapre.",
+    },
   },
   {
     target: [".acc-list", ".sidebar .panel-actions .has-cap"],
     title: "Se vuoi approfondire",
     text: "Le zone conosciute, le mappe di pioggia, temperatura, suolo e boschi, i filtri, i giorni passati e i report sono nel pannello, chiusi finché non li apri. Sotto ogni titolo c'è scritto cosa contiene, e le sezioni restano come le lasci.",
+    mobile: {
+      target: [".sidebar .panel-actions .has-cap"],
+      text: "Sempre in «Espandi», più in basso: le mappe di pioggia, temperatura, suolo e boschi, le zone conosciute, i filtri, i giorni passati e i report. Sotto ogni titolo c'è scritto cosa contiene, e le sezioni restano come le lasci.",
+    },
   },
   {
     title: "Leggi la mappa",
     text: "Ogni esagono è circa 0,7 km². Il colore è un indice da 0 a 100 e si legge come un semaforo: rosso spento scarso, giallo medio, verde alto. Non è una garanzia. Tocca un esagono per sapere perché è colorato, quali specie ci possono essere e dove lasciare l'auto.",
+    mobile: {
+      target: [".legend-pill"],
+      text: "Ogni esagono è circa 0,7 km². Il colore è un indice da 0 a 100 e si legge come un semaforo: rosso spento scarso, giallo medio, verde alto. Non è una garanzia. «Legenda» spiega colori e simboli. Tocca un esagono per sapere perché è colorato, quali specie ci possono essere e dove lasciare l'auto.",
+    },
   },
   {
     target: [".timeline", ".timeline-pill"],
     title: "Scorri i giorni",
     text: "La previsione cambia giorno per giorno: guarda i giorni passati e i prossimi, con la pioggia caduta e l'area favorevole. Il tasto \"Scorri i giorni\" li fa scorrere da soli.",
+    mobile: {
+      text: "La previsione cambia giorno per giorno: tocca un giorno del grafico, o trascina il dito, per vedere quelli passati e i prossimi, con la pioggia caduta e l'area favorevole. Il triangolo li fa scorrere da soli.",
+    },
   },
   {
     target: [".topbar-nav", ".guide-menu-btn"],
     title: "Guide e vista",
     text: "Come cercarli, i falsi amici (confronti, prove sul campo e una chiave passo passo), i funghi tossici e come funziona il modello. Vicino trovi la Legenda di colori e simboli, Boschi (i tipi di bosco), 3D (colonne alte quanto l'indice), lingua e \"Solo mappa\" (tasto H), che nasconde i pannelli.",
+    mobile: {
+      target: [".guide-menu-btn"],
+      text: "«Guide» contiene come cercarli, i falsi amici (confronti, prove sul campo e una chiave passo passo), i funghi tossici e come funziona il modello. Nella stessa colonna, «Mappa» nasconde i pannelli e «Boschi» mostra i tipi di bosco. «3D» (colonne alte quanto l'indice) e «Lingua» stanno sotto o, se lo schermo è basso, dentro «Guide».",
+    },
   },
   {
     title: "Occhio ai sosia",
@@ -72,8 +98,8 @@ const STEPS: Step[] = [
 
 type Rect = { top: number; left: number; width: number; height: number };
 
-function findTarget(step: Step): Rect | null {
-  for (const sel of step.target ?? []) {
+function findTarget(target: string[] = []): Rect | null {
+  for (const sel of target) {
     const el = document.querySelector(sel);
     if (!el) continue;
     const r = el.getBoundingClientRect();
@@ -94,7 +120,11 @@ export default function Tour({ start, onPrepare, onClose }: { start: "ask" | "st
   const [rect, setRect] = useState<Rect | null>(null);
   const [box, setBox] = useState({ w: 0, h: 0 });
   const cardRef = useRef<HTMLDivElement>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
+  const mobile = useIsMobile();
   const cur = step === null ? null : STEPS[step];
+  const target = (mobile && cur?.mobile?.target) || cur?.target;
+  const text = (mobile && cur?.mobile?.text) || cur?.text;
   const { t } = useI18n();
 
   const close = () => {
@@ -105,6 +135,12 @@ export default function Tour({ start, onPrepare, onClose }: { start: "ask" | "st
     if (k >= STEPS.length) close();
     else setStep(Math.max(0, k));
   };
+
+  useLayer(cardRef, close, { level: 1 });
+  // dal secondo riquadro in poi: se il pulsante a fuoco è sparito («Mostrami», «Indietro»), si passa ad «Avanti»
+  useEffect(() => {
+    if (step !== null && !cardRef.current?.contains(document.activeElement)) nextRef.current?.focus({ preventScroll: true });
+  }, [step]);
 
   useEffect(() => {
     if (step === 0) onPrepare();
@@ -118,7 +154,7 @@ export default function Tour({ start, onPrepare, onClose }: { start: "ask" | "st
     // diverso da ogni chiave vera, anche da "" (nessun bersaglio): così un passo senza bersaglio toglie il riquadro del passo prima
     let last: string | null = null;
     const tick = () => {
-      const r = findTarget(cur);
+      const r = findTarget(target);
       const key = r ? `${r.top}|${r.left}|${r.width}|${r.height}` : "";
       if (key !== last) {
         last = key;
@@ -128,17 +164,17 @@ export default function Tour({ start, onPrepare, onClose }: { start: "ask" | "st
     };
     tick();
     return () => cancelAnimationFrame(raf);
-  }, [cur]);
+  }, [cur, target]);
 
   useLayoutEffect(() => {
     const el = cardRef.current;
     if (el) setBox({ w: el.offsetWidth, h: el.offsetHeight });
-  }, [step, rect]);
+  }, [step, rect, text]);
 
+  // Invio non serve: lo prende già il pulsante a fuoco
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-      else if (step !== null && (e.key === "ArrowRight" || e.key === "Enter")) go(step + 1);
+      if (step !== null && e.key === "ArrowRight") go(step + 1);
       else if (step !== null && e.key === "ArrowLeft") go(step - 1);
     };
     window.addEventListener("keydown", onKey);
@@ -148,7 +184,7 @@ export default function Tour({ start, onPrepare, onClose }: { start: "ask" | "st
   if (step === null)
     return (
       <div className="tour-backdrop" onClick={close}>
-        <div className="tour-card tour-ask glass" role="dialog" aria-modal="true" aria-labelledby="tour-ask-title" onClick={(e) => e.stopPropagation()}>
+        <div ref={cardRef} className="tour-card tour-ask glass" role="dialog" aria-modal="true" aria-labelledby="tour-ask-title" tabIndex={-1} onClick={(e) => e.stopPropagation()}>
           <div className="tour-logo">
             <Logo size={54} />
           </div>
@@ -159,7 +195,7 @@ export default function Tour({ start, onPrepare, onClose }: { start: "ask" | "st
             <button className="tour-btn" onClick={close}>
               {t("No grazie")}
             </button>
-            <button className="tour-btn is-primary" onClick={() => setStep(0)} autoFocus>
+            <button className="tour-btn is-primary" onClick={() => setStep(0)} data-focus>
               {t("Mostrami")}
             </button>
           </div>
@@ -185,7 +221,7 @@ export default function Tour({ start, onPrepare, onClose }: { start: "ask" | "st
     else if (hole.height > vh * 0.45 && left >= MARGIN) pos = { top: clampY(hole.top), left };
     else if (below + box.h <= vh - MARGIN) pos = { top: below, left: clampX(hole.left) };
     else if (above >= MARGIN) pos = { top: above, left: clampX(hole.left) };
-    else pos = { top: vh - box.h - MARGIN, left: clampX(hole.left) };
+    else pos = { top: hole.top > vh / 2 ? MARGIN : vh - box.h - MARGIN, left: clampX(hole.left) };
   }
 
   return (
@@ -197,7 +233,8 @@ export default function Tour({ start, onPrepare, onClose }: { start: "ask" | "st
         role="dialog"
         aria-modal="true"
         aria-labelledby="tour-step-title"
-        style={{ ...pos, visibility: box.w ? "visible" : "hidden" }}
+        tabIndex={-1}
+        style={{ ...pos, opacity: box.w ? undefined : 0 }}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="tour-step-head">
@@ -207,7 +244,7 @@ export default function Tour({ start, onPrepare, onClose }: { start: "ask" | "st
           </button>
         </div>
         <h2 id="tour-step-title">{t(cur!.title)}</h2>
-        <p>{t(cur!.text)}</p>
+        <p>{t(text!)}</p>
         <div className="tour-actions">
           <div className="tour-dots" aria-hidden>
             {STEPS.map((_, k) => (
@@ -219,7 +256,7 @@ export default function Tour({ start, onPrepare, onClose }: { start: "ask" | "st
               {t("Indietro")}
             </button>
           )}
-          <button className="tour-btn is-primary" onClick={() => go(step + 1)} autoFocus>
+          <button ref={nextRef} className="tour-btn is-primary" onClick={() => go(step + 1)} data-focus>
             {step === STEPS.length - 1 ? t("Fine") : t("Avanti")}
           </button>
         </div>

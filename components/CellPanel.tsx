@@ -87,7 +87,7 @@ export default function CellPanel(p: Props) {
   const { cells, index: i, species, cw } = p;
   const f1 = cells.f1[i];
   const f2 = cells.f2[i];
-  const aspectLabel = (a: number) => (a < 0 ? t("pianeggiante") : t(ASPECTS[Math.round(a / 45) % 8]));
+  const aspectLabel = (a: number) => (a < 0 ? t("in piano") : t(ASPECTS[Math.round(a / 45) % 8]));
 
   // tutte le specie: le spuntate in cima, le altre sotto dalla più probabile
   const perSpecies = useMemo(
@@ -362,7 +362,8 @@ function Narrative({ sp, diag, cw, i }: { sp: Species; diag: DayDiagnostics | nu
   if (diag.tAvg < lo) parts.push(t("Fa fresco per la specie ({t}).", { t: tm }));
   else if (diag.tAvg > hi) parts.push(t("Fa caldo per la specie ({t}).", { t: tm }));
   else parts.push(t("Temperature nella fascia ideale ({t}).", { t: tm }));
-  if (diag.frost < 1) parts.push(t("Gelate notturne recenti."));
+  // il freno parte già poco sopra lo zero: si parla di gelate solo se c'è stata
+  if (diag.frost < 1) parts.push(diag.tminMin < 0 ? t("Gelate notturne recenti.") : t("Notti fredde, vicine a zero, negli ultimi giorni."));
   if (diag.heat < 1) parts.push(t("Picchi di caldo che frenano la crescita."));
   if (diag.moisture < 0.35) parts.push(t("Suolo asciutto."));
   if (diag.wind < 0.97)

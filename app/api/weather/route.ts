@@ -59,7 +59,9 @@ export async function GET(request: Request) {
   // ?date=AAAA-MM-GG: simulatore, il meteo osservato intorno a un giorno passato (non cambia più: cache lunga)
   const day = params.get("date");
   if (day) {
-    const valid = /^\d{4}-\d{2}-\d{2}$/.test(day) && !Number.isNaN(Date.parse(day));
+    // Date.parse accetta anche il 30 febbraio, che diventa il 2 marzo: la data riletta deve essere la stessa
+    const parsed = /^\d{4}-\d{2}-\d{2}$/.test(day) ? new Date(day + "T00:00:00Z") : null;
+    const valid = !!parsed && !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === day;
     if (!valid || day < PAST_FIRST_DAY || day >= todayInRome()) {
       return NextResponse.json(
         { error: `Giorno non valido: va da ${PAST_FIRST_DAY} a ieri` },

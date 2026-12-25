@@ -84,7 +84,7 @@ interface OpenMeteoLocation {
 }
 
 type Host = "archive" | "forecast" | "era5";
-type Span = { start: string; end: string } | { forecastDays: number };
+type Span = { start: string; end: string };
 
 const DAY_MS = 86400000;
 const dayNum = (iso: string) => Math.round(Date.parse(iso + "T00:00:00Z") / DAY_MS);
@@ -129,11 +129,8 @@ async function fetchNodes(
     timezone: "Europe/Rome",
   });
   if (models.length) params.set("models", models.join(","));
-  if ("forecastDays" in span) params.set("forecast_days", String(span.forecastDays));
-  else {
-    params.set("start_date", span.start);
-    params.set("end_date", span.end);
-  }
+  params.set("start_date", span.start);
+  params.set("end_date", span.end);
   if (key) params.set("apikey", key);
   const archive = host === "archive";
   const json = await fetchRetrying(
@@ -248,13 +245,14 @@ function payloadOf(
   const dates = series[0].time;
   if (series.some((s) => s.time.length !== dates.length)) throw new Error("Risposta Open-Meteo incompleta");
   const todayIndex = dates.indexOf(today);
+  if (todayIndex < 0) throw new Error(`Risposta meteo senza il ${today}`);
   const pick = (k: Daily, kind: "precip" | "temp" | "et0" | "gust") => series.map((s) => clean(s.values[k], kind));
   return {
     region,
     generatedAt: new Date().toISOString(),
     source: "Open-Meteo: ItaliaMeteo-ARPAE ICON-2I (2 km) dove disponibile, altrimenti best_match; CC BY 4.0",
     dates,
-    todayIndex: todayIndex >= 0 ? todayIndex : WEATHER_PAST_DAYS,
+    todayIndex,
     grid,
     nodes,
     elev: elev.map((e) => Math.round(e)),
@@ -303,7 +301,8 @@ export async function loadWeather(region: string, grid: WeatherGrid, nodes: numb
     return out;
   };
   const forecast = async (batch: number[]) => {
-    const span = { forecastDays: WEATHER_FORECAST_DAYS };
+    // con le date l'indirizzo cambia ogni giorno: una copia di ieri rimasta nella Data Cache non può accorciare la serie
+    const span = { start: today, end: isoOf(dayNum(today) + WEATHER_FORECAST_DAYS - 1) };
     try {
       return await fetchNodes("forecast", grid, batch, MODELS, span, REVALIDATE_SECONDS);
     } catch (err) {
@@ -357,7 +356,10 @@ export async function loadQuickWeather(region: string, grid: WeatherGrid, nodes:
   };
   const locs = (await Promise.all(chunks(quickNodes, BATCH).map(load))).flat();
   const series = locs.map(seriesOf);
-  return payloadOf(region, coarse, quickNodes, series, locs.map((l) => l.elevation), today, notes, { quick: true });
+  return payloadOf(region, coarse, quickNodes, series, locs.map((l) => l.elevation), today, notes, {
+    quick: true,
+    source: "Open-Meteo: lettura generica su una griglia di circa 35 km (ItaliaMeteo-ARPAE ICON-2I dove disponibile, altrimenti best_match); CC BY 4.0",
+  });
 }
 
 /**

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { SYNDROMES } from "@/lib/edibility";
 import { FOREST_INFO, type ForestClass } from "@/lib/forest";
 import { GROUPS, SPECIES, type Species, type SpeciesGroupId, type Trapezoid } from "@/lib/species";
@@ -13,6 +13,7 @@ import LookalikeMark from "./LookalikeMark";
 import TestIcon from "./TestIcon";
 import { PhotoZoom, type Zoom } from "./LookalikesSheet";
 import Select, { type SelectOption } from "./Select";
+import { useDialog } from "./useLayer";
 
 const MONTHS = ["G", "F", "M", "A", "M", "G", "L", "A", "S", "O", "N", "D"];
 
@@ -41,14 +42,6 @@ const SPECIES_OPTIONS: SelectOption<string>[] = GROUPS.flatMap((g) =>
     };
   }),
 );
-
-export function useEscape(onClose: () => void) {
-  useEffect(() => {
-    const h = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", h);
-    return () => window.removeEventListener("keydown", h);
-  }, [onClose]);
-}
 
 /** Le foto della specie: il fungo intero e il carattere decisivo, con autore e licenza. Un clic ingrandisce la foto. */
 function SpeciesPhotos({ species: sp, photoKey, onZoom }: { species: Species; photoKey?: string; onZoom: (z: Zoom) => void }) {
@@ -93,7 +86,7 @@ export default function SpeciesSheet({
   onClose: () => void;
 }) {
   const [zoom, setZoom] = useState<Zoom | null>(null);
-  useEscape(zoom ? () => setZoom(null) : onClose);
+  const dialog = useDialog(onClose);
   const hosts = Object.entries(sp.model.hosts)
     .filter(([, v]) => (v ?? 0) >= 0.5)
     .sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0)) as [ForestClass, number][];
@@ -104,7 +97,7 @@ export default function SpeciesSheet({
 
   return (
     <div className="sheet-backdrop" onClick={onClose}>
-      <article className="sheet glass" onClick={(e) => e.stopPropagation()} aria-label={`Scheda ${sp.name}`}>
+      <article {...dialog} className="sheet glass" onClick={(e) => e.stopPropagation()} aria-label={`Scheda ${sp.name}`}>
         <header className="sheet-head">
           <div>
             <h2>
@@ -130,7 +123,7 @@ export default function SpeciesSheet({
         <p className="lead">{sp.summary}</p>
         {sp.fewSightings && (
           <p className="few-sightings" role="note">
-            Pochi avvistamenti in Piemonte: meno di 5 nelle banche dati (GBIF). La previsione sulla mappa poggia su pochi
+            Pochi avvistamenti in Piemonte: 5 o meno nelle banche dati (GBIF). La previsione sulla mappa poggia su pochi
             dati, prendila come un&apos;indicazione di massima. Per questo la specie non si spunta da sola.
           </p>
         )}
@@ -210,7 +203,7 @@ export default function SpeciesSheet({
             Innesco: {sp.model.rain.opt} mm di pioggia in 3 giorni (inizia a contare da {sp.model.rain.min} mm), carpofori dopo{" "}
             {sp.model.lag.min}–{sp.model.lag.max} giorni (picco a {sp.model.lag.peak}). Pioggia di fondo ideale: {sp.model.cumulative.opt} mm e almeno{" "}
             {sp.model.cumulative.rainyDays} giorni piovosi in {sp.model.cumulative.days} giorni. Shock termico: {Math.round(sp.model.shock * 100)}%.
-            Blocco oltre {sp.model.heatLimit} °C di massima.
+            Con massime oltre {sp.model.heatLimit} °C negli ultimi 7 giorni il fattore meteo si dimezza; cala del 20% già da 2 °C prima.
           </p>
           <div className="host-tags">
             {hosts.map(([k, v]) => (

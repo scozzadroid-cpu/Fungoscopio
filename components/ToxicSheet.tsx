@@ -11,7 +11,7 @@ import { EdibilityBadge, EdibilityIcon, SkullIcon, ToxicityLegend, WarningIcon, 
 import IdCardView from "./IdCardView";
 import { Credit, PhotoZoom, type Zoom } from "./LookalikesSheet";
 import SearchBox, { matches } from "./SearchBox";
-import { useEscape } from "./SpeciesSheet";
+import { useDialog } from "./useLayer";
 
 type Filter = ToxMark | "tutti";
 
@@ -36,7 +36,7 @@ export default function ToxicSheet({
   const [filter, setFilter] = useState<Filter>("tutti");
   const [query, setQuery] = useState("");
   const [zoom, setZoom] = useState<Zoom | null>(null);
-  useEscape(zoom ? () => setZoom(null) : onClose);
+  const dialog = useDialog(onClose);
 
   // aperta dai falsi amici: si scende alla scheda del fungo
   useEffect(() => {
@@ -59,7 +59,7 @@ export default function ToxicSheet({
 
   return (
     <div className="sheet-backdrop" onClick={onClose}>
-      <article className="sheet glass" onClick={(e) => e.stopPropagation()} aria-label="Funghi tossici">
+      <article {...dialog} className="sheet glass" onClick={(e) => e.stopPropagation()} aria-label="Funghi tossici">
         <header className="sheet-head">
           <div>
             <h2>Funghi tossici</h2>

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { DEFAULT_REGION, REGIONS, TIMELINE_FROM, TIMELINE_TO } from "@/lib/regions";
 import { SPECIES, speciesById, type SpeciesGroupId } from "@/lib/species";
-import { AUTO_PICK_IDS, inSeason, localIsoDate, sameSelection, seasonalSelection, selectionName } from "@/lib/selection";
+import { AUTO_PICK_IDS, inSeason, sameSelection, seasonalSelection, selectionName } from "@/lib/selection";
 import { knownZones, watchedZones } from "@/lib/bestZones";
 import { compareClasses, comparePair } from "@/lib/compare";
 import { layerById, type LayerId } from "@/lib/layers";
@@ -42,7 +42,7 @@ import LookalikesSheet, { type LookalikesView } from "./LookalikesSheet";
 import type { Answers } from "@/lib/idkey";
 import { OpenPairContext } from "./LookalikeMark";
 import type { LookalikePair } from "@/lib/lookalikes";
-import { rebaseToday, savedWeather, saveWeather } from "@/lib/weatherFallback";
+import { rebaseToday, savedWeather, saveWeather, todayInRome } from "@/lib/weatherFallback";
 import { ZONE_KEEP, ZONE_MIN_ZOOM, gridBbox, refineWeather, zoneCovered, zoneGrid, zoneQuery, type Bbox } from "@/lib/zoneWeather";
 import ToxicSheet from "./ToxicSheet";
 import PlaceSearch from "./PlaceSearch";
@@ -56,6 +56,7 @@ import SlowNotice, { useSlow } from "./SlowNotice";
 import Tips from "./Tips";
 import { useForecast } from "./useForecast";
 import { useFreshVersion } from "./useFreshVersion";
+import { hasLayers } from "./useLayer";
 import { downloadText, reportCsv, reportHtml, reportName, type ReportInput } from "@/lib/report";
 
 /** Se il meteo preciso non arriva entro questo tempo, si chiede anche la lettura generica. */
@@ -63,6 +64,8 @@ const QUICK_AFTER_MS = 1500;
 /** Tentativi per il meteo preciso: più lunghi se intanto la mappa ha già un meteo (generico o salvato). */
 const PRECISE_TRIES = 3;
 const PRECISE_TRIES_SHOWN = 5;
+/** Un'app lasciata aperta richiede il meteo quando cambia il giorno e, tornando in primo piano, dopo questo tempo. */
+const WEATHER_AGE_MS = 3 * 3600000;
 
 const MapView = dynamic(() => import("./MapView"), { ssr: false });
 
@@ -119,10 +122,12 @@ export default function App() {
   const seasonal = useMemo(() => (refDay ? seasonalSelection(refDay) : AUTO_PICK_IDS), [refDay]);
   const [picked, setPicked] = useState<string[]>(AUTO_PICK_IDS);
   useEffect(() => {
-    const d = localIsoDate();
+    const d = todayInRome();
     setToday(d);
     setPicked(seasonalSelection(d));
   }, []);
+  /** Cresce quando il meteo va richiesto di nuovo. */
+  const [weatherRound, setWeatherRound] = useState(0);
   const [layerId, setLayerId] = useState<LayerId>("forecast");
   const [dayOffset, setDayOffset] = useState(0);
   const [isolate, setIsolate] = useState<number | null>(null);
@@ -142,6 +147,7 @@ export default function App() {
   const [placeOpen, setPlaceOpen] = useState(false);
   const [view, setView] = useState<MapTarget | null>(null);
   const [tour, setTour] = useState<"ask" | "steps" | null>(null);
+  const beforeTour = useRef<{ collapsed: boolean; sidebarHidden: boolean; days: "open" | "compact" | "hidden"; legend: boolean | null } | null>(null);
   const isMobile = useIsMobile();
   const [ui, setUi] = usePersistentState(
     "fungoscopio-ui",
@@ -178,6 +184,8 @@ export default function App() {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       if (e.key.toLowerCase() !== "h" || e.ctrlKey || e.metaKey || e.altKey || t.closest("input, textarea, [contenteditable]")) return;
+      // con una scheda aperta sparirebbero i pannelli sotto, senza che si veda
+      if (e.defaultPrevented || hasLayers()) return;
       setUi({ focus: !ui.focus });
     };
     window.addEventListener("keydown", onKey);
@@ -214,6 +222,17 @@ export default function App() {
         setCellsLoad({ status: "ok", data: { cells: prepareCells(file), boundary: boundary.features[0].geometry } }),
       )
       .catch((e) => setCellsLoad({ status: "error", error: String(e.message ?? e) }));
+    getJson<SightingsFile>(`${base}/sightings.json`).then(setSightingsFile).catch(() => setSightingsFile(null));
+    getJson<ZonesFile>(`${base}/zones.json`).then(setZonesFile).catch(() => setZonesFile(null));
+  }, [region.id]);
+
+  // il meteo di oggi già sulla mappa, per quando lo si richiede con l'app aperta da ore
+  const liveWeather = useRef<WeatherPayload | null>(null);
+  useEffect(() => {
+    liveWeather.current = weatherLoad.status === "ok" ? weatherLoad.data : null;
+  }, [weatherLoad]);
+
+  useEffect(() => {
     // Il meteo preciso (archivio di Open-Meteo, 60 giorni per ogni nodo) può metterci un minuto quando non è in
     // cache. Se non arriva subito si chiede anche una lettura generica (griglia larga, un paio di secondi) e la mappa
     // si disegna con quella; il preciso la sostituisce appena arriva, senza bloccare niente. Open-Meteo ogni tanto
@@ -222,8 +241,13 @@ export default function App() {
     let alive = true;
     let retry: ReturnType<typeof setTimeout> | undefined;
     let precise = false;
-    let shown = false;
-    setRefine(null);
+    // a una nuova richiesta resta in vista il meteo di prima, con "oggi" sul giorno giusto
+    const before = liveWeather.current?.region === region.id ? liveWeather.current : null;
+    const held = before && rebaseToday(before);
+    let shown = !!held;
+    if (held) setWeatherLoad({ status: "ok", data: held });
+    else setWeatherLoad({ status: "loading" });
+    setRefine(held?.quick ? "busy" : null);
     // al posto delle fonti di riserva, una copia precisa salvata da meno di due giorni è migliore
     const orSaved = (w: WeatherPayload) => {
       const kept = w.backup ? savedWeather(region.id) : null;
@@ -240,7 +264,7 @@ export default function App() {
           setWeatherLoad({ status: "ok", data: orSaved(w) });
         })
         .catch(() => {});
-    const quickTimer = setTimeout(loadQuick, QUICK_AFTER_MS);
+    const quickTimer = held && !held.quick ? undefined : setTimeout(loadQuick, QUICK_AFTER_MS);
     const loadWeather = (attempt: number) =>
       getJson<WeatherPayload>(`/api/weather?region=${region.id}`)
         .then((data) => {
@@ -280,14 +304,41 @@ export default function App() {
           else setWeatherLoad({ status: "error", error: String(e.message ?? e) });
         });
     loadWeather(0);
-    getJson<SightingsFile>(`${base}/sightings.json`).then(setSightingsFile).catch(() => setSightingsFile(null));
-    getJson<ZonesFile>(`${base}/zones.json`).then(setZonesFile).catch(() => setZonesFile(null));
     return () => {
       alive = false;
       clearTimeout(retry);
       clearTimeout(quickTimer);
     };
-  }, [region.id]);
+  }, [region.id, weatherRound]);
+
+  // Un'app lasciata aperta oltre la mezzanotte: cambia "oggi", e con lui le specie di stagione se erano quelle scelte
+  // da sola. Il giorno guardato resta lo stesso, a meno che non fosse proprio "oggi".
+  const loadedAt = useRef(0);
+  useEffect(() => {
+    loadedAt.current = Date.now();
+  }, [weatherRound]);
+  useEffect(() => {
+    if (!today) return;
+    const check = () => {
+      if (document.visibilityState !== "visible") return;
+      const now = todayInRome();
+      if (now !== today) {
+        const passed = Math.round((Date.parse(now) - Date.parse(today)) / 86400000);
+        if (!simDay) {
+          setPicked((p) => (sameSelection(p, seasonalSelection(today)) ? seasonalSelection(now) : p));
+          setDayOffset((d) => (d === 0 ? 0 : d - passed));
+        }
+        setToday(now);
+      } else if (Date.now() - loadedAt.current < WEATHER_AGE_MS) return;
+      setWeatherRound((n) => n + 1);
+    };
+    const timer = setInterval(check, 60000);
+    document.addEventListener("visibilitychange", check);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", check);
+    };
+  }, [today, simDay]);
 
   const cells = cellsLoad.status === "ok" ? cellsLoad.data.cells : null;
 
@@ -612,7 +663,8 @@ export default function App() {
 
   // dati del report: quello che mostra la mappa nel giorno scelto
   const report = useMemo<ReportInput | null>(() => {
-    if (!cells || !cw || !forecast || !timelineStats || !weather) return null;
+    // mentre si ricalcola, i numeri sono ancora delle specie o del meteo di prima
+    if (!cells || !cw || !forecast || forecastPending || !timelineStats || !weather) return null;
     return {
       species,
       cells,
@@ -623,7 +675,6 @@ export default function App() {
       dayIdx,
       forecast,
       rain: timelineStats.rain,
-      area: timelineStats.area,
       known: known ?? { documented: 0, good: [] },
       simulated: !!weather.past,
       weatherSource: weather.source,
@@ -631,9 +682,10 @@ export default function App() {
       cellAreaKm2: CELL_AREA_KM2,
       favorable: FAVORABLE,
       mask,
+      landMask,
       filters: filterParts(lowered ? { ...filters, minIndex: AUTO_LOWER_INDEX } : filters, (s, v) => fillIt(s, v), "it-IT"),
     };
-  }, [cells, cw, forecast, timelineStats, weather, species, from, to, dayIdx, known, mask, filters, lowered]);
+  }, [cells, cw, forecast, forecastPending, timelineStats, weather, species, from, to, dayIdx, known, mask, landMask, filters, lowered]);
 
   const sightings = useMemo<SightingPoint[]>(() => {
     if (!sightingsFile) return [];
@@ -761,6 +813,7 @@ export default function App() {
           place={place}
           cells={cells}
           score={placeScore}
+          busy={!!forecast && !current}
           scoreLabel={forecast && cw ? t("Previsione di {data}", { data: longDate(cw.dates[dayIndexAbs], loc) }) : t("Habitat")}
           targetLabel={selectionName(picked, seasonal)}
           onZone={(i) => {
@@ -808,9 +861,11 @@ export default function App() {
         onForest={toggleForest}
         columns={columns && layerId !== "forest"}
         onColumns={toggleColumns}
+        timelineTop={timelineTop}
       />
 
-      {legendOpen && !ui.focus && (
+      {/* su telefono il dettaglio della zona le sta sopra: ne spunterebbe solo una striscia */}
+      {legendOpen && !ui.focus && !(isMobile && selected !== null && panelOpen) && (
         <MapLegend
           layer={effectiveLayer}
           opacity={ui.opacity}
@@ -1068,9 +1123,17 @@ export default function App() {
           onPrepare={() => {
             setSheet(null);
             setPlaying(false);
-            setUi({ focus: false, sidebarHidden: false });
+            setSelected(null);
+            setPlaceOpen(false);
+            // il tour mostra i pannelli come li descrive; alla fine tornano come li si era lasciati
+            beforeTour.current ??= { collapsed: ui.collapsed, sidebarHidden: ui.sidebarHidden, days: ui.days, legend: ui.legend };
+            setUi({ focus: false, sidebarHidden: false, collapsed: isMobile, days: "open", legend: isMobile ? false : ui.legend });
           }}
-          onClose={() => setTour(null)}
+          onClose={() => {
+            setTour(null);
+            if (beforeTour.current) setUi(beforeTour.current);
+            beforeTour.current = null;
+          }}
         />
       )}
     </main>
