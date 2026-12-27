@@ -12,8 +12,6 @@ interface Props {
   to: number;
   dayOffset: number;
   onDayOffset: (d: number) => void;
-  playing: boolean;
-  onPlay: () => void;
   /** Pioggia media regionale per tutti i giorni (mm). */
   rain: number[];
   /** Temperatura media regionale per tutti i giorni (°C). */
@@ -37,22 +35,11 @@ export function longDate(iso: string, loc = "it-IT") {
   );
 }
 
-function PlayIcon({ state }: { state: "play" | "pause" | "replay" }) {
+/** Freccia del giorno precedente o successivo. */
+function DayArrow({ next }: { next?: boolean }) {
   return (
-    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
-      {state === "play" && <path d="M4 2.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L4.9 2.1a.6.6 0 0 0-.9.5Z" fill="currentColor" />}
-      {state === "pause" && (
-        <>
-          <rect x="3" y="2.5" width="2.8" height="9" rx="0.8" fill="currentColor" />
-          <rect x="8.2" y="2.5" width="2.8" height="9" rx="0.8" fill="currentColor" />
-        </>
-      )}
-      {state === "replay" && (
-        <>
-          <path d="M2.8 7a4.2 4.2 0 1 0 1.3-3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-          <path d="M3.2 1.6v2.8H6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-        </>
-      )}
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden>
+      <path d={next ? "M7 4l5 5-5 5" : "M11 4L6 9l5 5"} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -110,7 +97,6 @@ export default function Timeline(p: Props) {
   const areaMax = Math.max(1, ...p.area);
   const sel = p.todayIndex + p.dayOffset;
   const selK = sel - p.from;
-  const atEnd = sel >= p.to;
   const rel = p.simulated
     ? p.dayOffset === 0
       ? t("giorno simulato")
@@ -154,18 +140,28 @@ export default function Timeline(p: Props) {
   return (
     <div className={`timeline glass${p.active ? "" : " is-inactive"}${p.compact ? " is-compact" : ""}`}>
       <div className="timeline-head">
-        <button
-          className={`play-btn${p.playing ? " is-playing" : ""}`}
-          onClick={p.onPlay}
-          aria-label={p.playing ? t("Ferma lo scorrimento dei giorni") : atEnd ? t("Rivedi i giorni dall'inizio") : t("Fai scorrere i giorni")}
-          title={p.playing ? t("Ferma") : atEnd ? t("Rivedi dall'inizio") : t("Fai scorrere i giorni")}
-        >
-          <span className="play-disc">
-            <PlayIcon state={p.playing ? "pause" : atEnd ? "replay" : "play"} />
-          </span>
-          <span className="play-label">{p.playing ? t("Pausa") : atEnd ? t("Da capo") : t("Scorri i giorni")}</span>
-        </button>
-        <div className="timeline-date" aria-live={p.playing ? "off" : "polite"}>
+        {/* le due frecce stanno insieme a sinistra: la data cambia larghezza e altrimenti le sposterebbe sotto il dito */}
+        <div className="day-steps">
+          <button
+            className="icon-btn"
+            onClick={() => p.onDayOffset(p.dayOffset - 1)}
+            disabled={sel <= p.from}
+            aria-label={t("Giorno precedente")}
+            title={t("Giorno precedente")}
+          >
+            <DayArrow />
+          </button>
+          <button
+            className="icon-btn"
+            onClick={() => p.onDayOffset(p.dayOffset + 1)}
+            disabled={sel >= p.to}
+            aria-label={t("Giorno successivo")}
+            title={t("Giorno successivo")}
+          >
+            <DayArrow next />
+          </button>
+        </div>
+        <div className="timeline-date" aria-live="polite">
           <strong>{longDate(p.dates[sel], loc)}</strong>
           <span>{rel}</span>
         </div>

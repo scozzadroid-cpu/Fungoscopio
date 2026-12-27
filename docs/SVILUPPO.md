@@ -25,7 +25,7 @@ guide, falsi amici e carte d'identità. Le voci piemontesi vanno ancora controll
 | `components/LegendPill.tsx`, `components/MapLegend.tsx` | pulsante della legenda su telefono (sta sopra la linea del tempo, `useTimelineTop`) e legenda di colori e simboli |
 | `components/useMenuRoom.ts`, `components/useFreshVersion.ts` | un menu aperto resta dentro il pannello che scorre; l'app lasciata aperta si ricarica se è uscita una versione nuova |
 | `components/Toolbar.tsx` | barra in alto e pulsanti laterali su telefono (Solo mappa, guide, Boschi, schermo intero), questi con il nome piccolo sotto l'icona (`.cap`, 12 px). Su computer la barra ha l'etichetta intera e, dove non entra, lo stesso nome piccolo (12 px; 11 px sul telefono in orizzontale) a gradini con i container query di `globals.css` (soglie = larghezze misurate nella lingua più lunga: 1249, 1164, 936, 832, 605 px; sotto, solo icone): da rimisurare in italiano, piemontese e inglese se cambiano pulsanti o testi |
-| `components/Timeline.tsx` | pannello del meteo e dei giorni: sopra il livello del terreno la superficie favorevole (piena per i giorni misurati, solo contorno per la previsione), sotto la pioggia; si trascina il grafico, il cursore vero resta per la tastiera |
+| `components/Timeline.tsx` | pannello del meteo e dei giorni: sopra il livello del terreno la superficie favorevole (piena per i giorni misurati, solo contorno per la previsione), sotto la pioggia; si cambia giorno con le due frecce (stanno insieme a sinistra, così la data che cambia larghezza non le sposta) o toccando e trascinando il grafico; il cursore vero resta per la tastiera |
 | `components/useFreshVersion.ts`, `app/api/version` | chi torna sull'app dopo più di 5 minuti ricarica da solo se è uscita una versione nuova |
 | `components/Tour.tsx` | tour guidato (8 passi, `STEPS`): al primo avvio dopo l'avviso del micologo, rivedibile da "Come funziona". Da aggiornare quando cambiano pulsanti o funzioni, anche la frase "In otto passi" e le voci in `lib/i18n.tsx` |
 | `components/Tips.tsx` | suggerimenti a scomparsa ("Lo sapevi?", lista `TIPS`): il primo 45 s dopo che la mappa è libera, poi ogni 4 minuti, al massimo 3 a visita, 12 s ciascuno; mai sopra avviso, tour, schede o ricerca. Ricorda in `localStorage["fungoscopio-tips"]` il prossimo da mostrare, o `off` |
@@ -188,6 +188,10 @@ scrive per intero `docs/zone-di-raccolta.md` da `zones.json`: quella pagina non 
   filtri accesi. I numeri dell'indice hanno lo stesso colore, schiarito dove non si leggerebbe (`scoreInk`).
 - Su telefono la scala dei colori sta sempre in vista nel pulsante «Legenda», sopra la linea del tempo (`LegendPill.tsx`); la legenda
   aperta spiega prima i colori, poi i simboli, e si apre dove sta il pulsante.
+- Le fonti della mappa (OpenStreetMap, CARTO, rilievo) devono restare leggibili: lo chiede la loro licenza. Su telefono stanno sopra
+  la linea del tempo (`--timeline-top`, da `App.tsx`) e si riducono alla (i) quando si sposta la mappa. Le regole CSS che
+  correggono MapLibre vanno scritte con `.app` davanti, perché il suo foglio di stile si carica dopo. I nomi dei comandi per chi usa
+  un lettore di schermo si traducono in `MapView.tsx`.
 - Filtro sui boschi (`ForestPicker.tsx`, chiuso sotto «Tipo di bosco» perché è per chi conosce gli alberi): si cerca per nome
   dell'albero o si apre un gruppo sulle sue classi. Le chiavi sono quelle di `lib/forest.ts` (gruppo intero o classe sola);
   `forestShare` decide se basta che il bosco copra un quarto della cella (`FOREST_PART`). L'habitat proposto per le specie è

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import dynamic from "next/dynamic";
 import { DEFAULT_REGION, REGIONS, TIMELINE_FROM, TIMELINE_TO } from "@/lib/regions";
 import { SPECIES, speciesById, type SpeciesGroupId } from "@/lib/species";
@@ -485,7 +485,6 @@ export default function App() {
     setIsolate(null);
   };
   const changeSimDay = (d: string | null) => {
-    setPlaying(false);
     setDayOffset(0);
     // chi ha lasciato le specie "di stagione" vede quelle del giorno scelto
     const day = d ?? today;
@@ -703,30 +702,6 @@ export default function App() {
     [cells, habitat, sightings, species],
   );
 
-  // animazione del cursore: scorre fino all'ultimo giorno e si ferma lì
-  const playMin = cw ? from - cw.todayIndex : TIMELINE_FROM;
-  const playMax = cw ? to - cw.todayIndex : TIMELINE_TO;
-  const [playing, setPlaying] = useState(false);
-  const playRef = useRef<number | null>(null);
-  useEffect(() => {
-    if (!playing) return;
-    playRef.current = window.setInterval(() => {
-      setDayOffset((d) => Math.max(playMin, Math.min(playMax, d + 1)));
-    }, 700);
-    return () => {
-      if (playRef.current) window.clearInterval(playRef.current);
-    };
-  }, [playing, playMin, playMax]);
-  useEffect(() => {
-    if (playing && dayOffset >= playMax) setPlaying(false);
-  }, [playing, dayOffset, playMax]);
-  const togglePlay = () => {
-    if (playing) return setPlaying(false);
-    // dall'ultimo giorno riparte dal primo
-    if (offset >= playMax) setDayOffset(playMin);
-    setPlaying(true);
-  };
-
   // punteggio delle celle per la scheda del luogo: previsione del giorno scelto, o habitat finché manca il meteo
   const placeScore = useMemo(
     () => (forecast ? (i: number) => forecast[i * span + dayIdx] : habitat ? (i: number) => habitat[i] : null),
@@ -759,7 +734,7 @@ export default function App() {
 
   return (
     <OpenPairContext.Provider value={openPair}>
-    <main className={`app${cells && selected !== null && panelOpen && !ui.focus ? " has-panel" : ""}${ui.focus ? " is-focus" : ""}${ui.sidebarHidden || ui.focus ? " no-sidebar" : ""}`}>
+    <main className={`app${cells && selected !== null && panelOpen && !ui.focus ? " has-panel" : ""}${ui.focus ? " is-focus" : ""}${ui.sidebarHidden || ui.focus ? " no-sidebar" : ""}`} style={{ "--timeline-top": `${timelineTop}px` } as CSSProperties}>
       {cellsLoad.status === "ok" && (
         <MapView
           region={region}
@@ -907,10 +882,7 @@ export default function App() {
                 othersInSeason: seasonal.filter((id) => !picked.includes(id) && inSeason(speciesById(id), shownDate)).length,
                 better: current ? betterDay : null,
                 alternatives: AUTO_PICK_IDS.filter((id) => !picked.includes(id) && inSeason(speciesById(id), shownDate)).slice(0, 2),
-                onDay: (d) => {
-                  setPlaying(false);
-                  setDayOffset(d);
-                },
+                onDay: setDayOffset,
                 onSpecies: (id) => setPicked([id]),
               }
             : null
@@ -1003,12 +975,7 @@ export default function App() {
           from={from}
           to={to}
           dayOffset={offset}
-          onDayOffset={(d) => {
-            setPlaying(false);
-            setDayOffset(d);
-          }}
-          playing={playing}
-          onPlay={togglePlay}
+          onDayOffset={setDayOffset}
           rain={timelineStats.rain}
           temp={timelineStats.temp}
           area={timelineStats.area}
@@ -1122,7 +1089,6 @@ export default function App() {
           start={tour}
           onPrepare={() => {
             setSheet(null);
-            setPlaying(false);
             setSelected(null);
             setPlaceOpen(false);
             // il tour mostra i pannelli come li descrive; alla fine tornano come li si era lasciati

@@ -17,6 +17,7 @@ import type { RegionConfig } from "@/lib/regions";
 import type { Zone } from "@/lib/types";
 import type { Place } from "@/lib/places";
 import type { ForestClass } from "@/lib/forest";
+import { useI18n } from "@/lib/i18n";
 import { COMPACT_QUERY, MOBILE_QUERY, UI_ZOOM_COMPACT } from "./useIsMobile";
 import { FOREST_ATTRIBUTION, FOREST_TILES_MAXZOOM, FOREST_TILES_MINZOOM, forestClassAt, forestTilesUrl, registerForestProtocol } from "./forestTiles";
 
@@ -189,6 +190,7 @@ export default function MapView(props: Props) {
     sightings, showSightings, zones, showZones, bestZones, onZone, terrain3d, columns, basemap, opacity, selected, onSelect, onHover,
     place, onPlaceClick, view, onViewport, detailBoxes,
   } = props;
+  const { t } = useI18n();
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
   const featuresRef = useRef<GeoJSON.Feature<GeoJSON.Polygon>[] | null>(null);
@@ -708,5 +710,27 @@ export default function MapView(props: Props) {
     if (map.getPitch() < 30) map.easeTo({ pitch: 50, bearing: -12, duration: 900 });
   }, [ready, columns]);
 
-  return <div ref={containerRef} className="map" aria-label="Mappa di idoneità" />;
+  // nomi per chi usa un lettore di schermo (e suggerimenti dei pulsanti) nella lingua scelta: MapLibre li mette in inglese
+  useEffect(() => {
+    const root = containerRef.current;
+    if (!ready || !root) return;
+    root.querySelector(".maplibregl-canvas")?.setAttribute(
+      "aria-label",
+      t("Mappa di previsione dei funghi, {r}. Frecce per spostarla, + e − per lo zoom. Per andare in un luogo usa la ricerca.", { r: region.name }),
+    );
+    const names: [string, string][] = [
+      [".maplibregl-ctrl-zoom-in", t("Ingrandisci")],
+      [".maplibregl-ctrl-zoom-out", t("Rimpicciolisci")],
+      [".maplibregl-ctrl-compass", t("Trascina per ruotare la mappa, tocca per rimettere il nord in alto")],
+      [".maplibregl-ctrl-geolocate:not(:disabled)", t("Trova la mia posizione")],
+      [".maplibregl-ctrl-attrib-button", t("Fonti della mappa")],
+    ];
+    for (const [sel, name] of names) {
+      const el = root.querySelector<HTMLElement>(sel);
+      el?.setAttribute("aria-label", name);
+      if (el) el.title = name;
+    }
+  }, [ready, t, region]);
+
+  return <div ref={containerRef} className="map" />;
 }

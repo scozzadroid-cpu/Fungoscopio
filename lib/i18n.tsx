@@ -369,13 +369,8 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   "sopra 7,3": { en: "above 7.3" },
 
   // linea del tempo
-  "Ferma lo scorrimento dei giorni": { en: "Stop going through the days" },
-  "Rivedi i giorni dall'inizio": { en: "Go through the days again from the start" },
-  "Fai scorrere i giorni": { en: "Go through the days" },
-  Ferma: { en: "Stop" },
-  "Rivedi dall'inizio": { en: "Start again" },
-  Pausa: { en: "Pause" },
-  "Da capo": { en: "Start over" },
+  "Giorno precedente": { en: "Previous day" },
+  "Giorno successivo": { en: "Next day" },
   "Scorri i giorni": { en: "Go through the days" },
   oggi: { en: "today" },
   "tra {n} gg · previsione": { en: "in {n} d · forecast" },
@@ -466,9 +461,9 @@ const DICT: Record<string, { pi?: string; en: string }> = {
     {
       en: "Each hexagon is about 0.7 km². The colour is an index from 0 to 100 and reads like a traffic light: dull red poor, yellow medium, green high. It is no guarantee. \"Legend\" explains colours and symbols. Tap a hexagon to learn why it is coloured, which species may be there and where to leave the car.",
     },
-  "La previsione cambia giorno per giorno: tocca un giorno del grafico, o trascina il dito, per vedere quelli passati e i prossimi, con la pioggia caduta e l'area favorevole. Il triangolo li fa scorrere da soli.":
+  "La previsione cambia giorno per giorno: usa le due frecce, o tocca un giorno del grafico, per vedere quelli passati e i prossimi, con la pioggia caduta e l'area favorevole.":
     {
-      en: "The forecast changes day by day: tap a day on the chart, or drag your finger, to see past and coming days, with the rain that fell and the favourable area. The triangle goes through them by itself.",
+      en: "The forecast changes day by day: use the two arrows, or tap a day on the chart, to see past and coming days, with the rain that fell and the favourable area.",
     },
   "«Guide» contiene come cercarli, i falsi amici (confronti, prove sul campo e una chiave passo passo), i funghi tossici e come funziona il modello. Nella stessa colonna, «Mappa» nasconde i pannelli e «Boschi» mostra i tipi di bosco. «3D» (colonne alte quanto l'indice) e «Lingua» stanno sotto o, se lo schermo è basso, dentro «Guide».":
     {
@@ -546,9 +541,9 @@ const DICT: Record<string, { pi?: string; en: string }> = {
     {
       en: "Each hexagon is about 0.7 km². The colour is an index from 0 to 100 and reads like a traffic light: dull red poor, yellow medium, green high. It is no guarantee. Tap a hexagon to learn why it is coloured, which species may be there and where to leave the car.",
     },
-  "La previsione cambia giorno per giorno: guarda i giorni passati e i prossimi, con la pioggia caduta e l'area favorevole. Il tasto \"Scorri i giorni\" li fa scorrere da soli.":
+  "La previsione cambia giorno per giorno: guarda i giorni passati e i prossimi, con la pioggia caduta e l'area favorevole. Usa le due frecce, o clicca un giorno del grafico.":
     {
-      en: "The forecast changes day by day: look at past and coming days, with the rain that fell and the favourable area. The \"Go through the days\" button scrolls them by itself.",
+      en: "The forecast changes day by day: look at past and coming days, with the rain that fell and the favourable area. Use the two arrows, or click a day on the chart.",
     },
   "Come cercarli, i falsi amici (confronti, prove sul campo e una chiave passo passo), i funghi tossici e come funziona il modello. Vicino trovi la Legenda di colori e simboli, Boschi (i tipi di bosco), 3D (colonne alte quanto l'indice), lingua e \"Solo mappa\" (tasto H), che nasconde i pannelli.":
     {
@@ -770,6 +765,14 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   },
   "Ricarica la pagina": { en: "Reload the page" },
   "Mostra il pannello di controllo": { en: "Show the control panel" },
+  "Mappa di previsione dei funghi, {r}. Frecce per spostarla, + e − per lo zoom. Per andare in un luogo usa la ricerca.": {
+    en: "Mushroom forecast map, {r}. Arrow keys to move it, + and − to zoom. To go to a place use the search box.",
+  },
+  "Ingrandisci": { en: "Zoom in" },
+  "Rimpicciolisci": { en: "Zoom out" },
+  "Trascina per ruotare la mappa, tocca per rimettere il nord in alto": { en: "Drag to rotate the map, tap to put north back up" },
+  "Trova la mia posizione": { en: "Find my location" },
+  "Fonti della mappa": { en: "Map sources" },
   "mostra la linea del tempo": { en: "show the timeline" },
 
   // scelta delle specie

@@ -76,9 +76,9 @@ const STEPS: Step[] = [
   {
     target: [".timeline", ".timeline-pill"],
     title: "Scorri i giorni",
-    text: "La previsione cambia giorno per giorno: guarda i giorni passati e i prossimi, con la pioggia caduta e l'area favorevole. Il tasto \"Scorri i giorni\" li fa scorrere da soli.",
+    text: "La previsione cambia giorno per giorno: guarda i giorni passati e i prossimi, con la pioggia caduta e l'area favorevole. Usa le due frecce, o clicca un giorno del grafico.",
     mobile: {
-      text: "La previsione cambia giorno per giorno: tocca un giorno del grafico, o trascina il dito, per vedere quelli passati e i prossimi, con la pioggia caduta e l'area favorevole. Il triangolo li fa scorrere da soli.",
+      text: "La previsione cambia giorno per giorno: usa le due frecce, o tocca un giorno del grafico, per vedere quelli passati e i prossimi, con la pioggia caduta e l'area favorevole.",
     },
   },
   {

@@ -911,13 +911,6 @@ h3 {
 .timeline-head .timeline-date {
   min-width: auto;
 }
-/* l'etichetta va su due righe, così il pulsante resta stretto */
-.play-label {
-  max-width: 4.4em;
-  line-height: 1.15;
-  text-align: left;
-  text-wrap: balance;
-}
 .timeline-date {
   display: grid;
   line-height: 1.2;
@@ -1644,13 +1637,17 @@ h3 {
   top: 6px;
   right: 6px;
 }
-.maplibregl-ctrl-attrib {
-  background: rgba(6, 4, 13, 0.7) !important;
-  color: var(--muted);
+/* .app davanti: il CSS di MapLibre arriva dopo e altrimenti rimette il testo nero */
+.app .maplibregl-ctrl.maplibregl-ctrl-attrib {
+  background: rgba(6, 4, 13, 0.85) !important;
+  color: var(--text-2);
   font-size: 12px;
 }
-.maplibregl-ctrl-attrib a {
+.app .maplibregl-ctrl-attrib a {
   color: var(--text-2);
+}
+.app .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib {
+  margin-bottom: 4px;
 }
 .maplibregl-ctrl-attrib-button {
   filter: invert(1);
@@ -1784,6 +1781,24 @@ h3 {
   }
   .maplibregl-ctrl-bottom-left {
     left: 0;
+  }
+  /* fonti della mappa: aperte stanno sopra il pulsante della legenda, ridotte alla (i) accanto a lui */
+  .app .maplibregl-ctrl-bottom-right {
+    left: var(--gap);
+    right: 68px;
+    bottom: calc(var(--timeline-top, 190px) + 8px);
+  }
+  .app .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib {
+    margin: 0;
+    line-height: 16px;
+  }
+  .app .maplibregl-ctrl-bottom-right .maplibregl-compact-show {
+    margin-bottom: 44px;
+  }
+  .maplibregl-ctrl-attrib-button::after {
+    content: "";
+    position: absolute;
+    inset: -10px;
   }
   .sheet {
     padding: 20px 18px 40px;
@@ -6034,39 +6049,20 @@ button.idcard-test:hover {
 .timeline-head .panel-actions {
   margin-left: auto;
 }
-.play-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
+.day-steps {
+  display: flex;
   flex: none;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 600;
+  gap: 4px;
 }
-.play-disc {
-  display: grid;
-  place-items: center;
+.day-steps .icon-btn {
   width: 44px;
+  min-width: 44px;
   height: 44px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--on-accent);
-  transition: background 0.15s, transform 0.15s;
+  color: var(--text);
 }
-.play-btn:hover .play-disc {
-  background: var(--accent-soft);
-}
-.play-btn:active .play-disc {
-  transform: scale(0.94);
-}
-.play-btn:focus-visible {
-  outline: 2px solid var(--accent-soft);
-  outline-offset: 3px;
-  border-radius: 24px;
+.day-steps .icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 .timeline-date strong {
   font-size: 20px;
@@ -6277,9 +6273,6 @@ button.idcard-test:hover {
   color: var(--text-2);
 }
 @media (max-width: 860px) and (orientation: portrait), (max-width: 860px) and (min-height: 501px) {
-  .play-btn .play-label {
-    display: none;
-  }
   .timeline-date strong {
     font-size: 18px;
   }
