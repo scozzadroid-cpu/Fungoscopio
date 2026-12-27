@@ -134,7 +134,7 @@ export default function Toolbar({ focus, onFocus, onGuide, legend, onLegend, for
         {showLang && (
           <button className={`side-btn is-lang glass${showFull ? "" : " is-up"}`} {...langProps}>
             <span className="lang-code">{cur.code}</span>
-            <span className="cap">{t("Lingua")}</span>
+            <span className="cap">{cur.id === "en" ? "Lang" : t("Lingua")}</span>
           </button>
         )}
       </>
@@ -189,9 +189,7 @@ export default function Toolbar({ focus, onFocus, onGuide, legend, onLegend, for
         )}
         <button className="topbar-btn is-view is-lang" {...langProps}>
           <span className="lang-code">{cur.code}</span>
-          <span className="topbar-label">
-            {t("Lingua")}: {cur.name}
-          </span>
+          <span className="topbar-label">{cur.name}</span>
           <span className="cap">{t("Lingua")}</span>
         </button>
         <button className={`topbar-btn is-view${focus ? " is-on" : ""}`} {...focusProps}>
