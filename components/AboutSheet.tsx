@@ -93,8 +93,8 @@ export default function AboutSheet({
               Il meteo viene dal modello italiano ItaliaMeteo-ARPAE ICON-2I (2 km) per tutti i giorni passati e per i primi 3 di previsione, poi
               dal miglior modello disponibile su Open-Meteo. Si legge su una griglia di circa 10 km e viene interpolato su ogni esagono,
               correggendo la temperatura per la quota (−0,65 °C ogni 100 m) e per l&apos;esposizione (fino a ±2 °C tra versanti ripidi a sud e a
-              nord). Dal pannello si può scaricare il meteo di dettaglio della zona che stai guardando, con una griglia di
-              circa 7 km. Il simulatore dei giorni passati usa la rianalisi ERA5, più grezza (circa 35 km). Se Open-Meteo non risponde
+              nord). Avvicinando la mappa il meteo della zona si affina da solo, con un punto ogni 6 km circa e poi
+              ogni 3. Il simulatore dei giorni passati usa la rianalisi ERA5, più grezza (circa 35 km). Se Open-Meteo non risponde
               si usano NASA POWER e MET Norway, e il pannello lo segnala.
             </dd>
             <dt>Stagione</dt>

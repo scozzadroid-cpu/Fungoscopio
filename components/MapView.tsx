@@ -118,10 +118,8 @@ interface Props {
   onPlaceClick: () => void;
   /** Ogni nuovo oggetto sposta la vista. */
   view: MapTarget | null;
-  /** Riquadro [ovest, sud, est, nord] e zoom di quello che si vede, a ogni fine movimento. */
+  /** Riquadro [ovest, sud, est, nord] della mappa libera dai pannelli e zoom, a ogni fine movimento. */
   onViewport?: (v: { bbox: [number, number, number, number]; zoom: number }) => void;
-  /** Zone con il meteo di dettaglio, tratteggiate sulla mappa. */
-  detailBoxes?: [number, number, number, number][];
 }
 
 // I valori delle celle stanno nel feature-state "v": cambiare livello, specie o giorno
@@ -188,7 +186,7 @@ export default function MapView(props: Props) {
   const {
     region, cells, boundary, layer, values, span, dayIdx, isolate,
     sightings, showSightings, zones, showZones, bestZones, onZone, terrain3d, columns, basemap, opacity, selected, onSelect, onHover,
-    place, onPlaceClick, view, onViewport, detailBoxes,
+    place, onPlaceClick, view, onViewport,
   } = props;
   const { t } = useI18n();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -441,10 +439,6 @@ export default function MapView(props: Props) {
       map.addLayer({ id: "selected-glow", type: "line", source: "selected", paint: { "line-color": "#6f8dff", "line-width": 8, "line-blur": 6, "line-opacity": 0.6 } });
       map.addLayer({ id: "selected-line", type: "line", source: "selected", paint: { "line-color": "#ffffff", "line-width": 2 } });
 
-      // contorno delle zone con il meteo di dettaglio
-      map.addSource("detail", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
-      map.addLayer({ id: "detail-line", type: "line", source: "detail", paint: { "line-color": "#bccaff", "line-width": 1.2, "line-opacity": 0.75, "line-dasharray": [3, 3] } });
-
       map.setSky({
         "sky-color": "#120a24",
         "sky-horizon-blend": 0.6,
@@ -511,8 +505,22 @@ export default function MapView(props: Props) {
       });
 
       const reportViewport = () => {
+        // conta la parte libera dai pannelli: sotto la linea del tempo e il pannello non si vede niente
         const b = map.getBounds();
-        handlersRef.current.onViewport?.({ bbox: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()], zoom: map.getZoom() });
+        const box = map.getContainer().getBoundingClientRect();
+        const phone = window.matchMedia(MOBILE_QUERY).matches;
+        const side = phone ? null : document.querySelector(".sidebar")?.getBoundingClientRect();
+        const below = document.querySelector(".timeline")?.getBoundingClientRect();
+        const left = Math.min(box.width * 0.6, Math.max(0, (side?.right ?? 0) - box.left));
+        const bottom = Math.max(box.height * 0.4, Math.min(box.height, (below?.top ?? box.bottom) - box.top));
+        const top = phone ? Math.min(130, bottom / 3) : 0;
+        const pts = [[left, top], [box.width, top], [left, bottom], [box.width, bottom]].map(([x, y]) => map.unproject([x, y]));
+        const lon = pts.map((p) => p.lng);
+        const lat = pts.map((p) => p.lat);
+        handlersRef.current.onViewport?.({
+          bbox: [Math.max(b.getWest(), Math.min(...lon)), Math.max(b.getSouth(), Math.min(...lat)), Math.min(b.getEast(), Math.max(...lon)), Math.min(b.getNorth(), Math.max(...lat))],
+          zoom: map.getZoom(),
+        });
       };
       map.on("moveend", reportViewport);
       reportViewport();
@@ -646,18 +654,6 @@ export default function MapView(props: Props) {
     const f = selected !== null && feats ? feats[selected] : null;
     (map.getSource("selected") as GeoJSONSource).setData({ type: "FeatureCollection", features: f ? [f] : [] });
   }, [ready, selected]);
-
-  // --- zone con il meteo di dettaglio -------------------------------------------
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!ready || !map) return;
-    const features: GeoJSON.Feature[] = (detailBoxes ?? []).map(([w, s, e, n]) => ({
-      type: "Feature",
-      properties: {},
-      geometry: { type: "Polygon", coordinates: [[[w, s], [e, s], [e, n], [w, n], [w, s]]] },
-    }));
-    (map.getSource("detail") as GeoJSONSource).setData({ type: "FeatureCollection", features });
-  }, [ready, detailBoxes]);
 
   // --- luogo cercato ------------------------------------------------------------
   useEffect(() => {

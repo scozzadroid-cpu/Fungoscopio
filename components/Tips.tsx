@@ -60,7 +60,7 @@ const TIPS: Tip[] = [
     text: "Nella ricerca puoi incollare anche un link di Google Maps o delle coordinate: la mappa va dritta al punto.",
   },
   {
-    text: "Avvicinati a una valle e nel pannello premi \"Meteo di dettaglio in questa zona\": il meteo diventa più fitto, circa ogni 7 km.",
+    text: "Avvicinati a una valle e aspetta un attimo: il meteo diventa più preciso e i numeri in basso sono quelli della zona inquadrata.",
   },
   {
     text: "Nessun test casalingo (aglio, argento, cipolla) riconosce i funghi velenosi. Nel dubbio, portali all'ispettorato micologico.",

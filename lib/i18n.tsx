@@ -128,7 +128,7 @@ const DICT: Record<string, { pi?: string; en: string }> = {
       en: "Experimental index on {n} forest and meadow cells: it does not guarantee mushrooms. Have your harvest checked by the ASL mycology inspectorate.",
     },
 
-  // stato del meteo e meteo di dettaglio
+  // stato del meteo e meteo preciso da vicino
   "Scarico pioggia e temperature…": { en: "Downloading rain and temperatures…" },
   "Calcolo la previsione…": { en: "Computing the forecast…" },
   "Condizioni scarse in tutte le zone note.": { en: "Poor conditions in all the known areas." },
@@ -156,18 +156,15 @@ const DICT: Record<string, { pi?: string; en: string }> = {
     en: "Backup weather: NASA POWER, coarser; it tends to show fewer favourable areas.",
   },
   "Meteo di riserva: archivio delle previsioni di Open-Meteo.": { en: "Backup weather: Open-Meteo forecast archive." },
-  "Scarico il meteo di dettaglio…": { en: "Downloading detailed weather…" },
-  "Meteo di dettaglio non disponibile.": { en: "Detailed weather unavailable." },
-  Riprova: { pi: "Pròva torna", en: "Retry" },
-  "Scarica pioggia e temperature con nodi ogni 7 km invece di 10 per la zona che vedi, e ricalcola la previsione lì": {
-    en: "Download rain and temperatures on nodes every 7 km instead of 10 for the area you see, and recompute the forecast there",
-  },
-  "Meteo di dettaglio in questa zona": { en: "Detailed weather in this area" },
-  "Meteo di dettaglio attivo in questa zona": { en: "Detailed weather active in this area" },
-  "Avvicina la mappa per avere il meteo di dettaglio della zona.": { en: "Zoom in on the map to get the detailed weather for the area." },
-  "Torna al meteo di base": { en: "Back to base weather" },
-  "Torna al meteo di base ({n} zone)": { en: "Back to base weather ({n} areas)" },
-  "Toglie le zone di dettaglio e torna al meteo di base": { en: "Removes the detailed areas and goes back to base weather" },
+  "Carico il meteo preciso…": { en: "Loading precise weather…" },
+  "Meteo preciso, ogni {km} km": { en: "Precise weather, every {km} km" },
+  "Resta il meteo di base": { en: "Base weather for now" },
+  "Carico il meteo preciso della zona…": { en: "Loading precise weather for this area…" },
+  "Meteo preciso attivo: un punto ogni {km} km circa": { en: "Precise weather on: one point about every {km} km" },
+  "Meteo preciso non disponibile ora: resta quello di base": { en: "Precise weather unavailable right now: base weather stays" },
+  "Avvicina la mappa: il meteo diventa più preciso da solo.": { en: "Zoom in: the weather gets more precise by itself." },
+  "o rotella del mouse": { en: "or mouse wheel" },
+  "zona inquadrata": { en: "area in view" },
 
   // legende
   "Clicca una voce per isolarla": { en: "Click an item to isolate it" },
@@ -480,8 +477,8 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   "Aspetto della mappa": { en: "Map appearance" },
   "sfondo, simboli, opacità, 3D": { en: "background, symbols, opacity, 3D" },
   "Dati e affidabilità": { en: "Data and reliability" },
-  "verifica del modello, meteo di dettaglio": { en: "model check, detailed weather" },
-  "Il meteo di dettaglio c'è solo con il meteo preciso di oggi.": { en: "Detailed weather is only available with today's precise weather." },
+  "verifica del modello, meteo da vicino": { en: "model check, close-up weather" },
+  "Il meteo preciso da vicino non c'è nel simulatore e con il meteo di riserva.": { en: "Close-up precise weather is not available in the simulator or with backup weather." },
   "{n} specie": { en: "{n} species" },
   "Torna alla mappa piatta": { en: "Back to the flat map" },
   "Colonne 3D: ogni cella è alta quanto il suo valore": { en: "3D columns: each cell is as tall as its value" },
@@ -610,8 +607,8 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   "Nella ricerca puoi incollare anche un link di Google Maps o delle coordinate: la mappa va dritta al punto.": {
     en: "In the search you can also paste a Google Maps link or coordinates: the map goes straight to the spot.",
   },
-  "Avvicinati a una valle e nel pannello premi \"Meteo di dettaglio in questa zona\": il meteo diventa più fitto, circa ogni 7 km.": {
-    en: "Zoom into a valley and press \"Detailed weather in this area\" in the panel: the weather gets denser, about every 7 km.",
+  "Avvicinati a una valle e aspetta un attimo: il meteo diventa più preciso e i numeri in basso sono quelli della zona inquadrata.": {
+    en: "Zoom into a valley and wait a moment: the weather gets more precise and the numbers below are those of the area in view.",
   },
   "Nessun test casalingo (aglio, argento, cipolla) riconosce i funghi velenosi. Nel dubbio, portali all'ispettorato micologico.": {
     en: "No home test (garlic, silver, onion) can spot poisonous mushrooms. When in doubt, take them to the mycological inspectorate.",

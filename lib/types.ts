@@ -99,3 +99,18 @@ export interface WeatherPayload {
   /** Simulatore: il giorno passato che fa da "oggi" (AAAA-MM-GG); il meteo è quello osservato allora. */
   past?: string;
 }
+
+/** Un riquadro di meteo preciso (lib/zoneWeather.ts): 16 nodi, solo i giorni che il modello a 2 km ha per tutti. */
+export interface WeatherTile {
+  level: number;
+  i: number;
+  j: number;
+  dates: string[];
+  elev: number[];
+  precip: number[][];
+  tmean: number[][];
+  tmin: number[][];
+  tmax: number[][];
+  et0: number[][];
+  gust: number[][];
+}

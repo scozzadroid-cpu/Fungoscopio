@@ -16,6 +16,7 @@ import {
   meanTemp7,
   prepareCells,
   rainSum,
+  type CellWeather,
   type Cells,
 } from "@/lib/model";
 import type { CellsFile, SightingsFile, WeatherPayload, ZonesFile } from "@/lib/types";
@@ -43,7 +44,7 @@ import type { Answers } from "@/lib/idkey";
 import { OpenPairContext } from "./LookalikeMark";
 import type { LookalikePair } from "@/lib/lookalikes";
 import { rebaseToday, savedWeather, saveWeather, todayInRome } from "@/lib/weatherFallback";
-import { ZONE_KEEP, ZONE_MIN_ZOOM, gridBbox, refineWeather, zoneCovered, zoneGrid, zoneQuery, type Bbox } from "@/lib/zoneWeather";
+import { ZONE_MIN_ZOOM, refineWeather, type Bbox } from "@/lib/zoneWeather";
 import ToxicSheet from "./ToxicSheet";
 import PlaceSearch from "./PlaceSearch";
 import PlaceCard from "./PlaceCard";
@@ -55,6 +56,8 @@ import SafetyNotice from "./SafetyNotice";
 import SlowNotice, { useSlow } from "./SlowNotice";
 import Tips from "./Tips";
 import { useForecast } from "./useForecast";
+import { useZoneWeather } from "./useZoneWeather";
+import ZonePill from "./ZonePill";
 import { useFreshVersion } from "./useFreshVersion";
 import { hasLayers } from "./useLayer";
 import { downloadText, reportCsv, reportHtml, reportName, type ReportInput } from "@/lib/report";
@@ -86,6 +89,29 @@ type Sheet = (
   | { kind: "toxic"; focus?: string }
   | { kind: "zone"; id: number }
 ) & { back?: Sheet };
+
+/** Per ogni giorno: pioggia e temperatura medie delle celle date e, nella finestra mostrata, i km² favorevoli dentro i filtri. */
+function dayStats(list: number[], cw: CellWeather, forecast: Float32Array, span: number, mask: Uint8Array | null) {
+  const rain: number[] = [];
+  const temp: number[] = [];
+  for (let d = 0; d < cw.nDays; d++) {
+    let s = 0;
+    let q = 0;
+    for (const i of list) {
+      s += cw.precip[i * cw.nDays + d];
+      q += cw.tmean[i * cw.nDays + d];
+    }
+    rain.push(s / list.length);
+    temp.push(q / list.length);
+  }
+  const area: number[] = [];
+  for (let k = 0; k < span; k++) {
+    let c = 0;
+    for (const i of list) if (forecast[i * span + k] >= FAVORABLE && (!mask || mask[i * span + k])) c++;
+    area.push(c * CELL_AREA_KM2);
+  }
+  return { rain, temp, area };
+}
 
 async function getJson<T>(url: string): Promise<T> {
   const res = await fetch(url);
@@ -392,44 +418,19 @@ export default function App() {
 
   const baseCw = useMemo(() => (cells && weather ? interpolateWeather(cells, weather) : null), [cells, weather]);
 
-  // meteo di dettaglio: zone scaricate a richiesta (nodi doppi) e sovrapposte al meteo di base. Un tasto e non un
-  // aggiornamento a ogni spostamento: ogni zona costa chiamate a Open-Meteo e un nuovo calcolo della previsione,
-  // e la mappa non deve cambiare sotto le dita mentre si esplora.
+  // riquadro della mappa libero dai pannelli, aggiornato a mappa ferma
   const [viewport, setViewport] = useState<{ bbox: Bbox; zoom: number } | null>(null);
-  const [detail, setDetail] = useState<WeatherPayload[]>([]);
-  const [detailState, setDetailState] = useState<"idle" | "loading" | "error">("idle");
   // Stessa finestra di giorni = stessa "famiglia": il meteo preciso che sostituisce la lettura generica non cancella
   // le zone di dettaglio, e la previsione già sulla mappa resta visibile finché arriva quella nuova.
   const weatherSpan = weather ? `${weather.dates[0]}|${weather.dates.length}|${weather.todayIndex}` : "";
   const weatherFamily = useMemo(() => ({ span: weatherSpan }), [weatherSpan]);
-  useEffect(() => {
-    // un meteo di base con un'altra finestra di giorni: le zone di prima non servono più
-    setDetail([]);
-    setDetailState("idle");
-  }, [weatherSpan]);
-  const cw = useMemo(() => (cells && baseCw ? refineWeather(baseCw, cells, detail) : baseCw), [cells, baseCw, detail]);
-  const wantedZone = useMemo(
-    // con la lettura generica la griglia è larga: il dettaglio si calcola sulla griglia del meteo preciso
-    () => (weather && !weather.quick && !weather.past && viewport && viewport.zoom >= ZONE_MIN_ZOOM ? zoneGrid(weather.grid, viewport.bbox, region.bbox) : null),
-    [weather, viewport, region.bbox],
+  // meteo preciso da vicino: solo sopra il meteo preciso di oggi, con la lettura generica la griglia è un'altra
+  const zoneBase = weather && !weather.quick && !weather.past ? weather.grid : null;
+  const zone = useZoneWeather(region.id, cells, zoneBase, viewport, weatherSpan);
+  const cw = useMemo(
+    () => (cells && baseCw && zoneBase && zone.regions ? refineWeather(baseCw, cells, zoneBase, zone.tiles, zone.regions) : baseCw),
+    [cells, baseCw, zoneBase, zone.tiles, zone.regions],
   );
-  const detailMode = !wantedZone ? "far" : zoneCovered(wantedZone, detail) ? "covered" : "ready";
-  const detailBoxes = useMemo(() => detail.map((z) => gridBbox(z.grid)), [detail]);
-  const refineHere = useCallback(async () => {
-    if (!wantedZone || detailState === "loading") return;
-    setDetailState("loading");
-    try {
-      const z = await getJson<WeatherPayload>(`/api/weather/zone?${zoneQuery(region.id, wantedZone)}`);
-      setDetail((prev) => [...prev, z].slice(-ZONE_KEEP));
-      setDetailState("idle");
-    } catch {
-      setDetailState("error");
-    }
-  }, [wantedZone, detailState, region.id]);
-  const resetDetail = useCallback(() => {
-    setDetail([]);
-    setDetailState("idle");
-  }, []);
 
   // finestra temporale [from, to] in indici dei giorni meteo
   const from = cw ? Math.max(0, cw.todayIndex + TIMELINE_FROM) : 0;
@@ -453,7 +454,7 @@ export default function App() {
       ? "cells"
       : activeLoad.status === "loading"
         ? "weather"
-        : // un ricalcolo solo per il meteo nuovo (preciso o di dettaglio) avviene con la mappa già visibile: niente avviso
+        : // un ricalcolo solo per il meteo nuovo (completo o da vicino) avviene con la mappa già visibile: niente avviso
           cw && forecastPending && !forecastRefreshing
           ? "forecast"
           : null;
@@ -607,28 +608,19 @@ export default function App() {
     return out;
   }, [effectiveLayer.id, cells, forecast, habitat, mask, span, dayIdx, isolate]);
 
+  // da vicino i numeri della linea del tempo sono quelli delle celle inquadrate, non di tutta la regione
+  const inView = useMemo(() => {
+    if (!cells || !viewport || viewport.zoom < ZONE_MIN_ZOOM) return null;
+    const [w, s, e, n] = viewport.bbox;
+    const out: number[] = [];
+    for (let i = 0; i < cells.n; i++) if (cells.lat[i] >= s && cells.lat[i] <= n && cells.lon[i] >= w && cells.lon[i] <= e) out.push(i);
+    return out.length ? out : null;
+  }, [cells, viewport]);
+  const viewStats = useMemo(() => (inView && cw && forecast ? dayStats(inView, cw, forecast, span, mask) : null), [inView, cw, forecast, span, mask]);
   // statistiche regionali per il cursore temporale (dentro i filtri, se ce ne sono)
   const timelineStats = useMemo(() => {
     if (!cells || !cw || !forecast) return null;
-    const rain: number[] = [];
-    const temp: number[] = [];
-    for (let d = 0; d < cw.nDays; d++) {
-      let s = 0;
-      let q = 0;
-      for (let i = 0; i < cells.n; i++) {
-        s += cw.precip[i * cw.nDays + d];
-        q += cw.tmean[i * cw.nDays + d];
-      }
-      rain.push(s / cells.n);
-      temp.push(q / cells.n);
-    }
-    const area: number[] = [];
-    for (let k = 0; k < span; k++) {
-      let c = 0;
-      for (let i = 0; i < cells.n; i++) if (forecast[i * span + k] >= FAVORABLE && (!mask || mask[i * span + k])) c++;
-      area.push(c * CELL_AREA_KM2);
-    }
-    return { rain, temp, area };
+    return dayStats(Array.from({ length: cells.n }, (_, i) => i), cw, forecast, span, mask);
   }, [cells, cw, forecast, span, mask]);
   const timelineTop = useTimelineTop(`${isMobile} ${ui.focus} ${ui.days} ${!!cw && !!timelineStats} ${cellsLoad.status}`);
 
@@ -762,7 +754,6 @@ export default function App() {
           onPlaceClick={() => setPlaceOpen(true)}
           view={view}
           onViewport={setViewport}
-          detailBoxes={detailBoxes}
         />
       )}
 
@@ -854,6 +845,8 @@ export default function App() {
         <LegendPill layer={effectiveLayer} bottom={timelineTop} onOpen={() => setUi({ legend: true })} />
       )}
 
+      {!ui.focus && !(isMobile && (legendOpen || (selected !== null && panelOpen))) && <ZonePill state={zone.state} km={zone.km} bottom={timelineTop} />}
+
       {!ui.focus && ui.sidebarHidden && (
         <button className="reopen-btn glass" onClick={() => setUi({ sidebarHidden: false })} aria-label={t("Mostra il pannello di controllo")}>
           <Logo size={26} />
@@ -926,8 +919,7 @@ export default function App() {
           },
         }}
         forecastPending={forecastPending}
-        // il dettaglio si scarica solo sopra il meteo preciso di oggi
-        detail={!weather || weather.quick || weather.past ? null : { mode: detailMode, state: detailState, count: detail.length, onRefine: refineHere, onReset: resetDetail }}
+        zone={zoneBase ? { state: zone.state, km: zone.km } : null}
         isolate={isolate}
         onIsolate={setIsolate}
         showSightings={showSightings}
@@ -976,9 +968,10 @@ export default function App() {
           to={to}
           dayOffset={offset}
           onDayOffset={setDayOffset}
-          rain={timelineStats.rain}
-          temp={timelineStats.temp}
-          area={timelineStats.area}
+          rain={(viewStats ?? timelineStats).rain}
+          temp={(viewStats ?? timelineStats).temp}
+          area={(viewStats ?? timelineStats).area}
+          place={viewStats ? t("zona inquadrata") : region.name}
           stale={!current}
           active={effectiveLayer.daily || effectiveLayer.id === "forest"}
           simulated={!!weather?.past}
@@ -1068,7 +1061,7 @@ export default function App() {
       {/* solo su computer: come si fa lo zoom, sempre visibile accanto alla scala */}
       {!isMobile && (
         <div className="zoom-hint" aria-hidden>
-          Zoom: <kbd>+</kbd> <kbd>−</kbd> o rotella del mouse
+          Zoom: <kbd>+</kbd> <kbd>−</kbd> {t("o rotella del mouse")}
         </div>
       )}
       {/* suggerimenti a scomparsa: solo a mappa libera, mai sopra avviso, tour o schede */}

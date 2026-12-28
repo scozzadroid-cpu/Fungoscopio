@@ -50,7 +50,7 @@ guide, falsi amici e carte d'identità. Le voci piemontesi vanno ancora controll
 | `lib/weatherFallback.ts` | copie di riserva del meteo (server e browser) riallineate a oggi |
 | `lib/validation.ts` | AUC presenza/sfondo dell'habitat sugli avvistamenti GBIF |
 | `app/api/weather/route.ts` | meteo da Open-Meteo per i nodi della griglia, con riserve e cache, e lettura generica con `?quick=1`; lo scarico vero sta in `lib/openmeteo.ts` |
-| `app/api/weather/zone/route.ts`, `lib/zoneWeather.ts` | meteo di dettaglio della zona visualizzata: nodi a metà passo (~7 km) sul reticolo della griglia di base, al massimo 150 per zona; `zoneGrid` sceglie la zona dalla vista, `refineWeather` la sovrappone al meteo di base per data |
+| `app/api/weather/zone/route.ts`, `lib/zoneWeather.ts`, `components/useZoneWeather.ts` | meteo preciso da vicino: riquadri fissi di 4×4 nodi (passo di base ÷2 dallo zoom 9, ÷4 dal 10,5); `viewTiles` sceglie i riquadri della vista, l'hook li scarica a mappa ferma, `refineWeather` li sovrappone al meteo di base per data, sfumando ai bordi |
 | `app/api/maps-link/route.ts` | apre i link corti di Google Maps (solo maps.app.goo.gl e goo.gl/maps) e restituisce il link lungo con le coordinate |
 | `lib/places.ts` | ricerca dei luoghi (Photon, riserva GeoNames), coordinate e link di Google Maps incollati, celle intorno al luogo, parcheggio e bordo strada più vicini a un punto |
 | `components/CarAccess.tsx` | nella scheda della zona: in auto al parcheggio più vicino al punto toccato (o al bordo strada, se fa risparmiare almeno 400 m), a piedi fino al punto, punto esatto; distanze in linea d'aria |
@@ -128,15 +128,25 @@ giorni in una richiesta all'API di previsione, cache 3 ore. Il browser chiede il
 1,5 s chiede anche quello generico, disegna la mappa con quello e lo sostituisce col preciso appena arriva (riprova
 fino a 5 volte, ogni 15–75 s). La previsione già calcolata resta sulla mappa durante il ricalcolo (`useForecast`,
 famiglia = stessa finestra di giorni) e il pannello dice "Meteo generico, sto affinando…". La copia generica non si
-salva nel browser e non abilita il meteo di dettaglio. Il lavoro programmato di Vercel (`vercel.json`, 5:00 UTC) richiama la route ogni mattina per
+salva nel browser e non abilita il meteo da vicino. Il lavoro programmato di Vercel (`vercel.json`, 5:00 UTC) richiama la route ogni mattina per
 riempire le cache. Non aggiungere `dynamic = "force-dynamic"`: disattiva la cache delle fetch.
 
-Meteo di dettaglio: nel pannello, sotto lo stato del meteo, un tasto "Meteo di dettaglio in questa
-zona" (da zoom 9) scarica `/api/weather/zone` per la vista, con nodi doppi, e ricalcola la previsione. Scelto il tasto al posto
-dell'aggiornamento automatico a ogni spostamento: ogni zona costa chiamate a Open-Meteo (60 giorni di storico per nodo) e un nuovo
-calcolo, e la mappa non deve cambiare mentre si esplora. Le zone (fino a 6) si sommano, hanno il contorno tratteggiato sulla
-mappa e si tolgono con "Torna al meteo di base"; la previsione di prima resta visibile finché arriva la nuova
-(`useForecast`, parametro `family`). L'indirizzo è sempre sul reticolo, quindi viste uguali condividono la cache.
+Meteo preciso da vicino: parte da solo 0,7 s dopo che la mappa si ferma, dallo zoom 9. La vista (la parte libera dai
+pannelli) si copre con riquadri fissi di 16 nodi, al massimo 12 dal centro in fuori, chiesti a `/api/weather/zone` tre alla
+volta e applicati tutti insieme, così la previsione si ricalcola una volta. L'indirizzo è `level`, `i`, `j`: uguale per tutti,
+quindi chi guarda la stessa valle riusa la cache. Dettagli da non perdere:
+
+- **Fonte**: anche i giorni passati vengono dall'API di previsione, che dà gli stessi valori dell'archivio (0 differenze su tre
+  zone intere, 27/12/2026) in 1–3 s invece di 13–84. Solo ICON-2I, senza riserve: un modello più grezzo peggiorerebbe la base.
+  I giorni che mancano (dal quarto di previsione, e oltre i due mesi scarsi scaricati) restano quelli di base.
+- **Limite gratuito**: un riquadro nuovo vale circa 45 delle 600 chiamate al minuto. Oltre il limite la route risponde 503,
+  resta il meteo di base e il browser riprova dopo 65 s, due volte. I blocchi di 14 giorni già chiusi restano in cache una settimana.
+- **Bordi**: un nodo conta solo se ha intorno tutti i vicini; al bordo della parte scaricata il valore sfuma in quello di sotto.
+- Il service worker non salva i riquadri: una copia vecchia coprirebbe un meteo di base più nuovo.
+- Non parte sopra la lettura generica (intanto il server sta scaricando il meteo di base e si dividerebbero il limite) né nel simulatore.
+
+Da vicino anche i numeri della linea del tempo (km², pioggia, temperatura) sono quelli delle celle inquadrate (`viewStats`);
+il report e il pannello restano su tutta la regione.
 
 ## Aggiungere una specie
 

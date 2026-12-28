@@ -13,7 +13,7 @@ un pasto di funghi: **112** o Centro antiveleni, portando gli avanzi.
 ## Cosa fa
 
 - **Mappa dell'indice di fruttificazione** su esagoni di circa 0,7 km² (griglia H3, risoluzione 8; 25.451 celle),
-  con linea del tempo dai 14 giorni passati ai 7 prossimi, filtri e meteo di dettaglio della zona. I colori sono quelli
+  con linea del tempo dai 14 giorni passati ai 7 prossimi, filtri e meteo che si affina avvicinando la mappa. I colori sono quelli
   di un semaforo: rosso spento dove l'indice è scarso, giallo dove è medio, verde dove è alto, verde vivo dove è ottimo.
 - **Legenda** di colori e simboli sempre a portata: nella barra in alto su computer, in un pulsante sopra la linea del
   tempo su telefono.

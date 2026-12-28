@@ -13,6 +13,7 @@ import { INDEX_CLASSES } from "@/lib/model";
 import { useI18n } from "@/lib/i18n";
 import Logo from "./Logo";
 import { useCallout } from "./useCallout";
+import type { ZoneState } from "./useZoneWeather";
 import Select, { type SelectOption } from "./Select";
 import Chevron from "./Chevron";
 import InstallButton from "./InstallButton";
@@ -72,14 +73,8 @@ interface Props {
   weatherRefine?: "busy" | "failed" | null;
   /** Il worker sta ancora calcolando la previsione per la selezione attuale. */
   forecastPending: boolean;
-  /** Meteo di dettaglio della zona visualizzata: `mode` dice se la vista è troppo larga, se si può scaricare o se è già coperta; null se qui il dettaglio non c'è. */
-  detail: {
-    mode: "far" | "ready" | "covered";
-    state: "idle" | "loading" | "error";
-    count: number;
-    onRefine: () => void;
-    onReset: () => void;
-  } | null;
+  /** Meteo preciso della zona inquadrata (`km`: distanza tra i punti); null se qui non c'è. */
+  zone: { state: ZoneState; km: number } | null;
   /** Confronto tra due specie acceso: i km² di prima, simili e seconda. */
   compare: { km2: number[] | null; onPick: (ids: string[]) => void } | null;
   isolate: number | null;
@@ -369,7 +364,7 @@ export default function Sidebar(p: Props) {
 
           <Section
             title={t("Dati e affidabilità")}
-            hint={t("verifica del modello, meteo di dettaglio")}
+            hint={t("verifica del modello, meteo da vicino")}
             open={p.ui.dataOpen}
             onToggle={() => p.onUi({ dataOpen: !p.ui.dataOpen })}
           >
@@ -386,7 +381,7 @@ export default function Sidebar(p: Props) {
                 </span>
               </div>
             )}
-            {p.weatherState === "ok" && p.detail ? <DetailWeather {...p.detail} /> : <p className="fineprint">{t("Il meteo di dettaglio c'è solo con il meteo preciso di oggi.")}</p>}
+            {p.weatherState === "ok" && p.zone ? <ZoneWeather {...p.zone} /> : <p className="fineprint">{t("Il meteo preciso da vicino non c'è nel simulatore e con il meteo di riserva.")}</p>}
           </Section>
           </div>
 
@@ -542,42 +537,13 @@ function WeatherStatus({
   );
 }
 
-/**
- * Meteo di dettaglio nella zona visualizzata: un tasto, non un aggiornamento automatico a ogni spostamento. Ogni zona
- * costa chiamate a Open-Meteo e un nuovo calcolo della previsione, e la mappa non deve cambiare mentre si esplora.
- */
-function DetailWeather({ mode, state, count, onRefine, onReset }: NonNullable<Props["detail"]>) {
+/** Meteo preciso della zona inquadrata: parte da solo avvicinandosi, qui si legge a che punto è. */
+function ZoneWeather({ state, km }: NonNullable<Props["zone"]>) {
   const { t } = useI18n();
-  if (state === "loading") return <div className="status is-loading">{t("Scarico il meteo di dettaglio…")}</div>;
-  if (state === "error")
-    return (
-      <div className="detail-weather">
-        <div className="status is-error">{t("Meteo di dettaglio non disponibile.")}</div>
-        <button className="link-btn" onClick={onRefine} disabled={mode === "far"}>
-          {t("Riprova")}
-        </button>
-      </div>
-    );
-  return (
-    <div className="detail-weather">
-      {mode === "ready" && (
-        <button
-          className="install-btn is-ghost"
-          onClick={onRefine}
-          title={t("Scarica pioggia e temperature con nodi ogni 7 km invece di 10 per la zona che vedi, e ricalcola la previsione lì")}
-        >
-          {t("Meteo di dettaglio in questa zona")}
-        </button>
-      )}
-      {mode === "covered" && <div className="status is-ok">{t("Meteo di dettaglio attivo in questa zona")}</div>}
-      {mode === "far" && <p className="fineprint">{t("Avvicina la mappa per avere il meteo di dettaglio della zona.")}</p>}
-      {count > 0 && (
-        <button className="link-btn" onClick={onReset} title={t("Toglie le zone di dettaglio e torna al meteo di base")}>
-          {count > 1 ? t("Torna al meteo di base ({n} zone)", { n: count }) : t("Torna al meteo di base")}
-        </button>
-      )}
-    </div>
-  );
+  if (state === "loading") return <div className="status is-loading">{t("Carico il meteo preciso della zona…")}</div>;
+  if (state === "on") return <div className="status is-ok">{t("Meteo preciso attivo: un punto ogni {km} km circa", { km })}</div>;
+  if (state === "error") return <div className="status is-error">{t("Meteo preciso non disponibile ora: resta quello di base")}</div>;
+  return <p className="fineprint">{t("Avvicina la mappa: il meteo diventa più preciso da solo.")}</p>;
 }
 
 function Toggle({ checked, onChange, label, note, icon }: { checked: boolean; onChange: (v: boolean) => void; label: string; note?: string; icon?: ReactNode }) {

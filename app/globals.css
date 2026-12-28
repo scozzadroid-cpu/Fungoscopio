@@ -821,14 +821,6 @@ h3 {
   cursor: default;
 }
 
-.detail-weather {
-  display: grid;
-  gap: 6px;
-  justify-items: start;
-}
-.detail-weather .link-btn:disabled {
-  opacity: 0.5;
-}
 .validation {
   display: flex;
   align-items: center;
@@ -1715,6 +1707,7 @@ h3 {
   .map-legend,
   .timeline,
   .timeline-pill,
+  .zone-pill,
   .cell-panel,
   .hover-card,
   .sheet,
@@ -4799,6 +4792,29 @@ h3 {
   width: 44px;
   height: 8px;
   border-radius: 4px;
+}
+
+/* meteo preciso da vicino: solo da leggere, i tocchi passano alla mappa */
+.zone-pill-slot {
+  position: absolute;
+  z-index: 2;
+  right: var(--gap);
+  pointer-events: none;
+}
+.zone-pill {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 18px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.zone-pill.is-loading,
+.zone-pill.is-error {
+  color: var(--text-2);
 }
 
 /* --- ricerca nelle schede e funghi tossici --------------------------------------- */

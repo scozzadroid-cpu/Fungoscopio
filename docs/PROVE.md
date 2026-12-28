@@ -98,6 +98,13 @@ Sigle usate:
   maggio 0,15 → 0,55 (giugno 0,4, luglio 0,35, agosto 0,4 invariati); quota, pH e meteo decidono dove e quando.
   In Piemonte GBIF ha solo 7 avvistamenti della specie, nessuno a maggio, quindi qui non si può verificare.
   Entrato come dato di campo, da provare sui dati svizzeri.
+- **28/12/2026 · Meteo preciso da solo avvicinandosi**, al posto del tasto del 25/10/2026. Il tasto stava dentro una sezione
+  chiusa del pannello, impiegava 13–84 s e quando l'archivio non rispondeva metteva un modello di riserva al posto di quello
+  buono (fino a 33 mm di differenza in un giorno). Ora i nodi arrivano a riquadri fissi in circa un secondo. Distanza dal modello a
+  2 km letto direttamente in 240 punti di quattro zone, 14 giorni (27/12): base 5,3 mm e 0,95 °C, metà passo 3,5 mm e 0,73 °C, un
+  quarto 2,8 mm e 0,50 °C. Ricontrollo sulla versione finita, 60 celle di due zone (28/12): con un quarto di passo la
+  pioggia passa da 2,9 a 1,7 mm (Cuneese) e da 6,6 a 4,3 mm (Valsesia); a metà passo il guadagno è piccolo e in Valsesia la pioggia
+  non migliora (7,3 mm), per questo il quarto di passo parte già dallo zoom 10,5. È vicinanza al modello, non ai pluviometri.
 
 ## Specie e contenuti
 

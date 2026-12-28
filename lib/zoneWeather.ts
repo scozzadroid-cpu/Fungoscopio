@@ -1,77 +1,90 @@
-// Meteo di dettaglio per la zona che si sta guardando: la griglia di base (circa 10 km) dimezza il passo e si
-// scarica solo dove serve, poi sostituisce il meteo di base sulle celle che ricadono nella zona.
-import { interpolateWeather, type CellWeather, type Cells } from "./model";
+// Meteo preciso da vicino: avvicinandosi si scaricano nodi più fitti della griglia di base, a riquadri fissi, e si
+// sovrappongono al meteo di base sulle celle che vi ricadono.
+import { LAPSE_RATE, southExposure, type CellWeather, type Cells } from "./model";
 import type { WeatherGrid } from "./regions";
-import type { WeatherPayload } from "./types";
+import type { WeatherTile } from "./types";
 
 export type Bbox = [number, number, number, number];
 
-/** Il passo di dettaglio è quello della griglia di base diviso per questo numero (nodi ogni ~7 km). */
-export const ZONE_DIVISOR = 2;
 /**
- * Nodi per zona. Ogni nodo costa a Open-Meteo 60 giorni di storico più la previsione: con questo tetto una zona
- * richiede come un terzo del meteo di tutto il Piemonte, e resta nei limiti gratuiti.
+ * Livelli di dettaglio: il passo di base diviso per `divisor`, dallo zoom `zoom` in su. Errore medio rispetto al
+ * modello a 2 km su 240 punti e 14 giorni (27/12/2026): base 5,3 mm e 0,95 °C, metà passo 3,5 mm e 0,73 °C, un quarto
+ * 2,8 mm e 0,50 °C.
  */
-export const ZONE_MAX_NODES = 150;
-/** Più lontano di così la vista è troppo larga e il meteo di dettaglio ne coprirebbe solo il centro. */
-export const ZONE_MIN_ZOOM = 9;
+export const ZONE_LEVELS = [
+  { divisor: 2, zoom: 9, km: 6 },
+  { divisor: 4, zoom: 10.5, km: 3 },
+] as const;
+export const ZONE_MIN_ZOOM = ZONE_LEVELS[0].zoom;
 
-/** Zone caricate insieme al massimo: le più vecchie escono (la memoria è ~40 MB per il meteo di tutte le celle). */
-export const ZONE_KEEP = 6;
-
+/** Nodi per lato di un riquadro: piccolo, così si scarica poco oltre la vista e chi guarda la stessa valle riusa la cache. */
+export const TILE_NODES = 4;
 /**
- * Griglia di dettaglio per una vista: nodi sul reticolo che suddivide la griglia di base (richieste uguali finiscono
- * nella stessa cache), un nodo di margine tutto intorno e al massimo ZONE_MAX_NODES attorno al centro della vista.
- * `limit` è il riquadro della regione: fuori non ci sono celle.
+ * Riquadri per vista al massimo, dal centro in fuori. Un riquadro mai scaricato vale circa 45 delle 600 chiamate al
+ * minuto gratuite di Open-Meteo (16 nodi, 6 variabili, due mesi scarsi): 12 stanno sotto il limite.
  */
-export function zoneGrid(base: WeatherGrid, view: Bbox, limit: Bbox): WeatherGrid | null {
-  const step = base.step / ZONE_DIVISOR;
-  const [w, s, e, n] = view;
-  if (!(e > w && n > s)) return null;
-  let nlon = Math.ceil((e - w) / step) + 2;
-  let nlat = Math.ceil((n - s) / step) + 2;
-  // il riquadro della regione, in nodi
-  const iMin = Math.floor((limit[1] - base.lat0) / step);
-  const iMax = Math.ceil((limit[3] - base.lat0) / step);
-  const jMin = Math.floor((limit[0] - base.lon0) / step);
-  const jMax = Math.ceil((limit[2] - base.lon0) / step);
-  nlat = Math.min(nlat, iMax - iMin + 1);
-  nlon = Math.min(nlon, jMax - jMin + 1);
-  if (nlat * nlon > ZONE_MAX_NODES) {
-    const k = Math.sqrt(ZONE_MAX_NODES / (nlat * nlon));
-    nlat = Math.max(3, Math.floor(nlat * k));
-    nlon = Math.max(3, Math.floor(nlon * k));
-  }
-  const place = (center: number, lat0: number, count: number, lo: number, hi: number) => {
-    const first = Math.round((center - lat0) / step - (count - 1) / 2);
-    return Math.max(lo, Math.min(hi - count + 1, first));
-  };
-  const i0 = place((s + n) / 2, base.lat0, nlat, iMin, iMax);
-  const j0 = place((w + e) / 2, base.lon0, nlon, jMin, jMax);
-  return { lat0: base.lat0 + i0 * step, lon0: base.lon0 + j0 * step, step, nlat, nlon };
+export const VIEW_MAX_TILES = 12;
+/** Riquadri tenuti insieme: escono quelli guardati da più tempo. */
+export const TILES_KEEP = 60;
+
+export interface TileId {
+  level: number;
+  /** Riga e colonna del riquadro, contate dall'origine della griglia di base. */
+  i: number;
+  j: number;
+}
+export const tileKey = (t: TileId) => `${t.level}/${t.i}/${t.j}`;
+
+export const zoneLevel = (zoom: number) => ZONE_LEVELS.findLastIndex((l) => zoom >= l.zoom);
+export const levelStep = (base: WeatherGrid, level: number) => base.step / ZONE_LEVELS[level].divisor;
+
+/** I 16 nodi di un riquadro, come griglia. */
+export function tileGrid(base: WeatherGrid, { level, i, j }: TileId): WeatherGrid {
+  const step = levelStep(base, level);
+  return { lat0: base.lat0 + i * TILE_NODES * step, lon0: base.lon0 + j * TILE_NODES * step, step, nlat: TILE_NODES, nlon: TILE_NODES };
 }
 
-/** Riquadro coperto dai nodi di una griglia. */
-export const gridBbox = (g: WeatherGrid): Bbox => [g.lon0, g.lat0, g.lon0 + (g.nlon - 1) * g.step, g.lat0 + (g.nlat - 1) * g.step];
+const tileOf = (node: number) => Math.floor(node / TILE_NODES);
 
-const inside = (inner: Bbox, outer: Bbox) => inner[0] >= outer[0] - 1e-9 && inner[1] >= outer[1] - 1e-9 && inner[2] <= outer[2] + 1e-9 && inner[3] <= outer[3] + 1e-9;
+/** Riquadri che servono almeno a una cella della regione: gli altri non si chiedono mai. */
+export function regionTiles(base: WeatherGrid, cells: Pick<Cells, "n" | "lat" | "lon">, level: number): Set<string> {
+  const step = levelStep(base, level);
+  const out = new Set<string>();
+  for (let c = 0; c < cells.n; c++) {
+    const i0 = Math.floor((cells.lat[c] - base.lat0) / step);
+    const j0 = Math.floor((cells.lon[c] - base.lon0) / step);
+    for (const i of [i0, i0 + 1]) for (const j of [j0, j0 + 1]) out.add(tileKey({ level, i: tileOf(i), j: tileOf(j) }));
+  }
+  return out;
+}
 
-/** La zona che si caricherebbe adesso è già dentro una delle zone caricate. */
-export const zoneCovered = (want: WeatherGrid, loaded: WeatherPayload[]) =>
-  loaded.some((z) => z.grid.step === want.step && inside(gridBbox(want), gridBbox(z.grid)));
+/** Riquadri della vista, dal centro in fuori. */
+export function viewTiles(base: WeatherGrid, view: Bbox, level: number, region: Set<string>): TileId[] {
+  const step = levelStep(base, level);
+  const [w, s, e, n] = view;
+  if (!(e > w && n > s)) return [];
+  const range = (lo: number, hi: number, origin: number) => [tileOf(Math.floor((lo - origin) / step)), tileOf(Math.ceil((hi - origin) / step))];
+  const [i0, i1] = range(s, n, base.lat0);
+  const [j0, j1] = range(w, e, base.lon0);
+  const ci = ((s + n) / 2 - base.lat0) / step / TILE_NODES - 0.5;
+  const cj = ((w + e) / 2 - base.lon0) / step / TILE_NODES - 0.5;
+  const out: TileId[] = [];
+  for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) if (region.has(tileKey({ level, i, j }))) out.push({ level, i, j });
+  const far = (t: TileId) => (t.i - ci) ** 2 + ((t.j - cj) * 0.7) ** 2;
+  return out.sort((a, b) => far(a) - far(b)).slice(0, VIEW_MAX_TILES);
+}
 
-/** Parametri della richiesta: sempre sul reticolo e senza decimali in più, per avere lo stesso indirizzo (e la stessa cache). */
-export const zoneQuery = (region: string, g: WeatherGrid) =>
-  `region=${region}&lat0=${g.lat0.toFixed(5)}&lon0=${g.lon0.toFixed(5)}&nlat=${g.nlat}&nlon=${g.nlon}`;
+/** Parametri della richiesta: gli stessi per tutti, quindi la stessa cache. */
+export const tileQuery = (region: string, t: TileId) => `region=${region}&level=${t.level}&i=${t.i}&j=${t.j}`;
 
 /**
- * Meteo di base con le zone di dettaglio sopra: le celle dentro ogni zona prendono i valori interpolati sui nodi
- * fitti, le altre restano uguali. Le zone si applicano in ordine, l'ultima prevale dove si sovrappongono. I giorni
- * si abbinano per data, così una zona scaricata con una finestra diversa dal meteo di base non lo sposta.
+ * Meteo di base con i nodi fitti sopra, un livello alla volta. Un nodo conta solo se ha intorno tutti i suoi vicini:
+ * sul bordo della parte scaricata il valore sfuma in quello di sotto, e sulla mappa non restano gradini. I vicini fuori
+ * regione (`regions`) non arriveranno mai e non si aspettano. I giorni si abbinano per data; un giorno che il riquadro non ha resta quello di base.
  */
-export function refineWeather(base: CellWeather, cells: Cells, zones: WeatherPayload[]): CellWeather {
-  if (!zones.length) return base;
-  const n = base.nDays;
+export function refineWeather(base: CellWeather, cells: Cells, grid: WeatherGrid, tiles: WeatherTile[], regions: Set<string>[]): CellWeather {
+  if (!tiles.length) return base;
+  const nd = base.nDays;
   const out: CellWeather = {
     ...base,
     precip: base.precip.slice(),
@@ -80,37 +93,81 @@ export function refineWeather(base: CellWeather, cells: Cells, zones: WeatherPay
     tmax: base.tmax.slice(),
     et0: base.et0.slice(),
     gust: base.gust?.slice(),
-    etFactor: base.etFactor.slice(),
   };
-  for (const z of zones) {
-    const dayMap = base.dates.map((d) => z.dates.indexOf(d));
-    if (dayMap.every((k) => k < 0)) continue;
-    const [w, s, e, nn] = gridBbox(z.grid);
-    const idx: number[] = [];
-    for (let i = 0; i < cells.n; i++) if (cells.lat[i] >= s && cells.lat[i] <= nn && cells.lon[i] >= w && cells.lon[i] <= e) idx.push(i);
-    if (!idx.length) continue;
-    const sub = {
-      n: idx.length,
-      lat: Float64Array.from(idx, (i) => cells.lat[i]),
-      lon: Float64Array.from(idx, (i) => cells.lon[i]),
-      elev: Float32Array.from(idx, (i) => cells.elev[i]),
-      slope: Float32Array.from(idx, (i) => cells.slope[i]),
-      aspect: Float32Array.from(idx, (i) => cells.aspect[i]),
+  ZONE_LEVELS.forEach((_, level) => {
+    const loaded = new Map<number, { tile: WeatherTile; days: Int16Array }>();
+    const id = (ti: number, tj: number) => ti * 1000 + tj;
+    let [iMin, iMax, jMin, jMax] = [Infinity, -Infinity, Infinity, -Infinity];
+    for (const tile of tiles) {
+      if (tile.level !== level) continue;
+      loaded.set(id(tile.i, tile.j), { tile, days: Int16Array.from(base.dates, (d) => tile.dates.indexOf(d)) });
+      iMin = Math.min(iMin, tile.i * TILE_NODES);
+      iMax = Math.max(iMax, (tile.i + 1) * TILE_NODES);
+      jMin = Math.min(jMin, tile.j * TILE_NODES);
+      jMax = Math.max(jMax, (tile.j + 1) * TILE_NODES);
+    }
+    if (!loaded.size) return;
+    const step = levelStep(grid, level);
+    const at = (i: number, j: number) => loaded.get(id(tileOf(i), tileOf(j)));
+    const solid = new Map<number, boolean>();
+    const inner = (i: number, j: number) => {
+      const node = i * 100000 + j;
+      let ok = solid.get(node);
+      if (ok === undefined) {
+        ok = true;
+        for (let a = -1; a <= 1 && ok; a++)
+          for (let b = -1; b <= 1 && ok; b++) ok = !!at(i + a, j + b) || ((a !== 0 || b !== 0) && !regions[level].has(`${level}/${tileOf(i + a)}/${tileOf(j + b)}`));
+        solid.set(node, ok);
+      }
+      return ok;
     };
-    const fine = interpolateWeather(sub, z);
-    const zn = fine.nDays;
-    const copy = (to: Float32Array, from: Float32Array, k: number, ci: number) => {
-      for (let d = 0; d < n; d++) if (dayMap[d] >= 0) to[ci * n + d] = from[k * zn + dayMap[d]];
-    };
-    idx.forEach((ci, k) => {
-      copy(out.precip, fine.precip, k, ci);
-      copy(out.tmean, fine.tmean, k, ci);
-      copy(out.tmin, fine.tmin, k, ci);
-      copy(out.tmax, fine.tmax, k, ci);
-      copy(out.et0, fine.et0, k, ci);
-      if (out.gust && fine.gust) copy(out.gust, fine.gust, k, ci);
-      out.etFactor[ci] = fine.etFactor[k];
-    });
-  }
+    for (let c = 0; c < cells.n; c++) {
+      const gi = (cells.lat[c] - grid.lat0) / step;
+      const gj = (cells.lon[c] - grid.lon0) / step;
+      if (gi < iMin - 1 || gi > iMax || gj < jMin - 1 || gj > jMax) continue;
+      const i0 = Math.floor(gi);
+      const j0 = Math.floor(gj);
+      if (!at(i0, j0) && !at(i0 + 1, j0) && !at(i0, j0 + 1) && !at(i0 + 1, j0 + 1)) continue;
+      const fi = gi - i0;
+      const fj = gj - j0;
+      const corners: { tile: WeatherTile; days: Int16Array; k: number; w: number; dt: number }[] = [];
+      for (const [i, j, w] of [
+        [i0, j0, (1 - fi) * (1 - fj)],
+        [i0, j0 + 1, (1 - fi) * fj],
+        [i0 + 1, j0, fi * (1 - fj)],
+        [i0 + 1, j0 + 1, fi * fj],
+      ]) {
+        const hit = at(i, j);
+        if (!hit || w <= 0 || !inner(i, j)) continue;
+        const k = (i - hit.tile.i * TILE_NODES) * TILE_NODES + (j - hit.tile.j * TILE_NODES);
+        corners.push({ ...hit, k, w, dt: (hit.tile.elev[k] - cells.elev[c]) * LAPSE_RATE + southExposure(cells.slope[c], cells.aspect[c]) });
+      }
+      if (!corners.length) continue;
+      for (let d = 0; d < nd; d++) {
+        const x = c * nd + d;
+        let rest = 1;
+        let p = 0, tm = 0, tn = 0, tx = 0, e = 0, g = 0;
+        for (const { tile, days, k, w, dt } of corners) {
+          const q = days[d];
+          if (q < 0) continue;
+          rest -= w;
+          p += tile.precip[k][q] * w;
+          tm += (tile.tmean[k][q] + dt) * w;
+          tn += (tile.tmin[k][q] + dt) * w;
+          tx += (tile.tmax[k][q] + dt) * w;
+          e += tile.et0[k][q] * w;
+          g += tile.gust[k][q] * w;
+        }
+        if (rest === 1) continue;
+        rest = Math.max(0, rest);
+        out.precip[x] = p + out.precip[x] * rest;
+        out.tmean[x] = tm + out.tmean[x] * rest;
+        out.tmin[x] = tn + out.tmin[x] * rest;
+        out.tmax[x] = tx + out.tmax[x] * rest;
+        out.et0[x] = e + out.et0[x] * rest;
+        if (out.gust) out.gust[x] = g + out.gust[x] * rest;
+      }
+    }
+  });
   return out;
 }

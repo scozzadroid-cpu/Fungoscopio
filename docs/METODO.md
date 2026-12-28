@@ -82,8 +82,8 @@ pioggia = 0,6 × innesco + 0,5 × pioggia di fondo   (al massimo 1)
 ```
 
 - **Griglia e correzioni**: nodi ogni 0,125°, interpolazione bilineare sulle celle; temperatura corretta per la quota
-  (−0,65 °C ogni 100 m) e per l'esposizione (fino a ±2 °C tra versanti ripidi a sud e a nord). Un meteo di dettaglio
-  a passo dimezzato (~7 km) si può chiedere per la zona visualizzata.
+  (−0,65 °C ogni 100 m) e per l'esposizione (fino a ±2 °C tra versanti ripidi a sud e a nord). Avvicinando la
+  mappa i nodi della zona diventano più fitti: passo dimezzato, poi un quarto (circa 3 km).
 - **Innesco** (`rain`, `lag`): pioggia cumulata su 3 giorni dentro la finestra di ritardo della specie
   (`lag.min`, `lag.peak`, `lag.max`: per esempio 8–30 giorni per il porcino), con un bonus se dopo il fronte la
   temperatura cala (`shock`).

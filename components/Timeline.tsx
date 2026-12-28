@@ -12,9 +12,11 @@ interface Props {
   to: number;
   dayOffset: number;
   onDayOffset: (d: number) => void;
-  /** Pioggia media regionale per tutti i giorni (mm). */
+  /** Di dove sono i numeri: la regione o, da vicino, la zona inquadrata. */
+  place: string;
+  /** Pioggia media per tutti i giorni (mm). */
   rain: number[];
-  /** Temperatura media regionale per tutti i giorni (°C). */
+  /** Temperatura media per tutti i giorni (°C). */
   temp: number[];
   /** Superficie con indice ≥ "alta" per ogni giorno della finestra (km²). */
   area: number[];
@@ -163,7 +165,7 @@ export default function Timeline(p: Props) {
         </div>
         <div className="timeline-date" aria-live="polite">
           <strong>{longDate(p.dates[sel], loc)}</strong>
-          <span>{rel}</span>
+          <span>{rel} · {p.place}</span>
         </div>
         <div className="panel-actions">
           <button

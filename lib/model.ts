@@ -178,7 +178,11 @@ export interface CellWeather {
   etFactor: Float32Array;
 }
 
-const LAPSE_RATE = 0.0065; // °C/m
+export const LAPSE_RATE = 0.0065; // °C/m
+
+/** Correzione della temperatura per l'esposizione (°C): fino a +2 su un versante ripido a sud, −2 a nord. */
+export const southExposure = (slope: number, aspect: number) =>
+  aspect < 0 ? 0 : 2 * Math.sin((slope * Math.PI) / 180) * Math.cos(((aspect - 180) * Math.PI) / 180);
 
 /**
  * Interpola bilinearmente i nodi meteo su ogni cella, corregge la temperatura per
@@ -243,10 +247,9 @@ export function interpolateWeather(c: Pick<Cells, "n" | "lat" | "lon" | "elev" |
     let nodeElev = 0;
     for (let q = 0; q < ks.length; q++) nodeElev += (w.elev[ks[q]] * ws[q]) / wsum;
 
-    const slopeRad = (c.slope[i] * Math.PI) / 180;
-    const southness = c.aspect[i] < 0 ? 0 : Math.cos(((c.aspect[i] - 180) * Math.PI) / 180);
-    const tOffset = (nodeElev - c.elev[i]) * LAPSE_RATE + 2.0 * Math.sin(slopeRad) * southness;
-    etFactor[i] = 1 + 0.3 * Math.sin(slopeRad) * southness;
+    const exposure = southExposure(c.slope[i], c.aspect[i]);
+    const tOffset = (nodeElev - c.elev[i]) * LAPSE_RATE + exposure;
+    etFactor[i] = 1 + 0.15 * exposure;
 
     const row = i * nDays;
     for (let d = 0; d < nDays; d++) {

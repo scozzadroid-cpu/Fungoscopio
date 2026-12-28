@@ -1,11 +1,11 @@
 import { WEATHER_FORECAST_DAYS, WEATHER_PAST_DAYS, type WeatherGrid } from "./regions";
-import type { WeatherPayload } from "./types";
+import type { WeatherPayload, WeatherTile } from "./types";
 import { loadMetNoForecast } from "./metno";
 import { loadPowerNodes } from "./nasapower";
 import { todayInRome } from "./weatherFallback";
 
 // Scarico del meteo da Open-Meteo per un insieme di nodi di una griglia: lo usano /api/weather (tutta la regione,
-// precisa o generica) e /api/weather/zone (il dettaglio di una zona).
+// precisa o generica) e /api/weather/zone (i riquadri di meteo preciso da vicino).
 
 const DAILY = [
   "precipitation_sum",
@@ -50,7 +50,12 @@ const HISTORY_RETRY_DELAYS_MS = [15000];
  * serve solo se arriva subito.
  */
 const RATE_LIMIT_WAIT_MS = 20000;
-const QUICK_RETRY_DELAYS_MS = [1000];
+const QUICK_RETRY = { delays: [1000], rateLimitWaitMs: 0 };
+/**
+ * Riquadri da vicino: tanti piccoli insieme, quindi capita il 429 "Too many concurrent requests", che passa in un
+ * attimo. Sul limite al minuto si rinuncia subito: la mappa ha già il meteo di base e il browser riprova più tardi.
+ */
+const TILE_RETRY = { delays: [500, 1500, 3000], rateLimitWaitMs: 0 };
 /**
  * Simulatore: un giorno non in cache vale circa 270 delle 600 chiamate al minuto gratuite (54 nodi per 5 blocchi di
  * 14 giorni). Pause per gli errori passeggeri: troppe richieste insieme, rete, 5xx.
@@ -112,7 +117,7 @@ async function fetchNodes(
   models: Models,
   span: Span,
   revalidate: number,
-  quick = false,
+  retry?: { delays: number[]; rateLimitWaitMs: number },
 ): Promise<OpenMeteoLocation[]> {
   const lats = flat.map((f) => (grid.lat0 + Math.floor(f / grid.nlon) * grid.step).toFixed(4));
   const lons = flat.map((f) => (grid.lon0 + (f % grid.nlon) * grid.step).toFixed(4));
@@ -137,8 +142,8 @@ async function fetchNodes(
     `${base}?${params}`,
     revalidate,
     archive ? HISTORY_TIMEOUT_MS : TIMEOUT_MS,
-    quick ? QUICK_RETRY_DELAYS_MS : archive ? HISTORY_RETRY_DELAYS_MS : host === "era5" ? PAST_RETRY_DELAYS_MS : RETRY_DELAYS_MS,
-    quick ? 0 : host === "era5" ? PAST_RATE_LIMIT_WAIT_MS : RATE_LIMIT_WAIT_MS,
+    retry ? retry.delays : archive ? HISTORY_RETRY_DELAYS_MS : host === "era5" ? PAST_RETRY_DELAYS_MS : RETRY_DELAYS_MS,
+    retry ? retry.rateLimitWaitMs : host === "era5" ? PAST_RATE_LIMIT_WAIT_MS : RATE_LIMIT_WAIT_MS,
   );
   const out = Array.isArray(json) ? json : [json];
   if (out.length !== flat.length) throw new Error(`Open-Meteo: ${out.length} nodi invece di ${flat.length}`);
@@ -346,11 +351,11 @@ export async function loadQuickWeather(region: string, grid: WeatherGrid, nodes:
   const notes: string[] = [];
   const load = async (batch: number[]) => {
     try {
-      return await fetchNodes("forecast", coarse, batch, MODELS, span, QUICK_REVALIDATE_SECONDS, true);
+      return await fetchNodes("forecast", coarse, batch, MODELS, span, QUICK_REVALIDATE_SECONDS, QUICK_RETRY);
     } catch (err) {
       console.error("meteo generico: ICON-2I non disponibile, riprovo con best_match:", err);
     }
-    const out = await fetchNodes("forecast", coarse, batch, FALLBACK_MODELS, span, QUICK_REVALIDATE_SECONDS, true);
+    const out = await fetchNodes("forecast", coarse, batch, FALLBACK_MODELS, span, QUICK_REVALIDATE_SECONDS, QUICK_RETRY);
     notes.push("senza il modello ICON-2I");
     return out;
   };
@@ -360,6 +365,45 @@ export async function loadQuickWeather(region: string, grid: WeatherGrid, nodes:
     quick: true,
     source: "Open-Meteo: lettura generica su una griglia di circa 35 km (ItaliaMeteo-ARPAE ICON-2I dove disponibile, altrimenti best_match); CC BY 4.0",
   });
+}
+
+/**
+ * Blocchi chiusi di un riquadro: 42 giorni più quello in corso. Il modello guarda fino a ~40 giorni indietro; per i giorni
+ * prima resta il meteo di base, e ogni riquadro costa un terzo di chiamate in meno.
+ */
+const TILE_CLOSED_BLOCKS = 3;
+/** Giorni passati che un riquadro deve avere: sotto, il modello ha un buco e resta il meteo di base. */
+const TILE_MIN_DAYS = 40;
+
+/**
+ * Un riquadro di meteo preciso, dal solo ICON-2I: niente riserve, perché un modello più grezzo peggiorerebbe il meteo di
+ * base invece di affinarlo. I giorni che ICON-2I non ha (dal quarto di previsione) mancano e resta la base.
+ * Anche i giorni passati vengono dall'API di previsione: il 27/12/2026 dava gli stessi valori dell'archivio (0 differenze
+ * su tre zone intere) in 1–3 s invece di 13–84. I blocchi già chiusi si chiedono a parte: restano in cache una settimana.
+ */
+export async function loadWeatherTile(grid: WeatherGrid, id: { level: number; i: number; j: number }): Promise<WeatherTile> {
+  const today = dayNum(todayInRome());
+  const open = Math.floor((today - 1) / BLOCK_DAYS) * BLOCK_DAYS;
+  const first = open - TILE_CLOSED_BLOCKS * BLOCK_DAYS;
+  const nodes = Array.from({ length: grid.nlat * grid.nlon }, (_, k) => k);
+  const load = (start: number, end: number, revalidate: number) =>
+    fetchNodes("forecast", grid, nodes, [MODELS[0]], { start: isoOf(start), end: isoOf(end) }, revalidate, TILE_RETRY);
+  const [closed, recent] = await Promise.all([load(first, open - 1, CLOSED_BLOCK_REVALIDATE_SECONDS), load(open, today + 3, REVALIDATE_SECONDS)]);
+  const series = nodes.map((k) => joinSeries([seriesOf(closed[k]), seriesOf(recent[k])], isoOf(first), "9999-12-31"));
+  const kept = series[0].time.map((_, d) => d).filter((d) => series.every((s) => DAILY.every((k) => Number.isFinite(s.values[k][d] ?? NaN))));
+  if (kept.filter((d) => dayNum(series[0].time[d]) < today).length < TILE_MIN_DAYS) throw new Error("ICON-2I senza troppi giorni passati");
+  const pick = (k: Daily) => series.map((s) => kept.map((d) => Math.round(s.values[k][d]! * 10) / 10));
+  return {
+    ...id,
+    dates: kept.map((d) => series[0].time[d]),
+    elev: recent.map((l) => Math.round(l.elevation)),
+    precip: pick("precipitation_sum"),
+    tmean: pick("temperature_2m_mean"),
+    tmin: pick("temperature_2m_min"),
+    tmax: pick("temperature_2m_max"),
+    et0: pick("et0_fao_evapotranspiration"),
+    gust: pick("wind_gusts_10m_max"),
+  };
 }
 
 /**

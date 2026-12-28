@@ -2,7 +2,7 @@
 // - codice Next (/_next/static): cache-first, i file sono immutabili
 // - dataset regionali (/data), icone, foto dei sosia (/img) e Carta dei boschi (/tiles): stale-while-revalidate
 // - meteo (/api/weather): rete prima, ultima copia salvata se offline o se il server risponde con un errore; i giorni
-//   simulati e le zone di dettaglio stanno in una cache a parte, con un tetto di voci
+//   simulati stanno in una cache a parte, con un tetto di voci; i riquadri da vicino non si salvano
 // - tile di mappa, rilievo e satellite: stale-while-revalidate con un tetto di voci
 
 const VERSION = "fs-v1";
@@ -46,7 +46,7 @@ self.addEventListener("install", (event) => {
   );
 });
 
-/** Giorno simulato (?date=) o zona di dettaglio: ogni indirizzo è diverso e, senza un tetto, si accumulerebbero. */
+/** Giorno simulato (?date=) o riquadro da vicino: ogni indirizzo è diverso e, senza un tetto, si accumulerebbero. */
 const isExtraWeather = (url) => url.pathname.startsWith("/api/weather") && (url.searchParams.has("date") || url.pathname.endsWith("/zone"));
 
 // prima stavano insieme al resto: si tolgono dalla cache dei dati
@@ -146,6 +146,8 @@ self.addEventListener("fetch", (event) => {
     if (["/data/", "/icons/", "/img/", "/tiles/"].some((p) => url.pathname.startsWith(p))) {
       return event.respondWith(staleWhileRevalidate(request, DATA, event));
     }
+    // solo dalla rete: una copia di giorni fa metterebbe previsioni vecchie sopra il meteo di base più nuovo
+    if (url.pathname === "/api/weather/zone") return;
     if (url.pathname.startsWith("/api/weather")) return event.respondWith(networkFirst(request, isExtraWeather(url) ? EXTRA_WEATHER : DATA));
     if (request.mode === "navigate") {
       return event.respondWith(networkFirst(request, DATA).catch(() => caches.match("/")));
