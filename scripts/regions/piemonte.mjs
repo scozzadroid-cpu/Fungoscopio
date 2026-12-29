@@ -1,7 +1,8 @@
 // Fonti del Piemonte:
 //   boschi: Carta forestale regionale ed. 2025 (Regione Piemonte / IPLA, CC BY 4.0), GeoPackage 1:10.000
 //   suolo:  classi di pH del topsoil della Carta dei suoli 1:50.000 (Regione Piemonte / IPLA) dove esiste
-//           (pianura, colline, prealpi); altrove pH 0–10 cm di OpenLandMap 250 m (Hengl et al.,
+//           (pianura, colline, prealpi); altrove la Carta dei suoli 1:250.000, con il pH letto dalle schede
+//           dei tipi di suolo; nei pochi buchi rimasti pH 0–10 cm di OpenLandMap 250 m (Hengl et al.,
 //           CC BY-SA 4.0) ricalibrato sui boschi coperti da entrambe le fonti. I modelli globali,
 //           addestrati soprattutto su suoli agrari, sovrastimano il pH dei suoli forestali.
 
@@ -9,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { CACHE, extractZip, fetchCached } from "../lib/util.mjs";
 import { readPolygons } from "../lib/gpkg.mjs";
+import { readDbf, readShpPolygons } from "../lib/shp.mjs";
 import { ClassGrid, toUTM } from "../lib/raster.mjs";
 import { GeoWindow } from "../lib/cog.mjs";
 
@@ -24,6 +26,10 @@ export const sources = [
   {
     label: "Carta dei suoli 1:50.000, reazione del topsoil — Regione Piemonte, IPLA",
     url: "https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/search?any=carta%20dei%20suoli",
+  },
+  {
+    label: "Carta dei suoli 1:250.000 e schede dei sottogruppi — Regione Piemonte, IPLA",
+    url: "https://suolo.ipla.org/s_sottogruppi.php",
   },
   {
     label: "pH del suolo 0–10 cm, OpenLandMap 250 m — Hengl et al. (CC BY-SA 4.0), ricalibrato",
@@ -170,6 +176,45 @@ async function loadRegionalReaction(log) {
   };
 }
 
+const SOIL250_URL = "https://www.datigeo-piem-download.it/direct/Geoportale/RegionePiemonte/AGRICOLTURA/CarteSuoli/Carta_Suoli_250.zip";
+/** Quota minima dell'unità (%) con un pH noto: rocce e tipi senza scheda restano fuori dalla media. */
+const MIN_KNOWN = 30;
+
+/** Ogni unità della carta 1:250.000 è un'associazione di più suoli: il pH è la media pesata sulle loro percentuali. */
+async function loadSoil250(log) {
+  const dir = path.join(CACHE, "piemonte", "suoli250");
+  const base = path.join(dir, "cartasuoli250");
+  if (!fs.existsSync(`${base}.shp`)) {
+    log("  scarico la Carta dei suoli 1:250.000 (~21 MB)…");
+    await fetchCached(SOIL250_URL, "piemonte/Carta_Suoli_250.zip", { timeoutMs: 10 * 60 * 1000 });
+    extractZip(path.join(CACHE, "piemonte", "Carta_Suoli_250.zip"), dir);
+  }
+  const { ph: known } = JSON.parse(fs.readFileSync(new URL("./piemonte-suoli250-ph.json", import.meta.url), "utf8"));
+  const units = readDbf(`${base}.dbf`).map((r) => {
+    let sum = 0;
+    let w = 0;
+    for (let k = 1; k <= 6; k++) {
+      const v = known[r[`sgr${k}`]];
+      const share = Number(r[`perc${k}`]);
+      if (v && share) {
+        sum += v * share;
+        w += share;
+      }
+    }
+    return w >= MIN_KNOWN ? sum / w : null;
+  });
+  // la griglia è a 8 bit: pH × 20
+  const grid = new ClassGrid([300000, 4870000, 530000, 5150000], 100);
+  readShpPolygons(`${base}.shp`).forEach((rings, i) => {
+    if (rings.length && units[i] != null) grid.fillPolygon(rings, Math.round(units[i] * 20));
+  });
+  log(`  Carta dei suoli 1:250.000: ${units.filter((v) => v != null).length} poligoni con il pH su ${units.length}`);
+  return (lon, lat) => {
+    const v = grid.get(...toUTM(lon, lat, 32));
+    return v ? v / 20 : null;
+  };
+}
+
 export async function loadPh(bbox, log, { forest } = {}) {
   const win = [bbox[0] - 0.05, bbox[1] - 0.05, bbox[2] + 0.05, bbox[3] + 0.05];
   const layers = [];
@@ -182,6 +227,7 @@ export async function loadPh(bbox, log, { forest } = {}) {
     return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
   };
   const regional = await loadRegionalReaction(log);
+  const soil250 = await loadSoil250(log);
 
   // calibrazione lineare regionale ~ OpenLandMap sui punti boscati coperti da entrambe le fonti
   let n = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
@@ -207,6 +253,8 @@ export async function loadPh(bbox, log, { forest } = {}) {
     sample(lon, lat) {
       const r = regional(lon, lat);
       if (r != null) return r;
+      const s = soil250(lon, lat);
+      if (s != null) return s;
       const o = olm(lon, lat);
       return o == null ? null : Math.min(8.5, Math.max(3.8, a + b * o));
     },
