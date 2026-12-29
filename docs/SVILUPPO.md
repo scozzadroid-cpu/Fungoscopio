@@ -20,8 +20,8 @@ guide, falsi amici e carte d'identità. Le voci piemontesi vanno ancora controll
 |---|---|
 | `components/App.tsx` | stato dell'app: specie scelte, livello, giorno, filtri, caricamento di celle e meteo, Carta dei boschi, schede aperte |
 | `components/MapView.tsx` | mappa MapLibre: celle H3 colorate via feature-state `v`, Carta dei boschi (raster), zone, avvistamenti, selezione |
-| `components/Sidebar.tsx` | pannello unico, senza modalità: in vista specie, condizioni in breve, mappa e legenda; il resto in quattro sezioni chiuse che dicono cosa contengono e restano come le si lascia (`SidebarUi`, nel browser). `#completo` le apre tutte. A pannello ridotto sul telefono la scelta della mappa compare solo se non è quella della previsione. Contiene: specie, livello, legende (anche `ForestLegend` e `ForestStrip` a pannello ridotto), filtri, opzioni |
-| `components/CellPanel.tsx` | scheda della cella toccata: specie possibili, meteo, grafici |
+| `components/Sidebar.tsx` | pannello unico, senza modalità: in vista specie, condizioni in breve, mappa e legenda; il resto in quattro sezioni chiuse che dicono cosa contengono e restano come le si lascia (`SidebarUi`, nel browser). `#completo` le apre tutte. Se sfondo, simboli, opacità o 3D non sono quelli iniziali compare la riga «Aspetto» con «Vista iniziale», che li rimette a posto; a pannello ridotto sul telefono solo per lo sfondo, che resta salvato. A pannello ridotto sul telefono la scelta della mappa compare solo se non è quella della previsione. Contiene: specie, livello, legende (anche `ForestLegend` e `ForestStrip` a pannello ridotto), filtri, opzioni |
+| `components/CellPanel.tsx` | scheda della cella toccata: specie possibili, valori divisi nei tre fattori del modello (si colora solo ciò che frena, sotto 55%), raffiche degli ultimi 7 giorni come informazione, grafici |
 | `components/FiltersPanel.tsx` | filtri della mappa |
 | `components/SpeciesPicker.tsx` | menu per scegliere le specie |
 | `components/useForecast.ts` | avvia il calcolo nel worker e tiene la previsione |
@@ -42,7 +42,7 @@ guide, falsi amici e carte d'identità. Le voci piemontesi vanno ancora controll
 | `lib/forecast.worker.ts` | calcolo della previsione in un Web Worker, con risultati parziali |
 | `lib/forest.ts` | classi e gruppi forestali con colori e alberi |
 | `lib/layers.ts` | livelli della mappa e loro scale di colore |
-| `lib/edibility.ts` | commestibilità, sindromi, contrassegni (teschio, cappello da mago, triangolo) |
+| `lib/edibility.ts` | commestibilità, sindromi, contrassegni (teschio, cappello da mago, triangolo) e avviso sulla raccolta degli allucinogeni (`pickingLaw`) |
 | `lib/toxins.ts` + `components/ToxinView.tsx` | le sostanze tossiche e psicoattive spiegate (cosa fanno, cottura, tempi, cure); `toxinsOf()` le ricava da sindrome, slug e "tossico da crudo". Mostrate nella scheda specie (`ToxicityPanel` con `slug`), in ogni scheda dei tossici e nella sezione "Le sostanze" |
 | `lib/toxic.ts` | schede della pagina dei velenosi (prevalgono sulla scheda della specie con lo stesso slug) |
 | `lib/lookalikes.ts` + `lib/lookalike-photos.json` | 70 coppie dei falsi amici, ognuna con le prove in ordine (`tests`, la prima è la più decisiva) e le insidie (`traps`); foto con autore e licenza (`photo` se la coppia mostra uno stadio o una specie particolare, come l'uovo chiuso della tignosa verdognola), `lookalikePhoto()` per i sosia delle schede |

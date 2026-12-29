@@ -12,6 +12,8 @@
   --text: #f3f1ff;
   --text-2: #c6c2e2;
   --muted: #9f9bc0;
+  /* titoli delle sezioni nella scheda della zona */
+  --section: #b3a2f5;
   --grid: #241f3a;
   --axis: #352e52;
   /* verde acqua: indice, selezione, azioni principali */
@@ -1102,38 +1104,90 @@ h3 {
   color: var(--text-2);
   margin: 0 0 12px;
 }
-.meters {
+/* valori dietro l'indice: una riga ciascuno, barre e numeri allineati, divisi nei tre fattori del modello */
+.factors {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px 14px;
-  margin-bottom: 12px;
+  gap: 5px;
+  margin: 10px 0 12px;
 }
-.meter-head {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
+.factor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px 44px;
+  column-gap: 10px;
+  align-items: center;
+  min-height: 22px;
+  font-size: 13px;
   color: var(--text-2);
-  margin-bottom: 4px;
 }
-.meter-val {
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
+.factor-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 7px;
 }
-.meter-track {
-  height: 6px;
-  border-radius: 3px;
+.factor-name small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.factor > b {
+  font: 500 13px var(--font-mono), monospace;
+  text-align: right;
+  white-space: nowrap;
+}
+.factor-track {
+  height: 4px;
+  border-radius: 2px;
   background: var(--surface-3);
   overflow: hidden;
 }
-.meter-fill {
+.factor-track > i {
+  display: block;
   height: 100%;
-  border-radius: 3px;
-  background: linear-gradient(90deg, var(--accent-deep), var(--accent));
+  background: var(--muted);
 }
-.meter-hint {
+.factor.is-head {
+  margin-top: 10px;
+  color: var(--text);
+  font-weight: 600;
+}
+.factor.is-head:first-child {
+  margin-top: 0;
+}
+.factor.is-head > b {
+  font-weight: 600;
+}
+.factor.is-head .factor-track {
+  height: 6px;
+  border-radius: 3px;
+}
+.factor.is-head .factor-track > i {
+  background: var(--text-2);
+}
+.factor.is-info {
+  grid-template-columns: minmax(0, 1fr) 46px 62px;
+}
+.factor > b small {
   font-size: 12px;
   color: var(--muted);
-  margin-top: 3px;
+}
+.factor-days {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 18px;
+}
+.factor-days > i {
+  flex: 1;
+  background: var(--axis);
+}
+.factor-days > .is-top {
+  background: var(--text-2);
+}
+.factor-note {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
 }
 .chart-note {
   font-size: 12px;
@@ -2223,7 +2277,6 @@ h3 {
 .legend-ticks span,
 .slider-val,
 .coords,
-.meter-val,
 .toggle-note,
 .stat-unit,
 .chart-tip-val {
@@ -3059,6 +3112,20 @@ h3 {
 }
 .tox-panel .tox-warning {
   color: var(--text);
+}
+/* allucinogeni: raccolta vietata (o no) e perché */
+.picking-law,
+.tox-panel .picking-law {
+  margin: 8px 0 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.picking-law b {
+  color: var(--text);
+}
+.picking-law.is-banned b {
+  color: var(--critical-soft);
 }
 /* le sostanze tossiche: nella scheda della specie, nelle schede dei tossici e nella sezione "Le sostanze" */
 .toxin-details {
@@ -6019,7 +6086,7 @@ button.idcard-test:hover {
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0;
-  color: var(--text);
+  color: var(--section);
 }
 .select-label,
 .filters-sub,

@@ -26,7 +26,7 @@ import { filterParts } from "@/lib/filterText";
 import { isolateKeyOfClass } from "./forestTiles";
 import type { Place } from "@/lib/places";
 import type { Basemap, HoverInfo, MapTarget, SightingPoint } from "./MapView";
-import Sidebar from "./Sidebar";
+import Sidebar, { DEFAULT_OPACITY } from "./Sidebar";
 import Logo from "./Logo";
 import { useI18n } from "@/lib/i18n";
 import { usePersistentState } from "./usePersistentState";
@@ -191,7 +191,7 @@ export default function App() {
       days: "open" as "open" | "compact" | "hidden",
       focus: false,
       basemap: "dark" as Basemap,
-      opacity: 0.9,
+      opacity: DEFAULT_OPACITY,
       // null finché non la si apre: all'inizio la mappa resta libera
       legend: null as boolean | null,
     },
@@ -938,6 +938,13 @@ export default function App() {
         onBasemap={(basemap) => setUi({ basemap })}
         opacity={ui.opacity}
         onOpacity={(opacity) => setUi({ opacity })}
+        onResetView={() => {
+          setUi({ basemap: "dark", opacity: DEFAULT_OPACITY });
+          setShowZones(true);
+          setShowSightings(true);
+          setTerrain3d(false);
+          setColumns(false);
+        }}
         ui={{ collapsed: ui.collapsed, zonesOpen: ui.zonesOpen, dataOpen: ui.dataOpen, moreFilters: ui.moreFilters, viewOpen: ui.viewOpen, filtersOpen: ui.filtersOpen, simOpen: ui.simOpen }}
         onUi={setUi}
         onHide={() => setUi({ sidebarHidden: true })}

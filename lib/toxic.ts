@@ -216,7 +216,7 @@ export const TOXIC: ToxicMushroom[] = [
     edibility: "allucinogeno",
     syndrome: "psilocibinica",
     summary:
-      "Piccolo fungo dei pascoli con la psilocibina, un allucinogeno nella tabella I degli stupefacenti (DPR 309/1990): raccoglierlo e detenerlo è vietato.",
+      "Piccolo fungo dei pascoli che contiene psilocibina, un allucinogeno. Negli stessi prati crescono funghetti bruni mortali.",
     id: [
       "Cappello 0,5–2,5 cm, conico e appuntito con un capezzolo in cima; non si apre mai.",
       "Pelle viscida che si stacca come una pellicina gelatinosa quando si divide il cappello.",

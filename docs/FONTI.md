@@ -27,6 +27,10 @@ usati per tarare il modello sono nel [metodo](METODO.md#studi-di-riferimento).
 - Commestibilità e tossicità: Regione Piemonte, *Guida ragionata alla commestibilità dei funghi* (Sitta et al.,
   2021), dati regionali sulle intossicazioni e sull'attività degli ispettorati micologici; per l'agarico equestre
   l'[ordinanza del Ministero della Salute del 20 agosto 2002](https://faolex.fao.org/docs/pdf/ita33078.pdf)
+- Raccolta degli allucinogeni: DPR 309/1990, tabella I nel testo del
+  [D.L. 36/2014](https://antidroga.interno.gov.it/wp-content/uploads/2019/05/D.L.-20-marzo-2014-n.-36.pdf) (psilocibina, psilocina e
+  i funghi dei generi *Stropharia*, *Conocybe* e *Psilocybe*); per il titolo di raccolta la
+  [L.R. 24/2007](http://arianna.cr.piemonte.it/iterlegcoordweb/dettaglioLegge.do?urnLegge=urn:nir:regione.piemonte:legge:2007-12-17;24@2024-04-05)
 - Caratteri dei sosia aggiunti il 22/12/2026: [boletales.com](https://boletales.com/),
   [MushroomExpert](https://www.mushroomexpert.com/), [First Nature](https://www.first-nature.com/fungi/),
   [Beaty Biodiversity Museum](https://explore.beatymuseum.ubc.ca/mushroomsup/A_phalloides.html) per l'uovo di

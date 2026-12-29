@@ -89,3 +89,28 @@ export function toxMarks(edibility: Edibility, syndrome?: SyndromeId): ToxMark[]
   if (syndrome && PSYCHOACTIVE.includes(syndrome)) marks.push("psychoactive");
   return marks;
 }
+
+/**
+ * Si può raccogliere? Il DPR 309/1990 (tabella I, testo del D.L. 36/2014) elenca la psilocibina, la psilocina e i funghi dei generi
+ * Stropharia, Conocybe e Psilocybe; muscimolo e acido ibotenico non ci sono, nemmeno nei decreti usciti fino a febbraio 2026.
+ * Il titolo di raccolta della L.R. 24/2007 riguarda solo la raccolta dei funghi e non autorizza a detenere stupefacenti.
+ */
+export function pickingLaw(scientific: string, syndrome?: SyndromeId): { banned: boolean; title: string; text: string } | null {
+  if (syndrome === "psilocibinica")
+    return {
+      banned: true,
+      title: "Raccolta vietata, anche con il patentino",
+      text: `${
+        scientific.startsWith("Psilocybe")
+          ? "I funghi del genere Psilocybe sono nella tabella I degli stupefacenti (DPR 309/1990)"
+          : "Contiene psilocibina, che è nella tabella I degli stupefacenti (DPR 309/1990)"
+      }: cogliere il fungo vuol dire detenerlo, ed è vietato. Il titolo di raccolta della Regione non dà questo permesso.`,
+    };
+  if (syndrome === "panterinica")
+    return {
+      banned: false,
+      title: "Da lasciare nel bosco",
+      text: "Non è tra gli stupefacenti, quindi quella legge non ne vieta la raccolta, ma è tossico e non va mangiato. Danneggiarlo è vietato (L.R. 24/2007, art. 2).",
+    };
+  return null;
+}

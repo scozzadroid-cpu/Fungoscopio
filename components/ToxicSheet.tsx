@@ -7,7 +7,7 @@ import { photosOf } from "@/lib/lookalikes";
 import { TOXIC_SECTIONS, onMap, pairsWith, sectionOf, toxicMushrooms, type ToxicMushroom } from "@/lib/toxic";
 import { TOXINS, TOXIN_ORDER, toxinsOf } from "@/lib/toxins";
 import { ToxinBody, ToxinDetails } from "./ToxinView";
-import { EdibilityBadge, EdibilityIcon, SkullIcon, ToxicityLegend, WarningIcon, WizardHatIcon } from "./Edibility";
+import { PickingLaw, EdibilityBadge, EdibilityIcon, SkullIcon, ToxicityLegend, WarningIcon, WizardHatIcon } from "./Edibility";
 import IdCardView from "./IdCardView";
 import { Credit, PhotoZoom, type Zoom } from "./LookalikesSheet";
 import SearchBox, { matches } from "./SearchBox";
@@ -114,6 +114,13 @@ export default function ToxicSheet({
               <h3 className={`tox-${s.mark}`}>
                 {s.label} <span className="tab-count">{list.length}</span>
               </h3>
+              {s.mark === "psychoactive" && (
+                <p className="picking-law is-banned">
+                  <b>Con la psilocibina: raccolta vietata, anche con il patentino.</b> Psilocibina, psilocina e i funghi del genere Psilocybe sono nella
+                  tabella I degli stupefacenti (DPR 309/1990): coglierli vuol dire detenerli, e il titolo di raccolta della Regione non dà questo permesso.
+                  L&apos;ovolo malefico e le altre amanite di questa sezione non sono in quella tabella, ma sono tossici: lasciali nel bosco.
+                </p>
+              )}
               {list.map((t) => (
                 <ToxicCard key={t.slug} t={t} onZoom={setZoom} onPair={onPair} onSpecies={onSpecies} />
               ))}
@@ -208,6 +215,7 @@ function ToxicCard({
           </div>
         </header>
         <p className="tox-card-summary">{t.summary}</p>
+        <PickingLaw scientific={t.scientific} syndrome={t.syndrome} />
         <h5>Come riconoscerlo</h5>
         <ul className="bullets">
           {t.id.map((line) => (

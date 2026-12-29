@@ -1,5 +1,5 @@
 import type { JSX } from "react";
-import { SYNDROMES, toxMark, toxMarks, type Edibility, type SyndromeId, type ToxMark } from "@/lib/edibility";
+import { pickingLaw, SYNDROMES, toxMark, toxMarks, type Edibility, type SyndromeId, type ToxMark } from "@/lib/edibility";
 import { toxinsOf } from "@/lib/toxins";
 import { ToxinDetails } from "./ToxinView";
 
@@ -105,18 +105,31 @@ export function ToxTrail({ edibility, syndrome, size = 13 }: { edibility: Edibil
   );
 }
 
+/** Allucinogeni: se la raccolta è vietata, e perché il titolo di raccolta non basta. */
+export function PickingLaw({ scientific, syndrome }: { scientific: string; syndrome?: SyndromeId }) {
+  const law = pickingLaw(scientific, syndrome);
+  if (!law) return null;
+  return (
+    <p className={`picking-law${law.banned ? " is-banned" : ""}`}>
+      <b>{law.title}.</b> {law.text}
+    </p>
+  );
+}
+
 /** Riquadro in evidenza per le specie tossiche: sindrome, sintomi e avvertenze. */
 export function ToxicityPanel({
   edibility,
   syndrome,
   warning,
   slug,
+  scientific = "",
 }: {
   edibility: Edibility;
   syndrome?: SyndromeId;
   warning?: string;
   /** id della specie: mostra le sostanze tossiche */
   slug?: string;
+  scientific?: string;
 }) {
   if (!syndrome && !warning) return null;
   const s = syndrome ? SYNDROMES[syndrome] : null;
@@ -131,6 +144,7 @@ export function ToxicityPanel({
           {s && <b>{s.name}</b>}
         </div>
         {s && <p>{s.symptoms}</p>}
+        <PickingLaw scientific={scientific} syndrome={syndrome} />
         {warning && <p className="tox-warning">{warning}</p>}
         {slug && <ToxinDetails toxins={toxinsOf(slug, edibility, syndrome)} />}
       </div>

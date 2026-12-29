@@ -2126,7 +2126,7 @@ const SPECIES_DATA: Species[] = [
     edibility: "allucinogeno",
     syndrome: "psilocibinica",
     warning:
-      "Allucinogeno: la psilocibina è nella tabella I degli stupefacenti (DPR 309/1990), detenerlo è vietato. Nei prati crescono funghetti bruni simili che contengono amatossine mortali.",
+      "Nei prati crescono funghetti bruni simili che contengono amatossine mortali.",
     summary:
       "Piccolo fungo dei pascoli dal cappello a punta, tra l'erba concimata dal bestiame in autunno. Contiene psilocibina: è un allucinogeno, non un fungo da raccolta.",
     identification: [
@@ -3735,7 +3735,6 @@ const SPECIES_DATA: Species[] = [
     color: "#a07856",
     edibility: "allucinogeno",
     syndrome: "psilocibinica",
-    warning: "Contiene psilocibina, nella tabella I degli stupefacenti (DPR 309/1990): raccoglierlo e detenerlo è vietato.",
     summary:
       "Il paneolo più comune nei prati concimati e sul letame, in tutta Italia. È l'unico paneolo dei nostri prati con psilocibina costante: già nel 1972 l'Università di Torino l'ha trovata in esemplari piemontesi (Fiussello e Ceruti Scurti). Negli stessi posti crescono funghetti bruni mortali.",
     identification: [
@@ -3794,7 +3793,6 @@ const SPECIES_DATA: Species[] = [
     color: "#9aa6b0",
     edibility: "allucinogeno",
     syndrome: "psilocibinica",
-    warning: "Contiene psilocibina, nella tabella I degli stupefacenti (DPR 309/1990): raccoglierlo e detenerlo è vietato.",
     summary:
       "Un paneolo tropicale del letame di cavallo, con molta psilocibina. In Italia è raro: è stato trovato nel Torinese (Fiussello, 1972), probabilmente arrivato con il letame dei cavalli da corsa. Nessun avvistamento recente in Piemonte: la mappa mostra solo dove potrebbe trovare letame e caldo.",
     identification: [
@@ -3847,7 +3845,6 @@ const SPECIES_DATA: Species[] = [
     color: "#8d9a94",
     edibility: "allucinogeno",
     syndrome: "psilocibinica",
-    warning: "Contiene psilocibina, nella tabella I degli stupefacenti (DPR 309/1990): raccoglierlo e detenerlo è vietato.",
     summary:
       "Un pluteo grigio del legno marcio di salici e ontani, raro in Italia. Contiene psilocibina e psilocina, a volte in quantità alte. Si riconosce dalla sfumatura verde-azzurra alla base del gambo.",
     identification: [
@@ -3908,7 +3905,7 @@ const SPECIES_DATA: Species[] = [
     edibility: "allucinogeno",
     syndrome: "psilocibinica",
     warning:
-      "Contengono psilocibina, nella tabella I degli stupefacenti (DPR 309/1990). E le inocibi sono quasi tutte cariche di muscarina: nessuna va mangiata.",
+      "Le inocibi sono quasi tutte cariche di muscarina: nessuna va mangiata.",
     summary:
       "Due inocibi che al posto della muscarina hanno psilocibina e beocistina (Samorini 1992 e le analisi europee che cita). Si riconoscono dal centro del cappello verdastro (I. corydalina) o dalla carne che arrossa e dal verde-azzurro alla base del gambo (I. haemacta). Rare, nei boschi di latifoglie su calcare.",
     identification: [
@@ -3973,7 +3970,7 @@ const SPECIES_DATA: Species[] = [
     edibility: "allucinogeno",
     syndrome: "psilocibinica",
     warning:
-      "Contiene psilocibina, nella tabella I degli stupefacenti (DPR 309/1990): raccoglierla e detenerla è vietato. Cresce sullo stesso cippato della galerina, mortale.",
+      "Cresce sullo stesso cippato della galerina, mortale.",
     summary:
       "Una psilocibe del legno con il cappello ondulato color caramello, tra le più ricche di psilocibina. In Italia è rara: Samorini la cita in Calabria e in Abruzzo e, forse, sulle Alpi; si diffonde con il cippato e la pacciamatura dei giardini. Il pericolo vero è la galerina, mortale, che cresce negli stessi posti.",
     identification: [

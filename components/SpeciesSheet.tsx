@@ -127,7 +127,7 @@ export default function SpeciesSheet({
             dati, prendila come un&apos;indicazione di massima. Per questo la specie non si spunta da sola.
           </p>
         )}
-        <ToxicityPanel edibility={sp.edibility} syndrome={sp.syndrome} warning={sp.warning} slug={sp.id} />
+        <ToxicityPanel edibility={sp.edibility} syndrome={sp.syndrome} warning={sp.warning} slug={sp.id} scientific={sp.scientific} />
 
         <section className="sheet-grid">
           <div>

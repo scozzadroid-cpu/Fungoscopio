@@ -210,17 +210,3 @@ export function IndexChart(props: { dates: string[]; values: number[]; todayInde
   );
 }
 
-export function Meter({ label, value, hint }: { label: string; value: number; hint?: string }) {
-  return (
-    <div className="meter" title={hint}>
-      <div className="meter-head">
-        <span>{label}</span>
-        <span className="meter-val">{Math.round(value * 100)}%</span>
-      </div>
-      <div className="meter-track">
-        <div className="meter-fill" style={{ width: `${Math.max(0, Math.min(1, value)) * 100}%` }} />
-      </div>
-      {hint && <div className="meter-hint">{hint}</div>}
-    </div>
-  );
-}

@@ -96,6 +96,8 @@ interface Props {
   onBasemap: (b: Basemap) => void;
   opacity: number;
   onOpacity: (v: number) => void;
+  /** Rimette sfondo, simboli, opacità e 3D come alla prima apertura. */
+  onResetView: () => void;
   ui: SidebarUi;
   onUi: (patch: Partial<SidebarUi>) => void;
   onHide: () => void;
@@ -108,6 +110,9 @@ interface Props {
   filterLowered: boolean;
   sim: SimProps;
 }
+
+/** Opacità delle celle alla prima apertura. */
+export const DEFAULT_OPACITY = 0.9;
 
 /** Opacità del riempimento di un indice a quel valore, come sulla mappa. */
 function opacityAt(stops: Stop[], v: number): number {
@@ -188,6 +193,16 @@ export default function Sidebar(p: Props) {
   /** Telefono a pannello ridotto: una riga al massimo. */
   const short = mobile && p.ui.collapsed;
   const parts = filterParts(p.filters, t, loc);
+
+  // aspetto cambiato rispetto alla prima apertura: lo sfondo resta salvato, quindi serve un modo rapido per tornare indietro
+  const changed = [
+    p.basemap !== "dark" && t("sfondo {nome}", { nome: (basemapOptions.find((o) => o.value === p.basemap)?.label ?? "").toLowerCase() }),
+    !p.showZones && t("zone note nascoste"),
+    !p.showSightings && t("avvistamenti nascosti"),
+    p.terrain3d && t("rilievo 3D"),
+    p.columns && t("colonne 3D"),
+    p.opacity !== DEFAULT_OPACITY && t("opacità {n}%", { n: Math.round(p.opacity * 100) }),
+  ].filter(Boolean);
 
   // a pannello ridotto su telefono la scelta della mappa serve solo a dire che non è quella dell'indice
   const showLayerSelect = !(mobile && p.ui.collapsed && layer.id === "forecast");
@@ -270,6 +285,17 @@ export default function Sidebar(p: Props) {
             p.onLayer(id);
           }}
         />}
+        {/* a pannello ridotto solo lo sfondo, che resta salvato: il 3D ha già il suo pulsante */}
+        {changed.length > 0 && (!short || p.basemap !== "dark") && (
+          <div className="filter-line" role="status">
+            <span>
+              <b>{t("Aspetto:")}</b> {short ? changed[0] : changed.join(" · ")}
+            </span>
+            <button className="link-btn" onClick={p.onResetView}>
+              {t("Vista iniziale")}
+            </button>
+          </div>
+        )}
         {p.ui.collapsed && p.compare && (
           <ul className="compare-key">
             {[t(speciesById(p.selected[0]).name), t("simili"), t(speciesById(p.selected[1]).name)].map((name, k) => (

@@ -153,7 +153,7 @@ Come leggere i numeri:
     le raffiche di un altro anno. In questa prova le raffiche ERA5, più deboli, sono riportate alla scala di ICON-2I; usandole come sono, gli
     anni migliori sono 6 su 10. La regola svizzera ne chiede 8.
   - **Decisione**: il freno del vento esce dal modello. Non è dimostrato che il vento non conti: è il freno provato qui che non migliora la
-    previsione.
+    previsione. Le raffiche degli ultimi 7 giorni restano nella scheda della zona, come informazione.
   - **Limiti**: la temperatura è quella del modello a 2 m dal suolo, non misurata. L'indice usato per la Svizzera non ha la carta dei boschi e
     spiega poco il numero di specie per uscita (correlazione media 0,06): un effetto grande del vento si vedrebbe, uno piccolo può sfuggire.
 

@@ -15,7 +15,7 @@ import {
 } from "@/lib/model";
 import { scoreInk } from "@/lib/layers";
 import { useI18n } from "@/lib/i18n";
-import { IndexChart, Meter, RainChart, TempChart, shortDate } from "./charts";
+import { IndexChart, RainChart, TempChart, shortDate } from "./charts";
 import { toxMark } from "@/lib/edibility";
 import { ToxTrail } from "./Edibility";
 import LookalikeMark from "./LookalikeMark";
@@ -205,49 +205,46 @@ export default function CellPanel(p: Props) {
           <button type="button" className="link-btn" aria-expanded={full} onClick={() => p.onDetails(!full)}>
             {full ? t("Nascondi valori e grafici") : t("Mostra valori e grafici")}
           </button>
-          {full && <div className="meters">
-            <Meter label={t("Alberi adatti (simbionti)")} value={best.hab.host} hint={FOREST_INFO[f1] ? t(FOREST_INFO[f1].label) : undefined} />
-            <Meter
-              label={t("pH del suolo")}
-              value={best.hab.ph}
-              hint={t("ottimo {a}–{b}", { a: best.sp.model.ph[1].toLocaleString(loc), b: best.sp.model.ph[2].toLocaleString(loc) })}
-            />
-            <Meter
-              label={t("Quota")}
-              value={best.hab.elevation}
-              hint={t("ottimo {a}–{b} m", { a: best.sp.model.elevation[1], b: best.sp.model.elevation[2] })}
-            />
-            <Meter label={t("Copertura e pendenza")} value={best.hab.cover * best.hab.slope} />
-            {best.diag && (
-              <>
-                <Meter
-                  label={t("Pioggia che fa partire la nascita (innesco)")}
-                  value={best.diag.trigger}
-                  hint={t("{a}–{b} giorni prima", { a: best.sp.model.lag.min, b: best.sp.model.lag.max })}
-                />
-                <Meter
-                  label={t("Pioggia di fondo")}
-                  value={best.diag.cumulative}
-                  hint={t("{mm} mm, {n} giorni piovosi in {d} gg", {
-                    mm: Math.round(best.diag.rainCum),
-                    n: best.diag.rainyDays,
-                    d: best.sp.model.cumulative.days,
-                  })}
-                />
-                <Meter
-                  label={t("Umidità del suolo")}
-                  value={best.diag.moisture}
-                  hint={t("{n} mm disponibili", { n: Math.round(best.diag.soilWater) })}
-                />
-                <Meter
-                  label={t("Temperatura")}
-                  value={best.diag.temperature * best.diag.frost * best.diag.heat}
-                  hint={t("media {d} gg {t} °C", { d: best.sp.model.tempDays, t: best.diag.tAvg.toLocaleString(loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) })}
-                />
-                <Meter label={t("Stagione")} value={best.diag.season} />
-              </>
-            )}
-          </div>}
+          {full && (
+            <div className="factors">
+              <Factor head label={t("Bosco e terreno")} value={best.hab.total} />
+              <Factor label={t("Alberi adatti")} value={best.hab.host} hint={FOREST_INFO[f1] ? t(FOREST_INFO[f1].label).toLowerCase() : undefined} />
+              <Factor
+                label={t("pH del suolo")}
+                value={best.hab.ph}
+                hint={t("ideale {a}–{b}", { a: best.sp.model.ph[1].toLocaleString(loc), b: best.sp.model.ph[2].toLocaleString(loc) })}
+              />
+              <Factor
+                label={t("Quota")}
+                value={best.hab.elevation}
+                hint={t("ideale {a}–{b} m", { a: Math.max(0, best.sp.model.elevation[1]), b: best.sp.model.elevation[2] })}
+              />
+              <Factor label={t("Copertura e pendenza")} value={best.hab.cover * best.hab.slope} />
+              {best.diag && (
+                <>
+                  <Factor head label={t("Stagione")} value={best.diag.season} />
+                  <Factor head label={t("Meteo")} value={best.diag.weather} />
+                  <Factor
+                    label={t("Pioggia utile")}
+                    value={best.diag.trigger}
+                    hint={t("{a}–{b} giorni prima", { a: best.sp.model.lag.min, b: best.sp.model.lag.max })}
+                  />
+                  <Factor
+                    label={t("Pioggia di fondo")}
+                    value={best.diag.cumulative}
+                    hint={t("{mm} mm in {d} giorni", { mm: Math.round(best.diag.rainCum), d: best.sp.model.cumulative.days })}
+                  />
+                  <Factor label={t("Umidità del suolo")} value={best.diag.moisture} hint={`${Math.round(best.diag.soilWater)} mm`} />
+                  <Factor
+                    label={t("Temperatura")}
+                    value={best.diag.temperature * best.diag.frost * best.diag.heat}
+                    hint={t("media {t} °C", { t: best.diag.tAvg.toLocaleString(loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) })}
+                  />
+                  {cw?.gust && best.diag.gustMax > 0 && <Wind cw={cw} i={i} day={p.dayIndex} />}
+                </>
+              )}
+            </div>
+          )}
         </section>
 
         {others.length > 0 && (
@@ -319,6 +316,56 @@ export default function CellPanel(p: Props) {
         </footer>
       </div>
     </aside>
+  );
+}
+
+/** Una riga dei valori: chi frena l'indice prende il colore della scala, chi va bene resta neutro. */
+function Factor({ label, value, hint, head }: { label: string; value: number; hint?: string; head?: boolean }) {
+  const v = Math.max(0, Math.min(1, value));
+  const ink = v < 0.55 ? scoreInk(v) : undefined;
+  return (
+    <div className={`factor${head ? " is-head" : ""}`}>
+      <span className="factor-name">
+        {label}
+        {hint && <small>{hint}</small>}
+      </span>
+      <i className="factor-track" aria-hidden="true">
+        <i style={{ width: `${v * 100}%`, background: ink }} />
+      </i>
+      <b style={{ color: ink }}>{Math.round(v * 100)}%</b>
+    </div>
+  );
+}
+
+/** Raffiche degli ultimi 7 giorni: un'informazione per chi conosce il posto, non entra nell'indice. */
+function Wind({ cw, i, day }: { cw: CellWeather; i: number; day: number }) {
+  const { t } = useI18n();
+  const from = Math.max(0, day - 6);
+  const row = i * cw.nDays;
+  const g = Array.from(cw.gust!.subarray(row + from, row + day + 1));
+  const top = Math.max(...g);
+  const k = g.indexOf(top);
+  return (
+    <>
+      <div className="factor is-info">
+        <span className="factor-name">
+          {t("Vento")}
+          <small>{t("raffica più forte, {data}", { data: shortDate(cw.dates[from + k]) })}</small>
+        </span>
+        <i className="factor-days" aria-hidden="true">
+          {g.map((v, n) => (
+            <i key={n} className={n === k ? "is-top" : ""} style={{ height: `${Math.max(12, (v / Math.max(60, top)) * 100)}%` }} />
+          ))}
+        </i>
+        <b>
+          {Math.round(top)}
+          <small> km/h</small>
+        </b>
+      </div>
+      <p className="factor-note">
+        {t("Il vento non cambia l'indice. Nella prova sui dati svizzeri 2016–2025 contarlo ha migliorato la previsione in 3 anni (2017, 2018 e 2019), negli altri 7 no.")}
+      </p>
+    </>
   );
 }
 
