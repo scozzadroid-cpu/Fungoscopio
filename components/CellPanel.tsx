@@ -244,13 +244,6 @@ export default function CellPanel(p: Props) {
                   value={best.diag.temperature * best.diag.frost * best.diag.heat}
                   hint={t("media {d} gg {t} °C", { d: best.sp.model.tempDays, t: best.diag.tAvg.toLocaleString(loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) })}
                 />
-                {best.diag.gustMax > 0 && (
-                  <Meter
-                    label={t("Vento")}
-                    value={best.diag.wind}
-                    hint={t("raffiche fino a {x} km/h in zona, 7 gg", { x: Math.round(best.diag.gustMax) })}
-                  />
-                )}
                 <Meter label={t("Stagione")} value={best.diag.season} />
               </>
             )}
@@ -366,13 +359,6 @@ function Narrative({ sp, diag, cw, i }: { sp: Species; diag: DayDiagnostics | nu
   if (diag.frost < 1) parts.push(diag.tminMin < 0 ? t("Gelate notturne recenti.") : t("Notti fredde, vicine a zero, negli ultimi giorni."));
   if (diag.heat < 1) parts.push(t("Picchi di caldo che frenano la crescita."));
   if (diag.moisture < 0.35) parts.push(t("Suolo asciutto."));
-  if (diag.wind < 0.97)
-    parts.push(
-      t(
-        "Vento forte nell'ultima settimana (raffiche fino a {x} km/h nella zona, più forti sui crinali): lettiera e funghi giovani si seccano.",
-        { x: Math.round(diag.gustMax) },
-      ),
-    );
   if (diag.season < 0.2) parts.push(t("Fuori stagione."));
   return <p className="narrative">{parts.join(" ")}</p>;
 }

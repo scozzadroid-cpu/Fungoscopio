@@ -3,13 +3,15 @@
 import { useDialog } from "./useLayer";
 
 const RUNTIME_SOURCES = [
-  { label: "Open-Meteo: pioggia, temperature, evapotraspirazione, raffiche di vento (storico, previsione e, per il simulatore, rianalisi ERA5 di Copernicus)", url: "https://open-meteo.com/" },
+  { label: "Open-Meteo: pioggia, temperature, evapotraspirazione (storico, previsione e, per il simulatore, rianalisi ERA5 di Copernicus)", url: "https://open-meteo.com/" },
   { label: "ItaliaMeteo-ARPAE ICON-2I (2 km), via Open-Meteo: modello meteo principale", url: "https://open-meteo.com/en/docs/italia-meteo-arpae-api" },
   { label: "NASA POWER (MERRA-2, GPM IMERG): meteo passato di riserva", url: "https://power.larc.nasa.gov/" },
   { label: "MET Norway Locationforecast (CC BY 4.0): previsione di riserva", url: "https://api.met.no/" },
   { label: "GBIF: osservazioni delle specie", url: "https://www.gbif.org/" },
   { label: "CARTO Dark Matter + OpenStreetMap: mappa di base", url: "https://carto.com/attributions" },
-  { label: "Terrain Tiles (AWS Open Data): rilievo", url: "https://registry.opendata.aws/terrain-tiles/" },
+  { label: "Terrain Tiles (AWS Open Data; Mapzen, SRTM, EU-DEM): rilievo", url: "https://registry.opendata.aws/terrain-tiles/" },
+  { label: "Sentinel-2 cloudless 2020 di EOX (contiene dati Copernicus Sentinel modificati, 2020): sfondo Satellite", url: "https://s2maps.eu" },
+  { label: "OpenTopoMap (CC BY-SA): sfondo Topografica", url: "https://opentopomap.org" },
   { label: "Photon (komoot) + OpenStreetMap: ricerca dei luoghi", url: "https://photon.komoot.io/" },
   { label: "OpenStreetMap (Overpass) e OSRM: parcheggi e strade vicini al punto toccato", url: "https://www.openstreetmap.org/copyright" },
   { label: "OpenFreeMap: mappa di base di riserva", url: "https://openfreemap.org/" },
@@ -85,14 +87,12 @@ export default function AboutSheet({
               termico); e la pioggia di fondo delle 3–6 settimane precedenti, in millimetri e in giorni piovosi. Poi verifica che il suolo sia
               rimasto umido (bilancio pioggia − evapotraspirazione, minore sui versanti a nord), che la temperatura media degli ultimi
               10–20 giorni, secondo la specie, sia nella fascia ideale (circa 10–16 °C sui 20 giorni per il porcino) e che non ci siano gelate o picchi di caldo.
-              Infine scende fino al 40% in meno se nell'ultima settimana ci sono state raffiche di vento forti (da 40 a oltre 80 km/h),
-              che seccano lettiera e funghi giovani.
             </dd>
             <dt>Correzioni locali</dt>
             <dd>
               Il meteo viene dal modello italiano ItaliaMeteo-ARPAE ICON-2I (2 km) per tutti i giorni passati e per i primi 3 di previsione, poi
               dal miglior modello disponibile su Open-Meteo. Si legge su una griglia di circa 10 km e viene interpolato su ogni esagono,
-              correggendo la temperatura per la quota (−0,65 °C ogni 100 m) e per l&apos;esposizione (fino a ±2 °C tra versanti ripidi a sud e a
+              correggendo la temperatura per la quota (−0,65 °C ogni 100 m) e per l&apos;esposizione (fino a circa 1,5 °C in più o in meno tra versanti ripidi a sud e a
               nord). Avvicinando la mappa il meteo della zona si affina da solo, con un punto ogni 6 km circa e poi
               ogni 3. Il simulatore dei giorni passati usa la rianalisi ERA5, più grezza (circa 35 km). Se Open-Meteo non risponde
               si usano NASA POWER e MET Norway, e il pannello lo segnala.

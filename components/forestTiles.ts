@@ -10,7 +10,6 @@ const BASE = "/tiles/boschi";
 const SIZE = 512;
 export const FOREST_TILES_MINZOOM = 5;
 export const FOREST_TILES_MAXZOOM = 11;
-export const FOREST_ATTRIBUTION = "Carta forestale 2025 © Regione Piemonte, IPLA (CC BY 4.0)";
 /** Tessere decodificate tenute in memoria (256 KB l'una). */
 const MAX_DECODED = 96;
 

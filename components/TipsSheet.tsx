@@ -11,7 +11,7 @@ const PORCINI = [
   },
   {
     t: "Che pioggia",
-    d: "Piogge moderate e ripetute (pochi mm al giorno per 3–6 giorni) valgono più di un acquazzone da 50 mm, che bagna in fretta e male il terreno. Il vento secco e caldo blocca le nascite.",
+    d: "Piogge moderate e ripetute (pochi mm al giorno per 3–6 giorni) valgono più di un acquazzone da 50 mm, che bagna in fretta e male il terreno. Se dopo la pioggia tira vento secco, il terreno si asciuga prima.",
     src: "https://funghimagazine.it/nuovo-boom-di-porcini/",
   },
   {

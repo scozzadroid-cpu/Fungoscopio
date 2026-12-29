@@ -4036,7 +4036,7 @@ const SPECIES_DATA: Species[] = [
     color: "#b4372f",
     edibility: "commestibile",
     summary:
-      "La mensola rosso sangue che esce alla base dei castagni e delle querce vecchie. Tagliata sembra carne cruda e cola un succo rosso; si mangia anche cruda in insalata, giovane e tenera. Non ha sosia pericolosi.",
+      "La mensola rosso sangue che esce alla base dei castagni e delle querce vecchie. Tagliata sembra carne cruda e cola un succo rosso. Il fungo solfo, che le somiglia per la forma a mensola, è giallo e può dare disturbi.",
     identification: [
       "Mensola o lingua carnosa 10–25 cm, rosso fegato o rosso arancio, umida e gelatinosa in superficie.",
       "Sotto, tubuli corti e separati uno dall'altro, crema poi rosati, che arrossano al tocco.",

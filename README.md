@@ -10,6 +10,8 @@ condizioni sono favorevoli, non garantisce che i funghi ci siano. Nessun fungo v
 mappa": il raccolto va sempre fatto controllare gratis all'ispettorato micologico dell'ASL. In caso di malore dopo
 un pasto di funghi: **112** o Centro antiveleni, portando gli avanzi.
 
+Come è stata controllata, e quanto sbaglia, è in [verifiche e limiti](docs/VERIFICHE.md).
+
 ## Cosa fa
 
 - **Mappa dell'indice di fruttificazione** su esagoni di circa 0,7 km² (griglia H3, risoluzione 8; 25.451 celle),
@@ -18,7 +20,7 @@ un pasto di funghi: **112** o Centro antiveleni, portando gli avanzi.
 - **Legenda** di colori e simboli sempre a portata: nella barra in alto su computer, in un pulsante sopra la linea del
   tempo su telefono.
 - **Filtri**: indice minimo, habitat delle specie scelte, quota; poi pH, esposizione, pioggia e temperatura. Chi cerca un
-  albero preciso sceglie il tipo di bosco tra 27 classi, scrivendo il nome dell'albero, anche dove quel bosco non prevale.
+  albero preciso sceglie il tipo di bosco tra 27 classi (le 21 categorie della Carta forestale, alcune divise per albero), scrivendo il nome dell'albero, anche dove quel bosco non prevale.
 - **71 specie**: 29 commestibili, 8 da mangiare solo ben cotte, 2 non commestibili e 32 da riconoscere e lasciare
   nel bosco (8 mortali, 18 tossiche, 6 allucinogene). Icone: teschio per le mortali, cappello da mago per le specie
   con sostanze psicoattive, triangolo per le altre tossiche.
@@ -54,15 +56,14 @@ indice(giorno) = (habitat × stagione × meteo)^0,8
 
 Ogni fattore va da 0 a 1. L'esponente 0,8 alza un poco i valori intermedi, per leggere meglio la mappa.
 
-- **Habitat**: idoneità del tipo di bosco (partner micorrizici o legno della specie) o del prato-pascolo, per
-  idoneità del pH del suolo, della quota, della copertura e della pendenza.
-- **Stagione**: calendario mensile per specie, interpolato giorno per giorno.
-- **Meteo**: pioggia di innesco nella finestra di ritardo tipica della specie (con un bonus per il calo di
-  temperatura dopo il fronte), pioggia di fondo delle settimane prima, umidità del suolo (bilancio pioggia meno
-  evapotraspirazione), temperatura media nella fascia della specie, gelo, caldo e raffiche di vento forti.
+- **Habitat**: quanto il bosco (o il prato) della cella è adatto alla specie, cioè se ci sono gli alberi con cui vive in simbiosi o il legno su
+  cui cresce; poi pH del suolo, quota, copertura e pendenza.
+- **Stagione**: un calendario mese per mese per ogni specie.
+- **Meteo**: la pioggia che fa partire i funghi, che ogni specie segue con un suo ritardo (con un bonus se dopo la perturbazione la temperatura
+  cala), la pioggia delle settimane prima, l'umidità del suolo stimata da pioggia ed evaporazione, la temperatura media, il gelo e il caldo.
 
-Il meteo viene dal modello ItaliaMeteo-ARPAE ICON-2I (2 km) tramite Open-Meteo, su una griglia di 0,125° interpolata
-su ogni esagono e corretta per quota ed esposizione. NASA POWER e MET Norway fanno da riserva.
+Il meteo viene dal modello ItaliaMeteo-ARPAE ICON-2I (2 km) tramite Open-Meteo, letto su una griglia di punti ogni 10–14 km (0,125°), portato su ogni
+esagono e corretto per quota ed esposizione.
 
 Per chi fa ricerca (le stesse pagine si leggono più comodamente su
 [scozzadroid-cpu.github.io/Fungoscopio](https://scozzadroid-cpu.github.io/Fungoscopio/)):

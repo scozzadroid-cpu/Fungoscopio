@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { DEFAULT_REGION, REGIONS, TIMELINE_FROM, TIMELINE_TO } from "@/lib/regions";
 import { SPECIES, speciesById, type SpeciesGroupId } from "@/lib/species";
@@ -726,7 +726,7 @@ export default function App() {
 
   return (
     <OpenPairContext.Provider value={openPair}>
-    <main className={`app${cells && selected !== null && panelOpen && !ui.focus ? " has-panel" : ""}${ui.focus ? " is-focus" : ""}${ui.sidebarHidden || ui.focus ? " no-sidebar" : ""}`} style={{ "--timeline-top": `${timelineTop}px` } as CSSProperties}>
+    <main className={`app${cells && selected !== null && panelOpen && !ui.focus ? " has-panel" : ""}${ui.focus ? " is-focus" : ""}${ui.sidebarHidden || ui.focus ? " no-sidebar" : ""}`}>
       {cellsLoad.status === "ok" && (
         <MapView
           region={region}

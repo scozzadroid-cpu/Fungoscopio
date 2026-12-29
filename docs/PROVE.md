@@ -1,15 +1,29 @@
 # Prove fatte e decisioni
 
-Registro delle prove sul modello e sui contenuti, dalla più vecchia alla più recente: cosa è entrato, cosa no e
-perché. Il modello è descritto nel [metodo](METODO.md).
+Registro delle prove sul modello, sui contenuti e sull'interfaccia: cosa è entrato, cosa no e perché. Ogni voce ha la data. Il modello è descritto nel [metodo](METODO.md).
 
-Sigle usate:
+Le tre prove usate più spesso:
 - **Val Sangone**: correlazione di Spearman tra l'indice medio dei porcini e i ritrovamenti per quindicina del
   Fungometro di Funghi di Giaveno (stagione 2025, 16 quindicine).
 - **Settimanale Piemonte**: correlazione tra l'indice e le persone che osservano funghi ogni settimana su iNaturalist
   (2025 per tarare, 2026 tenuto da parte).
 - **Regola svizzera**: sui dati SwissFungi un cambio entra solo se migliora in almeno 8 anni su 10, batte il placebo
   e va nella stessa direzione per commestibili e tossiche.
+
+Come leggere i numeri:
+- **Correlazione**: dice quanto due serie salgono e scendono insieme. 1 vuol dire sempre insieme, 0 nessun legame. «0,73 → 0,76» è il valore
+  prima e dopo il cambio provato.
+- **Al netto del calendario**: la stessa correlazione dopo aver tolto l'andamento normale dell'anno. Serve perché in autunno salgono sia i
+  funghi sia l'indice, e un modello che conoscesse solo il calendario sembrerebbe già buono.
+- **AUC**: la probabilità che una cella con un avvistamento abbia un indice più alto di una cella presa a caso. 0,5 è come tirare a sorte, 1 è
+  perfetto.
+- **IC 95%**: l'intervallo di valori compatibili con i dati. Se comprende lo zero, il miglioramento non è dimostrato.
+- **Placebo**: la stessa prova con dati che non c'entrano, per esempio il vento di un altro anno. Se va bene quanto quella vera, il
+  miglioramento non viene da lì.
+- **ICON-2I** è il modello meteo a 2 km usato dalla mappa, con dati dal 14/4/2025; **ERA5** è una ricostruzione del meteo passato, più grezza, che
+  copre molti anni. Un **nodo** è un punto della griglia del meteo: 280 in Piemonte, uno ogni 10–14 km.
+- **`lag`** è il ritardo tra pioggia e funghi in giorni (minimo/picco/massimo), **`cumulative.days`** i giorni della pioggia di fondo: sono
+  spiegati nel [metodo](METODO.md#meteo).
 
 ## Meteo e modello
 
@@ -42,23 +56,24 @@ Sigle usate:
   campo (preprint tedesco) peggiora i porcini osservati (AUC 0,80 → 0,76): in Piemonte il porcino esce anche a
   17–20 °C di media. Non entrato.
 - **24/10/2026 · Vento.** Raffiche massime giornaliere ICON-2I: se negli ultimi 7 giorni superano 40 km/h l'indice
-  scende, fino a −40% da 80 km/h. Settimanale 2025 da 0,73 a 0,76, 2026 (non usato per scegliere) da 0,70 a 0,80;
+  scende, fino a togliere il 40% del fattore meteo da 80 km/h. Settimanale 2025 da 0,73 a 0,76, 2026 (non usato per scegliere) da 0,70 a 0,80;
   al netto del calendario 0,54 → 0,59 e 0,53 → 0,63; Val Sangone invariata. Le raffiche di 3–7 giorni prima aiutano
   quasi quanto tutte (0,75 e 0,79), quelle del giorno stesso no (2026 0,71): non è solo l'effetto delle persone che
   col vento restano a casa. Il vento medio (3 o 7 giorni, sommato, azzerato dalla pioggia, attenuato dal bosco) non
-  cambia nulla. Entrato.
+  cambia nulla. Entrato, poi tolto il 29/12/2026: il vantaggio non si conferma su più anni né sui dati svizzeri. Rifatti con uno script ricostruito, i conti al
+  netto del calendario non mostrano un guadagno (2025 da 0,28 a 0,28, 2026 da 0,34 a 0,31).
 - **25/10/2026 · Notti fredde ed evaporazione.** Freno per minime medie di 3 o 7 giorni sotto 7 °C (pieno a 2 °C):
   settimanale 2025 da 0,73 a 0,66–0,68, al netto del calendario 0,54 → 0,42; molte specie d'autunno fruttificano
   proprio con le notti fredde. Freno per evaporazione dei 3 giorni molto sopra la media del mese: nessun cambiamento.
   Raffiche più notti fredde: peggio delle sole raffiche (2025 0,71). Non entrati.
-- **25/10/2026 · Meteo di dettaglio a richiesta** per la zona visualizzata (nodi a ~7 km), invece dell'aggiornamento
+- **25/10/2026 · Meteo di dettaglio a richiesta** (sostituito il 28/12/2026) per la zona visualizzata (nodi a ~7 km), invece dell'aggiornamento
   automatico a ogni spostamento: ogni zona costa chiamate a Open-Meteo e un nuovo calcolo, e la mappa non deve
   cambiare mentre si esplora.
 - **17/12/2026 · Ritardo della pioggia per 4 specie** (regola svizzera). Porcino estivo `lag` 9/16/22 (pioggia di
   fondo 30 giorni), boleto dal piede rosso 12/15/22 (36), laricino 12/17/22 (29), colombina 20/23/35 (42).
   Migliorano in 8–9 anni su 10 e battono il placebo; commestibili 0,541 → 0,549 (10 anni su 11), tossiche invariate.
   Porcino, porcinello e boleto baio confermati come sono. Sui dati svizzeri la pioggia che conta è quella di 14–20
-  giorni prima per le commestibili e 21–34 per le tossiche (logit con ritardi distribuiti), ma un ritardo più lungo
+  giorni prima per le commestibili e 21–34 per le tossiche (regressione logistica con la pioggia divisa per giorni di ritardo), ma un ritardo più lungo
   per tutte le specie non passa la regola. Val Sangone invariata (0,95). Entrato.
 - **17/12/2026 · Stagione del porcinello (*Leccinum*)** dai ritrovamenti SwissFungi pesati sullo sforzo: estate più
   bassa (giugno 0,15, luglio 0,4, agosto 0,5, novembre 0,22). Migliora in 10 anni su 10, placebo più basso. La coda
@@ -91,8 +106,8 @@ Sigle usate:
   guardava solo le prime due classi di ogni cella, e dividere una categoria cambia quali due restano. Così ogni cella
   ora tiene la composizione completa del bosco, i 19 punti campionati, e gli ospiti sono la media su tutte le classi:
   AUC media 0,723, +0,003 (bootstrap al 95% da +0,000 a +0,005; 21 specie migliorano, 13 peggiorano). Con la
-  composizione completa la sola classificazione nuova, senza valori propri delle specie, non cambia nulla, come deve.
-  Entrato. Il guadagno vero arriverà dai valori di ogni specie per nocciolo, tremolo, carpino, tiglio e cembro.
+  composizione completa la sola classificazione nuova, senza valori propri delle specie, non cambia nulla.
+  Entrato. Restano da dare valori propri a ogni specie per nocciolo, tremolo, carpino, tiglio e cembro.
 - **19/12/2026 · Porcino rosso a maggio.** In Val di Susa i primordi formati l'anno prima crescono con i primi caldi,
   e i cercatori trovano *B. pinophilus* più a maggio che a luglio e agosto. Peso della stagione: aprile 0 → 0,1,
   maggio 0,15 → 0,55 (giugno 0,4, luglio 0,35, agosto 0,4 invariati); quota, pH e meteo decidono dove e quando.
@@ -104,7 +119,43 @@ Sigle usate:
   2 km letto direttamente in 240 punti di quattro zone, 14 giorni (27/12): base 5,3 mm e 0,95 °C, metà passo 3,5 mm e 0,73 °C, un
   quarto 2,8 mm e 0,50 °C. Ricontrollo sulla versione finita, 60 celle di due zone (28/12): con un quarto di passo la
   pioggia passa da 2,9 a 1,7 mm (Cuneese) e da 6,6 a 4,3 mm (Valsesia); a metà passo il guadagno è piccolo e in Valsesia la pioggia
-  non migliora (7,3 mm), per questo il quarto di passo parte già dallo zoom 10,5. È vicinanza al modello, non ai pluviometri.
+  peggiora un poco (da 6,6 a 7,3 mm), per questo il quarto di passo parte già dallo zoom 10,5. È vicinanza al modello, non ai pluviometri.
+- **28/12/2026 · Föhn: non entrato.** Il föhn è il vento secco, spesso caldo, che scende dalle Alpi. L'idea era rinforzare il freno del vento
+  allora in uso nei giorni di föhn, riconosciuti dal meteo ERA5: vento dai quadranti alpini con raffiche da 40 km/h, umidità fino al 40%, meno di
+  1 mm di pioggia, temperatura massima non sotto la norma. Le regole sono state scritte prima di guardare i risultati. La misura è la
+  correlazione settimanale con iNaturalist, al netto di calendario e numero di osservatori.
+  - Sul 2022–2026 la correlazione cambia di +0,003 (IC 95% da −0,003 a +0,011) e migliora in 2 anni su 5. Un motivo è che i giorni riconosciuti
+    come föhn hanno già raffiche oltre 40 km/h, quindi il freno era già acceso.
+  - Il riconoscimento è mediocre: prende il 44% dei giorni di föhn ufficiali di Arpa Piemonte e manca l'episodio del 21–23/12/2023. Con i giorni
+    di Arpa al posto di quelli riconosciuti, però, il risultato non migliora: −0,011 (da −0,032 a +0,021).
+  - Tra le varianti provate insieme, sul 2018–2021 andava meglio dimezzare il freno nei giorni con almeno 5 mm di pioggia. Sul 2022–2026 dà
+    +0,025 (da −0,000 a +0,057) e non passa le condizioni fissate: non entrata.
+  - Il freno in uso, confrontato con nessun freno, non mostra un vantaggio stabile: −0,006 sul 2018–2026 (da −0,058 a +0,046). La stessa domanda
+    sui dati svizzeri è nella voce del 29/12.
+- **29/12/2026 · Raffiche forti e temperatura: variante non entrata, freno del vento tolto.** La domanda: il vento caldo fa più danno di quello
+  freddo? Per ogni giorno si confronta la temperatura dell'aria nell'ora della raffica più forte con quella della stessa ora nei 3 giorni prima:
+  «calda» vuol dire almeno 2 °C in più, «fredda» almeno 2 °C in meno. Le regole sono state scritte prima di guardare i risultati.
+  - **Che aria portano le raffiche in Piemonte** (ERA5, 280 nodi, aprile–novembre 2017–2026). Più spesso fredda che calda. Oltre 60 km/h è
+    fredda nel 38% dei casi, calda nel 13%, simile nel 50%; tra 40 e 60 km/h nel 29%, 15% e 56%. Oltre 60 km/h, in circa 4 casi su 10 cadono
+    anche almeno 5 mm di pioggia. Tolta la stagione, la correlazione tra forza della raffica e temperatura è −0,20: debole.
+  - **Che cosa succede ai funghi, dati svizzeri** (SwissFungi, doi 10.16904/envidat.136, CC BY 4.0). 41.336 uscite, cioè giorni con segnalazioni in
+    un riquadro di 5 km, aprile–novembre 2016–2025. Dopo una settimana con raffiche oltre 60 km/h le specie carnose trovate per uscita cambiano di
+    −1,4% se l'aria era calda (IC 95% da −5,0 a +1,3) e di −0,7% se era fredda (da −4,0 a +3,3). I due intervalli comprendono lo zero: nessun
+    effetto distinguibile.
+  - **Sei varianti del freno**: dimezzato; solo raffiche calde; solo raffiche fredde; più forte quando fa caldo; più forte quando fa freddo;
+    regolato sulla temperatura della raffica. Si misura quanto cambia la correlazione tra l'indice e il numero di specie per uscita. Sul
+    2016–2020 la migliore è «solo raffiche calde». Sul 2021–2025, tenuto da parte, va un poco meglio del freno in uso (+0,006, da +0,0004 a
+    +0,009) ma peggio del modello senza freno (−0,009, da −0,011 a −0,0004), e non meglio del placebo con le temperature di un altro anno
+    (+0,001, da −0,002 a +0,005).
+  - **In Piemonte il risultato è opposto**: con iNaturalist 2018–2026 va meglio «solo raffiche fredde» (+0,030 sul freno in uso, da +0,006 a
+    +0,051), ma anche questa non si distingue dal modello senza freno (+0,023, da −0,014 a +0,062). Nessuna variante è entrata.
+  - **Il freno in uso contro nessun freno, dati svizzeri**: −0,005 (da −0,009 a +0,002), meglio in 3 anni su 10 (2017, 2018 e 2019), e non batte il placebo con
+    le raffiche di un altro anno. In questa prova le raffiche ERA5, più deboli, sono riportate alla scala di ICON-2I; usandole come sono, gli
+    anni migliori sono 6 su 10. La regola svizzera ne chiede 8.
+  - **Decisione**: il freno del vento esce dal modello. Non è dimostrato che il vento non conti: è il freno provato qui che non migliora la
+    previsione.
+  - **Limiti**: la temperatura è quella del modello a 2 m dal suolo, non misurata. L'indice usato per la Svizzera non ha la carta dei boschi e
+    spiega poco il numero di specie per uscita (correlazione media 0,06): un effetto grande del vento si vedrebbe, uno piccolo può sfuggire.
 
 ## Specie e contenuti
 
@@ -122,7 +173,8 @@ Sigle usate:
   - Il pé bleu aveva tra i sosia mortali il *Cortinarius rubellus*, che è arancio-bruno: al suo posto i cortinari viola
     (*C. traganus*). Di stagione ora si spunta da solo, con il simbolo del tossico da crudo. Con 12 avvistamenti
     l'habitat non si può ancora verificare.
-  - Si spuntano di stagione anche steccherino dorato e lingua di bue, che non hanno sosia velenosi.
+  - Si spuntano di stagione anche steccherino dorato e lingua di bue: tra i sosia elencati non ci sono specie mortali. Per la
+    lingua di bue c'è il fungo solfo, che può dare disturbi anche cotto.
   - Restano a mano: coprino chiomato (AUC 0,52, come tirare a caso; scambi con amanite giovani segnalati), fungo solfo
     (può dare disturbi anche cotto), ordinale e *Lyophyllum* a cespi (clitocibi bianche ed entoloma livido), e tutte
     quelle con un sosia mortale, tranne giallarelle e pleuroto.
@@ -154,8 +206,8 @@ Sigle usate:
   Piemonte 2021; Stijve 1982: muscarina sotto lo 0,01% del peso secco).
 - **23/10/2026 · Tartufi** solo come calendario nella guida "Come cercarli", non sulla mappa: sono ipogei, dipendono
   dall'estate, esistono le carte ufficiali IPLA 2025 e le tartufaie riservate non sono mappate.
-- **23/10/2026 · Paxillo** mortale (sindrome paxillica) senza coppia con la giallarella: lo scambio è raro; il
-  pericolo vero è chi lo mangia apposta.
+- **23/10/2026 · Paxillo** mortale (sindrome paxillica) senza coppia con la giallarella: lo scambio risulta raro. Il rischio
+  maggiore è mangiarlo di proposito, credendolo buono se ben cotto: resta mortale.
 - **25/10/2026 · Falsi amici rifatti sulle fonti**: rapporti regionali sulle intossicazioni (2015 e 2018–2025),
   rapporti degli ispettorati micologici, Guida ragionata (Sitta et al. 2021), Centri antiveleni di Milano e Pavia, Tox
   Info Suisse. In Piemonte le confusioni più frequenti sono il fungo dell'olivo preso per giallarella (21 episodi nel
@@ -197,7 +249,7 @@ Sigle usate:
   - Il gusto non è più una prova da nessuna parte: tolti il sapore dalle carte d'identità e la guida all'assaggio. Per
     il porcino amaro contano il reticolo scuro e i pori rosa, per la colombina nessuna prova basta da sola.
   - Mazza di tamburo: avviso di lasciare nel bosco le mazze chiuse e gli «ovetti» bianchi. Nessuna coppia con le
-    amanite mortali: aperta, la mazza non si confonde con loro.
+    amanite mortali: lo scambio noto riguarda le mazze ancora chiuse, ed è coperto dall'avviso.
   - Bulbo della falsa mazza di tamburo: graduale in *C. rhacodes*, con l'orlo in *C. brunneum*. Ora è solo un indizio.
   - Chiave: mostra anche le risposte senza funghi, chiede sempre base e sporata a chi ha lamelle e avvisa anche se si
     salta la prima domanda. Valori allargati per cortinari, *Pholiotina*, galerina, paxillo e falsa spugnola.

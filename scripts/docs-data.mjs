@@ -136,6 +136,8 @@ paese principale della zona, non un posto dove crescono i funghi.
 - **media**: una fonte attendibile sulla specie, oppure più episodi che documentano una raccolta intensa;
 - **bassa**: una fonte sola, debole o generica. Queste zone non compaiono tra le "Zone conosciute" del pannello.
 
+La tabella riporta una fonte per zona; le altre notizie raccolte sono nella scheda della zona sulla mappa.
+
 Il confronto tra queste zone e la mappa è in [verifiche e limiti](VERIFICHE.md#dove-le-zone-conosciute).
 
 ## Prima di andare

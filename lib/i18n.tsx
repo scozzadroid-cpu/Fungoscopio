@@ -654,8 +654,6 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   "Umidità del suolo": { en: "Soil moisture" },
   "{n} mm disponibili": { en: "{n} mm available" },
   "media {d} gg {t} °C": { en: "mean {d} d {t} °C" },
-  "raffiche fino a {x} km/h in zona, 7 gg": { en: "gusts up to {x} km/h in the area, 7 d" },
-  Vento: { en: "Wind" },
   Stagione: { en: "Season" },
   "Pioggia giornaliera": { en: "Daily rain" },
   "Fascia chiara: temperatura media ideale per {specie}. Area ombreggiata: giorni di previsione.": {
@@ -677,9 +675,6 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   "Notti fredde, vicine a zero, negli ultimi giorni.": { en: "Cold nights, close to zero, in the last few days." },
   "Picchi di caldo che frenano la crescita.": { en: "Heat peaks slowing growth." },
   "Suolo asciutto.": { en: "Dry soil." },
-  "Vento forte nell'ultima settimana (raffiche fino a {x} km/h nella zona, più forti sui crinali): lettiera e funghi giovani si seccano.": {
-    en: "Strong wind in the last week (gusts up to {x} km/h in the area, stronger on the ridges): litter and young mushrooms dry out.",
-  },
   "Fuori stagione.": { en: "Out of season." },
 
   // legende della mappa
@@ -769,7 +764,6 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   "Rimpicciolisci": { en: "Zoom out" },
   "Trascina per ruotare la mappa, tocca per rimettere il nord in alto": { en: "Drag to rotate the map, tap to put north back up" },
   "Trova la mia posizione": { en: "Find my location" },
-  "Fonti della mappa": { en: "Map sources" },
   "mostra la linea del tempo": { en: "show the timeline" },
 
   // scelta delle specie

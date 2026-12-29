@@ -311,8 +311,7 @@ export interface DayDiagnostics {
   /** Minima più bassa degli ultimi 4 giorni (°C): il freno del gelo parte già sotto 1,5 °C. */
   tminMin: number;
   heat: number;
-  /** Freno del vento 0..1 e raffica più forte degli ultimi 7 giorni (km/h; 0 senza dati). */
-  wind: number;
+  /** Raffica più forte degli ultimi 7 giorni (km/h; 0 senza dati): solo informativa, non entra nell'indice. */
   gustMax: number;
   weather: number;
   season: number;
@@ -322,15 +321,10 @@ export interface DayDiagnostics {
 }
 
 /**
- * Vento: le raffiche forti degli ultimi 7 giorni seccano lettiera e funghi appena nati. Freno da 0 a -40% tra 40 e
- * 80 km/h di raffica massima. Provato su iNaturalist (2025 per scegliere, 2026 per controllare): correlazione
- * settimanale 0,73 → 0,76 e 0,70 → 0,80; le raffiche di 3-7 giorni prima aiutano quasi quanto tutte, quelle del
- * giorno stesso no: non è solo meno gente nel bosco. Il vento medio non aiuta.
+ * Raffica più forte degli ultimi 7 giorni: si tiene nella diagnosi ma non entra nell'indice. Il freno usato fino al 29/12/2026 (fino a
+ * -40% da 80 km/h) non ha retto alla prova su più anni e sui dati svizzeri (docs/PROVE.md).
  */
 const GUST_DAYS = 7;
-const GUST_FROM = 40;
-const GUST_TO = 80;
-const WIND_BRAKE = 0.4;
 
 const BUCKET_MAX = 60; // mm d'acqua disponibile nello strato superficiale
 const BUCKET_START = 20;
@@ -462,13 +456,11 @@ export function weatherSeries(
     const frost = 1 - (m.frostSensitivity ?? 1) * (1 - (tminMin < -1 ? 0.3 : tminMin < 1.5 ? 0.65 : 1));
     const heat = tmaxMax > m.heatLimit ? 0.5 : tmaxMax > m.heatLimit - 2 ? 0.8 : 1;
 
-    let gustMax = 0;
-    if (cw.gust) for (let d = Math.max(0, D - GUST_DAYS + 1); d <= D; d++) if (cw.gust[row + d] > gustMax) gustMax = cw.gust[row + d];
-    const wind = 1 - WIND_BRAKE * smoothstep(gustMax, GUST_FROM, GUST_TO);
-
-    const weather = rain * (0.3 + 0.7 * moisture) * temperature * frost * heat * wind;
+    const weather = rain * (0.3 + 0.7 * moisture) * temperature * frost * heat;
     out[offset + D - from] = weather;
     if (diag) {
+      let gustMax = 0;
+      if (cw.gust) for (let d = Math.max(0, D - GUST_DAYS + 1); d <= D; d++) if (cw.gust[row + d] > gustMax) gustMax = cw.gust[row + d];
       diag.push({
         trigger,
         cumulative,
@@ -479,7 +471,6 @@ export function weatherSeries(
         temperature,
         frost,
         heat,
-        wind,
         gustMax,
         weather,
         season: seasons ? seasons[D] : 0,

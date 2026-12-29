@@ -4,7 +4,7 @@ Struttura del codice, pipeline dei dati e come estendere Fungoscopio. Il modello
 [metodo](METODO.md).
 
 Next.js 16 (App Router, Turbopack), React 19, TypeScript, MapLibre GL 5, h3-js. La guida di questa versione di Next.js
-è in `node_modules/next/dist/docs/`.
+è in `node_modules/next/dist/docs/`. Per avviarlo in locale: [README](../README.md#provarlo-in-locale).
 
 ## Lingue
 
@@ -21,9 +21,13 @@ guide, falsi amici e carte d'identità. Le voci piemontesi vanno ancora controll
 | `components/App.tsx` | stato dell'app: specie scelte, livello, giorno, filtri, caricamento di celle e meteo, Carta dei boschi, schede aperte |
 | `components/MapView.tsx` | mappa MapLibre: celle H3 colorate via feature-state `v`, Carta dei boschi (raster), zone, avvistamenti, selezione |
 | `components/Sidebar.tsx` | pannello unico, senza modalità: in vista specie, condizioni in breve, mappa e legenda; il resto in quattro sezioni chiuse che dicono cosa contengono e restano come le si lascia (`SidebarUi`, nel browser). `#completo` le apre tutte. A pannello ridotto sul telefono la scelta della mappa compare solo se non è quella della previsione. Contiene: specie, livello, legende (anche `ForestLegend` e `ForestStrip` a pannello ridotto), filtri, opzioni |
+| `components/CellPanel.tsx` | scheda della cella toccata: specie possibili, meteo, grafici |
+| `components/FiltersPanel.tsx` | filtri della mappa |
+| `components/SpeciesPicker.tsx` | menu per scegliere le specie |
+| `components/useForecast.ts` | avvia il calcolo nel worker e tiene la previsione |
 | `components/ForestPicker.tsx` | scelta dei boschi nei filtri: ricerca per albero, gruppi che si aprono sulle classi, «solo dove prevale» o «anche dove è almeno un quarto» |
 | `components/LegendPill.tsx`, `components/MapLegend.tsx` | pulsante della legenda su telefono (sta sopra la linea del tempo, `useTimelineTop`) e legenda di colori e simboli |
-| `components/useMenuRoom.ts`, `components/useFreshVersion.ts` | un menu aperto resta dentro il pannello che scorre; l'app lasciata aperta si ricarica se è uscita una versione nuova |
+| `components/useMenuRoom.ts` | un menu aperto resta dentro il pannello che scorre |
 | `components/Toolbar.tsx` | barra in alto e pulsanti laterali su telefono (Solo mappa, guide, Boschi, schermo intero), questi con il nome piccolo sotto l'icona (`.cap`, 12 px). Su computer la barra ha l'etichetta intera e, dove non entra, lo stesso nome piccolo (12 px; 11 px sul telefono in orizzontale) a gradini con i container query di `globals.css` (soglie = larghezze misurate nella lingua più lunga: 1249, 1164, 936, 832, 605 px; sotto, solo icone): da rimisurare in italiano, piemontese e inglese se cambiano pulsanti o testi |
 | `components/Timeline.tsx` | pannello del meteo e dei giorni: sopra il livello del terreno la superficie favorevole (piena per i giorni misurati, solo contorno per la previsione), sotto la pioggia; si cambia giorno con le due frecce (stanno insieme a sinistra, così la data che cambia larghezza non le sposta) o toccando e trascinando il grafico; il cursore vero resta per la tastiera |
 | `components/useFreshVersion.ts`, `app/api/version` | chi torna sull'app dopo più di 5 minuti ricarica da solo se è uscita una versione nuova |
@@ -46,7 +50,7 @@ guide, falsi amici e carte d'identità. Le voci piemontesi vanno ancora controll
 | `lib/idcards.ts` + `lib/idcards-data.ts` | carte d'identità di 98 funghi (specie della mappa e sosia): caratteri in parole (`text`) e valori per la chiave (`key`) |
 | `lib/idkey.ts` | chiave passo passo: domande, filtro prudente (un carattere che manca non esclude il fungo), avvisi che scattano con certe risposte |
 | `lib/compare.ts` | confronto tra due specie: classi per cella (`TIE` 10 punti, `MIN_BEST` 15) e coppia di partenza; gli indici separati arrivano dal worker solo quando le specie sono due (`each` in `useForecast`) |
-| `lib/filters.ts`, `lib/selection.ts` | filtri della mappa (con `autoLower`: se la probabilità minima è ancora su Alta e quel giorno passano meno di `MIN_SHOWN_CELLS` celle, `App.tsx` usa Media senza toccare lo stato, e il pannello lo dice); specie spuntate in automatico (commestibili di stagione senza sosia mortali) |
+| `lib/filters.ts`, `lib/selection.ts` | filtri della mappa (con `autoLower`: se l'indice minimo è ancora su Alta e quel giorno passano meno di `MIN_SHOWN_CELLS` celle, `App.tsx` usa Media senza toccare lo stato, e il pannello lo dice); specie spuntate in automatico (commestibili di stagione senza sosia mortali) |
 | `lib/weatherFallback.ts` | copie di riserva del meteo (server e browser) riallineate a oggi |
 | `lib/validation.ts` | AUC presenza/sfondo dell'habitat sugli avvistamenti GBIF |
 | `app/api/weather/route.ts` | meteo da Open-Meteo per i nodi della griglia, con riserve e cache, e lettura generica con `?quick=1`; lo scarico vero sta in `lib/openmeteo.ts` |
@@ -82,40 +86,7 @@ GeoPackage con `node:sqlite` e importano i file `.ts` di `lib/`), mentre al sito
 Nel browser: `cells.json` → `prepareCells`; `/api/weather` → `interpolateWeather` (bilineare, correzione per quota
 ed esposizione) → worker → `speciesForecast` per specie (cache per meteo) → massimo sulle specie → `MapView`.
 
-Simulatore (`/api/weather?date=AAAA-MM-GG`, sezione "Giorni passati e report" del pannello): il meteo osservato nei 60
-giorni prima di un giorno passato e fino a 7 dopo (non oltre ieri), dal 15/3/2022. Viene dall'archivio storico di
-Open-Meteo (rianalisi ERA5 ed ERA5-Land, `archive-api`), sulla griglia larga della lettura generica: risponde in
-1–4 s per 20 nodi e 68 giorni e arriva fino a ieri. L'archivio delle previsioni, usato fino al 21/12/2026, impiegava
-fino a 70–100 s per richiesta anche col solo best_match, e i giorni non ancora in cache risultavano "non
-disponibili". Un giorno costa circa 270 delle 600 chiamate al minuto gratuite: una richiesta alla volta, e se
-il limite al minuto è finito si passa alla riserva. Blocchi chiusi in cache un mese; la risposta di un giorno che non ha
-ancora tutti i 7 giorni successivi resta in cache un'ora. Finché il giorno simulato non
-arriva, la mappa e la linea del tempo restano su oggi.
-
-Fonti meteo di riserva, che si alternano da sole. Simulatore: archivio storico di Open-Meteo (ERA5), poi NASA POWER
-(rianalisi MERRA-2 e pioggia GPM IMERG, griglia di 0,5° × 0,625°, senza chiave; `lib/nasapower.ts`), poi l'archivio
-delle previsioni di Open-Meteo. Sul limite al minuto di Open-Meteo non si aspetta: si passa subito a POWER, che è un
-altro servizio. Mappa di oggi: se Open-Meteo non risponde e il server non ha un meteo recente in memoria, i giorni
-passati vengono da NASA POWER e oggi e la previsione da MET Norway Locationforecast (`lib/metno.ts`, un punto per
-richiesta, User-Agent dell'app come chiedono le condizioni d'uso), sulla griglia larga. La riserva parte anche dalla
-lettura generica, e non si aspettano i tentativi su Open-Meteo oltre 12 s (generica) o 150 s (precisa). La serie di
-MET parte dall'ora in corso: di oggi la pioggia conta solo le ore che restano, temperature e vento sono quelli di
-domani. Il service worker non sostituisce una copia buona del meteo con una generica o di riserva. POWER non dà le raffiche né
-l'ET0 di Penman-Monteith: le raffiche si stimano dal vento massimo a 10 m (fattore 2,5, tarato su ERA5 per ottobre–
-dicembre 2025), l'ET0 con Hargreaves. Confronto con ERA5 sui 54 nodi per 68 giorni intorno al 15/10/2025: pioggia
-media regionale giorno per giorno r = 0,92 (nodo per nodo 0,66), temperatura media r = 0,85, ET0 0,83. POWER di
-solito non ha ancora gli ultimi 2–4 giorni, e l'avviso del meteo di riserva lo dice. Un meteo di riserva resta in
-cache poco, così appena la fonte principale torna si riprende quella. Il report (`lib/report.ts`) si genera nel browser:
-una pagina HTML da stampare o salvare in PDF (superficie favorevole per classe e per giorno, pioggia, zone note) e un
-CSV con l'indice di ogni cella per ogni giorno della linea del tempo.
-
-"Zone conosciute" (`lib/bestZones.ts`, `components/KnownZones.tsx`, sezione chiusa del pannello): zone con affidabilità alta o
-media, raccolta permessa, documentate per una delle specie scelte nel mese mostrato, dove l'indice medio delle celle entro
-circa 2 km è almeno 0,55 e lo è almeno metà delle celle. Vale l'indice delle sole specie documentate lì. Niente
-graduatoria: si ordina per fasce di 10 punti, poi per solidità delle fonti. Gli indici arrivano dal worker (`zones`).
-
-"Le condizioni in breve" (`components/DayNote.tsx`): la parte di territorio favorevole e i limiti della mappa per le specie
-scelte. "Ho capito" lascia solo la prima riga; sul telefono si vede solo a pannello aperto, per lasciare spazio alla mappa; in `localStorage["fungoscopio-note-read"]` restano i limiti già letti.
+### Meteo di oggi
 
 Meteo (`/api/weather`): storico di 60 giorni dalla Historical Forecast API, previsione di 8 giorni dalla Forecast API
 (cache 6 ore); `models=italia_meteo_arpae_icon_2i,best_match` fusi valore per valore. Lo storico va a gruppi di 20
@@ -123,6 +94,9 @@ nodi (4 richieste alla volta) e a blocchi di 14 giorni fissi sul calendario: i b
 settimana, quello in corso 24 ore, così ogni mattina si scarica solo l'ultimo blocco. Ogni gruppo ha la sua riserva:
 senza ICON-2I, poi dall'API di previsione; se manca la previsione, l'ultima copia buona (avviso `degraded`). Sul 429
 di Open-Meteo (limite al minuto, o troppe richieste insieme) si aspetta 20 s.
+
+### Lettura generica
+
 Lettura generica (`/api/weather?quick=1`, `loadQuickWeather`): griglia a passo triplo (~35 km, 54 nodi), tutti i 68
 giorni in una richiesta all'API di previsione, cache 3 ore. Il browser chiede il meteo preciso; se non arriva entro
 1,5 s chiede anche quello generico, disegna la mappa con quello e lo sostituisce col preciso appena arriva (riprova
@@ -130,6 +104,8 @@ fino a 5 volte, ogni 15–75 s). La previsione già calcolata resta sulla mappa 
 famiglia = stessa finestra di giorni) e il pannello dice "Meteo generico, sto affinando…". La copia generica non si
 salva nel browser e non abilita il meteo da vicino. Il lavoro programmato di Vercel (`vercel.json`, 5:00 UTC) richiama la route ogni mattina per
 riempire le cache. Non aggiungere `dynamic = "force-dynamic"`: disattiva la cache delle fetch.
+
+### Meteo preciso da vicino
 
 Meteo preciso da vicino: parte da solo 0,7 s dopo che la mappa si ferma, dallo zoom 9. La vista (la parte libera dai
 pannelli) si copre con riquadri fissi di 16 nodi, al massimo 12 dal centro in fuori, chiesti a `/api/weather/zone` tre alla
@@ -147,6 +123,51 @@ quindi chi guarda la stessa valle riusa la cache. Dettagli da non perdere:
 
 Da vicino anche i numeri della linea del tempo (km², pioggia, temperatura) sono quelli delle celle inquadrate (`viewStats`);
 il report e il pannello restano su tutta la regione.
+
+### Simulatore dei giorni passati
+
+Simulatore (`/api/weather?date=AAAA-MM-GG`, sezione "Giorni passati e report" del pannello): il meteo osservato nei 60
+giorni prima di un giorno passato e fino a 7 dopo (non oltre ieri), dal 15/3/2022. Viene dall'archivio storico di
+Open-Meteo (rianalisi ERA5 ed ERA5-Land, `archive-api`), sulla griglia larga della lettura generica: risponde in
+1–4 s per 20 nodi e 68 giorni e arriva fino a ieri. L'archivio delle previsioni, usato fino al 21/12/2026, impiegava
+fino a 70–100 s per richiesta anche col solo best_match, e i giorni non ancora in cache risultavano "non
+disponibili". Un giorno costa circa 270 delle 600 chiamate al minuto gratuite: una richiesta alla volta, e se
+il limite al minuto è finito si passa alla riserva. Blocchi chiusi in cache un mese; la risposta di un giorno che non ha
+ancora tutti i 7 giorni successivi resta in cache un'ora. Finché il giorno simulato non
+arriva, la mappa e la linea del tempo restano su oggi.
+
+### Fonti di riserva
+
+Fonti meteo di riserva, che si alternano da sole. Simulatore: archivio storico di Open-Meteo (ERA5), poi NASA POWER
+(rianalisi MERRA-2 e pioggia GPM IMERG, griglia di 0,5° × 0,625°, senza chiave; `lib/nasapower.ts`), poi l'archivio
+delle previsioni di Open-Meteo. Sul limite al minuto di Open-Meteo non si aspetta: si passa subito a POWER, che è un
+altro servizio. Mappa di oggi: se Open-Meteo non risponde e il server non ha un meteo recente in memoria, i giorni
+passati vengono da NASA POWER e oggi e la previsione da MET Norway Locationforecast (`lib/metno.ts`, un punto per
+richiesta, User-Agent dell'app come chiedono le condizioni d'uso), sulla griglia larga. La riserva parte anche dalla
+lettura generica, e non si aspettano i tentativi su Open-Meteo oltre 12 s (generica) o 150 s (precisa). La serie di
+MET parte dall'ora in corso: di oggi la pioggia conta solo le ore che restano, temperature e vento sono quelli di
+domani. Il service worker non sostituisce una copia buona del meteo con una generica o di riserva. POWER non dà le raffiche né
+l'ET0 di Penman-Monteith: le raffiche si stimano dal vento massimo a 10 m (fattore 2,5, tarato su ERA5 per ottobre–
+dicembre 2025; non entrano nell'indice), l'ET0 con Hargreaves. Confronto con ERA5 sui 54 nodi per 68 giorni intorno al 15/10/2025: pioggia
+media regionale giorno per giorno r = 0,92 (nodo per nodo 0,66), temperatura media r = 0,85, ET0 0,83. POWER di
+solito non ha ancora gli ultimi 2–4 giorni, e l'avviso del meteo di riserva lo dice. Un meteo di riserva resta in
+cache poco, così appena la fonte principale torna si riprende quella.
+
+### Report
+
+Il report (`lib/report.ts`) si genera nel browser:
+una pagina HTML da stampare o salvare in PDF (superficie favorevole per classe e per giorno, pioggia, zone note) e un
+CSV con l'indice di ogni cella per ogni giorno della linea del tempo.
+
+### Zone conosciute e condizioni in breve
+
+"Zone conosciute" (`lib/bestZones.ts`, `components/KnownZones.tsx`, sezione chiusa del pannello): zone con affidabilità alta o
+media, raccolta permessa, documentate per una delle specie scelte nel mese mostrato, dove l'indice medio delle celle entro
+circa 2 km è almeno 0,55 e lo è almeno metà delle celle. Vale l'indice delle sole specie documentate lì. Niente
+graduatoria: si ordina per fasce di 10 punti, poi per solidità delle fonti. Gli indici arrivano dal worker (`zones`).
+
+"Le condizioni in breve" (`components/DayNote.tsx`): la parte di territorio favorevole e i limiti della mappa per le specie
+scelte. "Ho capito" lascia solo la prima riga; sul telefono si vede solo a pannello aperto, per lasciare spazio alla mappa; in `localStorage["fungoscopio-note-read"]` restano i limiti già letti.
 
 ## Aggiungere una specie
 
@@ -198,9 +219,10 @@ scrive per intero `docs/zone-di-raccolta.md` da `zones.json`: quella pagina non 
   filtri accesi. I numeri dell'indice hanno lo stesso colore, schiarito dove non si leggerebbe (`scoreInk`).
 - Su telefono la scala dei colori sta sempre in vista nel pulsante «Legenda», sopra la linea del tempo (`LegendPill.tsx`); la legenda
   aperta spiega prima i colori, poi i simboli, e si apre dove sta il pulsante.
-- Le fonti della mappa (OpenStreetMap, CARTO, rilievo) devono restare leggibili: lo chiede la loro licenza. Su telefono stanno sopra
-  la linea del tempo (`--timeline-top`, da `App.tsx`) e si riducono alla (i) quando si sposta la mappa. Le regole CSS che
-  correggono MapLibre vanno scritte con `.app` davanti, perché il suo foglio di stile si carica dopo. I nomi dei comandi per chi usa
+- Sulla mappa resta scritto solo il credito dello sfondo in uso (per quello scuro, © OpenStreetMap contributors © CARTO), in basso a destra sotto
+  la linea del tempo. Deve restare leggibile e sempre visibile, non dietro un pulsante: lo chiede [CARTO](https://carto.com/attribution/). Le
+  altre fonti (rilievo, carta dei boschi) stanno nella scheda «Come funziona».
+- Le regole CSS che correggono MapLibre vanno scritte con `.app` davanti, perché il suo foglio di stile si carica dopo. I nomi dei comandi per chi usa
   un lettore di schermo si traducono in `MapView.tsx`.
 - Filtro sui boschi (`ForestPicker.tsx`, chiuso sotto «Tipo di bosco» perché è per chi conosce gli alberi): si cerca per nome
   dell'albero o si apre un gruppo sulle sue classi. Le chiavi sono quelle di `lib/forest.ts` (gruppo intero o classe sola);

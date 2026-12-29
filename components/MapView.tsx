@@ -19,7 +19,7 @@ import type { Place } from "@/lib/places";
 import type { ForestClass } from "@/lib/forest";
 import { useI18n } from "@/lib/i18n";
 import { COMPACT_QUERY, MOBILE_QUERY, UI_ZOOM_COMPACT } from "./useIsMobile";
-import { FOREST_ATTRIBUTION, FOREST_TILES_MAXZOOM, FOREST_TILES_MINZOOM, forestClassAt, forestTilesUrl, registerForestProtocol } from "./forestTiles";
+import { FOREST_TILES_MAXZOOM, FOREST_TILES_MINZOOM, forestClassAt, forestTilesUrl, registerForestProtocol } from "./forestTiles";
 
 const STYLE_URL = "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json";
 /** Ripieghi della mappa di base, in ordine: OpenFreeMap (anch'essa scura), poi solo lo sfondo con celle e confini. */
@@ -32,8 +32,6 @@ const STYLES: (string | StyleSpecification)[] = [
 /** Se lo stile non arriva entro questo tempo si passa al ripiego successivo. */
 const STYLE_TIMEOUT_MS = 10000;
 const TERRARIUM = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
-const DEM_ATTRIBUTION =
-  '<a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noreferrer">Terrain Tiles</a> (Mapzen, SRTM, EU-DEM)';
 const COLUMN_HEIGHT = 2600;
 const SIGHTING_COLOR = "#6f8dff";
 
@@ -41,7 +39,7 @@ export type Basemap = "dark" | "satellite" | "topo";
 
 const SATELLITE_TILES = "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg";
 const SATELLITE_ATTRIBUTION =
-  '<a href="https://s2maps.eu" target="_blank" rel="noreferrer">Sentinel-2 cloudless 2020</a> di EOX (dati Copernicus Sentinel modificati)';
+  '<a href="https://s2maps.eu" target="_blank" rel="noreferrer">Sentinel-2 cloudless 2020</a> di EOX (dati Copernicus modificati)';
 const TOPO_TILES = ["a", "b", "c"].map((s) => `https://${s}.tile.opentopomap.org/{z}/{x}/{y}.png`);
 const TOPO_ATTRIBUTION =
   '© <a href="https://opentopomap.org" target="_blank" rel="noreferrer">OpenTopoMap</a> (CC-BY-SA), dati © OpenStreetMap';
@@ -212,7 +210,8 @@ export default function MapView(props: Props) {
       minZoom: 5,
       maxZoom: 15.5,
       maxPitch: 75,
-      attributionControl: { compact: true },
+      // solo il credito dello sfondo, che la licenza vuole sempre in vista; rilievo e boschi stanno nella scheda Info
+      attributionControl: { compact: false },
     });
     mapRef.current = map;
     if (process.env.NODE_ENV !== "production") (window as unknown as { __map: MLMap }).__map = map;
@@ -261,7 +260,7 @@ export default function MapView(props: Props) {
         .map((l) => (l.type === "symbol" ? (l.layout?.["text-font"] as string[] | undefined) : undefined))
         .find((f) => Array.isArray(f) && !String(f[0]).includes("Italic"));
 
-      map.addSource("dem", { type: "raster-dem", tiles: [TERRARIUM], tileSize: 256, encoding: "terrarium", maxzoom: 14, attribution: DEM_ATTRIBUTION });
+      map.addSource("dem", { type: "raster-dem", tiles: [TERRARIUM], tileSize: 256, encoding: "terrarium", maxzoom: 14 });
       map.addSource("dem-terrain", { type: "raster-dem", tiles: [TERRARIUM], tileSize: 256, encoding: "terrarium", maxzoom: 14 });
       map.addLayer(
         {
@@ -300,7 +299,6 @@ export default function MapView(props: Props) {
         minzoom: FOREST_TILES_MINZOOM,
         maxzoom: FOREST_TILES_MAXZOOM,
         bounds: region.bbox,
-        attribution: FOREST_ATTRIBUTION,
       });
       map.addLayer(
         {
@@ -719,7 +717,6 @@ export default function MapView(props: Props) {
       [".maplibregl-ctrl-zoom-out", t("Rimpicciolisci")],
       [".maplibregl-ctrl-compass", t("Trascina per ruotare la mappa, tocca per rimettere il nord in alto")],
       [".maplibregl-ctrl-geolocate:not(:disabled)", t("Trova la mia posizione")],
-      [".maplibregl-ctrl-attrib-button", t("Fonti della mappa")],
     ];
     for (const [sel, name] of names) {
       const el = root.querySelector<HTMLElement>(sel);
