@@ -10,6 +10,8 @@ export const LANGS: { id: Lang; code: string; name: string }[] = [
 ];
 
 const KEY = "fungoscopio-lang";
+/** Uguale a `metadata.title` in app/layout.tsx. */
+const PAGE_TITLE = "Fungoscopio · Previsioni per i funghi in Piemonte";
 
 /**
  * Traduzioni: la chiave è il testo italiano, così il codice resta leggibile e ciò che non è ancora tradotto
@@ -17,6 +19,7 @@ const KEY = "fungoscopio-lang";
  * Le voci `pi` marcate da rivedere non sono ancora controllate da un madrelingua; dove manca `pi`, resta l'italiano.
  */
 const DICT: Record<string, { pi?: string; en: string }> = {
+  [PAGE_TITLE]: { pi: "Fungoscopio · Previsions për ij fonc an Piemont", en: "Fungoscopio · Mushroom forecasts for Piedmont" },
   // simulatore dei giorni passati e report
   "Simulatore e report": { en: "Simulator and reports" },
   "giorno passato": { en: "past day" },
@@ -486,6 +489,16 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   "verifica del modello, meteo da vicino": { en: "model check, close-up weather" },
   "Il meteo preciso da vicino non c'è nel simulatore e con il meteo di riserva.": { en: "Close-up precise weather is not available in the simulator or with backup weather." },
   "{n} specie": { en: "{n} species" },
+  "Specie di stagione": { pi: "Specie dë stagion", en: "Species in season" },
+  "{gruppo} (tutti)": { pi: "{gruppo} (tuti)", en: "{gruppo} (all)" },
+  // gruppi di specie: in piemontese solo i nomi sicuri
+  "Porcini e altri boleti": { en: "Porcini and other boletes" },
+  "Giallarelle e cantarelli": { en: "Chanterelles and trumpets" },
+  "Altri funghi del bosco": { en: "Other woodland mushrooms" },
+  "Funghi del legno": { en: "Wood-growing mushrooms" },
+  "Funghi dei prati": { pi: "Fonc dij pra", en: "Meadow mushrooms" },
+  Spugnole: { en: "Morels" },
+  "Tossici e allucinogeni": { en: "Toxic and psychoactive" },
   "Torna alla mappa piatta": { en: "Back to the flat map" },
   "Colonne 3D: ogni cella è alta quanto il suo valore": { en: "3D columns: each cell is as tall as its value" },
   "calcolo la previsione…": { en: "working out the forecast…" },
@@ -727,6 +740,7 @@ const DICT: Record<string, { pi?: string; en: string }> = {
   "fuori dai filtri": { en: "outside the filters" },
 
   // ricerca dei luoghi e scheda del luogo
+  "Cerca un luogo": { en: "Find a place" },
   "Cerca un paese o una valle": { en: "Search a town or a valley" },
   "Cerca un luogo sulla mappa": { en: "Search for a place on the map" },
   "Cancella la ricerca": { en: "Clear search" },
@@ -881,6 +895,16 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang === "pi" ? "pms" : lang;
+    // solo la scheda del browser: i metadati per i motori di ricerca restano in italiano (app/layout.tsx)
+    const title = lang === "it" ? PAGE_TITLE : (DICT[PAGE_TITLE]?.[lang] ?? PAGE_TITLE);
+    const apply = () => {
+      if (document.title !== title) document.title = title;
+    };
+    apply();
+    // all'apertura Next può rimettere il titolo italiano dopo questo effetto
+    const watch = new MutationObserver(apply);
+    watch.observe(document.head, { childList: true, subtree: true, characterData: true });
+    return () => watch.disconnect();
   }, [lang]);
 
   const setLang = useCallback((l: Lang) => {

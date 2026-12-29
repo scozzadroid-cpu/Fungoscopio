@@ -39,10 +39,10 @@ export type Basemap = "dark" | "satellite" | "topo";
 
 const SATELLITE_TILES = "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg";
 const SATELLITE_ATTRIBUTION =
-  '<a href="https://s2maps.eu" target="_blank" rel="noreferrer">Sentinel-2 cloudless 2020</a> di EOX (dati Copernicus modificati)';
+  '<a href="https://s2maps.eu" target="_blank" rel="noreferrer">Sentinel-2 cloudless 2020</a>, EOX (dati Copernicus modificati)';
 const TOPO_TILES = ["a", "b", "c"].map((s) => `https://${s}.tile.opentopomap.org/{z}/{x}/{y}.png`);
 const TOPO_ATTRIBUTION =
-  '© <a href="https://opentopomap.org" target="_blank" rel="noreferrer">OpenTopoMap</a> (CC-BY-SA), dati © OpenStreetMap';
+  '© <a href="https://opentopomap.org" target="_blank" rel="noreferrer">OpenTopoMap</a> (CC-BY-SA), © OpenStreetMap';
 
 export type HoverInfo =
   /** `forest`: con la Carta dei boschi, la classe nel punto (null fuori dal bosco, undefined se non ancora nota). */
@@ -237,6 +237,8 @@ export default function MapView(props: Props) {
     const nextStyle = () => {
       clearTimeout(styleTimer);
       if (styleLoaded || styleIdx >= STYLES.length - 1) return;
+      // il ripiego ha un credito più lungo: il CSS lo rimpicciolisce su telefono
+      map.getContainer().dataset.fallback = "";
       map.setStyle(STYLES[++styleIdx], { diff: false });
       styleTimer = setTimeout(nextStyle, STYLE_TIMEOUT_MS);
     };

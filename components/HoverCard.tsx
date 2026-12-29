@@ -1,7 +1,7 @@
 "use client";
 
 import { FOREST_INFO } from "@/lib/forest";
-import { colorAt, scoreInk, type LayerDef } from "@/lib/layers";
+import { colorAt, score100, scoreInk, type LayerDef } from "@/lib/layers";
 import { indexClass, type Cells } from "@/lib/model";
 import { SPECIES } from "@/lib/species";
 import type { Zone } from "@/lib/types";
@@ -97,7 +97,7 @@ export default function HoverCard({ hover, cells, layer, values, pair, span, day
           return (
             <div key={s.name} className="hover-value">
               <i style={{ background: layer.stops[k * 2].color }} />
-              <span>{t(s.name)}</span> <b style={{ color: scoreInk(x) }}>{Math.round(x * 100)}</b>
+              <span>{t(s.name)}</span> <b style={{ color: scoreInk(x) }}>{score100(x)}</b>
               <span className="muted">/100 · {t(indexClass(x).toLowerCase())}</span>
             </div>
           );

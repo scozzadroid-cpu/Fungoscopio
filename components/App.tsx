@@ -726,7 +726,7 @@ export default function App() {
 
   return (
     <OpenPairContext.Provider value={openPair}>
-    <main className={`app${cells && selected !== null && panelOpen && !ui.focus ? " has-panel" : ""}${ui.focus ? " is-focus" : ""}${ui.sidebarHidden || ui.focus ? " no-sidebar" : ""}`}>
+    <main className={`app${cells && selected !== null && panelOpen && !ui.focus ? " has-panel" : ""}${ui.focus ? " is-focus" : ""}${ui.sidebarHidden || ui.focus ? " no-sidebar" : ""}`} data-basemap={ui.basemap}>
       {cellsLoad.status === "ok" && (
         <MapView
           region={region}
@@ -781,7 +781,7 @@ export default function App() {
           score={placeScore}
           busy={!!forecast && !current}
           scoreLabel={forecast && cw ? t("Previsione di {data}", { data: longDate(cw.dates[dayIndexAbs], loc) }) : t("Habitat")}
-          targetLabel={selectionName(picked, seasonal)}
+          targetLabel={selectionName(picked, t, seasonal)}
           onZone={(i) => {
             onSelect(i);
             setView({ lon: cells.lon[i], lat: cells.lat[i], cover: "panel" });

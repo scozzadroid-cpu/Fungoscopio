@@ -298,7 +298,8 @@ function PairCard({ pair: p, onOpen }: { pair: LookalikePair; onOpen: () => void
         <Thumb mushroom={p.lookalike} />
       </span>
       <span className="pair-card-names">
-        <span className="is-ok">
+        {/* verde solo se si mangia: a sinistra può stare anche un fungo tossico da crudo o allucinogeno */}
+        <span className={p.edible.edibility === "commestibile" ? "is-ok" : p.edible.edibility === "allucinogeno" ? "tox-psychoactive" : "tox-toxic"}>
           <EdibilityIcon edibility={p.edible.edibility} size={13} />
           <b>{p.edible.name}</b>
         </span>

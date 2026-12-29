@@ -104,7 +104,7 @@ export const TOXINS: Record<ToxinId, Toxin> = {
     name: "Coprina",
     where: "Coprino atramentario (Coprinopsis atramentaria); una reazione uguale, con una sostanza non ancora trovata, dà la lepiota aspra (Echinoderma asperum).",
     how:
-      "Nel corpo diventa 1-amminociclopropanolo, che blocca l'enzima che smaltisce l'acetaldeide, la sostanza tossica in cui il fegato trasforma l'alcol: è lo stesso meccanismo del farmaco contro l'alcolismo (disulfiram, Antabuse). Senza alcol non succede nulla.",
+      "Nel corpo diventa 1-amminociclopropanolo, che blocca l'enzima che smaltisce l'acetaldeide, la sostanza tossica in cui il fegato trasforma l'alcol: è lo stesso meccanismo del farmaco contro l'alcolismo (disulfiram, Antabuse). Senza alcol di solito non dà disturbi, ma il fungo resta tossico: non si mangia.",
     cooking: "Resiste alla cottura.",
     onset: "Da 5 a 30 minuti dopo un bicchiere, fino a 2–3 giorni dopo il pasto: rossore a viso e collo, caldo, mal di testa pulsante, cuore accelerato, nausea.",
     care: "Non bere alcol per 3 giorni; i sintomi passano in qualche ora. Se la pressione cala o il cuore batte troppo, pronto soccorso.",

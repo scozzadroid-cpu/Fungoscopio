@@ -3542,7 +3542,7 @@ const SPECIES_DATA: Species[] = [
     edibility: "tossico",
     syndrome: "coprinica",
     warning:
-      "Da solo non fa male, ma con l'alcol sì: basta un bicchiere bevuto fino a 3 giorni dopo il pasto. La cottura non toglie la coprina.",
+      "Tossico: non si mangia. Con l'alcol dà una reazione anche forte: basta un bicchiere bevuto fino a 3 giorni dopo il pasto. La cottura non toglie la coprina.",
     summary:
       "Il coprino grigio a cespi dei prati, dei giardini e dei ceppi interrati. Contiene coprina, che blocca lo smaltimento dell'alcol: chi lo mangia e beve vino o birra, anche il giorno dopo, diventa rosso in viso, ha il cuore in gola e mal di testa.",
     identification: [

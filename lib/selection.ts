@@ -39,12 +39,12 @@ export function seasonalSelection(isoDate: string): string[] {
 
 export const sameSelection = (a: string[], b: string[]) => a.length === b.length && a.every((id) => b.includes(id));
 
-/** Nome breve della selezione, per il menu e per la scheda del luogo. */
-export function selectionName(ids: string[], seasonal?: string[]): string {
+/** Nome breve della selezione, nella lingua di `t`, per il menu e per la scheda del luogo. */
+export function selectionName(ids: string[], t: (it: string, vars?: Record<string, string | number>) => string, seasonal?: string[]): string {
   if (ids.length === 1) return speciesById(ids[0]).name;
-  if (seasonal && sameSelection(ids, seasonal)) return "Specie di stagione";
-  if (ids.length === 4 && ids.every((id) => id.startsWith("boletus-"))) return "Porcini (4 specie)";
+  if (seasonal && sameSelection(ids, seasonal)) return t("Specie di stagione");
+  if (ids.length === 4 && ids.every((id) => id.startsWith("boletus-"))) return t("Porcini (4 specie)");
   const group = GROUPS.find((g) => sameSelection(ids, g.species));
-  if (group) return `${group.label} (tutti)`;
-  return `${ids.length} specie`;
+  if (group) return t("{gruppo} (tutti)", { gruppo: t(group.label) });
+  return t("{n} specie", { n: ids.length });
 }

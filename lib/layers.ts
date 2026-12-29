@@ -72,7 +72,12 @@ export const GLOW_STOPS: Stop[] = [
   { value: 0.8, color: "#ffffff" },
 ];
 
-const pct = (v: number) => `${Math.round(v * 100)}`;
+/**
+ * L'indice da 0 a 100, come si scrive ovunque. Si arrotonda per difetto, così il numero sta sempre nella classe scritta accanto:
+ * 0,349 è «34 · bassa», non «35 · bassa». Il margine toglie gli errori di virgola mobile (0,55 × 100 = 55,000000000000007).
+ */
+export const score100 = (v: number): number => Math.floor(v * 100 + 1e-6);
+const pct = (v: number) => `${score100(v)}`;
 
 export const LAYERS: LayerDef[] = [
   {

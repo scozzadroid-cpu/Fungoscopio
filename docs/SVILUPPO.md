@@ -221,7 +221,11 @@ scrive per intero `docs/zone-di-raccolta.md` da `zones.json`: quella pagina non 
   aperta spiega prima i colori, poi i simboli, e si apre dove sta il pulsante.
 - Sulla mappa resta scritto solo il credito dello sfondo in uso (per quello scuro, © OpenStreetMap contributors © CARTO), in basso a destra sotto
   la linea del tempo. Deve restare leggibile e sempre visibile, non dietro un pulsante: lo chiede [CARTO](https://carto.com/attribution/). Le
-  altre fonti (rilievo, carta dei boschi) stanno nella scheda «Come funziona».
+  altre fonti (rilievo, carta dei boschi) stanno nella scheda «Come funziona». Il credito è a 11 px; su telefono, con satellite e topografica, a 10 px
+  su due righe (9 px per il satellite sotto i 380 px di larghezza), perché di più finirebbe sotto la linea del tempo.
+- I numeri dell'indice si scrivono con `score100` (`lib/layers.ts`), che arrotonda per difetto: così il numero sta sempre nella classe scritta accanto.
+- Tra 861 e 982 px la ricerca dei luoghi si accorcia per non finire sotto la barra e torna larga mentre si scrive (`NARROW_QUERY` in
+  `components/useIsMobile.ts`, stessa soglia in `app/globals.css`).
 - Le regole CSS che correggono MapLibre vanno scritte con `.app` davanti, perché il suo foglio di stile si carica dopo. I nomi dei comandi per chi usa
   un lettore di schermo si traducono in `MapView.tsx`.
 - Filtro sui boschi (`ForestPicker.tsx`, chiuso sotto «Tipo di bosco» perché è per chi conosce gli alberi): si cerca per nome

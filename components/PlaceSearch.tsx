@@ -13,6 +13,7 @@ import {
 } from "@/lib/places";
 import { useI18n } from "@/lib/i18n";
 import { hasLayers } from "./useLayer";
+import { useIsNarrow } from "./useIsMobile";
 
 interface Props {
   bbox: [number, number, number, number];
@@ -38,6 +39,7 @@ export function SearchIcon({ size = 16 }: { size?: number }) {
  */
 export default function PlaceSearch({ bbox, region, place, onPick, onClear }: Props) {
   const { t } = useI18n();
+  const narrow = useIsNarrow();
   const [query, setQuery] = useState(place?.name ?? "");
   const [results, setResults] = useState<Place[]>([]);
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "error" | "badlink">("idle");
@@ -166,7 +168,7 @@ export default function PlaceSearch({ bbox, region, place, onPick, onClear }: Pr
         enterKeyHint="search"
         autoComplete="off"
         spellCheck={false}
-        placeholder={t("Cerca un paese o una valle")}
+        placeholder={t(narrow ? "Cerca un luogo" : "Cerca un paese o una valle")}
         aria-label={t("Cerca un luogo sulla mappa")}
         role="combobox"
         aria-autocomplete="list"

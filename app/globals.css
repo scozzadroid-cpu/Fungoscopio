@@ -1688,8 +1688,9 @@ h3 {
   background: rgba(6, 4, 13, 0.5) !important;
   border-radius: 4px;
   color: var(--text-2);
-  font-size: 9px;
-  line-height: 10px;
+  /* sul telefono in orizzontale i controlli sono rimpiccioliti: si divide per lo zoom, così resta di 11 px */
+  font-size: calc(11px / var(--ui-zoom, 1));
+  line-height: calc(12px / var(--ui-zoom, 1));
   padding: 0 3px;
   text-align: right;
   text-shadow: 0 0 3px #06040d, 0 0 3px #06040d;
@@ -1701,6 +1702,11 @@ h3 {
   margin: 0 8px calc(3px + env(safe-area-inset-bottom)) 0;
   /* con satellite e topografica va su due righe, senza finire sulla scala */
   max-width: calc(100vw - 130px);
+}
+@media (min-width: 861px) {
+  .app:not(.no-sidebar) .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib {
+    max-width: calc(100vw - var(--sidebar-w) - 2 * var(--gap) - 130px);
+  }
 }
 .app .maplibregl-ctrl-scale {
   background: rgba(6, 4, 13, 0.6);
@@ -1746,6 +1752,17 @@ h3 {
     display: none;
   }
 }
+/* finestra stretta: il suggerimento finirebbe sopra il credito della mappa, che deve restare leggibile */
+@media (max-width: 900px) {
+  .app:not(.no-sidebar) .zoom-hint {
+    display: none;
+  }
+}
+@media (max-width: 1260px) {
+  .app:not(.no-sidebar):not([data-basemap="dark"]) .zoom-hint {
+    display: none;
+  }
+}
 
 /* --- telefono in orizzontale --------------------------------------------------- */
 /* L'impaginazione da computer, più piccola. Tutti i pannelli hanno lo stesso zoom, così
@@ -1777,6 +1794,11 @@ h3 {
   .maplibregl-ctrl-bottom-left,
   .maplibregl-ctrl-bottom-right {
     zoom: var(--ui-zoom);
+  }
+  /* crediti lunghi: due righe devono stare nella striscia di 21 px sotto la linea del tempo */
+  .app:not([data-basemap="dark"]) .maplibregl-ctrl.maplibregl-ctrl-attrib {
+    font-size: calc(10px / var(--ui-zoom));
+    line-height: calc(9.5px / var(--ui-zoom));
   }
   /* con lo zoom i nomi piccoli della barra scenderebbero a 6 px: si alzano per restare leggibili */
   .icon-btn .cap {
@@ -1832,6 +1854,20 @@ h3 {
   }
   .maplibregl-ctrl-bottom-left {
     left: 0;
+  }
+  /* satellite e topografica hanno crediti più lunghi: a 10 px stanno in due righe sotto la linea del tempo */
+  .app:not([data-basemap="dark"]) .maplibregl-ctrl.maplibregl-ctrl-attrib {
+    font-size: 10px;
+    line-height: 10px;
+  }
+  .app:not([data-basemap="dark"]) .map[data-fallback] .maplibregl-ctrl.maplibregl-ctrl-attrib {
+    font-size: 9px;
+  }
+  @media (max-width: 379px) {
+    /* a 10 px il credito del satellite andrebbe su tre righe, sotto la linea del tempo */
+    .app[data-basemap="satellite"] .maplibregl-ctrl.maplibregl-ctrl-attrib {
+      font-size: 9px;
+    }
   }
   /* la scala sta nella striscia sotto la linea del tempo, a sinistra del credito */
   .app .maplibregl-ctrl-bottom-left .maplibregl-ctrl-scale {
@@ -3221,6 +3257,10 @@ h3 {
     right: 68px;
     max-height: min(72%, calc(100% - 238px));
   }
+  /* con un menu aperto il pannello sta sopra la legenda e la scheda della zona (7), che altrimenti coprono la lista */
+  .sidebar:has(.select.is-open) {
+    z-index: 8;
+  }
   .sidebar.is-mobile .brand {
     gap: 8px;
     padding: 8px 10px;
@@ -3278,6 +3318,24 @@ h3 {
 @media (max-width: 1100px) {
   .app {
     --search-w: 260px;
+  }
+}
+/* Finestra stretta: la ricerca si accorcia per non finire sotto la barra (722 px = pannello, margini, barra a sole icone e
+   controlli della mappa); mentre si scrive torna larga e passa sopra la barra. Stessa soglia di NARROW_QUERY in useIsMobile.ts. */
+@media (min-width: 861px) and (max-width: 982px) and (min-height: 501px) {
+  .app:not(.no-sidebar) {
+    --search-w: calc(100vw - 722px);
+  }
+  .app .place-search:focus-within {
+    width: 260px;
+    z-index: 7;
+    background: var(--glass-strong);
+  }
+  .app .place-search-kbd {
+    display: none;
+  }
+  .app:not(.has-panel) .place-card {
+    width: 260px;
   }
 }
 .place-search {
@@ -6438,6 +6496,11 @@ button.idcard-test:hover {
   }
 }
 
+/* anche su computer il nome di un gruppo intero va a capo invece di essere tagliato */
+.species-picker .select-btn .select-main {
+  white-space: normal;
+}
+
 /* foto: sotto il nome dell'inquadratura, autore e licenza su una riga loro */
 .pair-photo figcaption {
   display: grid;
@@ -6468,6 +6531,12 @@ button.idcard-test:hover {
   }
   .wx-days {
     padding-bottom: 6px;
+  }
+}
+/* con più specie i pallini tolgono spazio al nome, che resterebbe tagliato */
+@media (max-width: 430px) {
+  .sidebar.is-mobile .brand .species-dots:has(i:nth-child(2)) {
+    display: none;
   }
 }
 @media (max-width: 379px) {

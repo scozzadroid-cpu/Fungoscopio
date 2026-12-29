@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { score100 } from "@/lib/layers";
 
 export function useWidth<T extends HTMLElement>(): [React.RefObject<T | null>, number] {
   const ref = useRef<T>(null);
@@ -194,7 +195,7 @@ export function IndexChart(props: { dates: string[]; values: number[]; todayInde
       yMin={0}
       yMax={100}
       ticks={[0, 50, 100]}
-      tooltip={(i) => <div className="chart-tip-val">indice {Math.round(values[i] * 100)}</div>}
+      tooltip={(i) => <div className="chart-tip-val">indice {score100(values[i])}</div>}
     >
       {({ x, y }) => (
         <>

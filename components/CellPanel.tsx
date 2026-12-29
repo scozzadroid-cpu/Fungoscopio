@@ -13,7 +13,7 @@ import {
   type Cells,
   type DayDiagnostics,
 } from "@/lib/model";
-import { scoreInk } from "@/lib/layers";
+import { score100, scoreInk } from "@/lib/layers";
 import { useI18n } from "@/lib/i18n";
 import { IndexChart, RainChart, TempChart, shortDate } from "./charts";
 import { toxMark } from "@/lib/edibility";
@@ -67,7 +67,7 @@ function SpeciesHead({ sp, v, onInfo, small }: { sp: Species; v: number; onInfo:
         <LookalikeMark species={sp} size={13} />
       </button>
       <span className="species-score">
-        <b style={{ color: scoreInk(v) }}>{Math.round(v * 100)}</b>/100 · <span style={{ color: scoreInk(v) }}>{t(indexClass(v).toLowerCase())}</span>
+        <b style={{ color: scoreInk(v) }}>{score100(v)}</b>/100 · <span style={{ color: scoreInk(v) }}>{t(indexClass(v).toLowerCase())}</span>
       </span>
       {/* l'indice dice se può esserci; se si può mangiare lo dice questa parola, mai solo un'icona */}
       <span className={`species-edib is-${sp.edibility === "commestibile" ? "ok" : toxMark(sp.edibility, sp.syndrome) ?? "no"}`}>{t(sp.edibility)}</span>

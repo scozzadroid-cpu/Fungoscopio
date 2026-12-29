@@ -92,7 +92,7 @@ export default function SpeciesPicker({ label, selected, onChange, seasonal, dat
         className="select-btn"
         aria-expanded={open}
         aria-controls={`${id}-list`}
-        aria-label={t("Specie: {nome}", { nome: selectionName(selected, seasonal) })}
+        aria-label={t("Specie: {nome}", { nome: selectionName(selected, t, seasonal) })}
         onClick={() => setOpen((o) => !o)}
         onKeyDown={(e) => {
           if (e.key === "ArrowDown" && !open) {
@@ -109,7 +109,7 @@ export default function SpeciesPicker({ label, selected, onChange, seasonal, dat
             ))}
         </span>
         <span className="select-text">
-          <span className="select-main">{selectionName(selected, seasonal)}</span>
+          <span className="select-main">{selectionName(selected, t, seasonal)}</span>
           <span className="select-hint">{selected.length === 1 ? SPECIES.find((s) => s.id === selected[0])!.scientific : names.length > 2 ? t("{n} specie", { n: names.length }) : names.join(", ")}</span>
         </span>
         <span className="select-caret" aria-hidden>
@@ -161,14 +161,14 @@ export default function SpeciesPicker({ label, selected, onChange, seasonal, dat
                       disabled={n === selected.length && n === members.length}
                       onChange={() => toggleGroup(g)}
                     />
-                    {g.label}
+                    {t(g.label)}
                     <span className="species-count">
                       {n}/{members.length}
                     </span>
-                    {!sameSelection(selected, g.species) && <Only label={g.label} onClick={() => onChange(g.species)} />}
+                    {!sameSelection(selected, g.species) && <Only label={t(g.label)} onClick={() => onChange(g.species)} />}
                   </label>
                 ) : (
-                  <div className="select-group">{g.label}</div>
+                  <div className="select-group">{t(g.label)}</div>
                 )}
                 {members.map((s) => {
                   const on = selected.includes(s.id);

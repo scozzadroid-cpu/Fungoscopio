@@ -156,6 +156,14 @@ Come leggere i numeri:
     previsione. Le raffiche degli ultimi 7 giorni restano nella scheda della zona, come informazione.
   - **Limiti**: la temperatura è quella del modello a 2 m dal suolo, non misurata. L'indice usato per la Svizzera non ha la carta dei boschi e
     spiega poco il numero di specie per uscita (correlazione media 0,06): un effetto grande del vento si vedrebbe, uno piccolo può sfuggire.
+- **29/12/2026 · Funghi dei prati: quanto conta il prato. Nessuna modifica.** Sulle 5 specie verificabili il fattore «prato» sembrava
+  peggiorare la previsione: AUC 0,574 con, 0,638 senza (0,5 è il caso). Le regole di accettazione sono state scritte prima di misurare.
+  - Contro le celle in cui sono segnalati altri funghi il vantaggio di toglierlo sparisce: 0,617 con, 0,613 senza. Può dipendere da dove
+    la gente segnala, più che dal prato; non è dimostrato, perché quelle celle sono quasi tutte di funghi di bosco.
+  - Provate quattro varianti: fattore più morbido, peso ridotto, margine fra bosco e prato, quote vere di prato e bosco. Nessuna passa le
+    regole. La più promettente è l'ultima (0,595 e 0,641).
+  - I dati sono pochi: tre specie su cinque hanno 10–15 celle. I ritrovamenti svizzeri non aiutano, perché le coordinate sono centri di
+    riquadri di 5 km. Se ne riparla con coordinate entro circa 500 m.
 
 ## Specie e contenuti
 
