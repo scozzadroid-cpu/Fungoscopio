@@ -98,7 +98,7 @@ Tecnologie: Next.js 16 (App Router), React 19, TypeScript, MapLibre GL 5, h3-js.
 
 ## Fonti dei dati
 
-Boschi e suolo dalla Regione Piemonte e IPLA (Carta forestale 2025, Carta dei suoli 1:50.000), meteo da Open-Meteo con
+Boschi e suolo dalla Regione Piemonte e IPLA (Carta forestale 2025, Carte dei suoli 1:50.000 e 1:250.000), meteo da Open-Meteo con
 il modello ItaliaMeteo-ARPAE ICON-2I (di riserva NASA POWER e MET Norway), avvistamenti da GBIF, foto da Wikimedia Commons. L'elenco completo, con le
 licenze, è in [docs/FONTI.md](docs/FONTI.md).
 

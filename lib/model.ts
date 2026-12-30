@@ -146,7 +146,7 @@ export function habitatBreakdown(sp: Species, c: HabitatCells, i: number): Habit
     host = grassHost;
     cover = coverFactor(c.grass[i]);
   }
-  // il pH delle carte (Carta dei suoli, OpenLandMap) ha un'incertezza di circa ±0,5: non azzera mai del tutto
+  // il pH delle carte (Carte dei suoli, OpenLandMap) ha un'incertezza di circa ±0,5: non azzera mai del tutto
   const ph = 0.15 + 0.85 * trapezoid(c.ph[i], m.ph);
   const elevation = trapezoid(c.elev[i], m.elevation);
   const slope = c.slope[i] <= 25 ? 1 : Math.max(0.45, 1 - ((c.slope[i] - 25) / 20) * 0.55);

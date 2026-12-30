@@ -749,7 +749,7 @@ const SPECIES_DATA: Species[] = [
     ],
     habitat: "Lettiera di latifoglie in boschi umidi e ombrosi, spesso nelle conche, lungo i rii e sui suoli argillosi; a gruppi fitti.",
     hostsText: "Faggio, castagno, querce e carpino; più rara sotto abete bianco nei boschi misti con il faggio.",
-    soil: "Suoli freschi e argillosi, da subacidi a calcarei (pH 5–8).",
+    soil: "Suoli freschi e argillosi, da acidi a calcarei (pH 4,5–8).",
     altitude: "Dalla collina a circa 1300 m.",
     seasonText: "Luglio–novembre, con il picco tra settembre e ottobre.",
     weather:
@@ -782,7 +782,7 @@ const SPECIES_DATA: Species[] = [
         pecceta: 0.2,
         altro: 0.1,
       },
-      ph: [4.5, 5.5, 7.8, 8.5],
+      ph: [3.5, 4.5, 7.8, 8.5],
       elevation: [100, 300, 1300, 1600],
       season: [0, 0, 0, 0, 0, 0.1, 0.35, 0.7, 1, 1, 0.6, 0.1],
       temp: [6, 10, 18, 22],

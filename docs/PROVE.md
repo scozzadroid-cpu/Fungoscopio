@@ -164,6 +164,18 @@ Come leggere i numeri:
     regole. La più promettente è l'ultima (0,595 e 0,641).
   - I dati sono pochi: tre specie su cinque hanno 10–15 celle. I ritrovamenti svizzeri non aiutano, perché le coordinate sono centri di
     riquadri di 5 km. Se ne riparla con coordinate entro circa 500 m.
+- **30/12/2026 · Carta dei suoli 1:250.000 dove manca la 1:50.000. Entrata.** Prende il posto di OpenLandMap in 13.869 celle su 25.451.
+  - Contro la 1:50.000, nei boschi coperti da tutte e due (6.396 celle), l'errore medio del pH è 0,60 invece di 0,88; sopra gli 800 m
+    0,70 invece di 0,91. Le due carte sono dello stesso ente, quindi il confronto non è del tutto indipendente.
+  - Contro gli avvistamenti non cambia quasi nulla: AUC 0,756 → 0,759 (IC 95% della differenza da −0,002 a +0,006). Entra perché il dato
+    di partenza è migliore, non perché la previsione migliori in modo dimostrato. Il porcino, dove il dato cambia, perde 0,044 su 35 celle.
+  - L'habitat buono (indice da 55 in su) passa da 3.843 a 4.238 km² per il porcino, da 2.864 a 2.576 per l'ovolo buono e da 2.294 a 1.869
+    per la spugnola.
+- **30/12/2026 · Trombetta dei morti anche su suoli acidi. Entrata.** Il pH pieno parte da 4,5 invece di 5,5 e scende a zero a 3,5.
+  - Sui dati svizzeri 2023–2026 l'AUC sale da 0,548 a 0,571. In Piemonte, con la nuova carta dei suoli, da 0,782 a 0,792.
+  - Con il vecchio intervallo la nuova carta avrebbe ridotto l'habitat buono da 3.447 a 1.570 km²; ora è 4.498 km². Delle 18 celle con
+    avvistamenti, 11 stanno nell'habitat buono; prima delle due modifiche erano 7.
+  - Limiti: 18 celle sono poche, e la regola svizzera degli 8 anni su 10 non è ancora stata verificata.
 
 ## Specie e contenuti
 
@@ -295,9 +307,8 @@ Come leggere i numeri:
 
 - Fulmini e scosse sismiche contro i ritrovamenti svizzeri (densità giornaliera dei fulmini, catalogo del Servizio
   sismico svizzero), con placebo.
-- Carta dei suoli 1:250.000 per il pH dove manca la 1:50.000: provata, migliore di OpenLandMap, non ancora collegata.
-- Quota del finferlo fino a 1.850 m e pH della trombetta dei morti fino a 3,5: provati sui dati svizzeri, non ancora
-  nel modello.
+- Quota del finferlo fino a 1.850 m: provata sui dati svizzeri, non ancora nel modello.
+- pH della trombetta dei morti: manca la conferma della regola svizzera (almeno 8 anni su 10).
 - Celle più piccole (H3 risoluzione 9) per le specie del legno e dei prati.
 - Porcino rosso a maggio: provare la regola svizzera sui ritrovamenti di *B. pinophilus* di primavera.
 - Valori propri di ogni specie per noccioleti, pioppeti di tremolo, carpineti, tiglieti e cembrete, oggi in gran

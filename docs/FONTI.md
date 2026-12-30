@@ -8,7 +8,8 @@ usati per tarare il modello sono nel [metodo](METODO.md#studi-di-riferimento).
 - Boschi: [Carta forestale del Piemonte ed. 2025](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/metadata/r_piemon:130b499f-3e2d-4388-8cf0-66892cd7ee25),
   Regione Piemonte e IPLA (CC BY 4.0)
 - Suolo: [Carta dei suoli 1:50.000](https://www.geoportale.piemonte.it/geonetwork/srv/ita/catalog.search#/search?any=carta%20dei%20suoli),
-  reazione (pH) dello strato superficiale, Regione Piemonte e IPLA; dove manca, pH 0–10 cm di
+  reazione (pH) dello strato superficiale, Regione Piemonte e IPLA; dove manca, Carta dei suoli
+  1:250.000 con il pH delle [schede dei sottogruppi](https://suolo.ipla.org/s_sottogruppi.php) di IPLA; dove mancano entrambe, pH 0–10 cm di
   [OpenLandMap](https://doi.org/10.5281/zenodo.2525664) a 250 m (Hengl et al., CC BY-SA 4.0), ricalibrato
 - Prati e pascoli: [ESA WorldCover 2021 v200](https://esa-worldcover.org/) (CC BY 4.0)
 - Rilievo: [Terrain Tiles su AWS Open Data](https://registry.opendata.aws/terrain-tiles/)

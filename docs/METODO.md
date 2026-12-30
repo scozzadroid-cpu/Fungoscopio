@@ -61,7 +61,9 @@ i parametri vengono dalla letteratura micologica e dall'esperienza dei cercatori
   che rende di più.
 - **Pendenza**: 1 fino a 25°, poi cala fino a 0,45 dai 45° in su.
 - **Suolo**: classi di reazione (il pH) dello strato superficiale della Carta dei suoli 1:50.000 (Regione Piemonte e IPLA) dove esiste,
-  convertite nel valore centrale della classe (A 4,2 … G 8,7); altrove il pH 0–10 cm di OpenLandMap a 250 m,
+  convertite nel valore centrale della classe (A 4,2 … G 8,7). Dove manca (13.869 celle su 25.451) si usa la Carta dei suoli 1:250.000, che per ogni zona dà fino a
+  6 tipi di suolo con le percentuali: il pH è la media pesata della reazione scritta nelle schede di IPLA. È una carta meno fine,
+  quindi due boschi vicini possono avere lo stesso valore. Nelle 632 celle senza nessuna delle due resta il pH 0–10 cm di OpenLandMap a 250 m,
   ricalibrato perché, addestrato soprattutto su suoli agrari, sovrastima il pH dei suoli forestali.
 
 ## Stagione
