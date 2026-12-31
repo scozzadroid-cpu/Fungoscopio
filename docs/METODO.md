@@ -12,6 +12,13 @@ c'è il bosco giusto? È il mese giusto? Nelle ultime settimane pioggia e temper
 e moltiplica i tre voti: se uno è vicino a zero, anche il risultato lo è. L'indice dice quanto le condizioni sono favorevoli, non se i funghi
 ci sono.
 
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/schema-previsione-stretta.png" width="360" height="860">
+  <img src="assets/schema-previsione-larga.png" width="760" height="543" alt="Per ogni esagono, ogni giorno e ogni specie il modello dà tre voti da 0 a 1: al bosco (tipo di bosco, pH del suolo, quota e pendenza), al mese (il calendario della specie) e al meteo (pioggia, temperatura e umidità del suolo delle ultime settimane). I tre voti si moltiplicano nell&#39;indice, che la mappa mostra da 0 a 100.">
+</picture>
+
+Lo [schema completo](https://scozzadroid-cpu.github.io/Fungoscopio/schema-previsione.html) mostra anche da quali fonti arriva ogni dato; si legge meglio su uno schermo grande.
+
 ## In una riga
 
 ```

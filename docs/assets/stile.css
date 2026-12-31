@@ -165,6 +165,8 @@ a:focus-visible, summary:focus-visible, button:focus-visible, .tabella:focus-vis
 .testo h3 { font-size: 1.18rem; margin: 1.8rem 0 0.4rem; scroll-margin-top: 1rem; }
 /* circa 70 caratteri per riga: in Literata 1ch è più largo della lettera media */
 .testo p, .testo li { max-width: 56ch; }
+.testo picture { display: block; margin: 1.6rem 0; }
+.testo picture img { display: block; max-width: 100%; height: auto; border-radius: 12px; }
 .testo li { margin: 0.3rem 0; }
 .testo li::marker { color: var(--castagno); }
 .testo code { font: 0.86em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--bosco-velo); padding: 0.1em 0.35em; border-radius: 5px; overflow-wrap: anywhere; }

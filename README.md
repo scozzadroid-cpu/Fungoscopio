@@ -50,6 +50,13 @@ Link diretti alle guide: [#falsi-amici](https://fungoscopio.vercel.app/#falsi-am
 
 ## Come funziona, in breve
 
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/schema-previsione-stretta.png" width="360" height="860">
+  <img src="docs/assets/schema-previsione-larga.png" width="760" height="543" alt="Per ogni esagono, ogni giorno e ogni specie il modello dà tre voti da 0 a 1: al bosco (tipo di bosco, pH del suolo, quota e pendenza), al mese (il calendario della specie) e al meteo (pioggia, temperatura e umidità del suolo delle ultime settimane). I tre voti si moltiplicano nell&#39;indice, che la mappa mostra da 0 a 100.">
+</picture>
+
+Da quali fonti arriva ogni dato si vede nello [schema completo](https://scozzadroid-cpu.github.io/Fungoscopio/schema-previsione.html).
+
 ```
 indice(giorno) = (habitat × stagione × meteo)^0,8
 ```

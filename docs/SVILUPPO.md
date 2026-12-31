@@ -201,6 +201,10 @@ delle specie (`docs/specie.html`) legge `docs/_data/specie.json`, generato da `s
 scrive per intero `docs/zone-di-raccolta.md` da `zones.json`: quella pagina non si modifica a mano. I font
 (Literata e Atkinson Hyperlegible Next, licenza SIL OFL) sono in `docs/assets/font/`.
 
+Lo schema interattivo `docs/schema-previsione.html` è fatto con [Archify](https://github.com/tt-a1i/archify) 3.5.0 (Apache 2.0,
+licenza in `docs/assets/LICENSE-Archify.txt`), con i colori della mappa. La figura del metodo e del README ha due formati,
+`docs/assets/schema-previsione-larga.png` e `-stretta.png` per il telefono. Se cambia il modello vanno aggiornati anche questi.
+
 ## Controlli
 
 - Tipi: `npx tsc --noEmit`.
